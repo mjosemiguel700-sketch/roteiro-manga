@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B7ajgF2pWEBVhLwtk3YjtZnP8c7LfwUz0Leeq8FKr08='; style-src 'sha256-jDcAQ/GmkG1U6A0K5VX47+T6T1DqwYiDCAmEw+guTbM='; connect-src https://qtydeqbrouoclyczplhx.supabase.co/auth/v1/token https://qtydeqbrouoclyczplhx.supabase.co/auth/v1/user https://qtydeqbrouoclyczplhx.supabase.co/auth/v1/logout https://mesa-roteiro-backups-api.mesa-roteiro-d90994b6.workers.dev/v1/downloads https://mesa-midia.mesa-roteiro-d90994b6.workers.dev/v2/midia/downloads https://d90994b604856f19411d68d5fedfc888.r2.cloudflarestorage.com/mesa-roteiro-backups/ https://d90994b604856f19411d68d5fedfc888.r2.cloudflarestorage.com/mesa-roteiro-midia/; worker-src 'none'; base-uri 'none'; form-action 'none'"><title>Conferir leitura autenticada R2</title><style>body{font:17px system-ui,sans-serif;color:#172333;background:#f5f7fb;margin:24px}main{max-width:760px;margin:auto;padding:24px;background:white;border:1px solid #ccd5e2;border-radius:12px}p{line-height:1.5}label{display:block;margin:16px 0}input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:10px;margin-top:6px}button{font:inherit;padding:12px 18px}pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vzqk4LVJHljgAZxrS+pb88butjef1MSevwk/lr9bZKs='; style-src 'sha256-jDcAQ/GmkG1U6A0K5VX47+T6T1DqwYiDCAmEw+guTbM='; connect-src https://qtydeqbrouoclyczplhx.supabase.co/auth/v1/token https://qtydeqbrouoclyczplhx.supabase.co/auth/v1/user https://qtydeqbrouoclyczplhx.supabase.co/auth/v1/logout https://mesa-roteiro-backups-api.mesa-roteiro-d90994b6.workers.dev/v1/downloads https://mesa-midia.mesa-roteiro-d90994b6.workers.dev/v2/midia/downloads https://d90994b604856f19411d68d5fedfc888.r2.cloudflarestorage.com/mesa-roteiro-backups/ https://d90994b604856f19411d68d5fedfc888.r2.cloudflarestorage.com/mesa-roteiro-midia/; worker-src 'none'; base-uri 'none'; form-action 'none'"><title>Conferir leitura autenticada R2</title><style>body{font:17px system-ui,sans-serif;color:#172333;background:#f5f7fb;margin:24px}main{max-width:760px;margin:auto;padding:24px;background:white;border:1px solid #ccd5e2;border-radius:12px}p{line-height:1.5}label{display:block;margin:16px 0}input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:10px;margin-top:6px}button{font:inherit;padding:12px 18px}pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
 <body><main><h1>Conferir leitura autenticada R2</h1><p>Este teste lê somente um backup e uma imagem fictícios conhecidos. Não abre sua biblioteca e não envia, altera ou apaga trabalhos.</p><p>Entre na conta indicada no chat. E-mail e senha seguem somente ao login oficial do projeto. A sessão deste teste fica apenas na memória da página e será encerrada ao terminar. Não feche antes da confirmação do logout.</p><form id="login" method="post" autocomplete="off"><label>E-mail<input id="email" type="email" required maxlength="320" autocomplete="off"></label><label>Senha<input id="password" type="password" required maxlength="4096" autocomplete="off"></label><button id="start" type="submit" disabled>Entrar e conferir arquivos fictícios</button></form><button id="retry" type="button" hidden>Tentar encerrar esta sessão novamente</button><p id="status" role="status">Pronto. Nenhum pedido foi enviado.</p><pre id="result"></pre><p>O teste usa uma sessão nova e solicita logout somente dela. Fechar a página não comprova o logout; o token de acesso já emitido pode continuar válido até expirar. Esta conferência não conclui a integração R2.</p></main><script type="module">const createAuthenticatedDiagnostic=function createAuthenticatedDiagnostic({origin,isBrave,transport=globalThis.fetch,cryptoProvider=globalThis.crypto,now=()=>Date.now(),makeSignal=ms=>AbortSignal.timeout(ms)}={}){
   const AUTH='https://qtydeqbrouoclyczplhx.supabase.co/auth/v1';
   const KEY='sb_publishable_nTbFjJ4kfbBeB2v34qIbKQ_R6luHnge';
@@ -11,7 +11,7 @@
     {id:'media',api:'https://mesa-midia.mesa-roteiro-d90994b6.workers.dev/v2/midia/downloads',bytes:1237,sha:'79d07b1a38dd9ea3d83f1e18d4cdd8bb4a67eab719c954cdce7c2ffdfbf3ce9f'},
   ];
   const encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
-  const report={stage:19,outcome:'falha',reason:null,accountConfirmed:false,identity:{loginIdPresent:false,loginOwnerMatches:null,loginEmailMatchesInput:null,userIdPresent:false,userIdFormatValid:false,userOwnerMatches:null,userEmailMatchesInput:null,nestedUserIdPresent:false},events:[],objects:[],logout:{attempted:false,status:null,confirmed:false}};
+  const report={stage:19,outcome:'falha',reason:null,accountConfirmed:false,authorizationChecks:[],identity:{loginIdPresent:false,loginOwnerMatches:null,loginEmailMatchesInput:null,userIdPresent:false,userIdFormatValid:false,userOwnerMatches:null,userEmailMatchesInput:null,nestedUserIdPresent:false},events:[],objects:[],logout:{attempted:false,status:null,confirmed:false}};
   let token=null,pending=null,retryPending=null,running=false,completed=false,primaryFailure=null;
   class Fault extends Error{constructor(code){super(code);this.code=code;}}
   const ensure=(ok,code)=>{if(!ok)throw new Fault(code);};
@@ -59,21 +59,30 @@
     try{return JSON.parse(decoder.decode(bytes));}catch{throw new Fault('resposta');}
   }
   function signedUrl(answer,uid,fixture){
-    ensure(answer&&typeof answer==='object'&&!Array.isArray(answer)&&typeof answer.url==='string'&&answer.url.length<=4096,'destino');
-    let url;try{url=new URL(answer.url);}catch{throw new Fault('destino');}
+    const validation={id:fixture.id,passed:false,failedCheck:null};report.authorizationChecks.push(validation);
+    const must=(ok,check)=>{if(!ok){validation.failedCheck=check;throw new Fault('destino');}};
+    must(answer&&typeof answer==='object'&&!Array.isArray(answer)&&typeof answer.url==='string'&&answer.url.length<=4096,'formato-autorizacao');
+    let url;try{url=new URL(answer.url);}catch{validation.failedCheck='formato-url';throw new Fault('destino');}
     const path=fixture.id==='backup'?'/mesa-roteiro-backups/'+uid+'/sincronizacao/versoes/'+fixture.name:'/mesa-roteiro-midia/'+uid+'/midia/'+fixture.sha;
-    ensure(url.origin===R2&&url.pathname===path&&!url.port&&!url.username&&!url.password&&!url.hash,'destino');
+    must(url.origin===R2&&url.pathname===path&&!url.port&&!url.username&&!url.password&&!url.hash,'destino-exato');
     const expected=['X-Amz-Algorithm','X-Amz-Credential','X-Amz-Date','X-Amz-Expires','X-Amz-SignedHeaders','X-Amz-Signature'];const seen=new Set();
-    for(const [key]of url.searchParams){ensure(expected.includes(key)&&!seen.has(key),'destino');seen.add(key);}
+    for(const [key]of url.searchParams){must(expected.includes(key)&&!seen.has(key),'parametros');seen.add(key);}
     const q=url.searchParams,stamp=q.get('X-Amz-Date')||'',expiry=q.get('X-Amz-Expires')||'',credential=q.get('X-Amz-Credential')||'';
-    ensure(seen.size===6&&q.get('X-Amz-Algorithm')==='AWS4-HMAC-SHA256'&&q.get('X-Amz-SignedHeaders')==='host'&&/^[a-f0-9]{64}$/.test(q.get('X-Amz-Signature')||'')&&/^[1-9][0-9]{0,2}$/.test(expiry)&&+expiry<=900&&/^\d{8}T\d{6}Z$/.test(stamp),'destino');
+    must(seen.size===6&&q.get('X-Amz-Algorithm')==='AWS4-HMAC-SHA256'&&q.get('X-Amz-SignedHeaders')==='host'&&/^[a-f0-9]{64}$/.test(q.get('X-Amz-Signature')||'')&&/^[1-9][0-9]{0,2}$/.test(expiry)&&+expiry<=900&&/^\d{8}T\d{6}Z$/.test(stamp),'formato-assinatura');
     const credentialParts=/^[A-Za-z0-9]+\/(\d{8})\/auto\/s3\/aws4_request$/.exec(credential);
-    ensure(credentialParts&&credentialParts[1]===stamp.slice(0,8),'destino');
+    must(credentialParts&&credentialParts[1]===stamp.slice(0,8),'data-credencial');
     const iso=stamp.slice(0,4)+'-'+stamp.slice(4,6)+'-'+stamp.slice(6,8)+'T'+stamp.slice(9,11)+':'+stamp.slice(11,13)+':'+stamp.slice(13,15)+'Z';
     const signedAt=Date.parse(iso),clock=now();
-    ensure(Number.isFinite(signedAt)&&new Date(signedAt).toISOString().replace(/[-:]/g,'').replace('.000','')===stamp&&signedAt<=clock+1500,'destino');
-    ensure(Number.isSafeInteger(answer.expiresAt)&&answer.expiresAt>clock&&answer.expiresAt<=clock+901000&&Math.abs(answer.expiresAt-(signedAt+(+expiry)*1000))<=1500,'destino');
-    ensure(answer.headers&&typeof answer.headers==='object'&&!Array.isArray(answer.headers)&&Object.keys(answer.headers).length===0,'destino');
+    must(Number.isFinite(signedAt)&&new Date(signedAt).toISOString().replace(/[-:]/g,'').replace('.000','')===stamp,'data-assinatura');
+    must(signedAt<=clock+1500,'relogio-assinatura');
+    const signedEnd=signedAt+(+expiry)*1000;
+    must(signedEnd>clock,'assinatura-expirada');
+    // A validade vem dos parâmetros assinados. A tolerância de relógio/precisão
+    // já é limitada acima e na coerência abaixo; um teto absoluto diferente
+    // rejeitava TTL900 legítimo dentro dessas mesmas tolerâncias.
+    must(Number.isSafeInteger(answer.expiresAt)&&answer.expiresAt>clock&&Math.abs(answer.expiresAt-signedEnd)<=1500,'validade-inconsistente');
+    must(answer.headers&&typeof answer.headers==='object'&&!Array.isArray(answer.headers)&&Object.keys(answer.headers).length===0,'cabecalhos');
+    validation.passed=true;
     return url.href;
   }
   async function logout(){
