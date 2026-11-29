@@ -1671,6 +1671,24 @@ function bdApagar(id){
     });
   });
 }
+/* Lista só as chaves do banco de desenhos, sem carregar os valores. */
+function bdChaves(){
+  try{if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();}catch(e){return Promise.reject(e);}
+  return bdAbrir().then(function(db){
+  if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();
+    if(!db)throw erroLeituraImagem();
+    return new Promise(function(res,rejeitar){
+      var chaves=null;
+      function falhou(){window.__mesaFalhaIndexedDB=true;rejeitar(erroLeituraImagem("Não foi possível concluir a leitura das imagens. O backup foi interrompido."));}
+      try{
+        var tx=db.transaction("d"),rq=tx.objectStore("d").getAllKeys();
+        rq.onsuccess=function(){chaves=Array.isArray(rq.result)?rq.result.slice():null;};
+        rq.onerror=tx.onerror=tx.onabort=falhou;
+        tx.oncomplete=function(){if(!chaves){falhou();return;}res(chaves);};
+      }catch(e){falhou();}
+    });
+  });
+}
 function bdListar(){
   try{if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();}catch(e){return Promise.reject(e);}
   return bdAbrir().then(function(db){
@@ -1699,18 +1717,32 @@ function blobParaData(blob){
 }
 function dataParaBlob(data){
   if(typeof data!=="string"||data.indexOf("data:")!==0) return data;
-  try{ var p=data.split(","), mime=(p[0].match(/data:([^;]+)/)||[])[1]||"image/png", bin=atob(p[1]||""), a=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return new Blob([a],{type:mime}); }catch(e){return data;}
+  try{
+    var p=data.split(","), mime=(p[0].match(/data:([^;]+)/)||[])[1]||"image/png", corpo=p[1]||"";
+    /* Decodificação nativa quando existe: sem a cópia intermediária em texto binário. Mesmo resultado; sem ela, o caminho antigo. */
+    if(typeof Uint8Array.fromBase64==="function"&&/^[A-Za-z0-9+/]*={0,2}$/.test(corpo)&&corpo.length%4!==1)return new Blob([Uint8Array.fromBase64(corpo)],{type:mime});
+    var bin=atob(corpo), a=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return new Blob([a],{type:mime});
+  }catch(e){return data;}
 }
-async function exportarDesenhos(){
-  var todos=await bdListar(), saida=[];
+/* Camada como Blob, com o mesmo tipo que a conversão para dataURL e de volta produziria; sem copiar os bytes. */
+function blobCamadaCru(valor){
+  if(valor==null)return null;
+  if(typeof valor==="string"){if(/^data:[^,]*,[\s\S]+$/.test(valor))return valor;throw erroLeituraImagem("Uma imagem do backup contém dados inválidos.","registro_imagem");}
+  if(!(valor instanceof Blob))throw erroLeituraImagem("Não foi possível incluir uma imagem no backup. O arquivo não foi confirmado.");
+  var tipo=((valor.type||"application/octet-stream").split(";")[0])||"image/png";
+  return valor.type===tipo?valor:valor.slice(0,valor.size,tipo);
+}
+async function exportarDesenhos(opcoes){
+  var crus=!!(opcoes&&opcoes.blobsCrus), todos=crus?(await bdChaves()).map(function(k){return{id:k};}):await bdListar(), saida=[];
   for(var i=0;i<todos.length;i++){
     if(/^(nota-imagem|ficha-imagem)\//.test(String(todos[i].id))) continue;
-    var rec=todos[i].rec;
+    var rec=crus?await bdLer(todos[i].id):todos[i].rec;
+    if(crus&&rec===null)continue;
     if(!rec||!Array.isArray(rec.camadas))throw erroLeituraImagem("Um desenho armazenado contém dados inválidos. Preserve os backups anteriores.","registro_imagem");
     var copia={v:rec.v,w:rec.w,h:rec.h,ativa:rec.ativa,baloes:rec.baloes||[],camadas:[]};
     for(var j=0;j<(rec.camadas||[]).length;j++){
       var c=rec.camadas[j];if(!c||!c.blob)throw erroLeituraImagem("Uma camada do desenho está sem imagem. O backup foi interrompido.","registro_imagem");
-      var nc={id:c.id,nome:c.nome,tipo:c.tipo,sobreImagemId:c.sobreImagemId,manequim3d:dadosBaseManequim(c.manequim3d),vis:c.vis,bloqueada:c.bloqueada,op:c.op,modo:c.modo,blob:await blobParaData(c.blob),originalBlob:await blobParaData(c.originalBlob)}; copia.camadas.push(nc);
+      var nc={id:c.id,nome:c.nome,tipo:c.tipo,sobreImagemId:c.sobreImagemId,manequim3d:dadosBaseManequim(c.manequim3d),vis:c.vis,bloqueada:c.bloqueada,op:c.op,modo:c.modo,blob:crus?blobCamadaCru(c.blob):await blobParaData(c.blob),originalBlob:crus?blobCamadaCru(c.originalBlob):await blobParaData(c.originalBlob)}; copia.camadas.push(nc);
     }
     saida.push({id:todos[i].id,rec:copia});
   }
@@ -3315,10 +3347,10 @@ function aoSairDaPagina(e){
 function aoMudarVisibilidadeDesenho(){
   if(S&&S.sujo&&!S.salvando&&!interacaoDesenho(S))salvarAgora();
 }
-function exportarDadosEditor(){
+function exportarDadosEditor(opcoes){
   return Promise.all(COPIAS_DESENHO.slice()).then(function(){return tentarSalvarDesenho();}).then(function(ok){
     if(!ok||temAlteracoesDesenho())throw new Error("O desenho aberto ainda não foi salvo. Mantenha o editor aberto e tente salvar novamente antes de criar o backup.");
-    return exportarDesenhos();
+    return exportarDesenhos(opcoes);
   });
 }
 function miniatura(s){
@@ -7101,6 +7133,71 @@ async function formaNuvemComMidia(pacote,c){
   var plano=validarFormaNuvemV4(copia);if(plano.avisos.length)throw erroCopiaNuvem("nuvem_integridade","A cópia de referências contém imagens ausentes. Preserve um backup local antes de tentar novamente.");
   return {pacote:copia,pendentes:pendentes};
 }
+/* Cópia na nuvem com pouca memória (etapa 34): produz a mesma forma v4 que formaNuvemComMidia(criarBackupSalvo()),
+   mas lê e converte uma imagem por vez. A fila só recebe o que o registro local não confirmou; imagens de notas e
+   fichas não ficam na fila, são relidas no envio e conferidas pelo SHA-256 antes de subir. */
+async function formaNuvemDiretaSalva(c,opcoes){
+  var desenhos=window.EditorDesenho&&window.EditorDesenho.exportarDados?await window.EditorDesenho.exportarDados({blobsCrus:true}):[];
+  if(await salvarPendenciasTexto()!==true)throw new Error("Backup interrompido: não foi possível confirmar os metadados após salvar o desenho.");
+  var livresConfirmados=dadosProfundos(lerListaEssencial("desenhos-livres"));lerListaEssencial("fichas-personagem-v1");
+  var grupos=["obras","capitulos","notas"], pacote={versao:3,formato:"mesa-de-roteiro-backup",criadoEm:Date.now(),obras:[],capitulos:[],notas:[],desenhos:desenhos,desenhosLivres:livresConfirmados,preferenciasLocal:preferenciasBackup()};
+  for(var i=0;i<grupos.length;i++){
+    var grupo=grupos[i], lista=await db.collection(base+"/"+grupo).get();
+    pacote[grupo]=lista.docs.map(function(item){ return {id:item.id,dados:dadosProfundos(item.data())}; });
+  }
+  var catalogo=Object.create(null),pendentes=[];
+  async function ref(valor,reler){
+    if(valor==null)return null;
+    var blob=typeof valor==="string"?window.EditorDesenho.dataParaBlob(valor):valor;
+    if(!(blob instanceof Blob))throw erroCopiaNuvem("nuvem_integridade","Uma imagem do backup está em formato inválido. Use um backup local.");
+    if(blob.size<1||blob.size>MIDIA_LIMITE_BYTES)throw erroCopiaNuvem("nuvem_tamanho","Uma imagem passa do limite de 50 MB para a nuvem. Use Baixar backup local.");
+    var sha=await midiaShaBytes(await blob.arrayBuffer()),tipo=midiaTipo(blob),tamanho=blob.size;
+    if(!catalogo[sha]){
+      catalogo[sha]={sha256:sha,tamanho:tamanho,tipo:tipo};
+      var registro=await midiaRegistroLer(c.uid,sha);
+      /* Texto com releitura (notas e fichas) não fica na fila; camada antiga em texto, sem releitura, segue com o Blob. */
+      if(!(registro&&registro.confirmadaEm))pendentes.push(typeof valor==="string"&&typeof reler==="function"?{sha256:sha,tamanho:tamanho,tipo:tipo,blob:null,carregar:async function(){
+        var b=window.EditorDesenho.dataParaBlob(await reler());
+        if(!(b instanceof Blob)||b.size!==tamanho||midiaTipo(b)!==tipo||await midiaShaBytes(await b.arrayBuffer())!==sha)throw erroCopiaNuvem("nuvem_integridade","Uma imagem mudou durante a cópia. Nada foi confirmado; tente enviar de novo.");
+        return b;
+      }}:{sha256:sha,tamanho:tamanho,tipo:tipo,blob:blob});
+    }
+    var referencia={sha256:sha,tamanho:tamanho,tipo:tipo};
+    if(tipo==="application/octet-stream"){var imagem=await midiaBlobParaImagem(blob,{mimeOriginal:midiaMimeImagem(blob.type)});referencia.mimeOriginal=imagem.type;}
+    return referencia;
+  }
+  function releitura(chave,valido){return async function(){var r=await bdLer(chave),src=r&&r.src;if(!valido(src))throw erroCopiaNuvem("nuvem_integridade","Uma imagem mudou durante a cópia. Nada foi confirmado; tente enviar de novo.");return src;};}
+  conferirDesenhosReferenciados(pacote,!!(opcoes&&opcoes.permitirLivresIncompletos===true));
+  for(var ni=0;ni<pacote.notas.length;ni++){
+    var nd=pacote.notas[ni].dados, refs=Array.isArray(nd.imagens)?nd.imagens:[]; nd.imagensRef=[];
+    for(var nj=0;nj<refs.length;nj++){
+      var chaveNota=notaImagemChave(pacote.notas[ni].id,refs[nj].id),rec=await bdLer(chaveNota);
+      if(!rec||!rec.src){var erro=new Error("Backup interrompido: uma imagem da nota não está disponível. Preserve os backups anteriores e verifique a nota antes de tentar novamente.");erro.code="backup_incompleto";throw erro;}
+      var rn=await ref(rec.src,releitura(chaveNota,function(v){return typeof v==="string"&&!!v;}));rec=null;
+      nd.imagensRef.push(Object.assign({meta:dadosProfundos(refs[nj])},rn));
+    }
+  }
+  var fichas=dadosProfundos(fichasLer()),imagensFicha=[];
+  for(var fi=0;fi<fichas.length;fi++)for(var fj=0;fj<fichas[fi].imagens.length;fj++){
+    var imf=fichas[fi].imagens[fj],chaveFicha=fichaImagemChave(fichas[fi].id,imf.id),recf=await bdLer(chaveFicha);
+    if(!recf||!/^data:image\//i.test(recf.src||"")){var erroF=new Error("Uma imagem de ficha não está disponível. O backup completo foi interrompido.");erroF.code="backup_incompleto";throw erroF;}
+    var rf=await ref(recf.src,releitura(chaveFicha,function(v){return /^data:image\//i.test(v||"");}));recf=null;
+    imagensFicha.push(Object.assign({chave:chaveFicha,nome:imf.nome},rf));
+  }
+  pacote.fichasPersonagem={fichas:fichas,imagens:imagensFicha};
+  for(var k=0;k<desenhos.length;k++){var camadas=(desenhos[k].rec&&desenhos[k].rec.camadas)||[];for(var q=0;q<camadas.length;q++){var cam=camadas[q];cam.blobRef=await ref(cam.blob);delete cam.blob;cam.originalBlobRef=await ref(cam.originalBlob);delete cam.originalBlob;}}
+  pacote.versao=4;pacote.modo="referencias";
+  pacote.midia=Object.keys(catalogo).sort().map(function(s){return catalogo[s];});
+  pacote=dadosProfundos(pacote);
+  var plano=validarFormaNuvemV4(pacote);if(plano.avisos.length)throw erroCopiaNuvem("nuvem_integridade","A cópia de referências contém imagens ausentes. Preserve um backup local antes de tentar novamente.");
+  return {pacote:pacote,pendentes:pendentes};
+}
+async function criarFormaNuvemDireta(c,opcoes){
+  if(acaoTextoAtiva){var ocupado=new Error("Backup adiado: uma operação local ainda está em andamento.");ocupado.code="backup_ocupado";throw ocupado;}
+  var forma=await executarAcaoTexto(function(){return formaNuvemDiretaSalva(c,opcoes);},true);
+  if(!forma)throw new Error("Backup interrompido: aguarde a operação em andamento e confirme o salvamento das alterações antes de tentar novamente.");
+  return forma;
+}
 /* Valida a forma v4 sem depender de dados embutidos: referências bem formadas e todas no catálogo. */
 function validarFormaNuvemV4(p){
   function falha(c,m){var e=new Error("Cópia v4 · "+c+": "+m);e.code="backup_formato";throw e;}
@@ -7231,12 +7328,11 @@ async function enviarBackupNuvemAutomatico(forcar){
     if(p)revisao=p.revisao;
     if(!p){
       if(alvo)alvo.textContent="Preparando versão da nuvem…";
-      var pacote=await criarBackup();
-      conferirContextoConta(c);
-      if(!backupNuvemTemConteudo(pacote)){if(alvo)alvo.textContent="Nenhum trabalho local · cópias anteriores preservadas";return false;}
+      /* Com mídia na nuvem, a forma v4 é montada direto do armazenamento, uma imagem por vez (etapa 34). */
       var comMidia=usarMidiaNuvem(c);assinaturaPreparoMidia=comMidia?midiaAssinaturaDestino():null;
-      var forma=comMidia?await formaNuvemComMidia(pacote,c):{pacote:pacote,pendentes:[]};
-      pacote=null;conferirPreparoMidia();
+      var forma=comMidia?await criarFormaNuvemDireta(c):{pacote:await criarBackup(),pendentes:[]};
+      conferirContextoConta(c);conferirPreparoMidia();
+      if(!backupNuvemTemConteudo(forma.pacote)){if(alvo)alvo.textContent="Nenhum trabalho local · cópias anteriores preservadas";return false;}
       var formaResumo=forma.pacote,resumo=await resumoCopiaNuvem(formaResumo),anterior=COPIA_NUVEM.ultima;
       formaResumo=null;conferirPreparoMidia();
       conferirContextoConta(c);
@@ -7255,7 +7351,10 @@ async function enviarBackupNuvemAutomatico(forcar){
         if(alvo)alvo.textContent="Cópia anterior verificada · sem novas alterações";return true;
       }
       for(var pi=0;pi<forma.pendentes.length;pi++){
-        conferirPreparoMidia();await midiaEnviar(c,forma.pendentes[pi]);conferirContextoConta(c);conferirPreparoMidia();
+        conferirPreparoMidia();var pendente=forma.pendentes[pi];
+        /* Imagens de notas e fichas não ficam na fila: são relidas aqui e conferidas pelo SHA-256. */
+        if(!pendente.blob&&typeof pendente.carregar==="function"){pendente=Object.assign({},pendente,{blob:await pendente.carregar()});conferirContextoConta(c);conferirPreparoMidia();}
+        await midiaEnviar(c,pendente);pendente=null;conferirContextoConta(c);conferirPreparoMidia();
         /* Apenas a fila temporária: catálogo e dados originais permanecem intactos. */
         forma.pendentes[pi]=null;
       }
