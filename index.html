@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://qtydeqbrouoclyczplhx.supabase.co https://mesa-roteiro-backups-api.mesa-roteiro-d90994b6.workers.dev https://mesa-midia.mesa-roteiro-d90994b6.workers.dev https://d90994b604856f19411d68d5fedfc888.r2.cloudflarestorage.com; manifest-src 'self'; worker-src 'self'; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
@@ -3010,7 +3010,7 @@ function montarDOM(){
     '<button type="button" class="bt mini" data-ferr="selecionar" title="Selecionar e transformar (V)">V <span>Selecionar</span></button>'+ 
     '<button type="button" class="bt mini" data-ed="sel-laco" title="Seleção por laço livre">Laço</button>'+ 
     '<button type="button" class="bt mini" data-ferr="caneta" title="Caneta G (B)">B <span>Caneta</span></button>'+ 
-    '<button type="button" class="bt mini" data-ferr="cubo" title="Formas tridimensionais (Espaço)">3D</button>'+ 
+    '<button type="button" class="bt mini" data-ferr="cubo" title="Formas tridimensionais">3D</button>'+ 
     '<button type="button" class="bt mini" data-ferr="borracha" title="Borracha (E)">E <span>Borracha</span></button>'+ 
     '<button type="button" class="bt mini" data-ferr="mao" title="Mover a folha (H / Espaço)">H <span>Mover</span></button>'+ 
     '<button type="button" class="bt mini" data-ed="referencias" title="Abrir referências">🖼</button>'+ 
@@ -5997,14 +5997,15 @@ function onKey(e){
   var alvo=e.target; if(alvo&&(alvo.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName))) return;
   if(!E.ajuda.classList.contains("oculto")&&(key==="Escape"||code==="Escape")){ e.preventDefault(); e.stopPropagation(); fecharAjuda(); return; }
   if($ed&&$ed.classList.contains("modo-foco")&&(key==="Escape"||code==="Escape")){ e.preventDefault(); e.stopPropagation(); alternarModoFoco(false); return; }
-  if(key==="Tab"||code==="Tab"){ e.preventDefault(); e.stopPropagation(); girarFolha(90); return; }
+  /* Tab segue a navegação por teclado quando o foco está em um botão ou link; fora deles, gira a folha. */
+  if((key==="Tab"||code==="Tab")&&!(alvo&&alvo.closest&&alvo.closest("button,a,[role='button'],[tabindex]:not([tabindex='-1'])"))){ e.preventDefault(); e.stopPropagation(); girarFolha(90); return; }
   if((key==="Escape"||code==="Escape")&&sairPreencherTela()){ e.preventDefault(); e.stopPropagation(); return; }
   if(menuAberto()&&(key==="Escape"||code==="Escape")){ e.preventDefault(); e.stopPropagation(); fecharMenus(); return; }
   var t=e.target, tag=t&&t.tagName;
   if(tag==="TEXTAREA"||tag==="SELECT"||(tag==="INPUT"&&(t.type==="text"||t.type==="number"))) return;
   var ctrl=e.ctrlKey||e.metaKey, k=lower;
-  if(key==="Control"||code==="ControlLeft"||code==="ControlRight"){ e.preventDefault(); e.stopPropagation(); if(!S.vivo||!S.vivo.forma) trocarFerr("lapis"); return; }
-  if(key==="Alt"||code==="AltLeft"||code==="AltRight"){ e.preventDefault(); e.stopPropagation(); if(!S.vivo||!S.vivo.forma) trocarFerr("lapiseira05"); return; }
+  /* Ctrl e Alt isolados não trocam ferramenta nem bloqueiam o menu do sistema; só combinados com outra tecla. */
+  if(key==="Control"||code==="ControlLeft"||code==="ControlRight"||key==="Alt"||code==="AltLeft"||code==="AltRight") return;
   /* Alt + tecla escolhe diretamente uma ponta/graduação específica. */
   if(e.altKey && !ctrl){
     if(S.modoPagina&&(key==="PageUp"||key==="PageDown"||code==="PageUp"||code==="PageDown")){
@@ -6034,9 +6035,10 @@ function onKey(e){
     var atalhosGrupos={b:"caneta",a:"pincel",p:"pastel",r:"aero",d:"deco",e:"borr"};
     if(atalhosGrupos[k]){e.preventDefault();e.stopPropagation();proximaFerramentaGrupo(atalhosGrupos[k]);return;}
   }
-  if(k===" "||code==="Space"){
+  /* Espaço segurado move a folha, como a dica da Mão promete. Em botões e links mantém a ativação normal do teclado. */
+  if((k===" "||code==="Space")&&!(alvo&&alvo.closest&&alvo.closest("button,a,[role='button'],[tabindex]:not([tabindex='-1'])"))){
     e.preventDefault(); e.stopPropagation();
-    trocarFerr("cubo"); aviso("Formas tridimensionais ativadas. Escolha cubo, cilindro, cone, pirâmide ou prisma.");
+    if(!e.repeat){ S.espaco=true; E.over.style.cursor="grab"; }
     return;
   }
   if(S.cortando){
@@ -6465,14 +6467,29 @@ function filaNuvemLer(){ return []; }
 function filaNuvemGravar(){ }
 /* A versão local não cria fila de sincronização nem tenta enviar dados para
    qualquer serviço externo. Os dados ficam no armazenamento deste aparelho. */
+/* A cópia de consulta guarda textos: as miniaturas dos painéis já ficam no capítulo e a prévia grande no IndexedDB.
+   Copia de forma rasa e remove só "miniatura", sem alterar os objetos em uso. */
+function capsSemMiniaturas(lista){
+  if(!Array.isArray(lista))return lista;
+  return lista.map(function(c){
+    if(!c||typeof c!=="object"||!Array.isArray(c.paginas))return c;
+    return Object.assign({},c,{paginas:c.paginas.map(function(pg){
+      if(!pg||typeof pg!=="object"||!Array.isArray(pg.paineis))return pg;
+      return Object.assign({},pg,{paineis:pg.paineis.map(function(pn){
+        if(!pn||typeof pn!=="object"||!Object.prototype.hasOwnProperty.call(pn,"miniatura"))return pn;
+        var sem=Object.assign({},pn);delete sem.miniatura;return sem;
+      })});
+    })});
+  });
+}
 function salvarCacheOffline(fonteConfirmada){
   if(!BIBLIOTECA_TEXTOS_OK)return false;
   try{
-    if(fonteConfirmada){window.__mesaCapsOffline=dadosProfundos(fonteConfirmada.caps);return gravarMetaLocal("offline-cache",Object.assign({},fonteConfirmada,{em:Date.now()}));}
+    if(fonteConfirmada){window.__mesaCapsOffline=dadosProfundos(fonteConfirmada.caps);return gravarMetaLocal("offline-cache",Object.assign({},fonteConfirmada,{caps:capsSemMiniaturas(fonteConfirmada.caps),em:Date.now()}));}
     var capsCache=Array.isArray(window.__mesaCapsOffline)?window.__mesaCapsOffline.slice():[];
     if(doc&&doc.id){ var cp=JSON.parse(JSON.stringify(doc)); var ci=capsCache.findIndex(function(x){return x.id===doc.id;}); if(ci>=0) capsCache[ci]=cp; else capsCache.push(cp); }
     window.__mesaCapsOffline=capsCache;
-    return gravarMetaLocal("offline-cache",{obras:obras,caps:capsCache,notas:notas,em:Date.now()});
+    return gravarMetaLocal("offline-cache",{obras:obras,caps:capsSemMiniaturas(capsCache),notas:notas,em:Date.now()});
   }catch(e){return false;}
 }
 function atualizarEstadoBackup(){
@@ -6970,16 +6987,54 @@ async function midiaPedirAutorizacao(c,rota,corpo,assinatura){
     try{return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));}catch(e){throw erroCopiaNuvem("nuvem_integridade","A autorização da mídia veio em formato inválido.");}
   },destino);
 }
+/* Registro local por conta: hashes já confirmados na nuvem e já verificados por download.
+   Vive em IndexedDB próprio, fora do localStorage e das cópias. Em caso de falha, a cópia segue sem atalho. */
+function midiaRegistroConfig(){return{bd:"mesa-midia-registro",loja:"midia",diasVerificada:30};}
+function midiaRegistroAbrir(){
+  return new Promise(function(res,rej){
+    if(!window.indexedDB)return rej(new Error("sem indexedDB"));
+    var q=indexedDB.open(midiaRegistroConfig().bd,1);
+    q.onupgradeneeded=function(){q.result.createObjectStore(midiaRegistroConfig().loja);};
+    q.onsuccess=function(){res(q.result);};
+    q.onerror=function(){rej(q.error||new Error("falha ao abrir"));};
+    q.onblocked=function(){rej(new Error("bloqueado"));};
+  });
+}
+async function midiaRegistroLer(uid,sha){
+  try{
+    var bd=await midiaRegistroAbrir();
+    return await new Promise(function(res,rej){
+      var t=bd.transaction(midiaRegistroConfig().loja,"readonly"),r=t.objectStore(midiaRegistroConfig().loja).get(uid+"|"+sha);
+      r.onsuccess=function(){res(r.result||null);};r.onerror=function(){rej(r.error);};
+      t.oncomplete=function(){bd.close();};t.onabort=function(){bd.close();rej(t.error);};
+    });
+  }catch(e){return null;}
+}
+async function midiaRegistroGravar(uid,sha,campos){
+  try{
+    var bd=await midiaRegistroAbrir();
+    await new Promise(function(res,rej){
+      var t=bd.transaction(midiaRegistroConfig().loja,"readwrite"),st=t.objectStore(midiaRegistroConfig().loja),k=uid+"|"+sha,r=st.get(k);
+      r.onsuccess=function(){st.put(Object.assign({},r.result||{},campos),k);};
+      t.oncomplete=function(){res();};t.onerror=function(){rej(t.error);};t.onabort=function(){rej(t.error);};
+    });
+    bd.close();return true;
+  }catch(e){return false;}
+}
 /* PUT aceito ou 412 indica somente gravação/existência. A confirmação exige releitura das mídias antes do sucesso da cópia. */
 async function midiaEnviar(c,m){
   var destino=midiaAssinaturaDestino();midiaConferirContexto(c,destino);
   if(!m||!MIDIA_RE_SHA.test(m.sha256||"")||!Number.isSafeInteger(m.tamanho)||m.tamanho<1||m.tamanho>MIDIA_LIMITE_BYTES||!(m.blob instanceof Blob)||m.blob.size!==m.tamanho||MIDIA_TIPOS.indexOf(m.tipo)<0)throw erroCopiaNuvem("nuvem_integridade","A imagem preparada não corresponde ao tamanho ou formato esperado.");
+  var conhecida=await midiaRegistroLer(c.uid,m.sha256);midiaConferirContexto(c,destino);
+  if(conhecida&&conhecida.confirmadaEm)return "conhecida";
   var pedido=await midiaPedirAutorizacao(c,"/v2/midia/uploads",{sha256:m.sha256,bytes:m.tamanho,tipo:m.tipo},destino);midiaConferirContexto(c,destino);
   var a=midiaValidarAutorizacao(pedido,c,"PUT",m.sha256,m.tipo,m.tamanho);
-  return midiaFetch(a.url,{method:"PUT",headers:a.headers,body:m.blob},c,async function(r){
+  var resultado=await midiaFetch(a.url,{method:"PUT",headers:a.headers,body:m.blob},c,async function(r){
     if(r.status!==412&&!r.ok)throw erroCopiaNuvem("nuvem_envio","Não foi possível enviar uma imagem à nuvem. Nenhuma cópia foi confirmada.");
     if(r.body)await r.body.cancel();return r.status===412?"existente":"enviada";
   },destino);
+  await midiaRegistroGravar(c.uid,m.sha256,{confirmadaEm:Date.now()});
+  return resultado;
 }
 /* Baixa um objeto e confere o hash antes de devolver: nada é usado sem essa conferência. */
 async function midiaBaixar(c,sha,tipo,tamanhoEsperado,assinatura){
@@ -7076,9 +7131,13 @@ async function verificarMidiasDaCopia(pacote,c){
   var destino=midiaAssinaturaDestino();midiaConferirContexto(c,destino);var plano=validarFormaNuvemV4(pacote);if(plano.avisos.length)throw erroCopiaNuvem("nuvem_integridade","A cópia contém referências a imagens ausentes. Nenhuma cópia foi confirmada.");
   var referencias=midiaReferenciasPorSha(pacote);
   for(var i=0;i<pacote.midia.length;i++){
-    var m=pacote.midia[i];midiaConferirContexto(c,destino);var blob=await midiaBaixar(c,m.sha256,m.tipo,m.tamanho,destino);midiaConferirContexto(c,destino);
+    var m=pacote.midia[i];midiaConferirContexto(c,destino);
+    var reg=await midiaRegistroLer(c.uid,m.sha256);midiaConferirContexto(c,destino);
+    if(reg&&reg.verificadaEm&&Date.now()-reg.verificadaEm<midiaRegistroConfig().diasVerificada*86400000)continue;
+    var blob=await midiaBaixar(c,m.sha256,m.tipo,m.tamanho,destino);midiaConferirContexto(c,destino);
     var usadas=referencias[m.sha256]||[];
     for(var j=0;j<usadas.length;j++){await midiaBlobParaImagem(blob,usadas[j]);midiaConferirContexto(c,destino);}
+    await midiaRegistroGravar(c.uid,m.sha256,{verificadaEm:Date.now()});
   }
   return destino;
 }
@@ -7359,7 +7418,7 @@ function preferenciasBackup(){
   var out=[], prefixos=["mesa:","mesa.ed."];
   if(window.__mesaArmazenamento&&window.__mesaArmazenamento.modoMemoria)return out;
   /* Textos (roteiros/local/...) já vão em obras/capitulos/notas e o cache offline é derivado; não os duplicamos aqui. */
-  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(typeof k!=="string")throw erroLeituraLocal();if(prefixos.some(function(p){return k.indexOf(p)===0;})&&k.indexOf("mesa:roteiros/")!==0&&k!=="mesa:offline-cache"){var valor=localStorage.getItem(k);if(valor===null)throw erroLeituraLocal();out.push({chave:k,valor:valor});}}}catch(e){throw erroLeituraLocal("Não foi possível ler todas as preferências e bibliotecas locais. O backup completo foi interrompido.");}
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(typeof k!=="string")throw erroLeituraLocal();if(prefixos.some(function(p){return k.indexOf(p)===0;})&&k.indexOf("mesa:roteiros/")!==0&&k!=="mesa:offline-cache"&&k!=="mesa:nuvem-vinculo-v1"&&k!=="mesa:backup-nuvem-versao-v1"){var valor=localStorage.getItem(k);if(valor===null)throw erroLeituraLocal();out.push({chave:k,valor:valor});}}}catch(e){throw erroLeituraLocal("Não foi possível ler todas as preferências e bibliotecas locais. O backup completo foi interrompido.");}
   return out;
 }
 async function sha256Texto(texto){
@@ -10357,4 +10416,4 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
-
+
