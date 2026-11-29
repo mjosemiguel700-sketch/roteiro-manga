@@ -1,4 +1,6 @@
-const CACHE = "mesa-de-roteiro-local-v38-configuracao-r2";
+// O cache pertence à instalação deste escopo, não à origem inteira.
+const CACHE_PREFIX = "mesa-de-roteiro-local:" + self.registration.scope + ":";
+const CACHE = CACHE_PREFIX + "v44-offline-isolado";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -18,7 +20,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -47,12 +49,14 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     network.then(({ response }) => response).catch(async () => {
       try {
-        const cached = await caches.match(event.request);
+        const current = await caches.open(CACHE);
+        const cached = await current.match(event.request);
         if (cached) return cached;
       } catch (_) {}
       if (event.request.mode === "navigate") {
         try {
-          const shell = await caches.match("./index.html");
+          const current = await caches.open(CACHE);
+          const shell = await current.match("./index.html");
           if (shell) return shell;
         } catch (_) {}
       }

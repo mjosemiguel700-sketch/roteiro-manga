@@ -1139,7 +1139,8 @@ function criarMotorImportacao(abrirBanco,obterStorage){
   function chaveTextoValida(v){
     return typeof v==="string"&&(
       /^mesa:roteiros\/local\/(obras|capitulos|notas)\/[^\/]+$/.test(v)||
-      v==="mesa:desenhos-livres"||v==="mesa:fichas-personagem-v1"
+      v==="mesa:desenhos-livres"||v==="mesa:fichas-personagem-v1"||
+      ["mesa.ed.mobile.v1","mesa.ed.poses3d.v1","mesa.ed.respostaRapida","mesa.ed.tomDesenho","mesa.ed.imgFerr","mesa.ed.pinceis.v2","mesa.ed.perfilTraco","mesa.ed.curvaPressao","mesa.ed.favoritos","mesa.ed.guia","mesa.ed.manequim","mesa.ed.interface.v1","mesa.ed.paineis","mesa.ed.reticula.v1","mesa.ed.manequim3d.v1","mesa.ed.manequim3d.local.v1"].indexOf(v)>=0
     );
   }
   function lista(v,visitar){
@@ -1880,7 +1881,7 @@ function padraoPincel(id){
 var LIMITES_PINCEL={tam:[1,200],op:[5,100],estab:[0,10],fluxo:[1,100],dureza:[0,100],textura:[0,100],dispersao:[0,100],espacamento:[2,180],angulo:[-180,180]};
 try{
   var ajustesGuardados=JSON.parse(localStorage.getItem("mesa.ed.pinceis.v2")||"null");
-  if(ajustesGuardados&&typeof ajustesGuardados==="object") Object.keys(PINCEIS).forEach(function(id){
+  if(ajustesGuardados&&typeof ajustesGuardados==="object") Object.keys(PINCEIS).concat(Object.keys(FORMAS)).forEach(function(id){
     var a=ajustesGuardados[id]; if(!a||typeof a!=="object") return;
     Object.keys(LIMITES_PINCEL).forEach(function(k){ var lim=LIMITES_PINCEL[k]; if(typeof a[k]==="number"&&isFinite(a[k])) CFG.ajust[id][k]=clamp(a[k],lim[0],lim[1]); });
   });
@@ -2456,7 +2457,7 @@ var PAINEIS=[["ferr","Sub ferramenta"],["prop","Propriedade da ferramenta"],["ta
   ["estudio","Estúdio de desenho"],["guias","Guias de construção"],["mat","Material [Balão]"],["nav","Navegador"],["cprop","Propriedade da camada"],["cam","Camadas"]];
 var ESTADO_PN={sim:{f:1}};
 var INTERFACE_EDITOR={esq:true,dir:true,estudio:false,entorno:"#a4a4a4"};
-try{var uiSalva=JSON.parse(localStorage.getItem("mesa.ed.interface.v1")||"null");if(uiSalva){INTERFACE_EDITOR.esq=uiSalva.esq!==false;INTERFACE_EDITOR.dir=uiSalva.dir!==false;if(/^#[0-9a-f]{6}$/i.test(uiSalva.entorno||""))INTERFACE_EDITOR.entorno=uiSalva.entorno;}}catch(e){}
+try{var uiSalva=JSON.parse(localStorage.getItem("mesa.ed.interface.v1")||"null");if(uiSalva){INTERFACE_EDITOR.esq=uiSalva.esq!==false;INTERFACE_EDITOR.dir=uiSalva.dir!==false;INTERFACE_EDITOR.estudio=uiSalva.estudio===true;if(/^#[0-9a-f]{6}$/i.test(uiSalva.entorno||""))INTERFACE_EDITOR.entorno=uiSalva.entorno;}}catch(e){}
 function guardarInterfaceEditor(){try{localStorage.setItem("mesa.ed.interface.v1",JSON.stringify(INTERFACE_EDITOR));}catch(e){}}
 function aplicarInterfaceEditor(){
   if(!$ed)return;
@@ -2482,7 +2483,14 @@ function campoInterfaceEditor(r,t){if(r!=="entornoCor")return false;if(/^#[0-9a-
 /* Os painéis móveis reutilizam os próprios controles do editor. Os marcadores
    mantêm a posição original de cada nó ao voltar para a tela do computador. */
 var ED_MOVEL={ativo:false,painel:null,origens:[],ferrAnterior:"caneta",canhoto:false,rotulos:true,enquadramentoTeclado:null,tTeclado:0};
-try{var prefMovel=JSON.parse(localStorage.getItem("mesa.ed.mobile.v1")||"null");if(prefMovel){ED_MOVEL.canhoto=prefMovel.canhoto===true;ED_MOVEL.rotulos=prefMovel.rotulos!==false;}}catch(e){}
+function relerPreferenciasMoveis(){
+  try{
+    var pref=JSON.parse(localStorage.getItem("mesa.ed.mobile.v1")||"null");
+    var canhoto=!!(pref&&pref.canhoto===true),rotulos=!(pref&&pref.rotulos===false);
+    ED_MOVEL.canhoto=canhoto;ED_MOVEL.rotulos=rotulos;return true;
+  }catch(e){return false;}
+}
+relerPreferenciasMoveis();
 function iconeEditorMovel(nome){
   var icones={caneta:'<path d="m4 20 4-1L20 7l-3-3L5 16zM14 7l3 3"/>',borracha:'<path d="m4 13 9-9 7 7-9 9H8zM8 9l7 7M11 20h10"/>',cor:'<path d="M12 3s-7 8-7 12a7 7 0 0 0 14 0c0-4-7-12-7-12z"/>',camadas:'<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',mais:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',voltar:'<path d="m14 5-7 7 7 7M7 12h13"/>',fechar:'<path d="m6 6 12 12M6 18 18 6"/>',foco:'<path d="M9 3H3v6M15 3h6v6M3 15v6h6M15 21h6v-6"/>',desfazer:'<path d="M4 10h10a6 6 0 0 1 0 12M4 10l5-5M4 10l5 5"/>',refazer:'<path d="M20 10H10a6 6 0 0 0 0 12M20 10l-5-5M20 10l-5 5"/>',guia:'<path d="M3 20 12 4l9 16zM7 15h10M9 11h6"/>',formas:'<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 5 9-5M12 12v9"/>',balao:'<path d="M4 4h16v12H10l-6 5z"/>',reticula:'<path d="M4 4h16v16H4zM8 4v16M12 4v16M16 4v16M4 8h16M4 12h16M4 16h16"/>',texto:'<path d="M4 5h16M12 5v15M8 20h8"/>',imagem:'<path d="M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4"/><circle cx="16" cy="8" r="1"/>',pessoa:'<circle cx="12" cy="5" r="3"/><path d="M12 8v7M5 10l7 2 7-2M7 22l5-7 5 7"/>',pagina:'<path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h8"/>',ajustes:'<path d="M5 3v18M12 3v18M19 3v18M2 8h6M9 16h6M16 10h6"/>',salvar:'<path d="M4 3h14l3 3v15H3V3zM7 3v6h10V3M7 21v-8h10v8"/>',girar:'<path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/>',zoom:'<path d="M4 4h6M4 4v6M20 4h-6M20 4v6M4 20h6M4 20v-6M20 20h-6M20 20v-6"/>'};
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icones[nome]||icones.mais)+'</svg>';
@@ -3055,9 +3063,18 @@ function falhaAbrirDesenho(s){
   var estadoPrincipal=document.getElementById("estado");if(estadoPrincipal)estadoPrincipal.textContent="falha ao ler o desenho · tente abri-lo novamente";
   try{if(s.opts.aviso)s.opts.aviso("Não foi possível abrir o desenho com segurança. Tente abri-lo novamente sem apagar os dados do navegador.");}catch(e){}
 }
+var PREFERENCIAS_AGUARDAM_REABERTURA=false;
+function exigirReaberturaPreferencias(){PREFERENCIAS_AGUARDAM_REABERTURA=true;}
+function conferirReaberturaPreferencias(){
+  if(!PREFERENCIAS_AGUARDAM_REABERTURA)return true;
+  if(window.confirm("As configurações do editor foram restauradas. Reabra a página para usá-las no desenho. Se houver outras alterações pendentes, salve-as antes. Reabrir agora?"))window.location.reload();
+  return false;
+}
 function abrir(opts){
+  if(!conferirReaberturaPreferencias())return;
   montarDOM();
   if(S) return;
+  relerPreferenciasMoveis();
   fecharPainelMovel(false);sincronizarEditorMovel();
   var painel=opts.painel;
   var chave=TAMANHOS[painel.tamanho]?painel.tamanho:PADRAO_TAM;
@@ -4961,7 +4978,7 @@ function fecharJanelaReferencias(){
   E.referenciasJanela.setAttribute("aria-hidden","true");
 }
 var referenciaEstudoAtual=null;
-var M3D_UI={estado:null,parte:"tronco",hits:[],raf:0,arrasto:null,tSalvar:null,local:M3D.posicionamento(null),baseId:null,modelo:null,modeloChave:"",folhaRect:null};
+var M3D_UI={estado:null,parte:"tronco",hits:[],raf:0,arrasto:null,tSalvar:null,preferenciasPendentes:false,local:M3D.posicionamento(null),baseId:null,modelo:null,modeloChave:"",folhaRect:null};
 try{M3D_UI.local=M3D.posicionamento(JSON.parse(localStorage.getItem("mesa.ed.manequim3d.local.v1")||"null"));}catch(e){}
 function dadosBaseManequim(raw){return raw&&raw.estado?{estado:M3D.normalizar(raw.estado),local:M3D.posicionamento(raw.local)}:null;}
 function modeloManequim3D(){
@@ -4979,8 +4996,21 @@ function estadoManequim3D(){
   }
   return M3D_UI.estado;
 }
+function gravarPreferenciasManequim3D(){
+  if(!M3D_UI.preferenciasPendentes)return true;
+  try{
+    localStorage.setItem("mesa.ed.manequim3d.v1",JSON.stringify(estadoManequim3D()));
+    localStorage.setItem("mesa.ed.manequim3d.local.v1",JSON.stringify(M3D_UI.local));
+    M3D_UI.preferenciasPendentes=false;return true;
+  }catch(e){return false;}
+}
+function prepararImportacaoPreferencias(){
+  clearTimeout(M3D_UI.tSalvar);M3D_UI.tSalvar=null;
+  return gravarPreferenciasManequim3D();
+}
 function guardarManequim3D(){
-  clearTimeout(M3D_UI.tSalvar); M3D_UI.tSalvar=setTimeout(function(){try{localStorage.setItem("mesa.ed.manequim3d.v1",JSON.stringify(estadoManequim3D()));localStorage.setItem("mesa.ed.manequim3d.local.v1",JSON.stringify(M3D_UI.local));}catch(e){}},180);
+  M3D_UI.preferenciasPendentes=true;clearTimeout(M3D_UI.tSalvar);
+  M3D_UI.tSalvar=setTimeout(function(){M3D_UI.tSalvar=null;gravarPreferenciasManequim3D();},180);
 }
 function minhasPoses3D(){
   try{var a=JSON.parse(localStorage.getItem("mesa.ed.poses3d.v1")||"[]");return Array.isArray(a)?a.filter(function(p){return p&&typeof p.nome==="string"&&p.estado;}).slice(0,30):[];}catch(e){return [];}
@@ -6104,6 +6134,10 @@ function copiarDesenho(de,para){
 }
 window.EditorDesenho={
   abrir:abrir,
+  exigirReaberturaPreferencias:exigirReaberturaPreferencias,
+  conferirReaberturaPreferencias:conferirReaberturaPreferencias,
+  prepararImportacaoPreferencias:prepararImportacaoPreferencias,
+  temPreferenciasPendentes:function(){return !!M3D_UI.preferenciasPendentes;},
   fechar:function(){ fecharJanelaReferencias(); fecharEstudoReferencia(); return sair(); },
   estaAberto:function(){ return !!S; },
   salvar:tentarSalvarDesenho,
@@ -6659,7 +6693,7 @@ async function chamarApiR2(c,rota,corpo){
 }
 function validarUrlAssinadaR2(c,res,metodo,nome,hash){
   conferirOperacaoR2(c);var t=c.transporte,u,agora=Date.now();
-  if(!res||typeof res!=="object"||Array.isArray(res)||typeof res.url!=="string"||!Number.isSafeInteger(res.expiresAt)||res.expiresAt<=agora||res.expiresAt>agora+900000||!res.headers||typeof res.headers!=="object"||Array.isArray(res.headers))throw erroCopiaNuvem("nuvem_integridade","A autorização temporária R2 é inválida ou expirou.");
+  if(!res||typeof res!=="object"||Array.isArray(res)||typeof res.url!=="string"||!Number.isSafeInteger(res.expiresAt)||res.expiresAt<=agora||!res.headers||typeof res.headers!=="object"||Array.isArray(res.headers))throw erroCopiaNuvem("nuvem_integridade","A autorização temporária R2 é inválida ou expirou.");
   try{u=new URL(res.url);}catch(e){throw erroCopiaNuvem("nuvem_integridade","A autorização R2 contém um endereço inválido.");}
   var caminho="/"+t.bucket+"/"+c.uid+"/sincronizacao/versoes/"+nome;
   if(!caminhoVersaoCopia(c.uid+"/sincronizacao/versoes/"+nome,c.uid)||u.protocol!=="https:"||u.host!==t.accountId+".r2.cloudflarestorage.com"||u.username||u.password||u.hash||u.pathname!==caminho)throw erroCopiaNuvem("nuvem_integridade","O endereço autorizado não corresponde ao destino e à conta esperados.");
@@ -6668,7 +6702,7 @@ function validarUrlAssinadaR2(c,res,metodo,nome,hash){
   var exp=q.get("X-Amz-Expires"),data=q.get("X-Amz-Date"),cred=q.get("X-Amz-Credential")||"";
   if(vistos.size!==6||q.get("X-Amz-Algorithm")!=="AWS4-HMAC-SHA256"||! /^[1-9][0-9]{0,2}$/.test(exp||"")||+exp>900||! /^\d{8}T\d{6}Z$/.test(data||"")||! /^[A-Za-z0-9]+\/\d{8}\/auto\/s3\/aws4_request$/.test(cred)||! /^[a-f0-9]{64}$/.test(q.get("X-Amz-Signature")||""))throw erroCopiaNuvem("nuvem_integridade","A assinatura R2 não corresponde ao formato esperado.");
   var instante=Date.parse(data.slice(0,4)+"-"+data.slice(4,6)+"-"+data.slice(6,8)+"T"+data.slice(9,11)+":"+data.slice(11,13)+":"+data.slice(13,15)+"Z"),fim=instante+(+exp)*1000;
-  if(!isFinite(instante)||fim<=agora||fim>agora+900000||Math.abs(fim-res.expiresAt)>1500||cred.split("/")[1]!==data.slice(0,8))throw erroCopiaNuvem("nuvem_integridade","A validade da assinatura R2 não pôde ser confirmada.");
+  if(!isFinite(instante)||new Date(instante).toISOString().replace(/[-:]/g,"").replace(".000","")!==data||instante>agora+1500||fim<=agora||Math.abs(fim-res.expiresAt)>1500||cred.split("/")[1]!==data.slice(0,8))throw erroCopiaNuvem("nuvem_integridade","A validade da assinatura R2 não pôde ser confirmada.");
   var headers=Object.create(null),esperados=metodo==="PUT"?{"content-type":"application/json","if-none-match":"*","x-amz-meta-write-id":nome,"x-amz-meta-sha256":hash}:{};
   if(metodo!=="PUT"&&metodo!=="GET")throw erroCopiaNuvem("nuvem_integridade","O método de transferência R2 é inválido.");
   Object.keys(res.headers).forEach(function(k){var chave=k.toLowerCase(),v=res.headers[k];if(Object.prototype.hasOwnProperty.call(headers,chave)||!Object.prototype.hasOwnProperty.call(esperados,chave)||typeof v!=="string"||v!==esperados[chave])throw erroCopiaNuvem("nuvem_integridade","Os cabeçalhos da autorização R2 divergem do envio esperado.");headers[chave]=v;});
@@ -6898,7 +6932,7 @@ async function midiaToken(c,assinatura){
 function midiaValidarAutorizacao(a,c,metodo,sha,tipo,tamanhoEsperado){
   var agora=Date.now(),falha=function(m){return erroCopiaNuvem("nuvem_integridade",m);};
   if((metodo!=="PUT"&&metodo!=="GET")||!MIDIA_RE_SHA.test(sha||""))throw falha("A operação de mídia não corresponde ao formato esperado.");
-  if(!a||typeof a!=="object"||Array.isArray(a)||typeof a.url!=="string"||!Number.isSafeInteger(a.expiresAt)||a.expiresAt<=agora||a.expiresAt>agora+MIDIA_EXPIRA_MS+1000||!a.headers||typeof a.headers!=="object"||Array.isArray(a.headers))throw falha("A autorização da mídia é inválida ou expirou.");
+  if(!a||typeof a!=="object"||Array.isArray(a)||typeof a.url!=="string"||!Number.isSafeInteger(a.expiresAt)||a.expiresAt<=agora||!a.headers||typeof a.headers!=="object"||Array.isArray(a.headers))throw falha("A autorização da mídia é inválida ou expirou.");
   var u;try{u=new URL(a.url);}catch(e){throw falha("A autorização da mídia contém um endereço inválido.");}
   if(u.protocol!=="https:"||u.host!==MIDIA_NUVEM.accountId+".r2.cloudflarestorage.com"||u.username||u.password||u.hash||u.pathname!=="/"+MIDIA_NUVEM.bucket+"/"+c.uid+"/midia/"+sha)throw falha("O endereço autorizado não corresponde ao destino da mídia.");
   var q=u.searchParams,nomes=[];q.forEach(function(v,k){nomes.push(k);});
@@ -6906,6 +6940,8 @@ function midiaValidarAutorizacao(a,c,metodo,sha,tipo,tamanhoEsperado){
   if(nomes.length!==6||nomes.some(function(k){return permitidos.indexOf(k)<0;}))throw falha("A assinatura da mídia contém parâmetros inesperados.");
   var exp=q.get("X-Amz-Expires"),data=q.get("X-Amz-Date")||"",cred=q.get("X-Amz-Credential")||"";
   if(q.get("X-Amz-Algorithm")!=="AWS4-HMAC-SHA256"||!/^[1-9][0-9]{0,2}$/.test(exp||"")||+exp>900||!/^\d{8}T\d{6}Z$/.test(data)||!/^[A-Za-z0-9]+\/\d{8}\/auto\/s3\/aws4_request$/.test(cred)||!/^[a-f0-9]{64}$/.test(q.get("X-Amz-Signature")||""))throw falha("A assinatura da mídia não corresponde ao formato esperado.");
+  var instante=Date.parse(data.slice(0,4)+"-"+data.slice(4,6)+"-"+data.slice(6,8)+"T"+data.slice(9,11)+":"+data.slice(11,13)+":"+data.slice(13,15)+"Z"),fim=instante+(+exp)*1000;
+  if(!isFinite(instante)||new Date(instante).toISOString().replace(/[-:]/g,"").replace(".000","")!==data||instante>agora+1500||fim<=agora||Math.abs(fim-a.expiresAt)>1500||cred.split("/")[1]!==data.slice(0,8))throw falha("A validade da assinatura da mídia não pôde ser confirmada.");
   if(metodo==="PUT"&&(!Number.isSafeInteger(tamanhoEsperado)||tamanhoEsperado<1||tamanhoEsperado>MIDIA_LIMITE_BYTES||!Number.isSafeInteger(a.bytes)||a.bytes!==tamanhoEsperado||MIDIA_TIPOS.indexOf(tipo)<0))throw falha("A autorização não corresponde ao tamanho ou tipo preparado para o envio.");
   var esperados=metodo==="PUT"?{"content-type":tipo,"if-none-match":"*","x-amz-meta-sha256":sha}:{};
   var nomesAssinados=metodo==="PUT"?"content-length;content-type;host;if-none-match;x-amz-meta-sha256":"host";
@@ -6964,7 +7000,30 @@ async function midiaBaixar(c,sha,tipo,tamanhoEsperado,assinatura){
 /* v3 (local) -> v4 (nuvem): troca cada imagem por referência. Não envia nada: só calcula hashes.
    Devolve também a lista de blobs que ainda precisam ser enviados. */
 async function formaNuvemComMidia(pacote,c){
-  var catalogo=Object.create(null),pendentes=[],copia=dadosProfundos(pacote);
+  var catalogo=Object.create(null),pendentes=[],copia,foraDoJson={};
+  /* Copia dados JSON sem serializar as strings grandes das imagens.
+     Casos legados seguem a mesma normalização JSON que já existia. */
+  function copiarJson(v,ativos,nivel){
+    if(nivel>128)throw foraDoJson;
+    if(v===null||typeof v==="string"||typeof v==="boolean")return v;
+    if(typeof v==="number"){if(!isFinite(v)||v===0&&1/v===-Infinity)throw foraDoJson;return v;}
+    if(typeof v!=="object")throw foraDoJson;
+    var array=Array.isArray(v),proto=Object.getPrototypeOf(v),proprio=Object.prototype.hasOwnProperty;
+    if(array?proto!==Array.prototype:proto!==Object.prototype&&proto!==null)throw foraDoJson;
+    if(proprio.call(v,"toJSON")||proprio.call(Object.prototype,"toJSON")||array&&proprio.call(Array.prototype,"toJSON"))throw foraDoJson;
+    var chaves=Object.keys(v),todas=Reflect.ownKeys(v);
+    if(todas.length!==chaves.length+(array?1:0)||array&&chaves.length!==v.length||ativos.has(v))throw foraDoJson;
+    var out=array?[]:{};ativos.add(v);
+    try{
+      for(var i=0;i<chaves.length;i++){
+        var k=chaves[i],d=Object.getOwnPropertyDescriptor(v,k);
+        if(array&&k!==String(i)||!d||!d.enumerable||!proprio.call(d,"value"))throw foraDoJson;
+        Object.defineProperty(out,k,{value:copiarJson(d.value,ativos,nivel+1),enumerable:true,writable:true,configurable:true});
+      }
+    }finally{ativos.delete(v);}
+    return out;
+  }
+  try{copia=copiarJson(pacote,new Set(),0);}catch(e){if(e!==foraDoJson)throw e;copia=dadosProfundos(pacote);}
   async function ref(valor){
     if(valor==null)return null;
     var blob=typeof valor==="string"?window.EditorDesenho.dataParaBlob(valor):valor;
@@ -7305,21 +7364,27 @@ function preferenciasBackup(){
 }
 async function sha256Texto(texto){
   if(!window.crypto||!crypto.subtle||!window.TextEncoder) return null;
-  var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(texto));
+  var bytes=new TextEncoder().encode(texto),subtle=crypto.subtle,digest=subtle.digest;texto=null;
+  /* Em textos grandes, permite ao chamador soltar o JSON temporário antes da cópia do digest. */
+  if(bytes.byteLength>=4*1024*1024)await Promise.resolve();
+  var pedido=digest.call(subtle,"SHA-256",bytes);bytes=null;
+  var b=await pedido;
   return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0");}).join("");
 }
 async function prepararBackup(pacote){
   /* A integridade recebida descreve a versão anterior, nunca o conteúdo a recalcular. */
   var corpo=Object.create(null);Object.keys(pacote).forEach(function(k){if(k!=="integridade")corpo[k]=pacote[k];});
-  var texto=JSON.stringify(corpo), soma=await sha256Texto(texto);
-  pacote.integridade={algoritmo:soma?"SHA-256":"indisponivel",conteudo:soma,tamanho:texto.length};
+  var texto=JSON.stringify(corpo),tamanho=texto.length,pedido=sha256Texto(texto);texto=null;corpo=null;
+  var soma=await pedido;
+  pacote.integridade={algoritmo:soma?"SHA-256":"indisponivel",conteudo:soma,tamanho:tamanho};
   return JSON.stringify(pacote,null,2);
 }
 async function verificarTextoBackup(texto){
-  var p=JSON.parse(texto), i=p.integridade;
+  var p=JSON.parse(texto), i=p.integridade;texto=null;
   if(!i||i.algoritmo!=="SHA-256"||!i.conteudo) return {ok:true,legado:true,pacote:p};
   var copia=Object.create(null); Object.keys(p).forEach(function(k){if(k!=="integridade") copia[k]=p[k];});
-  var soma=await sha256Texto(JSON.stringify(copia));
+  var pedido=sha256Texto(JSON.stringify(copia));copia=null;
+  var soma=await pedido;
   return {ok:!!soma&&soma===i.conteudo,legado:false,pacote:p};
 }
 function atualizarPastaBackup(){
@@ -7532,11 +7597,131 @@ function validarBackupParaImportacao(pacote,validarReferenciaV4){
       fichas({fichas:fichasLegadas,imagens:[]},c+".fichasAntigas");
     }
   });
+function preferenciasParaImportacao(lista){
+  var preferencias=[],avisosPreferencias=[],contagens=Object.create(null),desconhecidas=0;
+  var movel="mesa.ed.mobile.v1",poses="mesa.ed.poses3d.v1";
+  var nomes={"mesa.ed.mobile.v1":"Preferências do celular","mesa.ed.poses3d.v1":"Poses 3D salvas","mesa.ed.respostaRapida":"Resposta da caneta","mesa.ed.tomDesenho":"Tom de conversão da imagem","mesa.ed.imgFerr":"Ferramenta de conversão da imagem","mesa.ed.pinceis.v2":"Ajustes de pincéis e formas","mesa.ed.perfilTraco":"Perfil do traço","mesa.ed.curvaPressao":"Curva de pressão","mesa.ed.favoritos":"Ferramentas favoritas","mesa.ed.guia":"Guias de construção","mesa.ed.manequim":"Referência de manequim","mesa.ed.interface.v1":"Interface do editor","mesa.ed.paineis":"Painéis do editor","mesa.ed.reticula.v1":"Retículas","mesa.ed.manequim3d.v1":"Estado do manequim 3D","mesa.ed.manequim3d.local.v1":"Posição do manequim na folha"};
+  /* IDs positivos da biblioteca atual; os testes conferem a lista contra PINCEIS/FORMAS. */
+  var idsPinceis=["aeroBrilho","aeroDuro","aeroParticulas","aerografo","aquarela","borracha","borrachaMacia","caneta","caneta003","caneta005","caneta007","caneta009","caneta01","caneta02","caneta03","caneta04","caneta05","caneta06","caneta07","caneta08","caneta09","caneta1","caneta2","caneta3","canetaBR","carvao","decoBrilho","decoCoracao","decoEstrela","decoFlor","decoFolha","decoHachura","esfero","esfumar","giz","guache","lapis","lapis10b","lapis1b","lapis2b","lapis2h","lapis3b","lapis4b","lapis5b","lapis6b","lapis7b","lapis8b","lapis9b","lapisb","lapiseira03","lapiseira05","lapiseira07","lapiseira09","lapiseira20","lapisf","lapish","marcador","nanquim","oleo","pastelOleo","pastelSuave","penBrush","penCaligrafica","penKabura","penMaru","pincel","pincelChato","seco"],idsFormas=["cilindro","cone","cubo","elipse","esfera","hexagono","linha","piramide","prisma","retangulo","triangulo"];
+  var idsPaineis=["ferr","prop","tam","cor","sim","estudio","guias","mat","nav","cprop","cam","reticulas"];
+  var propria=function(o,k){return Object.prototype.hasOwnProperty.call(o,k);};
+  function objeto(v){return v!==null&&typeof v==="object"&&!Array.isArray(v);}
+  function textoLimitado(v,limite){
+    if(typeof v!=="string"||v.length>limite)return false;
+    var bytes=0;
+    for(var i=0;i<v.length;i++){
+      var c=v.charCodeAt(i);
+      if(c<128)bytes++;
+      else if(c<2048)bytes+=2;
+      else if(c>=55296&&c<=56319&&i+1<v.length&&v.charCodeAt(i+1)>=56320&&v.charCodeAt(i+1)<=57343){bytes+=4;i++;}
+      else bytes+=3;
+      if(bytes>limite)return false;
+    }
+    return true;
+  }
+  function jsonSeguro(raw,limite){
+    if(!textoLimitado(raw,limite))return null;
+    var valor;try{valor=JSON.parse(raw);}catch(e){return null;}
+    var pendentes=[{valor:valor,nivel:0}],quantidade=1;
+    while(pendentes.length){
+      var item=pendentes.pop(),v=item.valor;
+      if(item.nivel>12)return null;
+      if(typeof v==="number"&&!Number.isFinite(v))return null;
+      if(v!==null&&typeof v==="object"){
+        var chaves=Object.keys(v);quantidade+=chaves.length;
+        if(quantidade>10000)return null;
+        for(var i=0;i<chaves.length;i++){
+          var chave=chaves[i];
+          if(chave==="__proto__"||chave==="constructor"||chave==="prototype")return null;
+          pendentes.push({valor:v[chave],nivel:item.nivel+1});
+        }
+      }
+    }
+    return{valor:valor};
+  }
+  function numerosOpcionais(v,chaves){
+    if(!objeto(v))return false;
+    return chaves.every(function(k){return !propria(v,k)||(typeof v[k]==="number"&&Number.isFinite(v[k]));});
+  }
+  function estadoPoseValido(v){
+    if(!objeto(v))return false;
+    if(propria(v,"pose")&&["neutro","t","corrida","acao","sentado","personalizada"].indexOf(v.pose)<0)return false;
+    if(propria(v,"estilo")&&["volume","contorno","esqueleto"].indexOf(v.estilo)<0)return false;
+    if(propria(v,"camera")&&!numerosOpcionais(v.camera,["yaw","pitch","zoom","perspective"]))return false;
+    if(propria(v,"proporcoes")&&!numerosOpcionais(v.proporcoes,["altura","ombros","quadril","cabeca"]))return false;
+    if(propria(v,"joints")){
+      if(!objeto(v.joints))return false;
+      var partes=["quadril","tronco","cabeca","bracoE","antebracoE","maoE","bracoD","antebracoD","maoD","coxaE","pernaE","peE","coxaD","pernaD","peD"];
+      if(!partes.every(function(k){
+        if(!propria(v.joints,k))return true;
+        var a=v.joints[k];
+        return Array.isArray(a)&&a.length<=3&&a.every(function(n){return typeof n==="number"&&Number.isFinite(n);});
+      }))return false;
+    }
+    return true;
+  }
+  function booleanosOpcionais(v,chaves){
+    return objeto(v)&&chaves.every(function(k){return !propria(v,k)||typeof v[k]==="boolean";});
+  }
+  function enumOpcional(v,chave,opcoes){return !propria(v,chave)||opcoes.indexOf(v[chave])>=0;}
+  function corOpcional(v,chave){return !propria(v,chave)||(typeof v[chave]==="string"&&/^#[0-9a-f]{6}$/i.test(v[chave]));}
+  function faixaOpcional(v,chave,min,max){return !propria(v,chave)||(typeof v[chave]==="number"&&Number.isFinite(v[chave])&&v[chave]>=min&&v[chave]<=max);}
+  function numerosCoerciveis(v,chaves){
+    return objeto(v)&&chaves.every(function(k){if(!propria(v,k))return true;var n=v[k];return (typeof n==="number"&&Number.isFinite(n))||(typeof n==="string"&&n.trim()!==""&&Number.isFinite(Number(n)));});
+  }
+  function valorValido(chave,raw){
+    if(chave==="mesa.ed.respostaRapida")return raw==="true"||raw==="false";
+    if(chave==="mesa.ed.tomDesenho")return typeof raw==="string"&&/^#[0-9a-f]{6}$/i.test(raw);
+    if(chave==="mesa.ed.imgFerr")return idsPinceis.indexOf(raw)>=0;
+    if(chave==="mesa.ed.perfilTraco")return ["livre","rapido","suave","muito-suave"].indexOf(raw)>=0;
+    if(chave==="mesa.ed.curvaPressao")return ["normal","suave","firme"].indexOf(raw)>=0;
+    var lido=jsonSeguro(raw,chave===movel?4096:chave==="mesa.ed.pinceis.v2"?262144:65536);
+    if(!lido)return false;
+    var v=lido.valor;
+    if(chave===movel)return booleanosOpcionais(v,["canhoto","rotulos"]);
+    if(chave===poses)return Array.isArray(v)&&v.length<=30&&v.every(function(p){
+      return objeto(p)&&typeof p.nome==="string"&&p.nome.length>=1&&p.nome.length<=160&&p.nome.trim().length>0&&propria(p,"estado")&&estadoPoseValido(p.estado);
+    });
+    if(chave==="mesa.ed.pinceis.v2")return objeto(v)&&Object.keys(v).every(function(id){
+      return (idsPinceis.indexOf(id)>=0||idsFormas.indexOf(id)>=0)&&numerosOpcionais(v[id],["tam","op","estab","fluxo","dureza","textura","dispersao","espacamento","angulo"]);
+    });
+    if(chave==="mesa.ed.favoritos")return Array.isArray(v)&&v.length<=6&&v.every(function(id){return typeof id==="string"&&(idsPinceis.indexOf(id)>=0||idsFormas.indexOf(id)>=0);});
+    if(chave==="mesa.ed.guia")return booleanosOpcionais(v,["grade","persp","edit"])&&enumOpcional(v,"tipo",["1","2","3"])&&
+      faixaOpcional(v,"op",10,80)&&faixaOpcional(v,"passo",24,240)&&faixaOpcional(v,"div",4,24)&&faixaOpcional(v,"h",.05,.95)&&
+      ["v1","v2","v3","v3y"].every(function(k){return faixaOpcional(v,k,.02,.98);});
+    if(chave==="mesa.ed.manequim")return numerosOpcionais(v,["angulo","escala","opacidade"])&&(!propria(v,"pose")||(typeof v.pose==="string"&&v.pose.trim().length>0&&v.pose.length<=160));
+    if(chave==="mesa.ed.interface.v1")return booleanosOpcionais(v,["esq","dir","estudio"])&&corOpcional(v,"entorno");
+    if(chave==="mesa.ed.paineis")return objeto(v)&&Object.keys(v).every(function(id){
+      return idsPaineis.indexOf(id)>=0&&objeto(v[id])&&["f","o"].every(function(k){return !propria(v[id],k)||v[id][k]===0||v[id][k]===1;});
+    });
+    if(chave==="mesa.ed.reticula.v1")return numerosCoerciveis(v,["tamanho","espaco","angulo","intensidade"])&&enumOpcional(v,"tipo",["pontos","linhas","hachura","degrade"]);
+    if(chave==="mesa.ed.manequim3d.v1")return estadoPoseValido(v);
+    if(chave==="mesa.ed.manequim3d.local.v1")return numerosOpcionais(v,["escala","x","y","rot","op"]);
+    return false;
+  }
+  lista=Array.isArray(lista)?lista:[];
+  lista.forEach(function(p){
+    if(!p||typeof p.chave!=="string")return;
+    if(propria(nomes,p.chave))contagens[p.chave]=(contagens[p.chave]||0)+1;
+    else if(p.chave.indexOf("mesa.ed.")===0)desconhecidas++;
+  });
+  Object.keys(nomes).forEach(function(chave){
+    if(!contagens[chave])return;
+    var nome=nomes[chave];
+    if(contagens[chave]>1){avisosPreferencias.push(nome+": há registros repetidos no arquivo; as configurações locais serão preservadas.");return;}
+    var p=lista.filter(function(p){return p&&p.chave===chave;})[0];
+    if(!valorValido(chave,p.valor)){avisosPreferencias.push(nome+": o registro está inválido ou excede os limites; as configurações locais serão preservadas.");return;}
+    preferencias.push({chave:chave,valor:p.valor});
+  });
+  if(desconhecidas)avisosPreferencias.push(desconhecidas+(desconhecidas===1?" outra configuração do editor ainda não será restaurada nesta versão.":" outras configurações do editor ainda não serão restauradas nesta versão."));
+  return{preferencias:preferencias,avisosPreferencias:avisosPreferencias};
+}
+  var preferenciasPreparadas=preferenciasParaImportacao(pacote.preferenciasLocal||[]);
   var faltasLivres=desenhosLivresSemPixels(pacote,referenciasMidia).length;
   if(faltasLivres)avisos.push(faltasLivres+(faltasLivres===1?" desenho livre sem imagem incluída; pode estar vazio ou indisponível":" desenhos livres sem imagem incluída; podem estar vazios ou indisponíveis"));
   if(faltasNotas)avisos.push(faltasNotas+" referência(s) de nota sem imagem embutida");
   if(faltasFichas)avisos.push(faltasFichas+" referência(s) de ficha sem imagem embutida");
-  return {total:total,fichasLegadas:fichasLegadas,avisos:avisos};
+  return {total:total,fichasLegadas:fichasLegadas,avisos:avisos,preferencias:preferenciasPreparadas.preferencias,avisosPreferencias:preferenciasPreparadas.avisosPreferencias};
 }
 async function importarBackupArquivo(arquivo){
   if(!arquivo) return;
@@ -7590,7 +7775,12 @@ function prepararPlanoImportacao(pacote,plano){
     }
     texto("mesa:roteiros/local/"+grupo+"/"+item.id,dadosItem);
   });});
-  return{textos:textos,imagens:imagens,livresPreservados:Object.keys(livresPreservados).length};
+  /* Somente valores previamente validados entram na mesma recuperação dos documentos. */
+  (plano.preferencias||[]).forEach(function(p){
+    if(chavesTexto[p.chave])throw new Error("O backup repete uma preferência recuperável.");
+    chavesTexto[p.chave]=true;textos.push({chave:p.chave,valor:p.valor});
+  });
+  return{textos:textos,imagens:imagens,livresPreservados:Object.keys(livresPreservados).length,preferenciasRestauradas:(plano.preferencias||[]).length};
 }
 function comTravaImportacao(acao){
   if(navigator.locks&&navigator.locks.request)return navigator.locks.request("mesa-importacao-local-v1",{mode:"exclusive",ifAvailable:true},function(trava){if(!trava){var e=new Error("Outra aba está importando ou recuperando dados. Aguarde e tente novamente.");e.code="trava_recuperacao_ocupada";throw e;}return acao();});
@@ -7626,9 +7816,11 @@ async function importarBackupSalvo(arquivo){
     var ver=await verificarTextoBackup(await arquivo.text()), pacote=ver.pacote;
     if(!ver.ok) throw new Error("A verificação SHA-256 falhou; a importação foi cancelada.");
     if(ver.pacote&&ver.pacote.versao===4) throw new Error("Esta é uma cópia da nuvem com mídia guardada na nuvem. Use Baixar cópia da nuvem e importe o arquivo baixado.");
-    var plano=validarBackupParaImportacao(pacote), mensagem="Importar "+plano.total+" item(ns)? Itens com o mesmo identificador serão substituídos.";
+    var plano=validarBackupParaImportacao(pacote),preferenciasReabertura=(plano.preferencias||[]).some(function(p){return p.chave!=="mesa.ed.mobile.v1"&&p.chave!=="mesa.ed.poses3d.v1";}), mensagem="Importar "+plano.total+" item(ns)? Itens com o mesmo identificador serão substituídos.";
     if(Array.isArray(pacote.desenhosLivres))mensagem="Importar "+plano.total+" item(ns)? A lista de desenhos livres será combinada com a do arquivo. Para o mesmo identificador, a versão local mais recente será preservada; em empate, vale a versão do arquivo. Se o arquivo não incluir a imagem de um desenho livre, o desenho local correspondente será mantido. Os demais itens com identificadores repetidos serão substituídos.";
     if(plano.avisos.length)mensagem+="\n\nAtenção: "+plano.avisos.join("; ")+". As referências serão preservadas, mas as imagens ausentes não podem ser recuperadas deste arquivo.";
+    if((plano.preferencias||[]).length)mensagem+="\n\nTambém serão restauradas "+plano.preferencias.length+" configurações do editor. Os valores locais correspondentes serão substituídos."+(preferenciasReabertura?" Reabra a página antes de usar o desenho para aplicar essas configurações.":" As opções entram em uso ao abrir o editor.")+"";
+    if((plano.avisosPreferencias||[]).length)mensagem+="\n\nConfigurações: "+plano.avisosPreferencias.join("; ")+". Os valores locais dessas configurações serão preservados.";
     mensagem+="\n\nFeche outras abas da Mesa de Roteiro antes de continuar. Se houver falha, será tentada a recuperação dos registros anteriores.";
     if(!window.confirm(mensagem)) return false;
     if(backupNuvemEmCurso||FICHAS.importando)throw new Error("Aguarde o envio da nuvem ou a importação de referências terminar antes de importar.");
@@ -7638,6 +7830,10 @@ async function importarBackupSalvo(arquivo){
     if(!await salvarPendenciasTexto())throw new Error("Há textos ainda não salvos.");
     if(FICHAS.pendente&&!fichasGravar())throw new Error("Há fichas ainda não salvas.");
     var ar=window.__mesaArmazenamento;if(!ar||!ar.recuperacao)throw new Error("A recuperação de importação não está disponível.");
+    if(ed&&ed.prepararImportacaoPreferencias&&ed.prepararImportacaoPreferencias()!==true){
+      var erroPreferencias=new Error("Não foi possível salvar as configurações atuais do editor. Elas continuam pendentes; tente novamente antes de importar.");
+      erroPreferencias.code="preferencias_pendentes";throw erroPreferencias;
+    }
     var operacoes=prepararPlanoImportacao(pacote,plano);
     estado.textContent="importando backup…";
     importacaoIniciada=true;
@@ -7645,6 +7841,7 @@ async function importarBackupSalvo(arquivo){
     var resultado=await comTravaImportacao(function(){if(backupNuvemEmCurso)throw new Error("Aguarde a cópia da nuvem terminar.");return ar.recuperacao.executar(operacoes.textos,operacoes.imagens);});
     if(!resultado||resultado.importado!==true)throw new Error("Não foi possível confirmar a importação.");
     confirmada=true;
+    if(preferenciasReabertura&&ed&&ed.exigirReaberturaPreferencias)ed.exigirReaberturaPreferencias();
     if(typeof COPIA_NUVEM!=="undefined")COPIA_NUVEM.pendente=null;
     /* Modelos antigos não podem voltar a gravar por cima da versão confirmada. */
     obraAtual=null;capAtual=null;doc=null;notaAtual=null;modoNotas=false;sujo=false;notaSuja=false;
@@ -7654,12 +7851,15 @@ async function importarBackupSalvo(arquivo){
     el("integridadeBackup").textContent=ver.legado?"Backup antigo importado sem soma de verificação.":"Backup verificado por SHA-256 e importado.";
     if(operacoes.livresPreservados)el("integridadeBackup").textContent+=" "+operacoes.livresPreservados+(operacoes.livresPreservados===1?" desenho livre local não foi substituído pelo arquivo.":" desenhos livres locais não foram substituídos pelo arquivo.");
     if(plano.avisos.length)el("integridadeBackup").textContent="Importação parcial: "+el("integridadeBackup").textContent+" Atenção: "+plano.avisos.join("; ")+". As referências foram preservadas.";
-    aviso(plano.avisos.length?"Backup importado com pendências de imagem.":"Backup importado com sucesso.");
+    if(operacoes.preferenciasRestauradas)el("integridadeBackup").textContent+=" "+operacoes.preferenciasRestauradas+" configuração(ões) do editor restaurada(s).";
+    if(preferenciasReabertura)el("integridadeBackup").textContent+=" Reabra a página antes de usar o desenho para aplicar as configurações restauradas.";
+    if((plano.avisosPreferencias||[]).length)el("integridadeBackup").textContent+=" Configurações não aplicadas: "+plano.avisosPreferencias.join("; ")+".";
+    aviso(plano.avisos.length?"Backup importado com pendências de imagem.":(plano.avisosPreferencias||[]).length?"Backup importado com avisos de configurações.":"Backup importado com sucesso.");
     agendarBackupNuvem();
     return true;
   }catch(e){
     if(e&&e.importado){confirmada=true;obraAtual=null;capAtual=null;doc=null;notaAtual=null;modoNotas=false;sujo=false;notaSuja=false;FICHAS.lista=null;FICHAS.atual=null;FICHAS.pendente=false;fecharFichasPersonagem();}
-    var detalhe=e&&e.code==="backup_formato"?"Backup inválido em "+e.message:(e&&e.message&&e.message.indexOf("SHA-256")>=0?e.message:"Não foi possível ler ou importar esse arquivo.");
+    var detalhe=e&&e.code==="preferencias_pendentes"?e.message:e&&e.code==="backup_formato"?"Backup inválido em "+e.message:(e&&e.message&&e.message.indexOf("SHA-256")>=0?e.message:"Não foi possível ler ou importar esse arquivo.");
     var texto=confirmada?(e&&e.pendente?"Os dados foram importados e confirmados. Falta concluir a limpeza do aviso de recuperação; tente recuperar novamente antes de editar.":"Os dados do backup foram importados e confirmados, mas a tela não pôde ser atualizada. Reabra a página para carregar a biblioteca."):e&&e.pendente?"A importação foi interrompida e a recuperação ainda não foi confirmada. Os registros de recuperação foram preservados. Não limpe os dados do navegador; tente recuperar novamente.":e&&e.recuperado?"A importação falhou. Os registros anteriores foram recuperados e conferidos. Nenhum item deste backup permaneceu aplicado.":detalhe+" Nenhum item deste backup foi confirmado.";
     el("integridadeBackup").textContent=texto;if(importacaoIniciada)estado.textContent=confirmada?"importado · reabra a página":e&&e.pendente?"recuperação pendente":"importação cancelada";
     if((e&&e.pendente)||confirmada){if(confirmada)el("textoRecuperacao").textContent=texto;mostrarBloqueioImportacao();}aviso(texto);return confirmada;
@@ -9146,6 +9346,7 @@ function listaPlana(){
 }
 function abrirEditorDesenho(pid){
   if(!doc||!window.EditorDesenho) return;
+  if(window.EditorDesenho.conferirReaberturaPreferencias&&window.EditorDesenho.conferirReaberturaPreferencias()!==true)return false;
   var lista=listaPlana(), k=-1;
   lista.forEach(function(x,j){ if(x.pn.id===pid) k=j; });
   if(k<0) return;
@@ -9169,6 +9370,7 @@ function idArtePagina(pg){ return "pagina-inteira-"+pg.id; }
 function painelInteiroDaPagina(pg){ return {id:idArtePagina(pg),tamanho:"pagina",borda:0,sobreposto:true,temDesenho:pg.temArtePagina===true}; }
 function abrirEditorCapitulo(indice){
   if(!doc||!window.EditorDesenho) return;
+  if(window.EditorDesenho.conferirReaberturaPreferencias&&window.EditorDesenho.conferirReaberturaPreferencias()!==true)return false;
   var ip=typeof indice==="number"?indice:pgAtual;
   if(ip<0||ip>=doc.paginas.length) return;
   var capituloDaSessao=doc,pg=doc.paginas[ip],chaveArteDaSessao=idArtePagina(pg); pgAtual=ip; selPainel=null;
@@ -9325,6 +9527,7 @@ async function abrirDesenhoLivre(registro){
   return executarAcaoTexto(function(){return abrirDesenhoLivreSalvo(registro);});
 }
 function abrirDesenhoLivreSalvo(registro){
+  if(window.EditorDesenho&&window.EditorDesenho.conferirReaberturaPreferencias&&window.EditorDesenho.conferirReaberturaPreferencias()!==true)return false;
   garantirDesenhosLivresLidos();
   if(!window.EditorDesenho) return;
   if(!registro||!registro.id){
@@ -10103,6 +10306,7 @@ el("btBaixar").onclick=async function(){
 };
 
 window.addEventListener("beforeunload",function(e){
+  if(window.EditorDesenho&&window.EditorDesenho.temPreferenciasPendentes&&window.EditorDesenho.temPreferenciasPendentes()){e.preventDefault();e.returnValue="";return;}
   var rec=window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao;if(rec&&(rec.estado.ativa||rec.estado.bloqueada)){e.preventDefault();e.returnValue="";}
   if(sujo||notaSuja||salvando||salvandoNota||acaoTextoAtiva||textosVolateis||FICHAS.pendente||(window.__mesaArmazenamento&&window.__mesaArmazenamento.temLocalStorage===false&&(obras.length||caps.length||notas.length))||(window.EditorDesenho&&window.EditorDesenho.temAlteracoes&&window.EditorDesenho.temAlteracoes())){ e.preventDefault(); e.returnValue=""; }
 });
@@ -10126,6 +10330,7 @@ tela.innerHTML='<div class="centro"><h2>Abrindo a mesa…</h2><p>Buscando suas o
     if(rec.temPendente()){
       etapaRecuperacao="trava";
       await comTravaImportacao(function(){etapaRecuperacao="recuperacao";return rec.recuperar();});
+      if(window.EditorDesenho&&window.EditorDesenho.exigirReaberturaPreferencias)window.EditorDesenho.exigirReaberturaPreferencias();
     }
   }catch(e){mostrarFalhaRecuperacaoInicial(e,etapaRecuperacao);return;}finally{RECUPERACAO_INICIAL=false;}
   await iniciarArmazenamento();
