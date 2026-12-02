@@ -122,7 +122,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nota-editor{background:var(--papel);border:1px solid var(--calha);box-shadow:3px 3px 0 var(--sombra);padding:18px}
 .nota-editor input{font-family:var(--mincho);font-weight:700;font-size:20px;margin-bottom:10px}
 .nota-editor textarea{min-height:420px;line-height:1.65;font-size:15px;resize:vertical}
-.nota-etiqueta-ajuda{margin:4px 0 8px;color:var(--fraco);font-size:12px;line-height:1.5}.nota-grifos .nota-grifos-cab{position:sticky;top:0;z-index:2;flex-wrap:wrap;padding:8px 0;background:var(--papel-2);border-bottom:1px solid var(--calha)}.nota-grifos-acoes{display:flex;gap:5px;flex-wrap:wrap}.nota-grifos .nota-grifos-conteudo{max-height:none;overflow:visible}.nota-grifos .nota-grifos-conteudo mark{padding:0;scroll-margin-top:85px}.nota-grifos .nota-grifos-conteudo mark.nota-ocorrencia-atual{background:#ffcc55;outline:2px solid #ae7c1d;outline-offset:1px}
+.nota-etiqueta-ajuda{margin:4px 0 8px;color:var(--fraco);font-size:12px;line-height:1.5}
+/* etapa 65: procurar separado das etiquetas; etiquetas como fichinhas; #palavras do texto */
+.nota-etiquetas-linha{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.nota-etiquetas-rotulo{font-size:12px;color:var(--fraco)}
+.nota-etiquetas-linha .nota-tags{margin-top:0}
+.nota-tag-item{display:inline-flex;align-items:center}
+.nota-tag-item.do-texto .nota-tag{border-style:dashed}
+.nota-tag-x{font:inherit;font-size:13px;line-height:1;background:none;border:0;color:var(--fraco);cursor:pointer;padding:2px 5px;margin-left:-2px}
+.nota-tag-x:hover{color:var(--selo)}
+.nota-etiquetas-linha .nota-tag-nova{width:9em;padding:4px 8px;font-size:12.5px;border:1px dashed var(--calha);border-radius:999px;background:var(--papel);color:var(--tinta)}.nota-grifos .nota-grifos-cab{position:sticky;top:0;z-index:2;flex-wrap:wrap;padding:8px 0;background:var(--papel-2);border-bottom:1px solid var(--calha)}.nota-grifos-acoes{display:flex;gap:5px;flex-wrap:wrap}.nota-grifos .nota-grifos-conteudo{max-height:none;overflow:visible}.nota-grifos .nota-grifos-conteudo mark{padding:0;scroll-margin-top:85px}.nota-grifos .nota-grifos-conteudo mark.nota-ocorrencia-atual{background:#ffcc55;outline:2px solid #ae7c1d;outline-offset:1px}
 .nota-referencia-aviso{margin:0 0 14px;padding:10px 11px;border:1px solid var(--calha);background:var(--papel-2);color:var(--fraco);font-size:12px;line-height:1.5}
 .nota-meta{margin:10px 0 0;color:var(--fraco);font-size:12px}
 .nota-busca-marca{background:#ffe58f;color:inherit;padding:0 1px;border-radius:2px}
@@ -389,6 +398,19 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .pop-qtd-item:hover{background:var(--papel-2)}
+/* etapa 63: escolha do desenho livre e lista na barra lateral */
+.pop-livre{z-index:80;min-width:260px}
+.pop-livre .pop-qtd-item small{color:var(--fraco);margin-left:6px}
+.pop-livre-novo{display:flex;flex-direction:column;gap:6px;margin-top:6px;padding:8px 6px 4px;border-top:1px solid var(--calha);font-size:12px;color:var(--fraco)}
+.pop-livre-novo label{display:flex;flex-direction:column;gap:4px}
+.pop-livre-novo input{background:var(--papel);border:1px solid var(--calha);border-radius:3px;padding:7px 8px;font-size:14px;color:var(--tinta)}
+.pop-livre-novo .bt{align-self:flex-end}
+.livres-lateral{padding:0 6px 10px}
+/* etapa 64: renomear a obra no próprio lugar */
+.renomear-obra-campo{flex:1;min-width:0;font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--tinta);border-radius:3px;background:var(--papel);color:var(--tinta)}
+.obra-item-wrap.renomeando .acao-obra{display:none}
+.cabeca-pagina .sel-layout{max-width:252px;text-overflow:ellipsis}
+.livres-lateral .grupo-titulo{padding-left:2px}
 .pop-qtd-outro{display:flex;gap:5px;margin-top:5px;padding-top:5px;border-top:1px solid var(--calha)}
 .pop-qtd-outro input{
   width:0;flex:1;background:var(--papel);border:1px solid var(--calha);border-radius:3px;padding:5px 6px;font-size:13px;
@@ -447,11 +469,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 /* ---------- tela 3: estúdio de desenho em tela cheia ---------- */
 body.ed-aberto{overflow:hidden}
-.ed{--e-bg:#ececec;--e-hd:#d8d8d8;--e-bd:#b5b5b5;--e-dock:#cdcdcd;--e-in:#fff;--e-tx:#1d1d1d;--e-fr:#5f5f5f;--e-ac:#cfe2f8;--e-acb:#4f8fdc;--e-menu:#f5f5f5;
+.ed{--e-bg:#ececec;--e-hd:#d8d8d8;--e-bd:#b5b5b5;--e-dock:#cdcdcd;--e-in:#fff;--e-tx:#1d1d1d;--e-fr:#4a4a4a;--e-ac:#cfe2f8;--e-acb:#4f8fdc;--e-menu:#f5f5f5;
   position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--e-bg);color:var(--e-tx);font-family:var(--gotico);font-size:12px;line-height:1.35;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);outline:none;user-select:none;-webkit-user-select:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ed{--e-bg:#2c2c2c;--e-hd:#3a3a3a;--e-bd:#4c4c4c;--e-dock:#202020;--e-in:#1d1d1d;--e-tx:#e9e9e9;--e-fr:#a2a2a2;--e-ac:#2c4a75;--e-acb:#5b93e0;--e-menu:#323232}}
-:root[data-theme="dark"] .ed{--e-bg:#2c2c2c;--e-hd:#3a3a3a;--e-bd:#4c4c4c;--e-dock:#202020;--e-in:#1d1d1d;--e-tx:#e9e9e9;--e-fr:#a2a2a2;--e-ac:#2c4a75;--e-acb:#5b93e0;--e-menu:#323232}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ed{--e-bg:#2c2c2c;--e-hd:#3a3a3a;--e-bd:#4c4c4c;--e-dock:#202020;--e-in:#1d1d1d;--e-tx:#e9e9e9;--e-fr:#bdbdbd;--e-ac:#2c4a75;--e-acb:#5b93e0;--e-menu:#323232}}
+:root[data-theme="dark"] .ed{--e-bg:#2c2c2c;--e-hd:#3a3a3a;--e-bd:#4c4c4c;--e-dock:#202020;--e-in:#1d1d1d;--e-tx:#e9e9e9;--e-fr:#bdbdbd;--e-ac:#2c4a75;--e-acb:#5b93e0;--e-menu:#323232}
 .ed textarea,.ed input[type=text]{user-select:text;-webkit-user-select:text}
 .ed button,.ed select,.ed input,.ed textarea{font:inherit}
 .ed .bt{background:var(--e-in);color:var(--e-tx);border:1px solid var(--e-bd);border-radius:3px;padding:3px 8px;font-size:12px;line-height:1.4;cursor:pointer}
@@ -526,7 +548,7 @@ body.ed-aberto{overflow:hidden}
 @media (max-width:520px){.ed-ref-notas{grid-template-columns:1fr}.ed-ref-capa{width:56px;height:56px}}
 .ed-mobile-ui .ed-ref-nota{min-height:60px}
 .ed-mobile-ui .ed-ref-nota-cab .bt{min-height:44px}.ed-ref-grupo.oculto-filtro{display:none}.ed-ref-grupo h3{margin:4px 0 7px;font-size:12px;color:var(--e-fr);font-weight:700}.ed-ref-card{display:flex;flex-direction:column;gap:4px;min-width:0;padding:6px;text-align:left;background:var(--e-in);color:var(--e-tx);border:1px solid var(--e-bd);border-radius:4px;cursor:pointer}.ed-ref-card:hover:not(:disabled){border-color:var(--e-acb);box-shadow:0 0 0 2px rgba(79,143,220,.18)}.ed-ref-card:disabled{opacity:.55;cursor:wait}.ed-ref-card.oculto-filtro{display:none}.ed-ref-card img{display:block;width:100%;height:130px;object-fit:contain;background:#fff;border:1px solid var(--e-bd)}.ed-ref-card strong,.ed-ref-card small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ed-ref-card strong{font-size:11.5px}.ed-ref-card small{color:var(--e-fr);font-size:10.5px}.ed-ref-vazio{margin:0;padding:18px;border:1px dashed var(--e-bd);color:var(--e-fr);text-align:center}
-.ed-ref-bt{background:#eaf3ff!important;color:#174b7a!important;border-color:#78a6d4!important;font-weight:700!important}.ed-ref-bt:hover{background:#d6eaff!important;border-color:#397bb7!important}
+.ed-ref-bt[aria-pressed="true"]{background:#eaf3ff!important;color:#174b7a!important;border-color:#78a6d4!important;font-weight:700!important}.ed-ref-bt[aria-pressed="true"]:hover{background:#d6eaff!important;border-color:#397bb7!important}
 .ed-ref-estudo{position:absolute;right:16px;top:16px;z-index:135;width:min(360px,42vw);max-height:calc(100% - 32px);overflow:auto;background:var(--e-menu);color:var(--e-tx);border:1px solid var(--e-bd);box-shadow:0 10px 28px rgba(0,0,0,.35);border-radius:6px;padding:10px}.ed-ref-estudo .estudo-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}.ed-ref-estudo .estudo-cab strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ed-ref-estudo .estudo-cab small{display:block;color:var(--e-fr);font-size:10px;margin-top:2px}.ed-ref-estudo img{display:block;width:100%;max-height:45vh;object-fit:contain;background:#fff;border:1px solid var(--e-bd);user-select:none}.ed-ref-estudo .estudo-controles{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}.ed-ref-estudo .estudo-controles label{display:flex;align-items:center;gap:4px;color:var(--e-fr);font-size:10.5px;flex:1 1 150px}.ed-ref-estudo .estudo-controles input{min-width:100px;flex:1}
 .ed-acesso-tableta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:4px 8px;background:var(--e-hd);border-bottom:1px solid var(--e-bd)}
 .ed-acesso-tableta .bt{min-width:38px;min-height:28px;font-weight:700}
@@ -783,6 +805,10 @@ body.ed-aberto{overflow:hidden}
 .quadro.barra-minima .acoes{flex-direction:column}
 /* o papel isola a pilha: o painel em uso passa à frente dos vizinhos, mas nunca à frente do menu lateral ou de janelas */
 .pag-papel{isolation:isolate}
+/* etapa 66: a folha é papel de verdade — no tema escuro só a volta muda; a folha e os quadros continuam claros, como no PDF */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pag-papel{--tinta:#111111;--papel:#FFFFFF;--papel-2:#EDEDED;--calha:#CCCCCC;--selo:#000000;--anil:#333333;--fraco:#666666;color-scheme:light;color:var(--tinta)}}
+:root[data-theme="dark"] .pag-papel{--tinta:#111111;--papel:#FFFFFF;--papel-2:#EDEDED;--calha:#CCCCCC;--selo:#000000;--anil:#333333;--fraco:#666666;color-scheme:light;color:var(--tinta)}
+.pagina-painel-escolha select{color:var(--tinta);background:var(--papel)}
 .cel:has(.quadro-topo:hover),.cel:has(.quadro-topo:focus-within),.cel:has([aria-expanded="true"]){z-index:999!important}
 .pop-painel{min-width:200px}
 .pop-painel .pop-qtd-item[disabled]{opacity:.45;cursor:default}
@@ -1213,8 +1239,8 @@ input.arco-titulo:hover,input.arco-titulo:focus{border-color:var(--calha);backgr
 :root[data-theme="dark"] .fichas-janela a{color:#8fbff0}
 :root[data-theme="dark"] .fichas-notas-escolha{--e-bg:#1c1d20;--e-in:#141518;--e-tx:#e8e9ec;--e-fr:#9aa1ad;--e-bd:#3a3d44;--e-menu:#1c1d20;color:#e8e9ec}
 .bt-tema{min-width:32px;display:inline-grid;place-items:center;line-height:0}.bt-tema svg{display:block}
-.link-privacidade{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;opacity:.85}.link-privacidade:hover{opacity:1}
-.entrada-rodape{margin:22px 0 0;text-align:center;font-size:12px;opacity:.8}
+.link-privacidade{background:none;border:0;padding:0;color:var(--fraco);text-decoration:underline;cursor:pointer;font:inherit}.link-privacidade:hover{opacity:1}
+.entrada-rodape{margin:22px 0 0;text-align:center;font-size:12px}.centro .entrada-rodape{max-width:none;width:100%}
 #dlgPrivacidade{max-width:min(680px,calc(100vw - 24px))}
 .texto-privacidade{max-width:640px;max-height:min(70vh,640px);overflow:auto;line-height:1.5}.texto-privacidade h4{margin:16px 0 4px;font-size:14px}.texto-privacidade p,.texto-privacidade ul{margin:0 0 8px}.texto-privacidade ul{padding-left:20px}
 </style>
@@ -1237,6 +1263,7 @@ input.arco-titulo:hover,input.arco-titulo:focus{border-color:var(--calha);backgr
         <button class="bt forte" id="abrirDesenhoLivre" style="width:100%;text-align:left">✎ Desenho Livre</button>
         <p style="font-size:11px;color:var(--fraco);margin:5px 2px 0">Desenhe sem precisar criar uma obra.</p>
       </div>
+      <div class="lateral-atalho-geral livres-lateral" id="listaLivresLateral"></div>
       <div class="lateral-atalho-geral" style="padding:0 6px 10px">
         <button class="bt" id="abrirNotas" style="width:100%;text-align:left">▤ Notas</button>
         <p style="font-size:11px;color:var(--fraco);margin:5px 2px 0">Escreva e guarde ideias, lembretes ou qualquer texto.</p>
@@ -4751,7 +4778,7 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
   '<input type="file" data-r="imagemArquivo" accept="image/*" style="display:none" aria-label="Escolher imagem para importar">'+
   '<input type="color" data-r="tomDesenho" value="#1d1d1d" class="ed-tom-in" tabindex="-1" aria-label="Tom para converter imagem em lápis ou caneta">'+
   '<div class="ed-acesso-tableta" role="toolbar" aria-label="Acesso rápido para mesa digitalizadora">'+
-    '<button type="button" class="bt mini ed-ref-bt" data-ed="referencias" title="Imagens das notas para estudar ao lado da folha (Shift+I)">🖼 Referências</button>'+
+    '<button type="button" class="bt mini ed-ref-bt" data-ed="referencias" aria-pressed="false" title="Imagens das notas para estudar ao lado da folha (Shift+I)">🖼 Referências</button>'+
     '<button type="button" class="bt mini" data-ed="guias-abrir" title="Guias de construção (Shift+C)">Guias de construção</button>'+
     '<button type="button" class="bt mini" data-ed="reticulas" title="Aplicar retículas na seleção ou na folha (Shift+K)">Retículas</button>'+
     '<button type="button" class="bt mini" data-ed="desfazer" title="Desfazer (Ctrl+Z)">↶</button>'+ 
@@ -4779,6 +4806,10 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
   '</div>';
   document.body.appendChild($ed);
   Array.prototype.forEach.call($ed.querySelectorAll("[data-r]"),function(n){ E[n.getAttribute("data-r")]=n; });
+  /* etapa 66: menu do editor lido como menu (barra → item com submenu → itens) */
+  Array.prototype.forEach.call($ed.querySelectorAll(".ed-menus .ed-menu"),function(m){ m.setAttribute("role","none"); var b=m.querySelector(".ed-mb"); if(b){ b.setAttribute("role","menuitem"); b.setAttribute("aria-haspopup","menu"); } });
+  Array.prototype.forEach.call($ed.querySelectorAll(".ed-ml .ed-mi"),function(b){ b.setAttribute("role","menuitem"); });
+  Array.prototype.forEach.call($ed.querySelectorAll(".ed-ml hr"),function(h){ h.setAttribute("role","separator"); });
   aplicarPaineis(); atualizarMenus();
   miniaturasBaloes();
   renderMiniaturasPinceis();
@@ -4832,6 +4863,8 @@ function abrir(opts){
   $ed.classList.remove("oculto");
   $ed.setAttribute("aria-busy","true");
   $ed.classList.toggle("modo-livre",!!opts.modoLivre);
+  /* etapa 63: o desenho livre não usa balões; a categoria some da biblioteca (computador e celular) */
+  Array.prototype.forEach.call($ed.querySelectorAll('[data-r="grupoFerr"] option[value="balao"]'),function(o){o.hidden=!!opts.modoLivre;o.disabled=!!opts.modoLivre;});
   $ed.classList.toggle("modo-abertura",!!opts.dimLivre&&!opts.modoLivre);
   $ed.classList.toggle("modo-pagina",!!opts.modoPagina);
   document.body.classList.add("ed-aberto");
@@ -7582,10 +7615,12 @@ function fecharJanelaPagina(){
   E.paginaJanela.classList.add("oculto");
   E.paginaJanela.setAttribute("aria-hidden","true");
 }
+function marcarBotaoReferencias(aberta){ if($ed) Array.prototype.forEach.call($ed.querySelectorAll('[data-ed="referencias"]'),function(b){b.setAttribute("aria-pressed",aberta?"true":"false");}); }
 function fecharJanelaReferencias(){
   if(!E.referenciasJanela) return;
   E.referenciasJanela.classList.add("oculto");
   E.referenciasJanela.setAttribute("aria-hidden","true");
+  marcarBotaoReferencias(false);
 }
 var referenciaEstudoAtual=null;
 var M3D_UI={estado:null,parte:"tronco",hits:[],raf:0,arrasto:null,tSalvar:null,preferenciasPendentes:false,local:M3D.posicionamento(null),baseId:null,modelo:null,modeloChave:"",folhaRect:null};
@@ -8132,6 +8167,7 @@ function abrirJanelaReferencias(){
   fecharMenus(); fecharJanelaPagina();
   E.referenciasJanela.classList.remove("oculto");
   E.referenciasJanela.setAttribute("aria-hidden","false");
+  marcarBotaoReferencias(true);
   window.MesaReferencias.render(E.referenciasConteudo,{
     inserir:function(src,nome,tipo){ return inserirImagemDados(src,nome,tipo); },
     estudar:function(src,nome,tipo){ fecharJanelaReferencias(); return abrirEstudoReferencia(src,nome,tipo); },
@@ -9142,6 +9178,7 @@ function onKey(e){
   if((key==="Escape"||code==="Escape")&&E.tracoImgJanela&&!E.tracoImgJanela.classList.contains("oculto")){e.preventDefault();e.stopPropagation();fecharTracoImagem();return;}
   if((key==="Escape"||code==="Escape")&&E.tracoPop&&!E.tracoPop.classList.contains("oculto")){e.preventDefault();e.stopPropagation();fecharOpcoesTraco();return;}
   if((key==="Escape"||code==="Escape")&&E.folhasJanela&&!E.folhasJanela.classList.contains("oculto")){e.preventDefault();e.stopPropagation();fecharJanelaFolhas();$ed.focus();return;}
+  if((key==="Escape"||code==="Escape")&&E.referenciasJanela&&!E.referenciasJanela.classList.contains("oculto")){e.preventDefault();e.stopPropagation();fecharJanelaReferencias();$ed.focus();return;}
   var alvo=e.target; if(alvo&&(alvo.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName))) return;
   if(!E.ajuda.classList.contains("oculto")&&(key==="Escape"||code==="Escape")){ e.preventDefault(); e.stopPropagation(); fecharAjuda(); return; }
   if($ed&&$ed.classList.contains("modo-foco")&&(key==="Escape"||code==="Escape")){ e.preventDefault(); e.stopPropagation(); alternarModoFoco(false); return; }
@@ -9384,6 +9421,20 @@ function tagsNota(valor){
   return saida;
 }
 function textoTags(valor){ return tagsNota(valor).join(", "); }
+/* etapa 65: #palavras escritas no texto viram etiquetas (só na tela; nada muda no que é salvo) */
+function hashtagsTexto(texto){
+  var re=/(^|[^\p{L}\p{N}_#&\/])#([\p{L}\p{N}_-]{2,40})/gu, m, vistos=Object.create(null), saida=[];
+  texto=String(texto||"");
+  while((m=re.exec(texto))&&saida.length<20){ var t=m[2], k=normalizarBuscaNota(t); if(!vistos[k]){vistos[k]=true;saida.push(t);} }
+  return saida;
+}
+function etiquetasExibidas(n){
+  var salvas=tagsNota(n&&n.tags), vistos=Object.create(null), saida=[];
+  salvas.forEach(function(t){vistos[normalizarBuscaNota(t)]=true;saida.push({t:t,texto:false});});
+  if(n&&!notaSomenteImagens(n)) hashtagsTexto(n.texto).forEach(function(t){var k=normalizarBuscaNota(t);if(!vistos[k]){vistos[k]=true;saida.push({t:t,texto:true});}});
+  return saida;
+}
+function etiquetasNota(n){ return etiquetasExibidas(n).map(function(x){return x.t;}); }
 function htmlTags(valor,idNota){var lista=tagsNota(valor),nid=idNota||notaAtual,n=notaObj(nid),imagens=n&&notaSomenteImagens(n);return lista.length?'<div class="nota-tags" aria-label="Etiquetas">'+lista.map(function(t){var ativa=MARCA_NOTA.notaId===nid&&normalizarBuscaNota(t)===normalizarBuscaNota(MARCA_NOTA.termo);return '<button type="button" class="nota-tag" data-nota-tag="'+esc(t)+'" data-nota-tag-id="'+esc(nid||"")+'" aria-pressed="'+ativa+'" title="Grifar e ir até esta etiqueta no texto da nota"'+(imagens?' disabled':'')+'>#'+esc(t)+'</button>';}).join("")+'</div>':"";}
 function horaCurta(valor){ try{return new Date(valor).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});}catch(e){return "agora";} }
 function erroLeituraLocal(mensagem){var e=new Error(mensagem||"Não foi possível ler os textos ou metadados locais. Preserve seus backups e tente novamente sem apagar dados.");e.code="leitura_local";return e;}
@@ -9711,7 +9762,8 @@ function ligarEntradaBiblioteca(){
   Array.prototype.forEach.call(tela.querySelectorAll("[data-entrada-livre]"),function(b){ b.onclick=function(){ abrirDesenhoLivre(desenhosLivres.filter(function(x){return x.id===b.getAttribute("data-entrada-livre");})[0]); }; });
   Array.prototype.forEach.call(tela.querySelectorAll("[data-entrada-livre-renomear]"),function(b){ b.onclick=function(ev){ev.stopPropagation();renomearDesenhoLivre(b.getAttribute("data-entrada-livre-renomear"));}; });
   Array.prototype.forEach.call(tela.querySelectorAll("[data-entrada-livre-apagar]"),function(b){ b.onclick=function(ev){ev.stopPropagation();apagarDesenhoLivre(b.getAttribute("data-entrada-livre-apagar"));}; });
-  Array.prototype.forEach.call(tela.querySelectorAll("[data-entrada-novo-livre]"),function(b){ b.onclick=function(){ abrirDesenhoLivre(); }; });
+  Array.prototype.forEach.call(tela.querySelectorAll("[data-entrada-novo-livre]"),function(b){ b.onclick=function(ev){ abrirEscolhaLivre(ev,true); }; });
+  if(typeof desenharLivresLateral==="function") desenharLivresLateral();
   Array.prototype.forEach.call(tela.querySelectorAll("[data-entrada-nota-nova]"),function(b){ b.onclick=function(){ criarNota(); }; });
 }
 function filaNuvemLer(){ return []; }
@@ -11771,6 +11823,20 @@ async function abrirNotaSalva(idNota){
   var ta=el("notaTexto"),pg=posicaoGuardadaNota(idNota);
   if(ta&&pg!==null)requestAnimationFrame(function(){if(notaAtual!==idNota||!modoNotas||el("notaTexto")!==ta||MARCA_NOTA.notaId===idNota)return;levarCampoNotaAoPonto(ta,pg,!notaToqueSemTeclado());});
 }
+/* etapa 64: o nome da obra vira um campo na própria lista; Enter salva, Esc cancela, sair do campo salva */
+function renomearObraNoLugar(obraId,botao){
+  var wrap=botao&&botao.closest(".obra-item-wrap"), item=wrap&&wrap.querySelector("[data-obra]");
+  var alvo=obras.filter(function(o){return o.id===obraId;})[0];
+  if(!wrap||!item||!alvo){ renomearObra(obraId); return; }
+  var inp=document.createElement("input"); inp.type="text"; inp.className="renomear-obra-campo"; inp.value=alvo.titulo||""; inp.maxLength=120; inp.setAttribute("aria-label","Novo nome da obra");
+  wrap.classList.add("renomeando"); item.style.display="none"; wrap.insertBefore(inp,item);
+  var feito=false;
+  var terminar=function(salvar){ if(feito) return; feito=true; var v=inp.value; inp.remove(); item.style.display=""; wrap.classList.remove("renomeando"); if(salvar) renomearObra(obraId,v); else item.focus(); };
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); terminar(true); } else if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); terminar(false); } });
+  inp.addEventListener("blur",function(){ terminar(true); });
+  inp.addEventListener("click",function(e){ e.stopPropagation(); });
+  inp.focus(); inp.select();
+}
 async function voltarEntrada(){telaPersonagens=false;telaArcos=false;FICHAS.raiz=null;
   return executarAcaoTexto(voltarEntradaSalva);
 }
@@ -11836,7 +11902,7 @@ function atualizarEstadoMarcaNota(rolar){
   var marcas=box.querySelectorAll('[data-nota-ocorrencia]'),total=marcas.length;
   MARCA_NOTA.indice=total?((MARCA_NOTA.indice%total)+total)%total:0;
   Array.prototype.forEach.call(marcas,function(m,i){m.classList.toggle('nota-ocorrencia-atual',i===MARCA_NOTA.indice);m.setAttribute('aria-current',i===MARCA_NOTA.indice?'true':'false');});
-  var status=box.querySelector('[data-nota-marca-status]');if(status)status.textContent=(total?(MARCA_NOTA.indice+1)+' de '+total:'Nenhuma ocorrência')+' · etiqueta “'+MARCA_NOTA.termo+'”';
+  var status=box.querySelector('[data-nota-marca-status]');if(status)status.textContent=(total?(MARCA_NOTA.indice+1)+' de '+total:'Nenhuma ocorrência')+(etiquetasNota(notaObj(MARCA_NOTA.notaId)).some(function(t){return normalizarBuscaNota(t)===normalizarBuscaNota(MARCA_NOTA.termo);})?' · etiqueta “':' · busca “')+MARCA_NOTA.termo+'”';
   Array.prototype.forEach.call(box.querySelectorAll('[data-nota-acao="marca-anterior"],[data-nota-acao="marca-proxima"]'),function(b){b.disabled=total<2;});
   if(rolar&&total){var atual=marcas[MARCA_NOTA.indice];if(atual.scrollIntoView)atual.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});}
 }
@@ -11847,19 +11913,18 @@ function atualizarBuscaNotaEditor(){
   box.classList.toggle("oculto",!mostrar);textarea.classList.toggle("oculto",mostrar);
   if(mostrar){MARCA_NOTA.faixas=faixasEtiquetaNota(n.texto||"",MARCA_NOTA.termo);box.innerHTML='<div class="nota-grifos-cab"><span data-nota-marca-status role="status"></span><div class="nota-grifos-acoes"><button class="bt mini" type="button" data-nota-acao="marca-anterior">Anterior</button><button class="bt mini" type="button" data-nota-acao="marca-proxima">Próxima</button><button class="bt mini" type="button" data-nota-acao="limpar-grifos">Limpar grifos</button><button class="bt mini" type="button" data-nota-acao="editar-trecho" title="Sair dos grifos e escrever logo depois da ocorrência marcada">Editar neste trecho</button></div></div><div class="nota-grifos-conteudo" tabindex="0" aria-label="Conteúdo da nota com etiquetas grifadas">'+htmlTextoEtiquetaNota(n.texto||"",MARCA_NOTA.faixas)+'</div>';atualizarEstadoMarcaNota(false);}
 }
+function htmlChipsNota(n){
+  var itens=etiquetasExibidas(n), imagens=notaSomenteImagens(n);
+  if(!itens.length) return '';
+  return '<div class="nota-tags" aria-label="Etiquetas">'+itens.map(function(it){
+    var ativa=MARCA_NOTA.notaId===n.id&&normalizarBuscaNota(it.t)===normalizarBuscaNota(MARCA_NOTA.termo);
+    return '<span class="nota-tag-item'+(it.texto?' do-texto':'')+'"><button type="button" class="nota-tag" data-nota-tag="'+esc(it.t)+'" data-nota-tag-id="'+esc(n.id)+'" aria-pressed="'+ativa+'" title="'+(it.texto?'Etiqueta escrita no texto. Grifar e ir até ela':'Grifar e ir até esta etiqueta no texto da nota')+'"'+(imagens?' disabled':'')+'>#'+esc(it.t)+'</button>'+
+      (it.texto?'':'<button type="button" class="nota-tag-x" data-nota-tag-remover="'+esc(it.t)+'" aria-label="Remover a etiqueta '+esc(it.t)+'" title="Remover etiqueta">×</button>')+'</span>';
+  }).join("")+'</div>';
+}
 function atualizarChipsEtiquetaNota(n){
   var host=el('notaTagsChips');if(!host||!n)return;
-  var tags=tagsNota(n.tags),lista=host.querySelector('.nota-tags');
-  if(!tags.length){host.textContent='';return;}
-  if(!lista){lista=document.createElement('div');lista.className='nota-tags';lista.setAttribute('aria-label','Etiquetas');host.appendChild(lista);}
-  var anteriores=Array.prototype.slice.call(lista.children),mantidos=[];
-  tags.forEach(function(tag,i){
-    var b=anteriores.find(function(item){return item.getAttribute('data-nota-tag')===tag&&item.getAttribute('data-nota-tag-id')===n.id;});
-    if(!b){b=document.createElement('button');b.type='button';b.className='nota-tag';b.setAttribute('data-nota-tag',tag);b.setAttribute('data-nota-tag-id',n.id);b.title='Grifar e ir até esta etiqueta no texto da nota';b.textContent='#'+tag;}
-    b.disabled=notaSomenteImagens(n);b.setAttribute('aria-pressed',String(MARCA_NOTA.notaId===n.id&&normalizarBuscaNota(tag)===normalizarBuscaNota(MARCA_NOTA.termo)));
-    mantidos.push(b);if(lista.children[i]!==b)lista.insertBefore(b,lista.children[i]||null);
-  });
-  anteriores.forEach(function(b){if(mantidos.indexOf(b)===-1)b.remove();});
+  host.innerHTML=htmlChipsNota(n);
 }
 function levarMarcaNotaAoTrecho(aguardarTeclado){
   var marca=MARCA_NOTA,indice=marca.indice,vv=window.visualViewport,timer,limite;
@@ -11915,11 +11980,25 @@ function editarNotaNoTrecho(pos){
   reiniciarMarcaNota();atualizarBuscaNotaEditor();atualizarChipsEtiquetaNota(n);desenharNotasLateral();
   levarCampoNotaAoPonto(el("notaTexto"),pos,true);
 }
-function confirmarEtiquetaNota(){
-  var campo=el('notaTags');if(!campo)return;
-  campo.blur();var tags=tagsNota(campo.value);
-  if(!tags.length){aviso('Digite uma palavra ou trecho em Etiquetas.');campo.focus();return;}
-  return ativarEtiquetaNota(tags[tags.length-1],notaAtual,true);
+function procurarNaNota(){
+  var campo=el('notaProcurar');if(!campo)return;
+  var termo=String(campo.value||'').trim();
+  if(!termo){aviso('Digite uma palavra ou trecho para procurar.');campo.focus();return;}
+  campo.blur();return ativarEtiquetaNota(termo,notaAtual,true);
+}
+function acrescentarEtiquetasNota(valor){
+  var n=notaObj(notaAtual);if(!n||notaSomenteImagens(n))return;
+  var atuais=tagsNota(n.tags),novas=tagsNota(valor).filter(function(t){return t.length<=40;});
+  if(!novas.length)return;
+  var juntas=tagsNota(atuais.concat(novas)).slice(0,30);
+  if(juntas.length===atuais.length){aviso('Essa etiqueta já existe.');return;}
+  n.tags=juntas;marcarNotaSuja();atualizarChipsEtiquetaNota(n);desenharNotasLateral();atualizarNavegadorNotas();
+}
+function removerEtiquetaNota(tag){
+  var n=notaObj(notaAtual);if(!n)return;
+  var k=normalizarBuscaNota(tag);n.tags=tagsNota(n.tags).filter(function(t){return normalizarBuscaNota(t)!==k;});
+  if(MARCA_NOTA.notaId===n.id&&normalizarBuscaNota(MARCA_NOTA.termo)===k)limparMarcaNota(false);
+  marcarNotaSuja();atualizarChipsEtiquetaNota(n);desenharNotasLateral();atualizarNavegadorNotas();
 }
 function reiniciarMarcaNota(){MARCA_NOTA={notaId:null,termo:"",faixas:[],indice:0,cursor:null};}
 function limparMarcaNota(focar){
@@ -11933,7 +12012,7 @@ async function ativarEtiquetaNota(termo,idNota,aguardarTeclado){
   var n=notaObj(alvo),textarea=el('notaTexto');if(notaAtual!==alvo||!modoNotas||!n||notaSomenteImagens(n)||!textarea)return;
   termo=String(termo||'').trim().replace(/^#+/,'');if(!termo)return;
   var cursor=MARCA_NOTA.notaId===alvo?MARCA_NOTA.cursor:{inicio:textarea.selectionStart,fim:textarea.selectionEnd,direcao:textarea.selectionDirection,scroll:textarea.scrollTop};
-  var foco=document.activeElement;if(foco&&foco.matches&&foco.matches('#notaTags,#notaTexto,#notaTitulo')){aguardarTeclado=true;foco.blur();}
+  var foco=document.activeElement;if(foco&&foco.matches&&foco.matches('#notaProcurar,#notaTagNova,#notaTexto,#notaTitulo')){aguardarTeclado=true;foco.blur();}
   MARCA_NOTA={notaId:alvo,termo:termo,faixas:[],indice:0,cursor:cursor};atualizarBuscaNotaEditor();
   atualizarChipsEtiquetaNota(n);desenharNotasLateral();
   levarMarcaNotaAoTrecho(aguardarTeclado);
@@ -11941,7 +12020,7 @@ async function ativarEtiquetaNota(termo,idNota,aguardarTeclado){
 function navegarMarcaNota(passo){MARCA_NOTA.indice+=passo;atualizarEstadoMarcaNota(true);}
 function htmlListaNavegadorNotas(){
   var lista=notasFiltradas();return lista.length?lista.map(function(item){
-    var titulo=(item.titulo||"").trim()||"Sem título", imagens=(item.imagens||[]).length, etiquetas=tagsNota(item.tags), etiqueta=etiquetas.length?'#'+esc(etiquetas[0])+' · ':"", tipo=notaSomenteImagens(item)?"Biblioteca de imagens · ":"";
+    var titulo=(item.titulo||"").trim()||"Sem título", imagens=(item.imagens||[]).length, etiquetas=etiquetasNota(item), etiqueta=etiquetas.length?etiquetas.slice(0,3).map(function(t){return '#'+esc(t);}).join(' ')+(etiquetas.length>3?' +'+(etiquetas.length-3):'')+' · ':"", tipo=notaSomenteImagens(item)?"Biblioteca de imagens · ":"";
     return '<button type="button" class="nota-navegador-item" data-nota-interna="'+esc(item.id)+'" aria-current="'+(notaAtual===item.id)+'"><strong>'+esc(titulo)+'</strong><small>'+tipo+((imagens?imagens+(imagens===1?' imagem':' imagens')+' · ':'')+etiqueta+esc(dataNota(item.atualizadoEm||item.criadoEm||Date.now(),false)))+'</small></button>';
   }).join(""):'<p class="notas-navegador-vazio">Nenhuma nota criada ainda.</p>';
 }
@@ -11953,7 +12032,7 @@ function desenharNotas(){
   tela.classList.remove("modo-pag"); tela.classList.add("modo-notas");
   el("blocoPaginas").classList.add("oculto");
   el("blocoInfo").classList.add("oculto");
-  el("tituloCap").disabled=true;
+  el("tituloCap").disabled=true;atualizarCabecalhoTela();
   el("tituloCap").value="Notas";
   el("btExportar").disabled=true;
   var n=notaObj(notaAtual);
@@ -11963,7 +12042,7 @@ function desenharNotas(){
   }
   var somenteImagens=notaSomenteImagens(n), camposNota=somenteImagens
     ? '<p class="nota-referencia-aviso">Biblioteca de imagens e referências. Esta nota não possui campo de texto; adicione imagens e consulte-as no editor de obras ou desenho livre.</p>'
-    : '<div class="nota-etiquetas"><label for="notaTags">Etiquetas</label><div class="nota-etiqueta-confirmacao"><input id="notaTags" type="text" enterkeyhint="search" data-nota-campo="tags" value="'+esc(textoTags(n.tags))+'" placeholder="Palavra ou trecho" aria-label="Etiquetas separadas por vírgula" aria-describedby="notaEtiquetaAjuda"><button type="button" class="bt" data-nota-acao="buscar-etiqueta">Ir ao trecho</button></div><p class="nota-etiqueta-ajuda" id="notaEtiquetaAjuda">Digite e toque em Ir ao trecho. O botão busca a última etiqueta; para escolher outra, toque nela abaixo.</p><div id="notaTagsChips">'+htmlTags(n.tags,n.id)+'</div></div><div class="nota-grifos oculto" id="notaBuscaGrifos"></div><textarea id="notaTexto" data-nota-campo="texto" placeholder="Escreva o que quiser…" aria-label="Conteúdo da nota">'+esc(n.texto)+'</textarea>';
+    : '<div class="nota-etiquetas"><label for="notaProcurar">Procurar na nota</label><div class="nota-etiqueta-confirmacao"><input id="notaProcurar" type="search" enterkeyhint="search" placeholder="Palavra ou trecho" aria-label="Procurar na nota"><button type="button" class="bt" data-nota-acao="procurar">Procurar</button></div><div class="nota-etiquetas-linha"><span class="nota-etiquetas-rotulo">Etiquetas</span><div id="notaTagsChips">'+htmlChipsNota(n)+'</div><input id="notaTagNova" class="nota-tag-nova" type="text" maxlength="40" enterkeyhint="done" placeholder="+ etiqueta" aria-label="Nova etiqueta (Enter ou vírgula para acrescentar)" aria-describedby="notaEtiquetaAjuda"></div><p class="nota-etiqueta-ajuda" id="notaEtiquetaAjuda">Toque numa etiqueta para ir ao trecho. Escrever #palavra no texto também cria uma etiqueta.</p></div><div class="nota-grifos oculto" id="notaBuscaGrifos"></div><textarea id="notaTexto" data-nota-campo="texto" placeholder="Escreva o que quiser…" aria-label="Conteúdo da nota">'+esc(n.texto)+'</textarea>';
   tela.innerHTML='<div class="folha notas-tela">'+
     '<div class="notas-cabeca"><button type="button" class="bt" data-nota-acao="entrada">← Entrada</button><h2>Notas</h2><button type="button" class="bt forte" data-nota-acao="nova">+ Nova nota</button><button type="button" class="bt" data-nota-acao="nova-imagens">+ Nota de imagens</button><button type="button" class="bt risco" data-nota-acao="apagar" data-nota-id="'+esc(n.id)+'">Apagar</button></div>'+
     htmlNotasNavegador()+
@@ -11980,7 +12059,7 @@ function desenharNotasLateral(){
   var host=el("listaNotas"); if(!host) return;
   var lista=notasFiltradas();
   host.innerHTML=lista.length ? lista.map(function(n){
-    var titulo=(n.titulo||"").trim()||"Sem título", tags=tagsNota(n.tags);
+    var titulo=(n.titulo||"").trim()||"Sem título", tags=etiquetasNota(n);
     return '<div class="nota-item-wrap">'+
       '<button type="button" class="item" data-nota="'+esc(n.id)+'" aria-current="'+(modoNotas&&notaAtual===n.id)+'">'+
         '<span class="rotulo">'+esc(titulo)+'</span><span class="contagem">'+((n.imagens||[]).length?((n.imagens||[]).length+' img · '):'')+esc(dataNota(n.atualizadoEm,false))+'</span></button>'+ 
@@ -11995,6 +12074,7 @@ function atualizarContextoLateral(){
 }
 function desenharLateral(){
   atualizarContextoLateral();
+  if(typeof desenharLivresLateral==="function") desenharLivresLateral();
   desenharNotasLateral();
   var lo=el("listaObras");
   if(!obras.length){
@@ -12075,7 +12155,8 @@ async function acaoArco(acao,arcoId,botao){
   var o=obraObjAtual();if(!o)return;var arcos=arcosDaObra(o),i=-1;
   arcos.forEach(function(a,k){if(a.id===arcoId)i=k;});var a=arcos[i];
   if(acao==="novo"){
-    var nome=botao&&botao.__nomeArco!=null?botao.__nomeArco:window.prompt("Nome do novo arco:","");
+    if(!botao||botao.__nomeArco==null){ if(!telaArcos) abrirArcosObra(); setTimeout(function(){ var c=document.querySelector("[data-arco-nome]"); if(c) c.focus(); },60); aviso("Escreva o nome do arco no campo e toque em criar."); return; }
+    var nome=botao.__nomeArco;
     if(nome==null)return;nome=String(nome).trim().slice(0,120);if(!nome){aviso("Dê um nome ao arco.");return;}
     if(arcos.length>=100){aviso("Limite de 100 arcos por obra.");return;}
     var novo={id:id("arc"),titulo:nome,resumo:"",caps:[]};arcos.push(novo);
@@ -12121,7 +12202,7 @@ function desenharArcosObra(forcar){
   var arcos=arcosDaObra(o),meus=caps.filter(function(c){return c.obraId===obraAtual;});
   var chave=[obraAtual,arcos.map(function(a){return a.id+":"+a.caps.join(",");}).join("|"),meus.map(function(c){return c.id+":"+c.numero+":"+c.progresso;}).join(",")].join("·");
   if(!forcar&&tela.getAttribute("data-arcos-chave")===chave&&tela.querySelector(".arcos-tela"))return true;
-  tela.classList.remove("modo-pag","modo-notas");el("tituloCap").disabled=true;el("btExportar").disabled=true;el("tituloCap").value="";
+  tela.classList.remove("modo-pag","modo-notas");el("tituloCap").disabled=true;el("btExportar").disabled=true;el("tituloCap").value="";atualizarCabecalhoTela();
   el("blocoPaginas").classList.add("oculto");el("blocoInfo").classList.add("oculto");
   function linhaCap(c){
     return '<li><button type="button" class="bt-texto arco-cap-abrir" data-arco-abrir-cap="'+esc(c.id)+'">'+esc((c.numero?("#"+c.numero+" "):"")+(c.titulo||"Sem título"))+'</button><span class="arco-cap-info">'+seloCapitulo(c.status)+' '+progressoCapitulo(c.progresso)+'%</span>'+htmlSeletorArco(arcos,c.id,"Arco de "+(c.titulo||"capítulo"))+'</li>';
@@ -12181,7 +12262,7 @@ function desenharPersonagensObra(forcar){
   var lista=personagensDaObra(),chave=[obraAtual,FICHAS.atualPagina||"",FICHAS.aba,lista.map(function(p){return p.nome;}).join("|")].join("·");
   if(!forcar&&tela.getAttribute("data-pers-chave")===chave&&tela.querySelector(".personagens-tela"))return true;
   montarFichasPersonagem();
-  tela.classList.remove("modo-pag","modo-notas");el("tituloCap").disabled=true;el("btExportar").disabled=true;el("tituloCap").value="";
+  tela.classList.remove("modo-pag","modo-notas");el("tituloCap").disabled=true;el("btExportar").disabled=true;el("tituloCap").value="";atualizarCabecalhoTela();
   el("blocoPaginas").classList.add("oculto");el("blocoInfo").classList.add("oculto");
   var titulo=esc(o.titulo||"Sem título"),voltar='<button type="button" class="bt" data-pers="voltar">'+(doc?"← Voltar ao capítulo":"← Voltar à obra")+'</button>';
   var ficha=FICHAS.atualPagina?fichasLer().filter(function(f){return f.id===FICHAS.atualPagina&&!f.arquivada;})[0]:null;
@@ -12260,11 +12341,11 @@ async function criarObraSalva(t){
   await criarCapituloSalvo();
 }
 
-async function renomearObra(obraId){
+async function renomearObra(obraId,nomePronto){
   if(!db||!obraId) return;
   var alvo=obras.filter(function(o){return o.id===obraId;})[0];
   if(!alvo) return;
-  var novo=window.prompt("Novo nome da obra:", alvo.titulo||"");
+  var novo=typeof nomePronto==="string"?nomePronto:window.prompt("Novo nome da obra:", alvo.titulo||"");
   if(novo===null) return;
   novo=novo.trim();
   if(!novo){ aviso("O nome da obra não pode ficar vazio."); return; }
@@ -12681,12 +12762,24 @@ function opcoesLayoutPag(pg,np){
   return ids.map(function(k){
     var nome=LAYOUTS_PAG[k]?LAYOUTS_PAG[k].nome:("grade · "+k.slice(2)+" quadros");
     var n=LAYOUTS_PAG[k]?LAYOUTS_PAG[k].n:parseInt(k.slice(2),10);
-    return '<option value="'+k+'"'+(k===pg.layoutPag?" selected":"")+(n<np?" disabled":"")+'>'+esc(nome)+'</option>';
+    return '<option value="'+k+'"'+(k===pg.layoutPag?" selected":"")+(n<np?" disabled":"")+'>'+esc(nome)+(n<np?" — só com até "+n+(n===1?" painel":" painéis"):"")+'</option>';
   }).join("");
 }
 var pgAtual=0, selPainel=null;
+/* etapa 64: o cabeçalho diz em que tela você está; o último capítulo aberto volta ao recarregar */
+var CHAVE_ULTIMO_CAP="mesa.ultimo-capitulo";
+function lembrarTelaAtual(){ try{ if(doc&&capAtual) localStorage.setItem(CHAVE_ULTIMO_CAP,capAtual); else localStorage.removeItem(CHAVE_ULTIMO_CAP); }catch(e){} }
+function atualizarCabecalhoTela(){
+  var t=el("tituloCap"),v=el("voltarEntrada"); if(!t) return;
+  var o=obraAtual?obras.filter(function(x){return x.id===obraAtual;})[0]:null, nomeObra=o?(o.titulo||"Sem título"):"";
+  var naEntrada=!doc&&!modoNotas&&!telaPersonagens&&!telaArcos;
+  var rotulo=telaPersonagens?"Personagens"+(nomeObra?" · "+nomeObra:""):telaArcos?"Arcos"+(nomeObra?" · "+nomeObra:""):modoNotas?"Notas":doc?"Título do capítulo":"Entrada";
+  t.placeholder=rotulo; t.setAttribute("aria-label",rotulo);
+  if(v) v.classList.toggle("oculto",naEntrada);
+}
 function desenhar(){
   atualizarContextoLateral();
+  atualizarCabecalhoTela(); if(!RECUPERACAO_INICIAL&&typeof ARRANQUE_PRONTO!=="undefined"&&ARRANQUE_PRONTO) lembrarTelaAtual();
   if(modoLeitura){ modoLeitura=false; document.body.classList.remove("em-leitura"); }
   if(modoNotas){ desenharNotas(); return; }
   tela.classList.remove("modo-pag","modo-notas");
@@ -12726,7 +12819,7 @@ function desenhar(){
           '</button>'+
         '</section>'+htmlLembreteBackup()+htmlEntradaBiblioteca()+RODAPE_PRIVACIDADE+'</div>';
       el("boasVindasNotas").onclick=abrirNotas;
-      el("boasVindasDesenho").onclick=abrirDesenhoLivre;
+      el("boasVindasDesenho").onclick=abrirEscolhaLivre;
       ligarEntradaBiblioteca(); ligarLembreteBackup();
       el("formBoasVindas").addEventListener("submit",function(ev){
         ev.preventDefault();
@@ -12738,7 +12831,7 @@ function desenhar(){
     }
     var acaoRoteiro=obraAtual
       ? '<button type="button" class="entrada-acao entrada-acao-principal" id="comecar"><span class="entrada-icone" aria-hidden="true">+</span><span class="entrada-texto"><strong>Novo capítulo</strong><small>Crie o próximo capítulo da obra selecionada.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'
-      : '<button type="button" class="entrada-acao entrada-acao-principal" id="escolherObra"><span class="entrada-icone" aria-hidden="true">☰</span><span class="entrada-texto"><strong>Escolher uma obra</strong><small>Abra o menu para selecionar uma obra ou criar uma nova.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>';
+      : '<button type="button" class="entrada-acao entrada-acao-principal" id="escolherObra"><span class="entrada-icone" aria-hidden="true">☰</span><span class="entrada-texto"><strong>Escolher uma obra</strong><small>'+(window.matchMedia&&window.matchMedia("(max-width:820px)").matches?'Abra o menu para selecionar uma obra ou criar uma nova.':'Escolha uma obra na lista ao lado ou crie uma nova.')+'</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>';
     tela.innerHTML=
       '<div class="centro entrada">'+
       '<p class="entrada-sobrancelha">Mesa de Roteiro</p>'+
@@ -12751,9 +12844,9 @@ function desenhar(){
       '</section>'+htmlLembreteBackup()+htmlEntradaBiblioteca()+RODAPE_PRIVACIDADE+'</div>';
     var b=el("comecar");
     if(b) b.onclick=criarCapitulo;
-    var eo=el("escolherObra"); if(eo) eo.onclick=function(){ alternarLateral(true); };
+    var eo=el("escolherObra"); if(eo) eo.onclick=function(){ if(window.matchMedia&&window.matchMedia("(max-width:820px)").matches){ alternarLateral(true); return; } var alvo=document.querySelector("#listaObras [data-obra]")||el("novaObra"); if(alvo) alvo.focus(); };
     var bn=el("comecarNotas"); if(bn) bn.onclick=abrirNotas;
-    var bl=el("comecarDesenhoLivre"); if(bl) bl.onclick=abrirDesenhoLivre;
+    var bl=el("comecarDesenhoLivre"); if(bl) bl.onclick=abrirEscolhaLivre;
     ligarEntradaBiblioteca(); ligarLembreteBackup();
     return;
   }
@@ -13158,6 +13251,13 @@ document.addEventListener("click",function(ev){
   fecharMenuPainel(false);
 });
 document.addEventListener("keydown",function(ev){ if(ev.key==="Escape") fecharMenuPainel(true); });
+/* etapa 64: Esc fecha o menu lateral (celular e janela estreita), se nenhuma janela estiver aberta */
+document.addEventListener("keydown",function(ev){
+  if(ev.key!=="Escape"||ev.defaultPrevented) return;
+  var l=el("lateral"); if(!l||!l.classList.contains("aberta")) return;
+  var edAberto=document.querySelector(".ed"); if(document.querySelector("dialog[open]")||(edAberto&&edAberto.offsetParent)) return;
+  alternarLateral(false); var m=el("btMenu"); if(m&&m.offsetParent) m.focus();
+});
 document.addEventListener("scroll",function(){ fecharMenuPainel(false); },true);
 
 /* ========== editor de desenho de um painel (tela 3) ========== */
@@ -13423,6 +13523,65 @@ tela.addEventListener("input",function(ev){if(ev.target.matches("[data-leitura-z
 window.addEventListener("resize",function(){if(modoLeitura)atualizarZoomLeitura(LEITURA.zoom,true);});
 
 /* ========== desenho livre, independente de obras e capítulos ========== */
+/* ========== etapa 63: continuar o último desenho livre ou criar um novo; lista na barra lateral ========== */
+function livresRecentes(){ try{garantirDesenhosLivresLidos();}catch(e){return [];} return (desenhosLivres||[]).slice().sort(function(a,b){return (b.atualizadoEm||b.criadoEm||0)-(a.atualizadoEm||a.criadoEm||0);}); }
+function dataCurtaLivre(v){ try{return v?new Date(v).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}):"";}catch(e){return "";} }
+function nomeNovoLivre(){ var nomes=Object.create(null);(desenhosLivres||[]).forEach(function(x){nomes[String(x.titulo||"").trim().toLowerCase()]=true;}); var n=(desenhosLivres||[]).length+1; while(nomes["desenho "+n]) n++; return "Desenho "+n; }
+var popLivre=document.createElement("div");
+popLivre.className="pop-qtd pop-livre oculto"; popLivre.setAttribute("role","dialog"); popLivre.setAttribute("aria-label","Desenho livre");
+document.body.appendChild(popLivre);
+var popLivreAncora=null;
+function abrirEscolhaLivre(ev,soNovo){
+  var ancora=ev&&ev.currentTarget&&ev.currentTarget.getBoundingClientRect?ev.currentTarget:null;
+  var lista=livresRecentes(), ultimo=soNovo?null:lista[0];
+  popLivre.innerHTML='<div class="pop-qtd-titulo">Desenho livre</div>'+
+    (ultimo?'<button type="button" class="pop-qtd-item" data-livre-pop="continuar" data-livre-id="'+esc(ultimo.id)+'">Continuar: «'+esc(ultimo.titulo||"Desenho")+'»<small>'+esc(dataCurtaLivre(ultimo.atualizadoEm||ultimo.criadoEm))+'</small></button>':'')+
+    '<form class="pop-livre-novo" data-livre-pop-form><label>Novo desenho<input type="text" maxlength="80" value="'+esc(nomeNovoLivre())+'" aria-label="Nome do novo desenho" autocomplete="off"></label><button type="submit" class="bt mini forte">Criar</button></form>';
+  popLivreAncora=ancora;
+  popLivre.classList.remove("oculto");
+  var largura=popLivre.offsetWidth||280, altura=popLivre.offsetHeight||160, x, y;
+  if(ancora&&window.innerWidth>=600){ var r=ancora.getBoundingClientRect(); x=Math.min(r.left,window.innerWidth-largura-10); y=r.bottom+6; if(y+altura>window.innerHeight-10) y=Math.max(10,r.top-altura-6); }
+  else { x=(window.innerWidth-largura)/2; y=Math.max(10,(window.innerHeight-altura)/2); }
+  popLivre.style.left=Math.round(Math.max(10,x))+"px"; popLivre.style.top=Math.round(y)+"px";
+  var alvo=popLivre.querySelector('[data-livre-pop="continuar"]')||popLivre.querySelector("input");
+  if(alvo){ alvo.focus(); if(alvo.select) alvo.select(); }
+}
+function fecharEscolhaLivre(devolverFoco){
+  if(popLivre.classList.contains("oculto")) return;
+  popLivre.classList.add("oculto"); popLivre.innerHTML="";
+  var a=popLivreAncora; popLivreAncora=null; if(devolverFoco&&a&&a.isConnected) a.focus();
+}
+popLivre.addEventListener("click",function(ev){
+  var c=ev.target.closest('[data-livre-pop="continuar"]'); if(!c) return;
+  var idL=c.getAttribute("data-livre-id"), reg=(desenhosLivres||[]).filter(function(x){return x.id===idL;})[0];
+  fecharEscolhaLivre(false); if(reg) abrirDesenhoLivre(reg);
+});
+popLivre.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var nome=(popLivre.querySelector("input").value||"").trim();
+  if(!nome){ aviso("Dê um nome ao desenho."); popLivre.querySelector("input").focus(); return; }
+  fecharEscolhaLivre(false); abrirDesenhoLivre({novoTitulo:nome});
+});
+document.addEventListener("click",function(ev){
+  if(popLivre.classList.contains("oculto")) return;
+  if(popLivre.contains(ev.target)||(popLivreAncora&&popLivreAncora.contains(ev.target))) return;
+  fecharEscolhaLivre(false);
+});
+document.addEventListener("keydown",function(ev){ if(ev.key==="Escape"&&!popLivre.classList.contains("oculto")){ ev.preventDefault(); fecharEscolhaLivre(true); } });
+function desenharLivresLateral(){
+  var alvo=el("listaLivresLateral"); if(!alvo) return;
+  var lista=livresRecentes(), mostrar=lista.slice(0,6);
+  if(!lista.length){ alvo.innerHTML=""; alvo.classList.add("oculto"); return; }
+  alvo.classList.remove("oculto");
+  alvo.innerHTML='<div class="grupo-titulo"><span>Desenhos livres</span></div>'+mostrar.map(function(x){
+    return '<button type="button" class="item" data-livre-lateral="'+esc(x.id)+'"><span class="rotulo">'+esc(x.titulo||"Desenho")+'</span><span class="contagem">'+esc(dataCurtaLivre(x.atualizadoEm||x.criadoEm))+'</span></button>';
+  }).join("")+(lista.length>mostrar.length?'<button type="button" class="bt-texto" data-livres-todos>Ver todos ('+lista.length+') na entrada</button>':'');
+}
+el("listaLivresLateral").addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-livre-lateral]");
+  if(b){ var reg=(desenhosLivres||[]).filter(function(x){return x.id===b.getAttribute("data-livre-lateral");})[0]; if(reg) abrirDesenhoLivre(reg); return; }
+  if(ev.target.closest("[data-livres-todos]")){ voltarEntrada(); setTimeout(function(){ var t=el("entradaLivresTitulo"); if(t&&t.scrollIntoView) t.scrollIntoView({block:"start"}); },60); }
+});
 async function abrirDesenhoLivre(registro){
   return executarAcaoTexto(function(){return abrirDesenhoLivreSalvo(registro);});
 }
@@ -13470,7 +13629,7 @@ function abrirDesenhoLivreSalvo(registro,idFolha,dimNova){
   garantirDesenhosLivresLidos();
   if(!window.EditorDesenho) return;
   if(!registro||!registro.id){
-    var nome=window.prompt("Nome do desenho livre:","Meu desenho");
+    var nome=registro&&typeof registro.novoTitulo==="string"?registro.novoTitulo:window.prompt("Nome do desenho livre:","Meu desenho");
     if(nome===null) return;
     nome=nome.trim(); if(!nome){ aviso("O nome do desenho não pode ficar vazio."); return; }
     /* Mantém o identificador antigo na primeira abertura para não perder um desenho
@@ -13687,12 +13846,16 @@ async function exportarCapituloPDF(btn){
 
 /* ========== eventos ========== */
 el("novaObra").onclick=abrirFormObra;
-el("abrirDesenhoLivre").onclick=abrirDesenhoLivre;
+el("abrirDesenhoLivre").onclick=abrirEscolhaLivre;
 el("voltarEntrada").onclick=voltarEntrada;
 el("abrirNotas").onclick=abrirNotas;
 el("novaNota").onclick=criarNota;
 document.addEventListener("click",function(ev){var tag=ev.target.closest&&ev.target.closest("[data-nota-tag]");if(tag&&!tag.disabled){ev.preventDefault();ativarEtiquetaNota(tag.getAttribute("data-nota-tag"),tag.getAttribute("data-nota-tag-id"));}});
-document.addEventListener("keydown",function(ev){if(ev.key!=="Enter"||ev.isComposing||ev.keyCode===229||!ev.target.matches||!ev.target.matches('#notaTags'))return;ev.preventDefault();confirmarEtiquetaNota();});
+document.addEventListener("keydown",function(ev){if(ev.key!=="Enter"||ev.isComposing||ev.keyCode===229||!ev.target.matches||!ev.target.matches('#notaProcurar'))return;ev.preventDefault();procurarNaNota();});
+/* etapa 65: "+ etiqueta" acrescenta com Enter ou vírgula; × remove */
+document.addEventListener("keydown",function(ev){if(ev.key!=="Enter"||ev.isComposing||ev.keyCode===229||!ev.target.matches||!ev.target.matches('#notaTagNova'))return;ev.preventDefault();var c=ev.target,v=c.value;c.value="";acrescentarEtiquetasNota(v);c.focus();});
+document.addEventListener("input",function(ev){if(!ev.target.matches||!ev.target.matches('#notaTagNova'))return;var c=ev.target;if(/[,;]/.test(c.value)){var v=c.value;c.value="";acrescentarEtiquetasNota(v);}});
+document.addEventListener("click",function(ev){var x=ev.target.closest&&ev.target.closest("[data-nota-tag-remover]");if(!x)return;ev.preventDefault();ev.stopPropagation();removerEtiquetaNota(x.getAttribute("data-nota-tag-remover"));var c=el("notaTagNova");if(c)c.focus();},true);
 el("cancelarObra").onclick=fecharFormObra;
 el("formObra").addEventListener("submit",function(ev){
   ev.preventDefault();
@@ -13740,7 +13903,7 @@ document.querySelector(".rolagem").addEventListener("click",function(ev){
   if(renameObra){
     ev.preventDefault();
     ev.stopPropagation();
-    renomearObra(renameObra.getAttribute("data-obra-id"));
+    renomearObraNoLugar(renameObra.getAttribute("data-obra-id"),renameObra);
     return;
   }
   var delObra=ev.target.closest('[data-acao="del-obra"]');
@@ -13967,7 +14130,7 @@ function aoClicarNotas(ev){
   if(acao==="entrada"){ voltarEntrada(); return; }
   if(acao==="nova"){ criarNota(); return; }
   if(acao==="nova-imagens"){ criarNota({titulo:"Imagens",tipo:"imagens"}); return; }
-  if(acao==="buscar-etiqueta"){confirmarEtiquetaNota();return;}
+  if(acao==="procurar"){procurarNaNota();return;}
   if(acao==="limpar-grifos"){limparMarcaNota(false);return;}
   if(acao==="editar-trecho"){editarNotaNoTrecho(null);return;}
   if(acao==="marca-anterior"){navegarMarcaNota(-1);return;}
@@ -13979,6 +14142,7 @@ function aoClicarNotas(ev){
     confirmarClique(b,"CONFIRMAR",function(){ apagarNota(b.getAttribute("data-nota-id")); });
   }
 }
+var tHashNota=0;
 function aoEditarNotas(ev){
   if(!modoNotas) return;
   var campo=ev.target.getAttribute("data-nota-campo"); if(!campo) return;
@@ -13987,6 +14151,7 @@ function aoEditarNotas(ev){
   marcarNotaSuja();
   if(campo==="titulo"&&typeof atualizarNavegadorNotas==="function") atualizarNavegadorNotas();
   if(campo==="texto"){var ta=ev.target,idPos=n.id;clearTimeout(tPosNota);tPosNota=setTimeout(function(){guardarPosicaoNota(idPos,ta.selectionEnd);},300);}
+  if(campo==="texto"){clearTimeout(tHashNota);tHashNota=setTimeout(function(){var nn=notaObj(notaAtual);if(nn&&nn.id===n.id){var host=el('notaTagsChips'),depois=htmlChipsNota(nn);if(host&&host.innerHTML!==depois){atualizarChipsEtiquetaNota(nn);desenharNotasLateral();atualizarNavegadorNotas();}}},450);}
   if(campo==="tags"){if(MARCA_NOTA.notaId===n.id&&!n.tags.some(function(tag){return normalizarBuscaNota(tag)===normalizarBuscaNota(MARCA_NOTA.termo);}))limparMarcaNota(false);desenharNotasLateral();atualizarNavegadorNotas();atualizarChipsEtiquetaNota(n);}
 }
 tela.addEventListener("click",aoClicarNotas);
@@ -14319,6 +14484,7 @@ window.addEventListener("beforeunload",function(e){
 });
 
 /* ========== arranque ========== */
+var ARRANQUE_PRONTO=false;
 function mostrarEntradaInicial(){
   obraAtual=null;capAtual=null;doc=null;notaAtual=null;modoNotas=false;modoLeitura=false;pgAtual=0;selPainel=null;
   reiniciarMarcaNota();
@@ -14349,7 +14515,11 @@ tela.innerHTML='<div class="centro"><h2>Abrindo a mesa…</h2><p>Buscando suas o
     return;
   }
   try{ await carregarListas(); await sincronizarImagensNuvem(); }catch(e){}
+  var ultimoCap=null; try{ ultimoCap=localStorage.getItem(CHAVE_ULTIMO_CAP); }catch(e){}
   mostrarEntradaInicial();
+  ARRANQUE_PRONTO=true;
+  if(ultimoCap&&BIBLIOTECA_TEXTOS_OK&&caps.some(function(c){return c.id===ultimoCap;})) abrirCapitulo(ultimoCap);
+  else lembrarTelaAtual();
 })();
 })();
 </script>
