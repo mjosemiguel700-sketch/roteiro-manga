@@ -197,6 +197,18 @@ body.nota-lightbox-aberta{overflow:hidden}
 }
 .cabeca-pagina h2{margin:0;font-family:var(--mincho);font-size:17px;font-weight:700}
 .cabeca-pagina .info{font-size:12px;color:var(--fraco);flex:1}
+/* etapa 61: o segundo texto de estado só aparece quando diz algo que a bolinha de salvamento não diz */
+#estado.estado-repetido{display:none}
+/* etapa 62: em telas de toque, botões e listas do roteiro com pelo menos 40 px; a barra de cada painel continua compacta */
+@media (pointer:coarse){
+  .lateral button,.lateral select,.barra .bt,.cabeca-pagina .bt,.cabeca-pagina .bt-texto,.cabeca-pagina select,.cap-controles select,.notas-tela .bt,.lateral .opcoes-quadro .chip{min-height:40px}
+  .lateral .bt-texto,.cabeca-pagina .bt-texto{display:inline-flex;align-items:center;padding:0 8px}
+  .barra .bt-tema,.cabeca-pagina [data-acao="pagina-anterior"],.cabeca-pagina [data-acao="pagina-proxima"],.cabeca-pagina [data-acao="add-painel"]{min-width:40px}
+  .lateral details>summary{min-height:40px;display:flex;align-items:center}
+}
+/* no computador o estado fica logo depois do título: quando o texto muda de tamanho, quem estica é o título e os botões não saem do lugar
+   (antes, o primeiro clique em Exportar logo depois de digitar errava o botão, que andava para o lado) */
+@media (min-width:821px){.barra>#estadoConexao,.barra>#estadoNuvem,.barra>#estado,.barra>#btTentarSalvarTexto{order:1}.barra>#btBackup,.barra>#btContaNuvem,.barra>#btExportar,.barra>#btInstalar,.barra>#btTema{order:2}}
 .troca-pagina{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.troca-pagina .bt{min-width:27px;padding:2px 6px}.troca-pagina .rotulo{font-size:12px;color:var(--fraco);font-weight:700}
 .aviso-densidade{color:var(--tinta);font-weight:700;text-decoration:underline}
 
@@ -322,6 +334,13 @@ details.detalhes .campo{margin-top:8px}
 .entrada-acao-principal .entrada-texto small{color:inherit;opacity:.82}
 .entrada-seta{font-size:22px;line-height:1}
 .entrada-biblioteca{margin-top:26px;padding-top:20px;border-top:1px solid var(--calha)}
+/* etapa 60: lembrete de backup na entrada e janela de Backup simplificada */
+.lembrete-backup{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 14px;border:1px solid var(--calha);border-left:4px solid var(--tinta);background:var(--papel-2);border-radius:4px;font-size:13.5px}
+.lembrete-backup-acoes{display:flex;align-items:center;gap:12px}
+.backup-protecao .bt{margin-left:6px}
+.backup-mais{margin-top:14px;border-top:1px solid var(--calha);padding-top:10px}
+.backup-mais>summary{cursor:pointer;font-weight:600;font-size:13.5px}
+.backup-mais-botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .entrada-biblioteca-cab{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:11px}
 .entrada-biblioteca-cab h3{margin:0;font-family:var(--mincho);font-size:19px}
 .entrada-biblioteca-cab p{margin:2px 0 0;font-size:12px;color:var(--fraco)}
@@ -756,6 +775,19 @@ body.ed-aberto{overflow:hidden}
 .cel{position:absolute;padding:4px}
 .mover-painel{cursor:grab!important;touch-action:none}
 .mover-painel:active{cursor:grabbing!important}
+/* etapa 59: a barra do painel cabe no quadro; painel estreito mostra número, ✥ e ⋯ */
+.quadro .mover-ico,.quadro .mais-painel{display:none}
+.quadro.barra-curta .acao-larga,.quadro.barra-curta .mover-txt{display:none}
+.quadro.barra-curta .mover-ico,.quadro.barra-curta .mais-painel{display:inline-block}
+.quadro.barra-minima .quadro-topo{flex-direction:column;align-items:flex-start;gap:2px}
+.quadro.barra-minima .acoes{flex-direction:column}
+/* o papel isola a pilha: o painel em uso passa à frente dos vizinhos, mas nunca à frente do menu lateral ou de janelas */
+.pag-papel{isolation:isolate}
+.cel:has(.quadro-topo:hover),.cel:has(.quadro-topo:focus-within),.cel:has([aria-expanded="true"]){z-index:999!important}
+.pop-painel{min-width:200px}
+.pop-painel .pop-qtd-item[disabled]{opacity:.45;cursor:default}
+.pop-painel .pop-qtd-item.risco{color:var(--selo);font-weight:700}
+.pop-painel .pop-qtd-item.armado{background:var(--selo);color:#fff}
 .cel .quadro{position:absolute;inset:4px;width:auto;height:auto;max-width:none;background:#fff;border:2px solid #111;box-shadow:none}
 .cel .quadro .palco-painel img{object-fit:contain}
 .cel .quadro.sem-borda{border-color:transparent}
@@ -1357,24 +1389,32 @@ input.arco-titulo:hover,input.arco-titulo:focus{border-color:var(--calha);backgr
     <p class="nota-meta" id="estadoBackup" aria-live="polite">Último backup: ainda não registrado neste aparelho.</p>
     <p class="nota-meta" id="integridadeBackup" aria-live="polite">Os novos backups serão verificados antes de serem salvos.</p>
     <p class="nota-meta oculto" id="falhaCopiaNuvem" role="status" aria-live="polite"></p>
-    <p class="nota-meta" id="pastaBackup" aria-live="polite">Pasta de backup: não escolhida. A escolha é opcional e depende do suporte do navegador.</p>
-    <p class="nota-meta">A nuvem guarda cada versão sem apagar as anteriores.</p>
-    <section aria-label="Cópias na nuvem">
-      <p class="nota-meta" id="estadoCopiasNuvem" aria-live="polite">Use Cópias na nuvem para consultar o histórico da conta conectada.</p>
-      <div id="listaCopiasNuvem"></div>
-      <button type="button" class="bt mini oculto" id="btMaisCopiasNuvem">Ver versões anteriores</button>
-      <p class="nota-meta">Confira a data e o conteúdo antes de importar: uma versão mais nova pode ter menos trabalhos. Nada é importado sozinho.</p>
-    </section>
+    <p class="nota-meta backup-protecao" id="protecaoDadosLinha"><span id="protecaoDados" aria-live="polite">Proteção do navegador: verificando…</span><button type="button" class="bt mini oculto" id="btPedirProtecao">Pedir proteção</button></p>
+    <p class="nota-meta" id="espacoDados" aria-live="polite"></p>
+    <p class="nota-meta oculto" id="dicaTelaInicio">No iPhone e no iPad: toque em Compartilhar › <strong>Adicionar à Tela de Início</strong> e abra por lá. Assim o Safari não apaga os dados do site depois de dias sem uso.</p>
+    <details class="backup-mais" id="backupMais">
+      <summary>Mais opções: pasta, nuvem e cópia de textos</summary>
+      <p class="nota-meta" id="pastaBackup" aria-live="polite">Pasta de backup: não escolhida. A escolha é opcional e depende do suporte do navegador.</p>
+      <p class="nota-meta">A nuvem guarda cada versão sem apagar as anteriores.</p>
+      <section aria-label="Cópias na nuvem">
+        <p class="nota-meta" id="estadoCopiasNuvem" aria-live="polite">Use Cópias na nuvem para consultar o histórico da conta conectada.</p>
+        <div id="listaCopiasNuvem"></div>
+        <button type="button" class="bt mini oculto" id="btMaisCopiasNuvem">Ver versões anteriores</button>
+        <p class="nota-meta">Confira a data e o conteúdo antes de importar: uma versão mais nova pode ter menos trabalhos. Nada é importado sozinho.</p>
+      </section>
+      <div class="backup-mais-botoes">
+        <button class="bt" id="btEscolherPasta">Escolher pasta</button>
+        <button class="bt" id="btSalvarNaPasta" disabled>Salvar versão na pasta</button>
+        <button class="bt" id="btRestaurarNuvem">Cópias na nuvem</button>
+        <button class="bt" id="btEnviarCopiaNuvem">Enviar cópia agora</button>
+        <button class="bt" id="btConsultarCacheBackup">Consultar cópia de textos</button>
+      </div>
+    </details>
 
   </div>
   <div class="dlg-pe">
-    <button class="bt" id="btBaixarBackup">Baixar backup</button>
-    <button class="bt" id="btEscolherPasta">Escolher pasta</button>
-    <button class="bt" id="btSalvarNaPasta" disabled>Salvar versão na pasta</button>
-    <button class="bt" id="btRestaurarNuvem">Cópias na nuvem</button>
-    <button class="bt" id="btEnviarCopiaNuvem">Enviar cópia agora</button>
-    <button class="bt" id="btConsultarCacheBackup">Consultar cópia de textos</button>
-    <button class="bt forte" id="btImportarBackup">Importar backup</button>
+    <button class="bt" id="btImportarBackup">Importar backup</button>
+    <button class="bt forte" id="btBaixarBackup">Baixar backup</button>
     <input id="arquivoBackup" type="file" accept="application/json,.json" hidden>
   </div>
 </dialog>
@@ -3966,7 +4006,7 @@ function filtrarFerramentas(){
     });
     el.classList.toggle("oculto",!visiveis); total+=visiveis;
   });
-  if(E.ferrContagem) E.ferrContagem.textContent=total?total+" ferramenta(s) · "+(busca?"busca em todas as categorias":grupo.nome):"Nenhuma ferramenta encontrada.";
+  if(E.ferrContagem) E.ferrContagem.textContent=total?total+(total===1?" ferramenta · ":" ferramentas · ")+(busca?"busca em todas as categorias":grupo.nome):"Nenhuma ferramenta encontrada.";
 }
 function amostraPincel(cv,id,ajuste){
   var b=PINCEIS[id]; if(!cv||!b) return;
@@ -4006,6 +4046,8 @@ var PAINEIS=[["ferr","Sub ferramenta"],["prop","Propriedade da ferramenta"],["ta
 var ESTADO_PN={sim:{f:1}};
 var INTERFACE_EDITOR={esq:true,dir:true,estudio:false,entorno:"#a4a4a4"};
 try{var uiSalva=JSON.parse(localStorage.getItem("mesa.ed.interface.v1")||"null");if(uiSalva){INTERFACE_EDITOR.esq=uiSalva.esq!==false;INTERFACE_EDITOR.dir=uiSalva.dir!==false;INTERFACE_EDITOR.estudio=uiSalva.estudio===true;if(/^#[0-9a-f]{6}$/i.test(uiSalva.entorno||""))INTERFACE_EDITOR.entorno=uiSalva.entorno;}}catch(e){}
+/* etapa 62: no tablet deitado (toque, 901 a 1400 px) o painel "Informações" começa recolhido para a folha ficar maior; depois vale a escolha guardada */
+try{if(localStorage.getItem("mesa.ed.interface.v1")===null&&window.matchMedia&&window.matchMedia("(pointer:coarse) and (min-width:901px) and (max-width:1400px)").matches)INTERFACE_EDITOR.dir=false;}catch(e){}
 /* etapa 58: ferramentas que a pessoa escondeu ("g:grupo", "f:pincel", "a:botão lateral") e cor do entorno que segue o tema */
 INTERFACE_EDITOR.ocultas=[];
 try{var uiOcultas=JSON.parse(localStorage.getItem("mesa.ed.interface.v1")||"null");if(uiOcultas&&Array.isArray(uiOcultas.ocultas))INTERFACE_EDITOR.ocultas=uiOcultas.ocultas.filter(function(x){return typeof x==="string"&&/^[gfa]:[\w-]{1,60}$/.test(x);}).slice(0,300);}catch(e){}
@@ -9704,7 +9746,7 @@ function salvarCacheOffline(fonteConfirmada){
 function atualizarEstadoBackup(){
   var alvo=el("estadoBackup");if(!alvo)return;var meta;
   try{meta=lerMetaLocal("backup-meta");}catch(e){alvo.textContent="Não foi possível ler o registro do último backup. Isso não indica ausência das suas cópias.";return;}
-  alvo.textContent=meta&&meta.em?(meta.parcial===true?"Última cópia parcial deste aparelho: ":"Último backup deste aparelho: ")+dataNota(meta.em,true)+" · "+(meta.itens||0)+" item(ns)."+(meta.parcial===true?" Há desenhos livres sem imagem incluída; preserve seus backups completos anteriores.":""):"Último backup: ainda não registrado neste aparelho.";
+  alvo.textContent=meta&&meta.em?(meta.parcial===true?"Última cópia parcial deste aparelho: ":"Último backup deste aparelho: ")+dataNota(meta.em,true)+" · "+(meta.itens||0)+((meta.itens||0)===1?" item.":" itens.")+(meta.parcial===true?" Há desenhos livres sem imagem incluída; preserve seus backups completos anteriores.":""):"Último backup: ainda não registrado neste aparelho.";
 }
 function registrarBackup(pacote,destino,parcial){
   var itens=(pacote.obras||[]).length+(pacote.capitulos||[]).length+(pacote.notas||[]).length;
@@ -9716,12 +9758,68 @@ function aviso(txt){
   var a=el("aviso"); a.textContent=txt; a.classList.remove("oculto");
   clearTimeout(tAviso); tAviso=setTimeout(function(){a.classList.add("oculto");},2600);
 }
+/* etapa 60: pedir ao navegador que não apague os dados sozinho; mostrar a proteção e o espaço usado */
+var PROTECAO_DADOS={pedida:false};
+function pedirArmazenamentoPermanente(){
+  if(PROTECAO_DADOS.pedida) return Promise.resolve(null);
+  PROTECAO_DADOS.pedida=true;
+  try{
+    if(!navigator.storage||!navigator.storage.persist||!navigator.storage.persisted) return Promise.resolve(null);
+    return navigator.storage.persisted().then(function(ja){ return ja?true:navigator.storage.persist(); })
+      .then(function(r){ atualizarProtecaoDados(); return !!r; }).catch(function(){ return null; });
+  }catch(e){ return Promise.resolve(null); }
+}
+function mbTexto(bytes){ if(bytes<1048576) return Math.max(1,Math.round(bytes/1024))+" KB"; return (bytes/1048576).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" MB"; }
+function atualizarProtecaoDados(){
+  var alvo=el("protecaoDados"),bt=el("btPedirProtecao"),esp=el("espacoDados"),dica=el("dicaTelaInicio");
+  try{
+    var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    var instalado=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);
+    if(dica) dica.classList.toggle("oculto",!(ios&&!instalado));
+  }catch(e){}
+  if(alvo){
+    if(!navigator.storage||!navigator.storage.persisted){ alvo.textContent="Proteção do navegador: este navegador não informa. Faça backups com frequência."; if(bt) bt.classList.add("oculto"); }
+    else navigator.storage.persisted().then(function(ok){
+      alvo.textContent=ok?"Proteção do navegador: ativa. O navegador não apaga estes dados sozinho.":"Proteção do navegador: não ativada. Se faltar espaço, o navegador pode apagar os dados do site. Faça backups com frequência.";
+      if(bt) bt.classList.toggle("oculto",!!ok||!navigator.storage.persist);
+    }).catch(function(){ alvo.textContent="Proteção do navegador: não foi possível consultar."; });
+  }
+  if(esp){
+    var textos=0;
+    try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf("mesa")===0){ var v=localStorage.getItem(k)||""; textos+=(k.length+v.length)*2; } } }catch(e){ textos=0; }
+    var escrever=function(outros){ esp.textContent="Espaço usado neste aparelho: "+mbTexto(textos+(outros||0))+" (textos "+mbTexto(textos)+(outros?"; desenhos, imagens e cópia do site para uso sem internet "+mbTexto(outros):"")+")."; };
+    if(navigator.storage&&navigator.storage.estimate) navigator.storage.estimate().then(function(e){ escrever(e&&e.usage||0); }).catch(function(){ escrever(0); });
+    else escrever(0);
+  }
+}
+var LEMBRETE_BACKUP_DIAS=7, CHAVE_LEMBRETE_BACKUP="mesa.lembrete-backup.dispensado";
+function hojeLocal(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function diasDesdeUltimoBackup(){
+  var em=0;
+  try{ var m=lerMetaLocal("backup-meta"); if(m&&m.em) em=m.em; }catch(e){}
+  try{ var n=lerMetaLocal("backup-nuvem-versao-v1"); if(n&&n.em&&n.em>em) em=n.em; }catch(e){}
+  return em?Math.max(0,Math.floor((Date.now()-em)/86400000)):null;
+}
+function htmlLembreteBackup(){
+  try{
+    if(!((obras&&obras.length)||(notas&&notas.length))) return "";
+    if(localStorage.getItem(CHAVE_LEMBRETE_BACKUP)===hojeLocal()) return "";
+    var d=diasDesdeUltimoBackup(); if(d!==null&&d<LEMBRETE_BACKUP_DIAS) return "";
+    var txt=d===null?"Você ainda não fez um backup neste aparelho.":"Seu último backup foi há "+d+" dias.";
+    return '<div class="lembrete-backup" role="status"><span><strong>'+txt+'</strong> Guarde uma cópia dos seus trabalhos num arquivo; leva poucos segundos.</span><span class="lembrete-backup-acoes"><button type="button" class="bt mini forte" id="lembreteBaixarBackup">Baixar backup</button><button type="button" class="bt-texto" id="lembreteDispensar">Agora não</button></span></div>';
+  }catch(e){ return ""; }
+}
+function ligarLembreteBackup(){
+  var b=el("lembreteBaixarBackup"), n=el("lembreteDispensar");
+  if(b) b.onclick=function(){ pedirArmazenamentoPermanente(); Promise.resolve(baixarBackup()).then(function(ok){ if(ok===true){ var l=b.closest(".lembrete-backup"); if(l) l.remove(); } }); };
+  if(n) n.onclick=function(){ try{ localStorage.setItem(CHAVE_LEMBRETE_BACKUP,hojeLocal()); }catch(e){} var l=n.closest(".lembrete-backup"); if(l) l.remove(); };
+}
 function atualizarConexao(){
   var a=el("estadoConexao"); if(!a) return;
   a.classList.remove("offline","pendente");
   if(window.__mesaArmazenamento&&window.__mesaArmazenamento.temLocalStorage===false)a.textContent="Temporário nesta aba · baixe um backup";
   else if(sujo||notaSuja||salvando||salvandoNota){a.textContent="Salvamento local pendente";a.classList.add("pendente");}
-  else a.textContent="Salvo neste aparelho";
+  else{ a.textContent="Salvo neste aparelho"; if(typeof PROTECAO_DADOS!=="undefined"&&!PROTECAO_DADOS.pedida&&((obras&&obras.length)||(notas&&notas.length))) pedirArmazenamentoPermanente(); }
 }
 
 /* ========== armazenamento e sincronização ========== */
@@ -9778,7 +9876,7 @@ async function consultarUsuarioNuvem(){
 }
 async function atualizarContaNuvem(){
   var alvo=el("estadoNuvem"),botao=el("btContaNuvem"),painel=el("estadoContaNuvem"),identidade=el("identidadeContaNuvem"),cfg=window.MesaNuvem;
-  if(!cfg||!cfg.client){if(alvo)alvo.textContent="Nuvem indisponível";return null;}
+  if(!cfg||!cfg.client){if(alvo)alvo.textContent="Nuvem indisponível";if(painel)painel.textContent=(typeof navigator!=="undefined"&&navigator.onLine===false)?"Sem internet. Tudo continua salvo neste aparelho; a nuvem volta quando a conexão voltar.":"A nuvem não respondeu agora. Tudo continua salvo neste aparelho; tente de novo em alguns minutos.";return null;}
   var consulta=++CONTA_NUVEM.consultas;
   try{
     var usuario=await consultarUsuarioNuvem();if(consulta!==CONTA_NUVEM.consultas)return null;
@@ -9835,7 +9933,7 @@ async function sairContaNuvem(){
 async function enviarContaNuvem(criar){
   if(CONTA_NUVEM.operando)return false;
   var cfg=window.MesaNuvem,alvo=el("estadoContaNuvem"),email=(el("emailNuvem").value||"").trim(),senha=el("senhaNuvem").value||"";
-  if(!cfg||!cfg.client){alvo.textContent="A conexão com a nuvem não foi carregada.";return false;}
+  if(!cfg||!cfg.client){alvo.textContent=(typeof navigator!=="undefined"&&navigator.onLine===false)?"Sem internet. Tudo continua salvo neste aparelho; entre na conta quando a conexão voltar.":"A nuvem não respondeu agora. Tudo continua salvo neste aparelho; tente de novo em alguns minutos.";return false;}
   if(CONTA_NUVEM.uid){alvo.textContent="Saia da conta conectada antes de entrar em outra.";return false;}
   if(!email||senha.length<8){alvo.textContent="Informe um e-mail e uma senha com pelo menos 8 caracteres.";return false;}
   CONTA_NUVEM.operando=true;atualizarControlesConta();alvo.textContent=criar?"Criando conta…":"Entrando…";
@@ -10662,7 +10760,7 @@ async function baixarCopiaNuvem(indice){
     alvo.textContent="Baixando e verificando a cópia…";
     var texto=await lerTextoCopiaNuvem(c,item.caminho,item),ver=await validarTextoCopiaNuvem(texto,!item.legado,{permitirLivresIncompletos:true});await confirmarContaCopia(c);if(ver.pacote.versao===4){var arquivoV3=await hidratarNuvemParaArquivo(ver.pacote,c);conferirContextoConta(c);texto=await prepararBackup(arquivoV3);ver=await validarTextoCopiaNuvem(texto,true,{permitirLivresIncompletos:true});}
     conferirContextoConta(c);
-    var p=ver.pacote,resumo=(p.obras||[]).length+" obra(s), "+(p.capitulos||[]).length+" capítulo(s), "+(p.notas||[]).length+" nota(s), "+(p.desenhos||[]).length+" desenho(s).";
+    var p=ver.pacote,resumo=[[(p.obras||[]).length,"obra","obras"],[(p.capitulos||[]).length,"capítulo","capítulos"],[(p.notas||[]).length,"nota","notas"],[(p.desenhos||[]).length,"desenho","desenhos"]].map(function(x){return x[0]+" "+(x[0]===1?x[1]:x[2]);}).join(", ")+".";
     if(!confirmarBackupParcial(p)){alvo.textContent="Download cancelado. Nenhum arquivo foi preparado para salvar.";return false;}
     var parcial=ver.plano.avisos.length>0;
     await baixador.save({filename:parcial?"mesa-de-roteiro-copia-parcial-"+(item.legado?"antiga.json":item.nome):item.legado?"mesa-de-roteiro-copia-antiga.json":"mesa-de-roteiro-"+item.nome,data:texto});
@@ -11170,12 +11268,18 @@ async function importarBackupSalvo(arquivo){
     var ver=await verificarTextoBackup(await arquivo.text()), pacote=ver.pacote;
     if(!ver.ok) throw new Error("A verificação SHA-256 falhou; a importação foi cancelada.");
     if(ver.pacote&&ver.pacote.versao===4) throw new Error("Esta é uma cópia da nuvem com mídia guardada na nuvem. Use Baixar cópia da nuvem e importe o arquivo baixado.");
-    var plano=validarBackupParaImportacao(pacote),preferenciasReabertura=(plano.preferencias||[]).some(function(p){return p.chave!=="mesa.ed.mobile.v1"&&p.chave!=="mesa.ed.poses3d.v1";}), mensagem="Importar "+plano.total+" item(ns)? Itens com o mesmo identificador serão substituídos.";
-    if(Array.isArray(pacote.desenhosLivres))mensagem="Importar "+plano.total+" item(ns)? A lista de desenhos livres será combinada com a do arquivo. Para o mesmo identificador, a versão local mais recente será preservada; em empate, vale a versão do arquivo. Se o arquivo não incluir a imagem de um desenho livre, o desenho local correspondente será mantido. Os demais itens com identificadores repetidos serão substituídos.";
+    var plano=validarBackupParaImportacao(pacote),preferenciasReabertura=(plano.preferencias||[]).some(function(p){return p.chave!=="mesa.ed.mobile.v1"&&p.chave!=="mesa.ed.poses3d.v1";});
+    /* etapa 60: confirmação em linguagem simples, com a contagem do que vem no arquivo */
+    var conta=function(n,um,varios){return n+" "+(n===1?um:varios);},partes=[],quando="";
+    var nObras=(pacote.obras||[]).length,nCaps=(pacote.capitulos||[]).length,nNotas=(pacote.notas||[]).length,nLivres=Array.isArray(pacote.desenhosLivres)?pacote.desenhosLivres.length:0,nFichas=pacote.fichasPersonagem&&Array.isArray(pacote.fichasPersonagem.fichas)?pacote.fichasPersonagem.fichas.length:0;
+    if(nObras)partes.push(conta(nObras,"obra","obras"));if(nCaps)partes.push(conta(nCaps,"capítulo","capítulos"));if(nNotas)partes.push(conta(nNotas,"nota","notas"));if(nLivres)partes.push(conta(nLivres,"desenho livre","desenhos livres"));if(nFichas)partes.push(conta(nFichas,"ficha de personagem","fichas de personagem"));
+    try{if(pacote.criadoEm)quando=" de "+new Date(pacote.criadoEm).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});}catch(e){quando="";}
+    var mensagem="Trazer o backup"+quando+" para este aparelho?\n\nNo arquivo: "+(partes.length?(partes.length>1?partes.slice(0,-1).join(", ")+" e "+partes[partes.length-1]:partes[0]):conta(plano.total,"item","itens"))+".\n\nComo funciona:\n• O que existe só neste aparelho continua como está.\n• O que existe aqui e também no arquivo fica com a versão do arquivo.";
+    if(nLivres)mensagem+="\n• Desenhos livres: fica a versão mais recente, a daqui ou a do arquivo. Se o arquivo vier sem a imagem de um desenho, o daqui é mantido.";
     if(plano.avisos.length)mensagem+="\n\nAtenção: "+plano.avisos.join("; ")+". As referências serão preservadas, mas as imagens ausentes não podem ser recuperadas deste arquivo.";
-    if((plano.preferencias||[]).length)mensagem+="\n\nTambém serão restauradas "+plano.preferencias.length+" configurações do editor. Os valores locais correspondentes serão substituídos."+(preferenciasReabertura?" Reabra a página antes de usar o desenho para aplicar essas configurações.":" As opções entram em uso ao abrir o editor.")+"";
-    if((plano.avisosPreferencias||[]).length)mensagem+="\n\nConfigurações: "+plano.avisosPreferencias.join("; ")+". Os valores locais dessas configurações serão preservados.";
-    mensagem+="\n\nFeche outras abas da Mesa de Roteiro antes de continuar. Se houver falha, será tentada a recuperação dos registros anteriores.";
+    if((plano.preferencias||[]).length)mensagem+="\n\nTambém traz "+conta(plano.preferencias.length,"configuração","configurações")+" do editor, que substituem as daqui."+(preferenciasReabertura?" Depois, reabra a página antes de desenhar.":" Elas valem ao abrir o editor.");
+    if((plano.avisosPreferencias||[]).length)mensagem+="\n\nAlgumas configurações do arquivo não serão usadas ("+plano.avisosPreferencias.join("; ")+"); as daqui ficam.";
+    mensagem+="\n\nAntes de continuar, feche outras abas da Mesa de Roteiro. Se algo der errado, o site tenta voltar ao que havia antes.";
     if(!window.confirm(mensagem)) return false;
     if(backupNuvemEmCurso||FICHAS.importando)throw new Error("Aguarde o envio da nuvem ou a importação de referências terminar antes de importar.");
     var ed=window.EditorDesenho;
@@ -11479,7 +11583,7 @@ function renderReferenciasEditor(host,opcoes){
         carregar.push(capa);
         return '<button type="button" class="ed-ref-nota" data-ref-nota="'+esc(n.id)+'"><span class="ed-ref-capa"><img class="oculto" data-ref-img="'+capa.chave+'" alt=""><span class="ed-ref-carregando">…</span></span><span class="ed-ref-nota-texto"><strong title="'+esc(tituloNotaRef(n))+'">'+esc(tituloNotaRef(n))+'</strong><small>'+qtd+(qtd===1?' imagem':' imagens')+' · '+esc(dataNota(n.atualizadoEm||n.criadoEm||Date.now(),false))+'</small></span><span class="ed-ref-seta" aria-hidden="true">→</span></button>';
       }).join("")+'</div>';
-      contador.textContent=grupos.length+" nota(s) · "+referencias.length+" imagem(ns)";
+      contador.textContent=grupos.length+(grupos.length===1?" nota · ":" notas · ")+referencias.length+(referencias.length===1?" imagem":" imagens");
     }
     corpo.innerHTML=html;
     carregar.forEach(lerImagem);
@@ -11714,7 +11818,7 @@ function faixasBuscaNota(valor,termo,inteira){
 function notasFiltradas(){return notas.slice().sort(function(a,b){return(b.atualizadoEm||0)-(a.atualizadoEm||0);});}
 function atualizarNavegadorNotas(){
   var lista=el("notasNavegadorLista");if(lista)lista.innerHTML=htmlListaNavegadorNotas();
-  var cont=el("notasNavegadorContagem");if(cont)cont.textContent=' · '+notasFiltradas().length+' nota(s)';
+  var cont=el("notasNavegadorContagem");if(cont){var qn=notasFiltradas().length;cont.textContent=' · '+qn+(qn===1?' nota':' notas');}
 }
 function faixasEtiquetaNota(valor,etiqueta){
   var tag=normalizarBuscaNota(String(etiqueta||"").trim().replace(/^#+/,"")),cap=tag.match(/^(?:capitulo|cap)\.?\s*(\d+)$/);
@@ -11842,7 +11946,7 @@ function htmlListaNavegadorNotas(){
   }).join(""):'<p class="notas-navegador-vazio">Nenhuma nota criada ainda.</p>';
 }
 function htmlNotasNavegador(){
-  return '<section class="notas-navegador" aria-labelledby="notasNavegadorTitulo"><div class="notas-navegador-cab"><div><strong id="notasNavegadorTitulo">Suas notas</strong><span id="notasNavegadorContagem"> · '+notasFiltradas().length+' nota(s)</span></div><button type="button" class="bt mini" data-nota-acao="nova">+ Nova nota</button></div><div class="notas-navegador-lista" id="notasNavegadorLista">'+htmlListaNavegadorNotas()+'</div></section>';
+  return '<section class="notas-navegador" aria-labelledby="notasNavegadorTitulo"><div class="notas-navegador-cab"><div><strong id="notasNavegadorTitulo">Suas notas</strong><span id="notasNavegadorContagem"> · '+notasFiltradas().length+(notasFiltradas().length===1?' nota':' notas')+'</span></div><button type="button" class="bt mini" data-nota-acao="nova">+ Nova nota</button></div><div class="notas-navegador-lista" id="notasNavegadorLista">'+htmlListaNavegadorNotas()+'</div></section>';
 }
 function desenharNotas(){
   if(MARCA_NOTA.notaId&&MARCA_NOTA.notaId!==notaAtual)reiniciarMarcaNota();
@@ -11991,7 +12095,7 @@ function htmlCapsLateral(meus,arcos){
     var st=statusCapitulo(c.status), pr=progressoCapitulo(c.progresso);
     return '<button class="item cap" data-cap="'+esc(c.id)+'" aria-current="'+(capAtual===c.id)+'">'+
       '<span class="rotulo">'+esc((c.numero?("#"+c.numero+" "):"")+(c.titulo||"Sem título"))+'</span>'+
-      '<span class="contagem">'+pr+'%</span></button><div class="cap-resumo">'+seloCapitulo(st)+'<span>'+esc(c.nPaineis)+' painel(is) · '+esc(c.paginas||1)+' pág.</span>'+(arcos.length?htmlSeletorArco(arcos,c.id):'')+'</div>';
+      '<span class="contagem">'+pr+'%</span></button><div class="cap-resumo">'+seloCapitulo(st)+'<span>'+esc(c.nPaineis)+(+c.nPaineis===1?' painel':' painéis')+' · '+esc(c.paginas||1)+' pág.</span>'+(arcos.length?htmlSeletorArco(arcos,c.id):'')+'</div>';
   }
   if(!arcos.length)return meus.map(itemCap).join("")+'<button type="button" class="bt-texto arco-novo" data-arco-acao="novo">+ Arco</button>';
   var html=arcos.map(function(a,k){
@@ -12448,7 +12552,7 @@ function fraseResumoPainel(pn){
   });
 
   var s=abertura;
-  if(falantes.length) s=(s?s+". ":"")+falantes.join("; ");
+  if(falantes.length) s=(s?(/[.!?…]$/.test(s)?s+" ":s+". "):"")+falantes.join("; ");
   if(pn.sfx && pn.sfx.trim()) s=(s?s+" ":"")+"["+pn.sfx.trim()+"]";
   return s || "Painel em branco — escolha um enquadramento ou escreva a cena.";
 }
@@ -12513,7 +12617,7 @@ function LS(d,r,a,b){ return {dir:d,ratio:r,a:a,b:b}; }
 var LAYOUTS_PAG={
   U6:{n:6,nome:"6 · 3 à esquerda + alto + 2 embaixo",build:function(){
     return LS("h",0.64,LS("v",0.47,LS("h",0.34,LF(),LS("h",0.44,LF(),LF())),LF()),LS("v",0.71,LF(),LF()));}},
-  U1:{n:1,nome:"Splash page · página inteira",build:function(){ return LF(); }},
+  U1:{n:1,nome:"1 · página inteira",build:function(){ return LF(); }},
   U2:{n:2,nome:"2 · um sobre o outro",build:function(){ return LS("h",0.5,LF(),LF()); }},
   U3:{n:3,nome:"3 · tiras",build:function(){ return LS("h",0.34,LF(),LS("h",0.5,LF(),LF())); }},
   U3b:{n:3,nome:"3 · 1 grande + 2",build:function(){ return LS("h",0.6,LF(),LS("v",0.5,LF(),LF())); }},
@@ -12620,10 +12724,10 @@ function desenhar(){
           '<button type="button" class="entrada-acao" id="boasVindasDesenho">'+
             '<span class="entrada-icone" aria-hidden="true">✎</span><span class="entrada-texto"><strong>Desenho livre</strong><small>Desenhe sem criar uma obra antes.</small></span><span class="entrada-seta" aria-hidden="true">→</span>'+
           '</button>'+
-        '</section>'+htmlEntradaBiblioteca()+RODAPE_PRIVACIDADE+'</div>';
+        '</section>'+htmlLembreteBackup()+htmlEntradaBiblioteca()+RODAPE_PRIVACIDADE+'</div>';
       el("boasVindasNotas").onclick=abrirNotas;
       el("boasVindasDesenho").onclick=abrirDesenhoLivre;
-      ligarEntradaBiblioteca();
+      ligarEntradaBiblioteca(); ligarLembreteBackup();
       el("formBoasVindas").addEventListener("submit",function(ev){
         ev.preventDefault();
         var t=el("campoBoasVindas").value;
@@ -12644,13 +12748,13 @@ function desenhar(){
         acaoRoteiro+
         '<button type="button" class="entrada-acao" id="comecarNotas"><span class="entrada-icone" aria-hidden="true">▤</span><span class="entrada-texto"><strong>Notas</strong><small>Crie e organize anotações livres.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
         '<button type="button" class="entrada-acao" id="comecarDesenhoLivre"><span class="entrada-icone" aria-hidden="true">✎</span><span class="entrada-texto"><strong>Desenho livre</strong><small>Abra uma folha para desenhar agora.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
-      '</section>'+htmlEntradaBiblioteca()+RODAPE_PRIVACIDADE+'</div>';
+      '</section>'+htmlLembreteBackup()+htmlEntradaBiblioteca()+RODAPE_PRIVACIDADE+'</div>';
     var b=el("comecar");
     if(b) b.onclick=criarCapitulo;
     var eo=el("escolherObra"); if(eo) eo.onclick=function(){ alternarLateral(true); };
     var bn=el("comecarNotas"); if(bn) bn.onclick=abrirNotas;
     var bl=el("comecarDesenhoLivre"); if(bl) bl.onclick=abrirDesenhoLivre;
-    ligarEntradaBiblioteca();
+    ligarEntradaBiblioteca(); ligarLembreteBackup();
     return;
   }
 
@@ -12661,11 +12765,11 @@ function desenhar(){
     '<div class="cabeca-pagina">'+
       '<h2>Painéis</h2>'+
       '<span class="troca-pagina" aria-label="Trocar página"><button type="button" class="bt mini" data-acao="pagina-anterior" title="Página anterior (Alt + Page Up)"'+(ip===0?" disabled":"")+'>‹</button><span class="rotulo">Página '+(ip+1)+'/'+doc.paginas.length+'</span><button type="button" class="bt mini" data-acao="pagina-proxima" title="Próxima página (Alt + Page Down)"'+(ip===doc.paginas.length-1?" disabled":"")+'>›</button></span>'+
-      '<select class="ir-pagina-select" data-ir-pagina aria-label="Ir para uma página">'+doc.paginas.map(function(_pagina,i){return '<option value="'+i+'"'+(i===ip?' selected':'')+'>Página '+(i+1)+' · '+((_pagina.paineis||[]).length)+' painel(is)</option>';}).join("")+'</select>'+
+      '<select class="ir-pagina-select" data-ir-pagina aria-label="Ir para uma página">'+doc.paginas.map(function(_pagina,i){return '<option value="'+i+'"'+(i===ip?' selected':'')+'>Página '+(i+1)+' · '+((_pagina.paineis||[]).length)+(((_pagina.paineis||[]).length)===1?' painel':' painéis')+'</option>';}).join("")+'</select>'+
       '<button class="bt mini" data-acao="abrir-leitura" title="Ler o capítulo sem ferramentas">Ler capítulo</button>'+
       '<button class="bt mini forte" data-acao="abrir-editor-capitulo" title="Abrir a página composta no editor completo">Abrir no editor</button>'+
       '<button class="bt mini forte" data-acao="add-painel" data-pg="'+esc(pg.id)+'" aria-label="Adicionar painel" title="Adicionar painel">+</button>'+
-      '<span class="info">Página '+(ip+1)+' · '+np+(np===1?" painel":" painéis")+'</span>'+
+      '<span class="info" aria-hidden="true"></span>'+
       '<select class="sel-layout" data-layout-pag="'+esc(pg.id)+'" aria-label="Layout da página">'+opcoesLayoutPag(pg,np)+'</select>'+
       (np>0?'<button class="bt-texto" data-acao="duplicar-pagina" data-pg="'+esc(pg.id)+'">duplicar página</button>':'')+
       (doc.paginas.length>1?'<button class="bt-texto" data-acao="del-pagina" data-pg="'+esc(pg.id)+'">apagar página</button>':'')+
@@ -12673,7 +12777,7 @@ function desenhar(){
     '<div class="cap-controles" aria-label="Andamento do capítulo">'+
       '<label>Etapa <select data-cap-campo="status" aria-label="Etapa do capítulo">'+opcoesStatusCap(status)+'</select></label>'+
       '<label>Progresso <input type="range" min="0" max="100" step="5" value="'+progresso+'" data-cap-campo="progresso" aria-label="Progresso do capítulo"></label>'+
-      '<output class="cap-progresso-num" data-cap-progresso>'+progresso+'%</output><span class="barra-progresso" aria-hidden="true"><i style="width:'+progresso+'%"></i></span>'+
+      '<output class="cap-progresso-num" data-cap-progresso>'+progresso+'%</output>'+
     '</div>'+
     '<div class="quadros" id="quadros"><div class="pag-papel" id="papel">';
   celulasPagina(pg,np).forEach(function(c,k){
@@ -12762,11 +12866,12 @@ function htmlPainel(pn,i,ip,np){
     '<div class="quadro-topo">'+
       '<button type="button" class="num" data-acao="sel-painel" title="Ver as informações deste painel" aria-label="Informações do painel '+(i+1)+'">'+(i+1)+'</button>'+
       '<div class="acoes">'+
-        '<button class="bt mini" data-acao="subir" '+(i===0?"disabled":"")+' aria-label="Mover para trás" title="Mover para trás">←</button>'+
-        '<button class="bt mini" data-acao="descer" '+(i===np-1?"disabled":"")+' aria-label="Mover para frente" title="Mover para frente">→</button>'+
-        '<button type="button" class="bt mini mover-painel" data-mover-painel="'+esc(pn.id)+'" aria-label="Arraste para mover este painel na página" title="Arraste para mover na página">mover</button>'+
-        '<button class="bt mini" data-acao="duplicar-painel" aria-label="Duplicar este painel" title="Duplicar">⧉</button>'+
-        '<button class="bt mini risco" data-acao="del-painel" aria-label="Apagar painel">✕</button>'+
+        '<button class="bt mini acao-larga" data-acao="subir" '+(i===0?"disabled":"")+' aria-label="Mover para trás" title="Mover para trás">←</button>'+
+        '<button class="bt mini acao-larga" data-acao="descer" '+(i===np-1?"disabled":"")+' aria-label="Mover para frente" title="Mover para frente">→</button>'+
+        '<button type="button" class="bt mini mover-painel" data-mover-painel="'+esc(pn.id)+'" aria-label="Arraste para mover este painel na página" title="Arraste para mover na página"><span class="mover-txt">mover</span><span class="mover-ico" aria-hidden="true">✥</span></button>'+
+        '<button class="bt mini acao-larga" data-acao="duplicar-painel" aria-label="Duplicar este painel" title="Duplicar">⧉</button>'+
+        '<button class="bt mini risco acao-larga" data-acao="del-painel" aria-label="Apagar painel">✕</button>'+
+        '<button type="button" class="bt mini mais-painel" data-menu-painel="'+esc(pn.id)+'" aria-haspopup="menu" aria-expanded="false" aria-label="Mais ações do painel '+(i+1)+'" title="Mais ações">⋯</button>'+
       '</div>'+
     '</div></article>';
 }
@@ -12800,7 +12905,7 @@ function htmlInfo(pn,i,ip){
           '</select></div>'+
       '</div>'+
       '<fieldset class="opcoes-quadro"><legend>Quadro e diagramação</legend>'+
-        '<p>Arraste <b>mover</b> no próprio painel para reposicioná-lo. Use formas irregulares, deixe-o flutuar sobre os demais ou desenhe por cima em “Layout visual da página”.</p>'+
+        '<p>Arraste <b>mover</b> (ou <b>✥</b>, nos painéis estreitos) no próprio painel para reposicioná-lo. Use formas irregulares, deixe-o flutuar sobre os demais ou desenhe por cima em “Layout visual da página”.</p>'+
         '<div class="chips">'+
           '<button type="button" class="chip'+(semBorda?" ativo":"")+'" data-acao="toggle-borda" aria-pressed="'+(semBorda?"true":"false")+'">'+(semBorda?"Adicionar borda":"Sem borda")+'</button>'+
           '<button type="button" class="chip'+(pn.sobreposto?" ativo":"")+'" data-acao="toggle-sobreposto" aria-pressed="'+(pn.sobreposto?"true":"false")+'">'+(pn.sobreposto?"Painel flutuante":"Flutuar por cima")+'</button>'+
@@ -12986,6 +13091,74 @@ document.addEventListener("keydown",function(ev){
     fecharLeituraCapitulo();
   }
 });
+
+/* ========== etapa 59: menu ⋯ dos painéis estreitos ========== */
+var popPainel=document.createElement("div");
+popPainel.className="pop-qtd pop-painel oculto";
+popPainel.setAttribute("role","menu");
+document.body.appendChild(popPainel);
+var popPainelId=null, popPainelAncora=null, popPainelTempo=0;
+var ITENS_MENU_PAINEL=[["subir","← Mover para trás"],["descer","→ Mover para frente"],["duplicar-painel","⧉ Duplicar painel"],["del-painel","✕ Apagar painel"]];
+function botaoRealPainel(acao){
+  if(!popPainelId) return null;
+  var q=null;Array.prototype.forEach.call(tela.querySelectorAll(".quadro[data-pn]"),function(x){if(x.getAttribute("data-pn")===popPainelId)q=x;});
+  return q?q.querySelector('[data-acao="'+acao+'"]'):null;
+}
+function abrirMenuPainel(ancora){
+  fecharMenuPainel(false);
+  popPainelId=ancora.getAttribute("data-menu-painel"); popPainelAncora=ancora;
+  popPainel.innerHTML='<div class="pop-qtd-titulo">'+esc(ancora.getAttribute("aria-label")||"Painel")+'</div>'+ITENS_MENU_PAINEL.map(function(it){
+    var real=botaoRealPainel(it[0]);
+    return '<button type="button" role="menuitem" class="pop-qtd-item'+(it[0]==="del-painel"?" risco":"")+'" data-menu-acao="'+it[0]+'"'+(!real||real.disabled?" disabled":"")+'>'+it[1]+'</button>';
+  }).join("");
+  ancora.setAttribute("aria-expanded","true");
+  popPainel.style.zIndex="60";
+  popPainel.classList.remove("oculto");
+  var r=ancora.getBoundingClientRect(), largura=popPainel.offsetWidth||200, altura=popPainel.offsetHeight||170;
+  var topo=r.bottom+6; if(topo+altura>window.innerHeight-10) topo=Math.max(10,r.top-altura-6);
+  var esquerda=Math.min(r.right-largura,window.innerWidth-largura-10);
+  popPainel.style.top=Math.round(topo)+"px"; popPainel.style.left=Math.round(Math.max(10,esquerda))+"px";
+  var primeiro=popPainel.querySelector(".pop-qtd-item:not([disabled])"); if(primeiro) primeiro.focus();
+}
+function fecharMenuPainel(devolverFoco){
+  if(!popPainel||popPainel.classList.contains("oculto")) return;
+  clearTimeout(popPainelTempo);
+  popPainel.classList.add("oculto"); popPainel.innerHTML="";
+  var a=popPainelAncora; popPainelId=null; popPainelAncora=null;
+  if(a){ a.setAttribute("aria-expanded","false"); if(devolverFoco&&a.isConnected) a.focus(); }
+}
+tela.addEventListener("click",function(ev){
+  var a=ev.target.closest("[data-menu-painel]"); if(!a) return;
+  if(popPainelAncora===a) fecharMenuPainel(true); else abrirMenuPainel(a);
+});
+popPainel.addEventListener("click",function(ev){
+  var it=ev.target.closest("[data-menu-acao]"); if(!it||it.disabled) return;
+  var acao=it.getAttribute("data-menu-acao"), real=botaoRealPainel(acao);
+  if(!real||real.disabled){ fecharMenuPainel(true); return; }
+  if(acao==="del-painel"&&!it.classList.contains("armado")){
+    /* o primeiro toque só arma; o segundo apaga (igual ao ✕ da barra larga) */
+    it.classList.add("armado"); it.textContent="Toque de novo para apagar";
+    aoClicarTela({target:real});
+    clearTimeout(popPainelTempo);
+    popPainelTempo=setTimeout(function(){ if(it.isConnected){ it.classList.remove("armado"); it.textContent="✕ Apagar painel"; } },2500);
+    return;
+  }
+  fecharMenuPainel(false);
+  aoClicarTela({target:real});
+});
+popPainel.addEventListener("keydown",function(ev){
+  if(ev.key!=="ArrowDown"&&ev.key!=="ArrowUp") return;
+  var itens=Array.prototype.filter.call(popPainel.querySelectorAll(".pop-qtd-item"),function(x){return !x.disabled;}); if(!itens.length) return;
+  ev.preventDefault();
+  var k=itens.indexOf(document.activeElement); k=ev.key==="ArrowDown"?(k+1)%itens.length:(k-1+itens.length)%itens.length; itens[k].focus();
+});
+document.addEventListener("click",function(ev){
+  if(popPainel.classList.contains("oculto")) return;
+  if(popPainel.contains(ev.target)||(popPainelAncora&&popPainelAncora.contains(ev.target))) return;
+  fecharMenuPainel(false);
+});
+document.addEventListener("keydown",function(ev){ if(ev.key==="Escape") fecharMenuPainel(true); });
+document.addEventListener("scroll",function(){ fecharMenuPainel(false); },true);
 
 /* ========== editor de desenho de um painel (tela 3) ========== */
 function listaPlana(){
@@ -13343,7 +13516,7 @@ var LAYOUTS_VISUAIS={
   C:{nome:"C · 3 tiras",build:function(){return vS("h",0.34,vF(),vS("h",0.5,vF(),vF()));}},
   D:{nome:"D · grade 2×2",build:function(){return vS("h",0.5,vS("v",0.5,vF(),vF()),vS("v",0.5,vF(),vF()));}},
   E:{nome:"E · 1 grande + 2",build:function(){return vS("h",0.6,vF(),vS("v",0.5,vF(),vF()));}},
-  F:{nome:"F · Splash page (página inteira)",build:function(){return vF();}}
+  F:{nome:"F · página inteira",build:function(){return vF();}}
 };
 var LAYOUT_PADRAO="A";
 
@@ -13528,6 +13701,12 @@ el("formObra").addEventListener("submit",function(ev){
   criarObra(t);
 });
 el("novoCap").onclick=criarCapitulo;
+/* etapa 59: no celular os detalhes do painel ficam no menu; tocar no número abre o menu já neles */
+function abrirInfoNoCelular(){
+  if(!window.matchMedia||!window.matchMedia("(max-width:820px)").matches) return;
+  alternarLateral(true);
+  var bi=el("blocoInfo"); if(bi&&bi.scrollIntoView) setTimeout(function(){ bi.scrollIntoView({block:"start"}); },40);
+}
 function alternarLateral(abrir){
   var lat=el("lateral"), fundo=el("fundoLateral");
   var mostrar = abrir!==undefined ? abrir : !lat.classList.contains("aberta");
@@ -13651,7 +13830,7 @@ function aoClicarTela(ev){
   }
   if(acao==="sel-painel"){
     var artS=b.closest(".painel");
-    if(artS){ selPainel=artS.getAttribute("data-pn"); mostrarInfo(true); }
+    if(artS){ selPainel=artS.getAttribute("data-pn"); mostrarInfo(true); abrirInfoNoCelular(); }
     return;
   }
   if(acao==="alt-info"){
@@ -13806,6 +13985,7 @@ function aoEditarNotas(ev){
   var n=notaObj(notaAtual); if(!n) return;
   n[campo]=campo==="tags"?tagsNota(ev.target.value):ev.target.value;
   marcarNotaSuja();
+  if(campo==="titulo"&&typeof atualizarNavegadorNotas==="function") atualizarNavegadorNotas();
   if(campo==="texto"){var ta=ev.target,idPos=n.id;clearTimeout(tPosNota);tPosNota=setTimeout(function(){guardarPosicaoNota(idPos,ta.selectionEnd);},300);}
   if(campo==="tags"){if(MARCA_NOTA.notaId===n.id&&!n.tags.some(function(tag){return normalizarBuscaNota(tag)===normalizarBuscaNota(MARCA_NOTA.termo);}))limparMarcaNota(false);desenharNotasLateral();atualizarNavegadorNotas();atualizarChipsEtiquetaNota(n);}
 }
@@ -13944,8 +14124,18 @@ function ajustarQuadros(){
   var h=Math.min(H,(q.clientWidth-8)*7/5);
   q.style.height=H+"px";
   p.style.height=h+"px"; p.style.width=(h*5/7)+"px";
+  ajustarBarrasPaineis();
 }
 window.addEventListener("resize",ajustarQuadros);
+/* etapa 59: se a barra não cabe no quadro, vira compacta (número, ✥, ⋯); se nem assim cabe, fica em coluna */
+function ajustarBarrasPaineis(){
+  fecharMenuPainel(false);
+  Array.prototype.forEach.call(tela.querySelectorAll(".cel > .quadro.painel"),function(q){
+    var w=q.clientWidth, topo=q.querySelector(".quadro-topo"); if(!w||!topo) return;
+    q.classList.remove("barra-curta","barra-minima");
+    if(topo.scrollWidth>w+1){ q.classList.add("barra-curta"); if(topo.scrollWidth>w+1) q.classList.add("barra-minima"); }
+  });
+}
 function irParaPaginaPronta(indice){
   if(!doc||!(indice>=0&&indice<doc.paginas.length)||indice===pgAtual) return false;
   pgAtual=indice; selPainel=null;
@@ -14024,8 +14214,10 @@ function paraTexto(){
     (pg.paineis||[]).forEach(function(pn,i){
       var ficha=fichaPainel(pn);
       L.push("PAINEL "+(i+1)+(ficha?"  ["+ficha+"]":""));
-      L.push("   → "+fraseResumoPainel(pn));
-      if(pn.acao) L.push(pn.acao.trim());
+      /* etapa 61: sem a linha-resumo, que repetia a ação e as falas */
+      var temFala=(pn.falas||[]).some(function(f){return (f.texto||"").trim();});
+      if(!ficha&&!(pn.acao&&pn.acao.trim())&&!temFala&&!(pn.sfx&&pn.sfx.trim())&&!(pn.nota&&pn.nota.trim())&&!(pn.personagens&&pn.personagens.length)) L.push("   (painel em branco)");
+      if(pn.acao&&pn.acao.trim()) L.push("   "+pn.acao.trim());
       if(pn.personagens && pn.personagens.length) L.push("   Em cena: "+pn.personagens.join(", "));
       (pn.falas||[]).forEach(function(f){
         var texto=(f.texto||"").trim();
@@ -14056,7 +14248,14 @@ window.addEventListener("online",async function(){ atualizarConexao(); agendarBa
 window.addEventListener("offline",atualizarConexao);
 atualizarConexao();
 
-el("btBackup").onclick=function(){ atualizarEstadoBackup(); atualizarPastaBackup(); el("dlgBackup").showModal(); };
+/* etapa 61: esconde o texto de estado quando ele só repete "salvo / pendente / salvando" */
+var ESTADOS_REPETIDOS=["","salvo neste aparelho","não salvo","alterações pendentes","salvando…","salvando...","temporário nesta aba · baixe um backup"];
+function marcarEstadoRepetido(){var e=el("estado");if(!e)return;e.classList.toggle("estado-repetido",ESTADOS_REPETIDOS.indexOf((e.textContent||"").trim().toLowerCase())>-1);}
+try{marcarEstadoRepetido();new MutationObserver(marcarEstadoRepetido).observe(el("estado"),{childList:true,characterData:true,subtree:true});}catch(e){}
+el("btBackup").onclick=function(){ atualizarEstadoBackup(); atualizarPastaBackup(); atualizarProtecaoDados(); el("dlgBackup").showModal(); };
+el("btPedirProtecao").onclick=function(){ PROTECAO_DADOS.pedida=false; pedirArmazenamentoPermanente().then(function(r){ if(r!==true) aviso("O navegador não ativou a proteção agora. Ele costuma ativar sozinho para sites usados com frequência ou instalados; continue fazendo backups."); atualizarProtecaoDados(); }); };
+/* a lista de cópias da nuvem fica em "Mais opções"; se ela for preenchida, a seção se abre */
+try{ new MutationObserver(function(){ var d=el("backupMais"); if(d&&el("listaCopiasNuvem").children.length) d.open=true; }).observe(el("listaCopiasNuvem"),{childList:true}); }catch(e){}
 el("fecharBackup").onclick=function(){ el("dlgBackup").close(); };
 el("btContaNuvem").onclick=function(){ usarContaNuvem(); };
 el("fecharNuvem").onclick=function(){ el("dlgNuvem").close(); };
@@ -14071,7 +14270,7 @@ el("btSairNuvem").onclick=sairContaNuvem;
 window.addEventListener("storage",function(ev){if(ev.key==="mesa:nuvem-vinculo-v1"){invalidarContaNuvem(CONTA_NUVEM.uid);setTimeout(function(){atualizarContaNuvem().catch(function(){});},0);}});
 el("btEntrarNuvem").onclick=function(){ enviarContaNuvem(false); };
 el("btCriarContaNuvem").onclick=function(){ enviarContaNuvem(true); };
-el("btBaixarBackup").onclick=function(){ baixarBackup(); };
+el("btBaixarBackup").onclick=function(){ pedirArmazenamentoPermanente(); baixarBackup(); };
 el("btEscolherPasta").onclick=async function(){
   try{ await window.__mesaArmazenamento.escolherPastaBackup(); atualizarPastaBackup(); el("integridadeBackup").textContent="Pasta escolhida. O site pedirá autorização antes de gravar cada nova versão."; aviso("Pasta de backup escolhida. Nenhum backup foi criado ainda."); }
   catch(e){ if(e&&e.name==="AbortError") return; el("integridadeBackup").textContent="Não foi possível escolher a pasta. Use “Baixar backup” como alternativa."; aviso("A pasta não foi autorizada; seus dados atuais permanecem intactos."); }
