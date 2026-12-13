@@ -150,103 +150,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ed-mobile-ui .ed-m3d-posar-txt{display:none}.ed-mobile-ui .ed-m3d-posar-curto{display:inline;font-weight:700}.ed-mobile-ui .ed-m3d-posar{flex-wrap:nowrap;font-size:12px;padding:5px 7px}.ed-mobile-ui .ed-m3d-posar .bt,.ed-mobile-ui .ed-m3d-posar-curto{white-space:nowrap}
 #listaNotas .nota-tags{padding:0 10px 8px;margin-top:-2px}
 #listaNotas .nota-tags button.nota-tag{min-height:24px;min-width:0;padding:2px 8px;font-size:11px}
-/* etapa 77: Letreiro */
-body.com-letreiro{overflow:hidden}
-body.com-letreiro .aviso{z-index:9001}
-.letreiro-janela{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.lt-cab{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--tinta);flex:0 0 auto}
-.lt-titulo h2{margin:0;font-family:var(--mincho);font-size:22px;line-height:1.1}.lt-titulo span{font-size:12px;color:var(--fraco)}
-.lt-esp{flex:1 1 auto}
-.lt-corpo{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 330px}
-.lt-palco{min-width:0;min-height:0;display:flex;flex-direction:column;padding:12px 14px;gap:8px;overflow:auto}
-.lt-area{position:relative;flex:1 1 auto;min-height:220px;border:1px solid var(--calha);border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.lt-area.xadrez{background-color:#fff;background-image:linear-gradient(45deg,#e4e4e4 25%,transparent 25%,transparent 75%,#e4e4e4 75%),linear-gradient(45deg,#e4e4e4 25%,transparent 25%,transparent 75%,#e4e4e4 75%);background-size:20px 20px;background-position:0 0,10px 10px}
-.lt-area.branco{background:#fff}.lt-area.preto{background:#111}
-.lt-area canvas{display:block;max-width:100%;max-height:100%}
-.lt-area.lt-ampliada canvas{max-width:none;max-height:none}
-.lt-area.lt-ampliada .lt-tela{flex:0 0 auto}
-.lt-zoom{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--fraco)}
-.lt-zoom-valor{min-width:44px;text-align:center;font-variant-numeric:tabular-nums;color:var(--tinta)}
-.lt-zoom-dica{font-size:11px}
-@media (pointer:coarse){.lt-zoom-dica{display:none}}
-.lt-vazio{color:#777;font-size:14px}
-.lt-rodape{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--fraco)}
-.lt-rodape .bt[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
-.lt-info{margin-left:auto}
-.lt-aviso{margin:0;padding:7px 10px;border-left:3px solid var(--tinta);background:var(--papel-2);font-size:12px;line-height:1.4}
-.lt-estilos-cab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.lt-estilos-cab small{color:var(--fraco);font-size:11.5px}
-.lt-estilos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
-.lt-estilo{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border:1px solid var(--calha);border-radius:6px;background:#f6f6f6;color:#111;cursor:pointer;font:600 11.5px var(--gotico)}
-.lt-estilo:hover,.lt-estilo:focus-visible{border-color:var(--tinta)}
-.lt-estilo canvas{width:100%;height:auto;max-width:168px}
-.lt-painel{border-left:1px solid var(--calha);overflow:auto;padding:6px 12px 18px;background:var(--papel-2)}
-.lt-painel details{border-bottom:1px solid var(--calha);padding:6px 0}
-.lt-painel summary{cursor:pointer;font-weight:700;font-size:13px;padding:4px 0}
-.lt-painel textarea{width:100%;font:16px/1.35 var(--gotico);padding:7px;border:1px solid var(--calha);border-radius:4px;background:var(--papel);color:var(--tinta);resize:vertical}
-.lt-faixa{display:grid;grid-template-columns:minmax(0,1fr) 78px;align-items:center;gap:6px;font-size:12px;margin:5px 0}
-.lt-faixa>label{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:6px;min-width:0}
-.lt-num-caixa{display:flex;align-items:center;gap:2px}
-.lt-num{width:100%;min-width:0;font:inherit;font-variant-numeric:tabular-nums;padding:2px 3px;text-align:right;border:1px solid var(--calha);border-radius:4px;background:var(--papel);color:var(--tinta)}
-.lt-num-caixa small{font-size:10.5px;color:var(--fraco);min-width:12px}
-.lt-faixa output{text-align:right;font-variant-numeric:tabular-nums;font-size:11.5px}
-.lt-faixa input{width:100%;min-width:0}
-.lt-cor,.lt-sel{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;margin:6px 0}
-.lt-cor input{width:44px;height:28px;padding:0;border:1px solid var(--calha);background:none}
-.lt-sel select{max-width:170px}
-.lt-chk{display:flex;align-items:center;gap:6px;font-size:12.5px;margin:6px 0}.lt-chk small{color:var(--fraco)}
-.lt-linha-contorno{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 8px;align-items:center;padding:4px 0;border-top:1px dashed var(--calha)}
-.lt-linha-contorno input[type=color]{width:44px;height:26px;padding:0;border:1px solid var(--calha);background:none}
-.lt-linha-contorno .lt-faixa{grid-column:1/-1;margin:2px 0}
-.lt-painel:not(.lt-gradiente) .lt-so-grad{display:none}
-.lt-painel.lt-gradiente .lt-so-solido{display:none}
-.lt-painel.lt-radial .lt-so-linear,.lt-painel:not(.lt-radial) .lt-so-radial{display:none}
-.lt-painel:not(.lt-deformado) .lt-so-deform,.lt-painel:not(.lt-com-ondas) .lt-so-ondas{display:none}
-.lt-grad-barra{position:relative;height:26px;margin:8px 8px 6px;border-radius:5px;cursor:copy;touch-action:none;background-color:#fff;background-image:linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%),linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%);background-size:10px 10px;background-position:0 0,5px 5px}
-.lt-grad-fundo{position:absolute;inset:0;border-radius:5px;border:1px solid var(--calha)}
-.lt-grad-paradas{position:absolute;inset:0}
-.lt-parada{position:absolute;top:50%;width:16px;height:30px;margin:-15px 0 0 -8px;padding:0;border:2px solid #fff;border-radius:5px;box-shadow:0 0 0 1px #333,0 1px 3px rgba(0,0,0,.35);cursor:ew-resize;touch-action:none}
-.lt-parada.ativa{box-shadow:0 0 0 2px #2563eb,0 0 0 4px #fff,0 1px 4px rgba(0,0,0,.4);z-index:1}
-.lt-grad-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
-.lt-grad-acoes .lt-cor{margin:0}
-.lt-nota{margin:4px 0;font-size:11.5px;color:var(--fraco);line-height:1.4}
-.lt-fontes{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;padding:2px}
-.lt-grupo-fontes{display:grid;grid-template-columns:1fr 1fr;gap:4px}.lt-grupo-fontes>strong{grid-column:1/-1;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--fraco)}
-.lt-fonte{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 7px;border:1px solid var(--calha);border-radius:5px;background:var(--papel);color:var(--tinta);cursor:pointer;text-align:left;min-width:0}
-.lt-fonte span{font-size:17px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.lt-fonte small{font:10.5px var(--gotico);color:var(--fraco)}
-.lt-fonte.ativa{border:2px solid var(--tinta);padding:5px 6px}
-.lt-fonte-acoes{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.lt-fim{padding-top:10px}
-@media (max-width:820px){
-  .lt-cab{flex-wrap:wrap;gap:6px;padding:8px 10px}.lt-titulo span{display:none}.lt-cab .bt{padding:6px 10px}
-  .lt-corpo{display:flex;flex-direction:column;overflow:auto}
-  .lt-palco{flex:0 0 auto;overflow:visible;padding:8px 10px}
-  .lt-area{flex:0 0 auto;height:38vh;min-height:180px}
-  .lt-estilos{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .lt-estilo span{font-size:10px}
-  .lt-painel{border-left:0;border-top:1px solid var(--calha);overflow:visible}
-}
-/* etapa 78: letras editáveis */
-.lt-tela{position:relative;display:block;line-height:0}.lt-tela[hidden]{display:none}
-.lt-sobre{position:absolute;left:0;top:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;touch-action:none;cursor:pointer}
-.lt-dica-letras{margin:0;font-size:11.5px;color:var(--fraco)}
-.lt-letra-nav{display:flex;align-items:center;gap:6px;margin:4px 0 6px}.lt-letra-nav strong{flex:1;text-align:center;font-size:12.5px}
-.lt-letra-campos{border:0;margin:0;padding:0;min-width:0}.lt-letra-campos[disabled]{opacity:.45}
-.lt-letra-acoes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.lt-letra-acoes .bt[aria-pressed="true"]{background:#2563eb;color:#fff;border-color:#2563eb}
-[data-lt-letras-det] summary small{font-weight:400;color:var(--fraco)}
-/* etapa 79: biblioteca e colocar na folha (por cima do editor em tela cheia) */
-.letreiro-janela{z-index:10150}body.com-letreiro .aviso{z-index:10151}
-.lt-modo{margin:0;padding:7px 14px;background:#e8f0fe;color:#1a3d7c;font-size:12.5px;border-bottom:1px solid #b8cdf3}
-.lt-bib{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:var(--papel);color:var(--tinta)}.lt-bib[hidden]{display:none}
-.lt-bib-cab{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid var(--tinta)}.lt-bib-cab h3{margin:0;font-family:var(--mincho);font-size:19px}
-.lt-bib-lista{flex:1 1 auto;overflow:auto;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;align-content:start}
-.lt-bib-item{border:1px solid var(--calha);border-radius:7px;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--papel-2)}.lt-bib-item.atual{border:2px solid #2563eb;padding:7px}
-.lt-bib-mini{display:flex;align-items:center;justify-content:center;height:92px;border:1px solid var(--calha);border-radius:5px;cursor:pointer;background-color:#fff;background-image:linear-gradient(45deg,#ececec 25%,transparent 25%,transparent 75%,#ececec 75%),linear-gradient(45deg,#ececec 25%,transparent 25%,transparent 75%,#ececec 75%);background-size:14px 14px;background-position:0 0,7px 7px;color:#111}
-.lt-bib-mini img{max-width:100%;max-height:88px}
-.lt-bib-info{display:flex;flex-direction:column}.lt-bib-info strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lt-bib-info small{font-size:11px;color:var(--fraco)}
-.lt-bib-acoes{display:flex;flex-wrap:wrap;gap:4px}
-@media (max-width:820px){.lt-bib-lista{grid-template-columns:1fr}}
 .nota-tag-item{display:inline-flex;align-items:center}
 .nota-tag-item.do-texto .nota-tag{border-style:dashed}
 .nota-tag-x{font:inherit;font-size:13px;line-height:1;background:none;border:0;color:var(--fraco);cursor:pointer;padding:2px 5px;margin-left:-2px}
@@ -1486,10 +1389,6 @@ body.folheando{overflow:hidden}
       </div>
       <div class="lateral-atalho-geral livres-lateral" id="listaCadernosLateral"></div>
       <div class="lateral-atalho-geral" style="padding:0 6px 10px">
-        <button class="bt" id="abrirLetreiro" style="width:100%;text-align:left">✦ Letreiro</button>
-        <p style="font-size:11px;color:var(--fraco);margin:5px 2px 0">Títulos e nomes das suas obras.</p>
-      </div>
-      <div class="lateral-atalho-geral" style="padding:0 6px 10px">
         <button class="bt" id="abrirNotas" style="width:100%;text-align:left">▤ Notas</button>
         <p style="font-size:11px;color:var(--fraco);margin:5px 2px 0">Escreva e guarde ideias, lembretes ou qualquer texto.</p>
       </div>
@@ -1718,7 +1617,7 @@ function criarMotorImportacao(abrirBanco,obterStorage){
     return typeof v==="string"&&(
       /^mesa:roteiros\/local\/(obras|capitulos|notas)\/[^\/]+$/.test(v)||
       v==="mesa:desenhos-livres"||v==="mesa:fichas-personagem-v1"||
-      ["mesa.ed.mobile.v1","mesa.ed.poses3d.v1","mesa.ed.respostaRapida","mesa.ed.preditivo","mesa.ed.preditivoNivel","mesa.ed.formaAngulo","mesa.ed.estavel","mesa.ed.estavelDist","mesa.ed.tomDesenho","mesa.ed.imgFerr","mesa.ed.pinceis.v2","mesa.ed.perfilTraco","mesa.ed.curvaPressao","mesa.ed.favoritos","mesa.ed.guia","mesa.ed.manequim","mesa.ed.interface.v1","mesa.ed.paineis","mesa.ed.reticula.v1","mesa.ed.manequim3d.v1","mesa.ed.manequim3d.local.v1","mesa.ed.letreiro.v1"].indexOf(v)>=0
+      ["mesa.ed.mobile.v1","mesa.ed.poses3d.v1","mesa.ed.respostaRapida","mesa.ed.preditivo","mesa.ed.preditivoNivel","mesa.ed.formaAngulo","mesa.ed.estavel","mesa.ed.estavelDist","mesa.ed.tomDesenho","mesa.ed.imgFerr","mesa.ed.pinceis.v2","mesa.ed.perfilTraco","mesa.ed.curvaPressao","mesa.ed.favoritos","mesa.ed.guia","mesa.ed.manequim","mesa.ed.interface.v1","mesa.ed.paineis","mesa.ed.reticula.v1","mesa.ed.manequim3d.v1","mesa.ed.manequim3d.local.v1"].indexOf(v)>=0
     );
   }
   function lista(v,visitar){
@@ -2604,7 +2503,7 @@ async function exportarDesenhos(opcoes){
     var copia={v:rec.v,w:rec.w,h:rec.h,ativa:rec.ativa,baloes:rec.baloes||[],camadas:[]};if(typeof rec.papel==="string")copia.papel=rec.papel;
     for(var j=0;j<(rec.camadas||[]).length;j++){
       var c=rec.camadas[j];if(!c||!c.blob)throw erroLeituraImagem("Uma camada do desenho está sem imagem. O backup foi interrompido.","registro_imagem");
-      var nc={id:c.id,nome:c.nome,tipo:c.tipo,sobreImagemId:c.sobreImagemId,manequim3d:dadosBaseManequim(c.manequim3d),vis:c.vis,bloqueada:c.bloqueada,op:c.op,modo:c.modo,blob:crus?blobCamadaCru(c.blob):await blobParaData(c.blob),originalBlob:crus?blobCamadaCru(c.originalBlob):await blobParaData(c.originalBlob)}; if(c.letreiro)nc.letreiro=dadosLetreiroCamada(c.letreiro); if(c.parteCorpo)nc.parteCorpo=dadosParteCorpo(c.parteCorpo); copia.camadas.push(nc);
+      var nc={id:c.id,nome:c.nome,tipo:c.tipo,sobreImagemId:c.sobreImagemId,manequim3d:dadosBaseManequim(c.manequim3d),vis:c.vis,bloqueada:c.bloqueada,op:c.op,modo:c.modo,blob:crus?blobCamadaCru(c.blob):await blobParaData(c.blob),originalBlob:crus?blobCamadaCru(c.originalBlob):await blobParaData(c.originalBlob)}; if(c.parteCorpo)nc.parteCorpo=dadosParteCorpo(c.parteCorpo); copia.camadas.push(nc);
     }
     saida.push({id:todos[i].id,rec:copia});
   }
@@ -4907,7 +4806,7 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
   var menus=
     menu("Arquivo",mi("voltar","Voltar ao roteiro")+mi("ant","Painel anterior")+mi("prox","Próximo painel")+'<hr>'+mi("png","Baixar PNG do painel")+mi("capa-frente","Baixar só a frente (recortada)"))+
     menu("Editar",mi("desfazer","Desfazer","Ctrl+Z")+mi("refazer","Refazer","Ctrl+Y")+'<hr>'+mi("m-cortar","Cortar","Ctrl+X")+mi("m-copiar","Copiar","Ctrl+C")+mi("m-colar","Colar","Ctrl+V")+mi("m-apagar","Apagar seleção","Del"))+
-    menu("Camada",mi("c-nova","Nova camada")+mi("c-dup","Duplicar camada")+mi("c-mescla","Mesclar com a de baixo")+mi("c-apaga","Apagar camada")+'<hr>'+mi("c-sobe","Subir camada")+mi("c-desce","Descer camada")+'<hr>'+mi("camadas-preparar","Preparar camadas de mangá")+'<hr>'+mi("c-letreiro","Inserir letreiro…")+mi("c-letreiro-editar","Editar letreiro…")+mi("c-letreiro-mover","Mover letreiro na folha")+'<hr>'+mi("c-parte","Inserir parte do corpo…")+mi("c-parte-ajustar","Ajustar parte do corpo na folha"))+
+    menu("Camada",mi("c-nova","Nova camada")+mi("c-dup","Duplicar camada")+mi("c-mescla","Mesclar com a de baixo")+mi("c-apaga","Apagar camada")+'<hr>'+mi("c-sobe","Subir camada")+mi("c-desce","Descer camada")+'<hr>'+mi("camadas-preparar","Preparar camadas de mangá")+'<hr>'+mi("c-parte","Inserir parte do corpo…")+mi("c-parte-ajustar","Ajustar parte do corpo na folha"))+
     menu("Seleção",mi("sel-retangulo","Área retangular")+mi("sel-elipse","Área elíptica")+mi("sel-laco","Laço livre")+'<hr>'+mi("m-sel-tudo","Selecionar tudo","Ctrl+A")+mi("m-sel-nada","Desfazer seleção","Esc")+mi("sel-copiar","Copiar área")+mi("sel-cortar","Recortar área")+mi("sel-duplicar","Duplicar área")+mi("sel-nova-camada","Duplicar em nova camada")+'<hr>'+mi("s-fh","Espelhar horizontalmente")+mi("s-fv","Espelhar verticalmente")+mi("s-gira","Girar 90°"))+
     menu("Imagem",seletorFerrConversao+mi("img-converter-ferr","Converter com a ferramenta escolhida")+mi("img-tom-desenho","Escolher tom de lápis/caneta…")+'<hr>'+mi("img-ajustar-folha","Ajustar imagem à folha")+mi("img-preencher-folha","Preencher folha (cortar bordas)")+mi("img-traco-manga","Transformar em traço de mangá… (fundo transparente)")+'<hr>'+mi("img-desenho-lapis","Transformar em desenho: Lápis")+mi("img-desenho-caneta","Transformar em desenho: Caneta / mangá")+mi("img-desenho-nanquim","Transformar em desenho: Nanquim")+mi("img-desenho-colorido","Transformar em desenho: Lápis de cor")+mi("img-desenho-aquarela","Transformar em desenho: Aquarela")+mi("img-remover","Retirar imagem da camada ativa")+mi("img-original","Restaurar imagem original")+mi("img-saturacao","Ajustar saturação…")+mi("img-filtro-sepia","Filtro: Sépia")+mi("img-filtro-quente","Filtro: Quente")+mi("img-filtro-frio","Filtro: Frio")+mi("img-filtro-contraste","Filtro: Alto contraste")+mi("img-filtro-vintage","Filtro: Vintage")+mi("img-filtro-negativo","Filtro: Negativo")+mi("img-cinza","Converter camada ativa para tons de cinza")+mi("img-recortar","Recortar camada à seleção"))+ 
     menu("Balão",mi("b-novo","Novo balão no centro")+mi("b-dup","Duplicar balão")+mi("b-frente","Trazer para a frente")+mi("b-apaga","Apagar balão"))+
@@ -5069,7 +4968,6 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
       '<div class="ed-acoes-cam">'+
         '<button type="button" class="bt mini" data-ed="c-nova">+ Nova</button>'+
         '<button type="button" class="bt mini" data-ed="c-dup">Duplicar</button>'+
-        '<button type="button" class="bt mini" data-ed="c-letreiro" title="Inserir letreiro (títulos e nomes)">✦ Letreiro</button>'+
         '<button type="button" class="bt mini" data-ed="c-parte" title="Inserir uma parte do corpo em linhas finas (cabeça, mão, pé…)">✋ Parte</button>'+
         '<button type="button" class="bt mini" data-ed="c-sobe" aria-label="Subir camada">↑</button>'+
         '<button type="button" class="bt mini" data-ed="c-desce" aria-label="Descer camada">↓</button>'+
@@ -5370,7 +5268,7 @@ function abrir(opts){
       if(S!==s)return;
       if(!c||!c.blob)throw erroLeituraImagem("Uma camada do desenho não está disponível.","registro_imagem");
       var L=criarCamada(c.nome||"Camada",c.id);
-      L.vis=c.vis!==false; L.bloqueada=!!c.bloqueada; L.op=c.op==null?100:c.op; L.modo=c.modo||"normal"; L.tipo=c.tipo||(/^Imagem:/i.test(L.nome)?"imagem":null); L.sobreImagemId=c.sobreImagemId||null; L.manequim3d=dadosBaseManequim(c.manequim3d); L.letreiro=dadosLetreiroCamada(c.letreiro); L.parteCorpo=dadosParteCorpo(c.parteCorpo); L.blob=c.blob||null; L.originalBlob=c.originalBlob||null; L.sujo=false;
+      L.vis=c.vis!==false; L.bloqueada=!!c.bloqueada; L.op=c.op==null?100:c.op; L.modo=c.modo||"normal"; L.tipo=c.tipo||(/^Imagem:/i.test(L.nome)?"imagem":null); L.sobreImagemId=c.sobreImagemId||null; L.manequim3d=dadosBaseManequim(c.manequim3d); L.parteCorpo=dadosParteCorpo(c.parteCorpo); if(c.letreiro&&!L.parteCorpo)L.bloqueada=false; /* etapa 85: camada que era letreiro vira camada comum */ L.blob=c.blob||null; L.originalBlob=c.originalBlob||null; L.sujo=false;
       camadas[indice]=L;
       return decodificar(c.blob).then(function(img){
         if(!img)throw erroLeituraImagem("Uma imagem do desenho não pôde ser aberta.","registro_imagem");
@@ -5516,7 +5414,7 @@ function salvarAgora(){
     revisao=s.revisao||0;camadas=s.camadas.slice();
     rec={v:1,w:s.dim.w,h:s.dim.h,ativa:s.ativa,baloes:s.baloes.map(cloneBal),camadas:[]};if(s.papel)rec.papel=s.papel;
     return Promise.all(camadas.map(function(L){
-      var c={id:L.id,nome:L.nome,tipo:L.tipo||null,sobreImagemId:L.sobreImagemId||null,manequim3d:dadosBaseManequim(L.manequim3d),letreiro:dadosLetreiroCamada(L.letreiro),parteCorpo:dadosParteCorpo(L.parteCorpo),vis:L.vis,bloqueada:!!L.bloqueada,op:L.op,modo:L.modo,blob:L.blob,originalBlob:L.originalBlob||null};
+      var c={id:L.id,nome:L.nome,tipo:L.tipo||null,sobreImagemId:L.sobreImagemId||null,manequim3d:dadosBaseManequim(L.manequim3d),parteCorpo:dadosParteCorpo(L.parteCorpo),vis:L.vis,bloqueada:!!L.bloqueada,op:L.op,modo:L.modo,blob:L.blob,originalBlob:L.originalBlob||null};
       if(L.blob&&!L.sujo)return Promise.resolve(c);
       return new Promise(function(res,rejeitar){
         try{L.cv.toBlob(function(b){if(!b||!b.size){rejeitar(new Error("Falha ao preparar a imagem da camada."));return;}c.blob=b;res(c);},"image/png");}catch(e){rejeitar(e);}
@@ -6047,7 +5945,6 @@ function renderOver(){
   desenharAcaoOver(c);
   desenharDecoOver(c);
   desenharM3dFolhaOver(c);
-  desenharLtFolhaOver(c);
   desenharM3dPosarOver(c);
   desenharPcFolhaOver(c);
   desenharLiquifyOver(c);
@@ -7900,7 +7797,6 @@ function onDown(e){
   if(S.vivo&&S.vivo.edit){ if(figuraEditDown(w,e))return; }
   if(S.decoEdit){ if(decoDown(w,e))return; }
   if(S.pcFolha){ pcFolhaDown(w,e); return; }
-  if(S.ltFolha){ letreiroFolhaDown(w,e); return; }
   if(S.m3dPosar){ m3dPosarDown(w,e); return; }
   if(S.m3dFolha){ m3dFolhaDown(w,e); return; }
   if(S.retLaco){ retLacoDown(w,e); return; }
@@ -8635,7 +8531,7 @@ function alternarM3dPosar(on,id){
     var L=porId(id||M3D_UI.baseId);if(!(L&&L.manequim3d))L=manequinsDaFolha()[0];
     if(!L){aviso("Ainda não há manequim nesta folha. Abra o Manequim 3D para colocar um.");abrirManequim3D();return;}
     if(E.m3dJanela&&!E.m3dJanela.classList.contains("oculto"))fecharManequim3D();
-    if(S.ltFolha)alternarLtFolha(false);if(S.pcFolha)alternarPcFolha(false);
+    if(S.pcFolha)alternarPcFolha(false);
     selecionarManequim(L.id,true);S.m3dPosar=true;S.m3dFolha=true;
     if(E.m3dPosarBarra)E.m3dPosarBarra.hidden=false;
     if(!m3dPoseDisponivel(M3D_UI.estado))aviso("Neste aparelho ou no estilo Esqueleto, a pose é feita na janela 3D. Na folha dá para mover, girar e mudar o tamanho.");
@@ -8986,7 +8882,7 @@ function ajustarParteCorpo(){
   var L=parteAlvo();if(!L){aviso("Ainda não há parte do corpo nesta folha. Use Camada → Inserir parte do corpo…");return;}
   fecharModosParte();S.pcAnterior=S.ativa;alternarPcFolha(true,L.id);aviso("Arraste para mover, 3D gira, □ muda o tamanho, ↻ inclina. Esc termina.");
 }
-function fecharModosParte(){if(S.ltFolha)alternarLtFolha(false);if(S.m3dPosar)alternarM3dPosar(false);else if(S.m3dFolha)alternarM3dFolha(false);}
+function fecharModosParte(){if(S.m3dPosar)alternarM3dPosar(false);else if(S.m3dFolha)alternarM3dFolha(false);}
 function alternarPcFolha(on,id){
   if(!S)return;
   if(on){S.pcFolha=true;S.pcSel=id||S.pcSel;if(porId(S.pcSel)&&S.ativa!==S.pcSel){S.ativa=S.pcSel;listaCamadas();}if(E.pcBarra)E.pcBarra.hidden=false;pcSincronizarBarra();}
@@ -9097,138 +8993,6 @@ function htmlBarraParteCorpo(){
     '<label>Vista <select data-pc="vista"><option value="">livre</option>'+op(PC_VISTAS)+'</select></label>'+
     '<label hidden>Mão <select data-pc="pose"><option value="">livre</option>'+op(Object.keys(PC_POSES_MAO).map(function(k){return[k,PC_NOMES_POSES[k]];}))+'</select></label>'+
     '<button type="button" class="bt mini forte" data-ed="pc-fim">✓ Pronto</button></div>';
-}
-/* ---------- etapa 79: letreiro como camada (inserir, mover na folha, reabrir no Letreiro) ----------
-   A camada guarda os pixels como qualquer outra (exportações, PDF e backups continuam iguais) e,
-   em L.letreiro, o estado do Letreiro e o lugar na folha. Ela entra bloqueada para não receber
-   pinceladas; mexer no letreiro redesenha a camada inteira, nítida, no tamanho novo. */
-function dadosLetreiroCamada(raw){
-  if(!raw||typeof raw!=="object"||!raw.L||typeof raw.L!=="object")return null;
-  var ML=window.MesaLetreiro,lo=raw.local&&typeof raw.local==="object"?raw.local:{},n=function(v,a,b,d){v=+v;return isFinite(v)?clamp(v,a,b):d;};
-  return{L:ML&&ML.normalizar?ML.normalizar(raw.L):JSON.parse(JSON.stringify(raw.L)),local:{x:n(lo.x,-1,2,.5),y:n(lo.y,-1,2,.5),escala:n(lo.escala,.02,20,1),rot:n(lo.rot,-180,180,0),wn:n(lo.wn,1,100000,100),hn:n(lo.hn,1,100000,100)}};
-}
-function camadasLetreiro(){return S?S.camadas.filter(function(L){return !!L.letreiro;}):[];}
-function nomeCamadaLetreiro(Ld){var t=String(Ld&&Ld.texto||"").split("\n")[0].trim();return "✦ Letreiro: "+(t?Array.from(t).slice(0,40).join(""):"sem texto");}
-function caixaLetreiro(L){
-  var d=L.letreiro.local,W=S.dim.w,H=S.dim.h,w=d.wn*d.escala,h=d.hn*d.escala,cx=W*d.x,cy=H*d.y,a=d.rot*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
-  function pt(x,y){return{x:cx+x*co-y*si,y:cy+x*si+y*co};}
-  return{c:{x:cx,y:cy},w:w,h:h,a:a,cantos:[pt(-w/2,-h/2),pt(w/2,-h/2),pt(w/2,h/2),pt(-w/2,h/2)],topo:pt(0,-h/2),pt:pt};
-}
-function letreiroCamadaEmPonto(w){
-  for(var i=S.camadas.length-1;i>=0;i--){var L=S.camadas[i];if(!L.letreiro||L.vis===false)continue;
-    var b=caixaLetreiro(L),dx=w.x-b.c.x,dy=w.y-b.c.y,co=Math.cos(-b.a),si=Math.sin(-b.a);if(Math.abs(dx*co-dy*si)<=b.w/2+4&&Math.abs(dx*si+dy*co)<=b.h/2+4)return L;}
-  return null;
-}
-function desenharLetreiroNaCamada(L,cv,escalaCv){
-  var d=L.letreiro.local,W=S.dim.w,H=S.dim.h,k=d.escala/escalaCv;
-  L.cx.setTransform(1,0,0,1,0,0);L.cx.clearRect(0,0,W,H);L.cx.save();L.cx.imageSmoothingEnabled=true;L.cx.imageSmoothingQuality="high";
-  L.cx.translate(W*d.x,H*d.y);L.cx.rotate(d.rot*Math.PI/180);L.cx.drawImage(cv,-cv.width*k/2,-cv.height*k/2,cv.width*k,cv.height*k);L.cx.restore();L.sujo=true;
-}
-async function renderLetreiroCamada(Ld,escala){
-  var ML=window.MesaLetreiro;if(!ML||!ML.renderizar)throw new Error("O Letreiro não está disponível.");
-  return ML.renderizar(Ld,escala);
-}
-/* troca o letreiro da camada (texto, efeitos ou lugar) com Ctrl+Z */
-async function aplicarLetreiroCamada(L,novo,opc){
-  opc=opc||{};var sessao=S,r;
-  try{r=await renderLetreiroCamada(novo.L,novo.local.escala);}catch(e){aviso("Não foi possível desenhar o letreiro.");return false;}
-  if(!r){aviso("O letreiro ficou vazio: escreva um texto no Letreiro.");return false;}
-  if(S!==sessao||porId(L.id)!==L)return false;
-  var er=r.escala||novo.local.escala;novo.local.wn=r.w/er;novo.local.hn=r.h/er;
-  if(!opc.semHistorico)commitFlut();
-  var antesCv=opc.antesCv||recortar(L.cv,0,0,S.dim.w,S.dim.h),antesP=opc.antesP||{letreiro:L.letreiro,nome:L.nome};
-  L.letreiro=novo;if(opc.renomear!==false)L.nome=nomeCamadaLetreiro(novo.L);
-  desenharLetreiroNaCamada(L,r.cv,er);L.ltCache={cv:r.cv,escala:er,chave:JSON.stringify(novo.L)};
-  if(!opc.semHistorico)empurrar({t:"grupo",itens:[{t:"px",layer:L.id,x:0,y:0,antes:antesCv,depois:recortar(L.cv,0,0,S.dim.w,S.dim.h)},{t:"prop",id:L.id,antes:antesP,depois:{letreiro:novo,nome:L.nome}}]});
-  S.tocou=true;listaCamadas();pedir(true);return true;
-}
-function inserirLetreiro(){
-  var ML=window.MesaLetreiro;if(!S||!ML||!ML.abrir){aviso("O Letreiro não está disponível.");return;}
-  if(S.pcFolha)alternarPcFolha(false);
-  if(S.ltFolha)alternarLtFolha(false);
-  ML.abrir({modo:"inserir",aoAplicar:function(Ld){colocarLetreiroNovo(Ld);}});
-}
-async function colocarLetreiroNovo(Ld){
-  var sessao=S;if(!S)return;var r;
-  try{r=await renderLetreiroCamada(Ld,1);}catch(e){aviso("Não foi possível desenhar o letreiro.");return;}
-  if(!r){aviso("O letreiro ficou vazio: escreva um texto no Letreiro.");return;}
-  if(S!==sessao)return;
-  var W=S.dim.w,H=S.dim.h,esc=clamp(Math.min(1,W*.8/r.w,H*.45/r.h),.02,20);
-  if(Math.abs(esc-1)>.01){try{r=await renderLetreiroCamada(Ld,esc);}catch(e){return;}if(!r||S!==sessao)return;}
-  commitFlut();
-  var antes=estadoEstrutura(),anterior=S.ativa,L=criarCamada(nomeCamadaLetreiro(Ld));
-  var er=r.escala||esc;L.bloqueada=true;L.letreiro={L:Ld,local:{x:.5,y:clamp((r.h/2+H*.06)/H,0,1),escala:esc,rot:0,wn:r.w/er,hn:r.h/er}};
-  desenharLetreiroNaCamada(L,r.cv,er);L.ltCache={cv:r.cv,escala:er,chave:JSON.stringify(Ld)};
-  var i=S.camadas.indexOf(camadaAtiva());S.camadas.splice(i+1,0,L);S.ativa=L.id;S.tocou=true;
-  empurrar({t:"estrutura",antes:antes,depois:estadoEstrutura()});listaCamadas();
-  S.ltAnterior=anterior;alternarLtFolha(true,L.id);pedir(true);
-  aviso("Letreiro na folha: arraste para mover, □ muda o tamanho, ↻ gira. Toque duas vezes para editar. Esc termina.");
-}
-function letreiroAlvo(){
-  if(!S)return null;var A=camadaAtiva();if(A&&A.letreiro)return A;var s=porId(S.ltSel);if(s&&s.letreiro)return s;
-  var t=camadasLetreiro();return t.length===1?t[0]:null;
-}
-function editarLetreiroCamada(L){
-  L=L||letreiroAlvo();var ML=window.MesaLetreiro;
-  if(!L){aviso(camadasLetreiro().length?"Escolha a camada do letreiro em Camadas, ou use Camada → Mover letreiro na folha e toque nele.":"Ainda não há letreiro nesta folha. Use Camada → Inserir letreiro…");return;}
-  if(!ML||!ML.abrir)return;
-  ML.abrir({modo:"camada",L:JSON.parse(JSON.stringify(L.letreiro.L)),aoAplicar:function(Ld){
-    if(!S||porId(L.id)!==L)return;var novo={L:Ld,local:JSON.parse(JSON.stringify(L.letreiro.local))};aplicarLetreiroCamada(L,novo).then(function(ok){if(ok)aviso("Letreiro atualizado na folha. Ctrl+Z desfaz.");});
-  }});
-}
-function moverLetreiroCamada(){
-  var L=letreiroAlvo();if(!L){var t=camadasLetreiro();if(!t.length){aviso("Ainda não há letreiro nesta folha. Use Camada → Inserir letreiro…");return;}L=t[t.length-1];}
-  S.ltAnterior=S.ativa;alternarLtFolha(true,L.id);aviso("Arraste o letreiro para mover, □ muda o tamanho, ↻ gira. Toque duas vezes para editar. Esc termina.");
-}
-function alternarLtFolha(on,id){
-  if(!S)return;
-  if(on){if(S.pcFolha)alternarPcFolha(false);S.ltFolha=true;S.ltSel=id||S.ltSel;var L=porId(S.ltSel);if(L)prepararCacheLetreiro(L);}
-  else{S.ltFolha=false;S.ltArr=null;if(S.ltAnterior&&porId(S.ltAnterior)){S.ativa=S.ltAnterior;listaCamadas();}S.ltAnterior=null;}
-  pedir(false);
-}
-function prepararCacheLetreiro(L){
-  var chave=JSON.stringify(L.letreiro.L);if(L.ltCache&&L.ltCache.chave===chave)return;var sessao=S;
-  renderLetreiroCamada(L.letreiro.L,L.letreiro.local.escala).then(function(r){if(r&&S===sessao&&porId(L.id)===L&&JSON.stringify(L.letreiro.L)===chave)L.ltCache={cv:r.cv,escala:r.escala||L.letreiro.local.escala,chave:chave};}).catch(function(){});
-}
-function letreiroFolhaDown(w,e){
-  var z=S.z,perto=function(p){return Math.hypot((p.x-w.x)*z,(p.y-w.y)*z)<16;},L=porId(S.ltSel),modo=null,b=null;
-  if(L&&L.letreiro){b=caixaLetreiro(L);var gir=b.pt(0,-b.h/2-26/z);if(perto(gir))modo="girar";else if(b.cantos.some(perto))modo="escala";
-    else{var dx=w.x-b.c.x,dy=w.y-b.c.y,co=Math.cos(-b.a),si=Math.sin(-b.a);if(Math.abs(dx*co-dy*si)<=b.w/2&&Math.abs(dx*si+dy*co)<=b.h/2)modo="mover";}}
-  if(!modo){var outro=letreiroCamadaEmPonto(w);if(outro){S.ltSel=outro.id;L=outro;b=caixaLetreiro(L);modo="mover";prepararCacheLetreiro(L);}}
-  if(!modo){alternarLtFolha(false);aviso("Ajuste do letreiro encerrado.");return;}
-  var agora=Date.now();
-  if(modo==="mover"&&S.ltToque&&S.ltToque.id===L.id&&agora-S.ltToque.t<380&&Math.hypot((w.x-S.ltToque.x)*z,(w.y-S.ltToque.y)*z)<12){S.ltToque=null;editarLetreiroCamada(L);return;}
-  S.ltToque={id:L.id,t:agora,x:w.x,y:w.y};
-  var p0=JSON.parse(JSON.stringify(L.letreiro.local)),ini={x:w.x,y:w.y},c=b.c,antesCv=recortar(L.cv,0,0,S.dim.w,S.dim.h),antesP={letreiro:L.letreiro,nome:L.nome},mexeu=false;
-  commitFlut();
-  /* o objeto antigo fica intacto no histórico; o arrasto mexe numa cópia */
-  L.letreiro={L:L.letreiro.L,local:JSON.parse(JSON.stringify(p0))};
-  S.ltArr={L:L};
-  S.opArr={pid:e.pointerId,move:function(w2,ev){
-      var p=L.letreiro.local;
-      if(modo==="mover"){p.x=p0.x+(w2.x-ini.x)/S.dim.w;p.y=p0.y+(w2.y-ini.y)/S.dim.h;}
-      else if(modo==="escala"){p.escala=clamp(p0.escala*Math.hypot(w2.x-c.x,w2.y-c.y)/Math.max(1,Math.hypot(ini.x-c.x,ini.y-c.y)),.02,20);}
-      else{var da=(Math.atan2(w2.y-c.y,w2.x-c.x)-Math.atan2(ini.y-c.y,ini.x-c.x))*180/Math.PI,r=p0.rot+da;if(ev&&ev.shiftKey)r=Math.round(r/15)*15;p.rot=((r+180)%360+360)%360-180;}
-      mexeu=true;if(L.ltCache)desenharLetreiroNaCamada(L,L.ltCache.cv,L.ltCache.escala);pedir(true);},
-    up:function(){
-      S.ltArr=null;if(!mexeu){L.letreiro=antesP.letreiro;return;}var novo={L:L.letreiro.L,local:JSON.parse(JSON.stringify(L.letreiro.local))};L.letreiro=antesP.letreiro;
-      if(modo==="escala"||!L.ltCache||L.ltCache.escala!==novo.local.escala)aplicarLetreiroCamada(L,novo,{antesCv:antesCv,antesP:antesP,renomear:false});
-      else{L.letreiro=novo;desenharLetreiroNaCamada(L,L.ltCache.cv,L.ltCache.escala);empurrar({t:"grupo",itens:[{t:"px",layer:L.id,x:0,y:0,antes:antesCv,depois:recortar(L.cv,0,0,S.dim.w,S.dim.h)},{t:"prop",id:L.id,antes:antesP,depois:{letreiro:novo,nome:L.nome}}]});S.tocou=true;pedir(true);}
-    }};
-  pedir(false);
-}
-function desenharLtFolhaOver(c){
-  if(!S||!S.ltFolha)return;var z=S.z,sc=function(p){return{x:S.tx+p.x*z,y:S.ty+p.y*z};};
-  c.save();c.lineWidth=1;c.setLineDash([3,4]);c.strokeStyle="rgba(90,90,90,.75)";
-  camadasLetreiro().forEach(function(L){if(L.id===S.ltSel||L.vis===false)return;var o=caixaLetreiro(L);c.beginPath();o.cantos.forEach(function(p,i){var q=sc(p);i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y);});c.closePath();c.stroke();});
-  c.restore();
-  var L=porId(S.ltSel);if(!L||!L.letreiro)return;var b=caixaLetreiro(L),gir=b.pt(0,-b.h/2-26/z);
-  c.save();c.strokeStyle="rgba(26,115,232,.95)";c.lineWidth=1.2;c.setLineDash([5,4]);c.beginPath();b.cantos.forEach(function(p,i){var q=sc(p);i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y);});c.closePath();c.stroke();
-  var t=sc(b.topo),g=sc(gir);c.beginPath();c.moveTo(t.x,t.y);c.lineTo(g.x,g.y);c.stroke();c.setLineDash([]);c.fillStyle="#fff";
-  b.cantos.forEach(function(p){var q=sc(p);c.beginPath();c.rect(q.x-4,q.y-4,8,8);c.fill();c.stroke();});
-  c.beginPath();c.arc(g.x,g.y,7,0,TAU);c.fill();c.stroke();c.fillStyle="#1a73e8";c.font="bold 10px system-ui";c.textAlign="center";c.textBaseline="middle";c.fillText("↻",g.x,g.y+.5);
-  var t0=sc(b.cantos[0]),nm="✦ Letreiro · toque 2× para editar";c.font="bold 11px system-ui,sans-serif";c.textAlign="left";c.textBaseline="bottom";c.fillStyle="#1a73e8";c.fillRect(t0.x,t0.y-16,c.measureText(nm).width+8,16);c.fillStyle="#fff";c.fillText(nm,t0.x+4,t0.y-2);
-  c.restore();
 }
 /* ---------- etapa 70: vários manequins na mesma folha ---------- */
 function manequinsDaFolha(){return S?S.camadas.filter(function(L){return !!L.manequim3d;}).reverse():[];}
@@ -9619,7 +9383,7 @@ function novaCamada(nome,pixels){
 function duplicarCamada(){
   var A=camadaAtiva(); if(!A) return;
   novaCamada(A.nome+" cópia",A.cv);
-  var L=camadaAtiva(); L.op=A.op; L.modo=A.modo; L.tipo=A.tipo||null; L.sobreImagemId=A.sobreImagemId||null; L.manequim3d=dadosBaseManequim(A.manequim3d); L.letreiro=dadosLetreiroCamada(A.letreiro); if(L.letreiro)L.bloqueada=true; L.parteCorpo=dadosParteCorpo(A.parteCorpo); if(L.parteCorpo)L.bloqueada=true; listaCamadas();
+  var L=camadaAtiva(); L.op=A.op; L.modo=A.modo; L.tipo=A.tipo||null; L.sobreImagemId=A.sobreImagemId||null; L.manequim3d=dadosBaseManequim(A.manequim3d); L.parteCorpo=dadosParteCorpo(A.parteCorpo); if(L.parteCorpo)L.bloqueada=true; listaCamadas();
 }
 function moverCamada(dir){
   commitFlut();
@@ -10263,11 +10027,8 @@ case "img-desenho-lapis": transformarFotoDesenho("lapis"); break;
     case "cortar": alternarCorte(); break;
     case "lat": E.lat.classList.toggle("aberta"); break;
     case "c-nova": novaCamada(); break;
-    case "c-letreiro": inserirLetreiro(); break;
     case "m3d-posar-fim": alternarM3dPosar(false); break;
     case "m3d-posar-janela": alternarM3dPosar(false); abrirManequim3D(); break;
-    case "c-letreiro-editar": editarLetreiroCamada(); break;
-    case "c-letreiro-mover": moverLetreiroCamada(); break;
     case "c-parte": inserirParteCorpo(); break;
     case "c-parte-ajustar": ajustarParteCorpo(); break;
     case "pc-fim": alternarPcFolha(false); break;
@@ -10565,8 +10326,6 @@ function ligarEventos(){
 
 /* ---------- teclado ---------- */
 function onKey(e){
-  /* etapa 79: com o Letreiro aberto por cima, o editor não reage ao teclado */
-  if(document.body.classList.contains("com-letreiro"))return;
   if(S&&S.carregando){e.preventDefault();e.stopImmediatePropagation();return;}
   if(!S) return;
   if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&String(e.key||"").toLowerCase()==="k"){e.preventDefault();e.stopPropagation();abrirProcurar();return;}
@@ -10579,7 +10338,6 @@ function onKey(e){
   if(e.target&&e.target.closest&&e.target.closest('.ed-sfx')) return;
   if((key==="Escape"||code==="Escape")&&S&&S.pcFolha){e.preventDefault();e.stopPropagation();alternarPcFolha(false);return;}
   if((key==="Escape"||code==="Escape")&&S&&S.m3dPosar){e.preventDefault();e.stopPropagation();alternarM3dPosar(false);return;}
-  if((key==="Escape"||code==="Escape")&&S&&S.ltFolha){e.preventDefault();e.stopPropagation();alternarLtFolha(false);return;}
   if((key==="Escape"||code==="Escape")&&S&&S.m3dFolha){e.preventDefault();e.stopPropagation();alternarM3dFolha(false);return;}
   if((key==="Escape"||code==="Escape")&&E.m3dJanela&&!E.m3dJanela.classList.contains("oculto")){e.preventDefault();e.stopPropagation();fecharManequim3D();return;}
   if((key==="Escape"||code==="Escape")&&E.folhaJanela&&!E.folhaJanela.classList.contains("oculto")){e.preventDefault();e.stopPropagation();fecharJanelaFolha();$ed.focus();return;}
@@ -12712,10 +12470,6 @@ async function criarBackupSalvo(opcoes){
   }
   conferirDesenhosReferenciados(pacote,!!(opcoes&&opcoes.permitirLivresIncompletos===true));
   pacote.fichasPersonagem=await exportarFichasPersonagem();
-  /* etapa 77: fontes importadas no Letreiro entram no arquivo de backup */
-  if(typeof exportarFontesLetreiro==="function"){var fontesLt=await exportarFontesLetreiro();if(fontesLt.length)pacote.letreiroFontes=fontesLt;}
-  /* etapa 79: biblioteca de letreiros */
-  if(typeof exportarLetreirosBiblioteca==="function"){var bibLt=await exportarLetreirosBiblioteca();if(bibLt.length)pacote.letreiros=bibLt;}
   return pacote;
 }
 function desenhosLivresSemPixels(pacote,referenciasMidia){
@@ -12860,7 +12614,6 @@ function validarBackupParaImportacao(pacote,validarReferenciaV4){
           validarReferenciaV4(l.blobRef,lc+".blobRef");if(l.originalBlobRef!=null)validarReferenciaV4(l.originalBlobRef,lc+".originalBlobRef");
         }else ["blob","originalBlob"].forEach(function(k){if(l[k]!=null&&l[k]!=="")imagem(l[k],lc+"."+k);});
         if(l.parteCorpo!=null){objeto(l.parteCorpo,lc+".parteCorpo");if(l.parteCorpo.local!=null)objeto(l.parteCorpo.local,lc+".parteCorpo.local");if(typeof l.parteCorpo.tipo!=="string"||!/^[a-z]{2,12}$/.test(l.parteCorpo.tipo))falha(lc+".parteCorpo.tipo","parte do corpo inválida");}
-        if(l.letreiro!=null){objeto(l.letreiro,lc+".letreiro");["L","local"].forEach(function(k){if(l.letreiro[k]!=null)objeto(l.letreiro[k],lc+".letreiro."+k);});}
         if(l.manequim3d!=null){objeto(l.manequim3d,lc+".manequim3d");["estado","local"].forEach(function(k){if(l.manequim3d[k]!=null)objeto(l.manequim3d[k],lc+".manequim3d."+k);});}
       },false);
       registros(r.baloes,p+".rec.baloes",function(b,bc){campos(b,["txt","tipo","fonte","cor","contorno","alinha"],bc,texto);campos(b,["x","y","w","h","px","py","fs","rot","esp"],bc,numero);},false);
@@ -12902,26 +12655,7 @@ function validarBackupParaImportacao(pacote,validarReferenciaV4){
     if(d.tipo!=null&&d.tipo!=="caderno")falha(c+".tipo","tipo de desenho desconhecido");
     if(d.caderno!=null){if(typeof d.caderno!=="object"||Array.isArray(d.caderno))falha(c+".caderno","dados do sketchbook inválidos");else if(d.caderno.paginas!=null&&(typeof d.caderno.paginas!=="object"||Array.isArray(d.caderno.paginas)))falha(c+".caderno.paginas","páginas do sketchbook inválidas");else if(d.caderno.papel!=null&&(typeof d.caderno.papel!=="object"||Array.isArray(d.caderno.papel)))falha(c+".caderno.papel","papel do sketchbook inválido");}},true);
   if(pacote.fichasPersonagem!=null)fichas(pacote.fichasPersonagem,"fichasPersonagem");
-  if(pacote.letreiroFontes!=null){
-    if(!Array.isArray(pacote.letreiroFontes)||pacote.letreiroFontes.length>60)falha("letreiroFontes","lista de fontes do Letreiro inválida");
-    var idsFonteLt=Object.create(null);
-    pacote.letreiroFontes.forEach(function(f,i){var c="letreiroFontes["+(i+1)+"]";objeto(f,c);
-      if(typeof f.id!=="string"||!/^lf_[a-z0-9]{1,40}$/.test(f.id)||idsFonteLt[f.id])falha(c+".id","identificador inválido ou repetido");idsFonteLt[f.id]=true;
-      if(typeof f.nome!=="string"||!f.nome.trim()||f.nome.length>160)falha(c+".nome","nome da fonte inválido");
-      if(["ttf","otf","woff"].indexOf(f.formato)<0)falha(c+".formato","formato de fonte não aceito");
-      if(typeof f.src!=="string"||f.src.length>21000000||f.src.indexOf("data:font/"+f.formato+";base64,")!==0||!/^[A-Za-z0-9+\/]+={0,2}$/.test(f.src.slice(f.src.indexOf(",")+1)))falha(c+".src","dados da fonte inválidos");
-      numero(f.criadoEm,c+".criadoEm");});
-  }
-  if(pacote.letreiros!=null){
-    if(!Array.isArray(pacote.letreiros)||pacote.letreiros.length>500)falha("letreiros","biblioteca de letreiros inválida");
-    var idsBibLt=Object.create(null);
-    pacote.letreiros.forEach(function(r,i){var c="letreiros["+(i+1)+"]";objeto(r,c);
-      if(typeof r.id!=="string"||!/^lt_[a-z0-9]{1,40}$/.test(r.id)||idsBibLt[r.id])falha(c+".id","identificador inválido ou repetido");idsBibLt[r.id]=true;
-      if(typeof r.nome!=="string"||!r.nome.trim()||r.nome.length>160)falha(c+".nome","nome do letreiro inválido");
-      objeto(r.L,c+".L");if(typeof r.L.texto!=="string"||r.L.texto.length>2000)falha(c+".L.texto","texto do letreiro inválido");
-      if(r.miniatura!=null&&(typeof r.miniatura!=="string"||r.miniatura.length>300000||!/^data:image\/png;base64,[A-Za-z0-9+\/]+={0,2}$/.test(r.miniatura)))falha(c+".miniatura","miniatura inválida");
-      numero(r.criadoEm,c+".criadoEm");numero(r.atualizadoEm,c+".atualizadoEm");});
-  }
+  /* etapa 85: o Letreiro saiu do site; "letreiroFontes" e "letreiros" de backups antigos são ignorados (sem conferir nem gravar) */
   lista(pacote.preferenciasLocal,"preferenciasLocal",function(p,c){
     objeto(p,c);if(typeof p.chave!=="string"||!p.chave)falha(c+".chave","chave de preferência inválida");texto(p.valor,c+".valor");
     if(p.chave==="mesa:fichas-personagem-v1"&&pacote.fichasPersonagem==null&&fichasLegadas===null){
@@ -12932,36 +12666,12 @@ function validarBackupParaImportacao(pacote,validarReferenciaV4){
 function preferenciasParaImportacao(lista){
   var preferencias=[],avisosPreferencias=[],contagens=Object.create(null),desconhecidas=0;
   var movel="mesa.ed.mobile.v1",poses="mesa.ed.poses3d.v1";
-  var nomes={"mesa.ed.mobile.v1":"Preferências do celular","mesa.ed.poses3d.v1":"Poses 3D salvas","mesa.ed.respostaRapida":"Resposta da caneta","mesa.ed.preditivo":"Traço preditivo","mesa.ed.preditivoNivel":"Nível do traço preditivo","mesa.ed.formaAngulo":"Encaixe de ângulo do traço preditivo","mesa.ed.estavel":"Traço estável","mesa.ed.estavelDist":"Distância do traço estável","mesa.ed.tomDesenho":"Tom de conversão da imagem","mesa.ed.imgFerr":"Ferramenta de conversão da imagem","mesa.ed.pinceis.v2":"Ajustes de pincéis e formas","mesa.ed.perfilTraco":"Perfil do traço","mesa.ed.curvaPressao":"Curva de pressão","mesa.ed.favoritos":"Ferramentas favoritas","mesa.ed.guia":"Guias de construção","mesa.ed.manequim":"Referência de manequim","mesa.ed.interface.v1":"Interface do editor","mesa.ed.paineis":"Painéis do editor","mesa.ed.reticula.v1":"Retículas","mesa.ed.manequim3d.v1":"Estado do manequim 3D","mesa.ed.manequim3d.local.v1":"Posição do manequim na folha","mesa.ed.letreiro.v1":"Letreiro atual"};
+  var nomes={"mesa.ed.mobile.v1":"Preferências do celular","mesa.ed.poses3d.v1":"Poses 3D salvas","mesa.ed.respostaRapida":"Resposta da caneta","mesa.ed.preditivo":"Traço preditivo","mesa.ed.preditivoNivel":"Nível do traço preditivo","mesa.ed.formaAngulo":"Encaixe de ângulo do traço preditivo","mesa.ed.estavel":"Traço estável","mesa.ed.estavelDist":"Distância do traço estável","mesa.ed.tomDesenho":"Tom de conversão da imagem","mesa.ed.imgFerr":"Ferramenta de conversão da imagem","mesa.ed.pinceis.v2":"Ajustes de pincéis e formas","mesa.ed.perfilTraco":"Perfil do traço","mesa.ed.curvaPressao":"Curva de pressão","mesa.ed.favoritos":"Ferramentas favoritas","mesa.ed.guia":"Guias de construção","mesa.ed.manequim":"Referência de manequim","mesa.ed.interface.v1":"Interface do editor","mesa.ed.paineis":"Painéis do editor","mesa.ed.reticula.v1":"Retículas","mesa.ed.manequim3d.v1":"Estado do manequim 3D","mesa.ed.manequim3d.local.v1":"Posição do manequim na folha"};
   /* IDs positivos da biblioteca atual; os testes conferem a lista contra PINCEIS/FORMAS. */
   var idsPinceis=["aeroBrilho","aeroDuro","aeroParticulas","aerografo","aquarela","borracha","borrachaMacia","caneta","caneta001","caneta003","caneta005","caneta007","caneta009","caneta01","caneta02","caneta03","caneta04","caneta05","caneta06","caneta07","caneta08","caneta09","caneta1","caneta2","caneta3","canetaBR","carvao","decoBrilho","decoCoracao","decoEstrela","decoFlor","decoFolha","decoHachura","esfero","esfumar","giz","guache","lapis","lapis10b","lapis1b","lapis2b","lapis2h","lapis3b","lapis4b","lapis4h","lapis5b","lapis6b","lapis6h","lapis7b","lapis8b","lapis9b","lapisb","lapiseira02","lapiseira03","lapiseira05","lapiseira07","lapiseira09","lapiseira20","lapisf","lapish","marcador","nanquim","oleo","pastelOleo","pastelSuave","penBrush","penCaligrafica","penKabura","penMaru","pincel","pincelChato","seco"],idsFormas=["cilindro","cone","cubo","elipse","esfera","hexagono","linha","piramide","prisma","retangulo","triangulo"];
   var idsPaineis=["ferr","prop","tam","cor","sim","estudio","guias","mat","nav","cprop","cam","reticulas"];
   var propria=function(o,k){return Object.prototype.hasOwnProperty.call(o,k);};
   function objeto(v){return v!==null&&typeof v==="object"&&!Array.isArray(v);}
-  /* etapa 77: estado do Letreiro (mesmos limites da tela) */
-  function letreiroValido(v){
-    var cor=function(x){return typeof x==="string"&&/^#[0-9a-f]{6}$/i.test(x);},num=function(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b;},sim=function(x){return x===true||x===false;};
-    if(!objeto(v)||v.v!==1||!textoLimitado(v.texto,1200)||v.texto.split("\n").length>6)return false;
-    var f=v.fonte;if(!objeto(f)||!((f.tipo==="site"&&typeof f.id==="string"&&/^[a-z-]{1,40}$/.test(f.id))||(f.tipo==="propria"&&typeof f.id==="string"&&/^lf_[a-z0-9]{1,40}$/.test(f.id))||(f.tipo==="sistema"&&typeof f.familia==="string"&&/^[\w -]{1,40}$/.test(f.familia))))return false;
-    if(!num(v.tam,16,600)||!num(v.espaco,-30,120)||!num(v.linhas,0.6,3)||["esquerda","centro","direita"].indexOf(v.alinhar)<0)return false;
-    var p=v.preench;if(!objeto(p)||["solido","gradiente"].indexOf(p.tipo)<0||!cor(p.c1)||!cor(p.c2)||!num(p.ang,0,360))return false;
-    if(propria(p,"forma")&&["linear","radial"].indexOf(p.forma)<0)return false;
-    if((propria(p,"rcx")&&!num(p.rcx,0,100))||(propria(p,"rcy")&&!num(p.rcy,0,100)))return false;
-    if(propria(p,"cores")&&p.cores!==null&&(!Array.isArray(p.cores)||p.cores.length<2||p.cores.length>5||!p.cores.every(function(q){return objeto(q)&&cor(q.c)&&num(q.p,0,1);})))return false;
-    if(propria(v,"deform")){var df=v.deform;if(!objeto(df)||["nenhuma","onda","bandeira","perspectiva","inflar"].indexOf(df.tipo)<0||!num(df.forca,-100,100)||!num(df.ondas,0.5,4))return false;}
-    if(!Array.isArray(v.contornos)||v.contornos.length!==3||!v.contornos.every(function(c){return objeto(c)&&sim(c.on)&&cor(c.cor)&&num(c.esp,0,60);}))return false;
-    var s=v.sombra;if(!objeto(s)||!sim(s.on)||!cor(s.cor)||!num(s.blur,0,80)||!num(s.dx,-120,120)||!num(s.dy,-120,120)||!num(s.op,0,100))return false;
-    var d=v.d3;if(!objeto(d)||!sim(d.on)||!num(d.prof,1,80)||!num(d.ang,0,360)||!cor(d.cor))return false;
-    if(propria(v,"letras")){
-      if(!Array.isArray(v.letras)||v.letras.length>300)return false;var kVistos=Object.create(null);
-      if(!v.letras.every(function(e){
-        if(!objeto(e)||typeof e.k!=="number"||e.k!==Math.floor(e.k)||e.k<0||e.k>299||kVistos[e.k]||typeof e.ch!=="string"||!e.ch||e.ch.length>2)return false;kVistos[e.k]=true;
-        if(!num(e.dx,-3000,3000)||!num(e.dy,-3000,3000)||!num(e.esc,10,500)||!num(e.rot,-180,180)||!(e.cor===null||cor(e.cor)))return false;
-        return e.pts===null||(objeto(e.pts)&&typeof e.pts.f==="string"&&/^(site|propria):[\w-]{1,60}$/.test(e.pts.f)&&typeof e.pts.d==="string"&&e.pts.d.length<=30000&&/^M[MLQCZ0-9eE.+\- ]*$/.test(e.pts.d));
-      }))return false;
-    }
-    return num(v.inclinar,-45,45)&&num(v.arco,-100,100)&&num(v.girar,-180,180);
-  }
   function textoLimitado(v,limite){
     if(typeof v!=="string"||v.length>limite)return false;
     var bytes=0;
@@ -13037,7 +12747,7 @@ function preferenciasParaImportacao(lista){
     if(chave==="mesa.ed.imgFerr")return idsPinceis.indexOf(raw)>=0;
     if(chave==="mesa.ed.perfilTraco")return ["livre","rapido","suave","muito-suave"].indexOf(raw)>=0;
     if(chave==="mesa.ed.curvaPressao")return ["normal","suave","firme"].indexOf(raw)>=0;
-    var lido=jsonSeguro(raw,chave===movel?4096:chave==="mesa.ed.pinceis.v2"?262144:chave==="mesa.ed.letreiro.v1"?524288:65536);
+    var lido=jsonSeguro(raw,chave===movel?4096:chave==="mesa.ed.pinceis.v2"?262144:65536);
     if(!lido)return false;
     var v=lido.valor;
     if(chave===movel)return booleanosOpcionais(v,["canhoto","rotulos"]);
@@ -13058,7 +12768,6 @@ function preferenciasParaImportacao(lista){
     });
     if(chave==="mesa.ed.reticula.v1")return numerosCoerciveis(v,["tamanho","espaco","angulo","intensidade","escala","densidade","espessura","acabamento","centro","semente","angDeco"])&&enumOpcional(v,"tipo",["pontos","linhas","hachura","degrade","granulado"])&&enumOpcional(v,"deco",["flores","brilhos","bolhas","flash","nuvem","ondas","listras","xadrez","caveiras","ossos","sangue","nanquim","rachaduras","arame","correntes","moscas","fumaca","olhos"])&&enumOpcional(v,"estilo",["limpo","cru","dark"])&&
       ["fav"].every(function(k){return !propria(v,k)||(Array.isArray(v[k])&&v[k].length<=20&&v[k].every(function(t){return ["pontos","linhas","hachura","degrade","granulado"].indexOf(t)>-1;}));});
-    if(chave==="mesa.ed.letreiro.v1")return letreiroValido(v);
     if(chave==="mesa.ed.manequim3d.v1")return estadoPoseValido(v);
     if(chave==="mesa.ed.manequim3d.local.v1")return numerosOpcionais(v,["escala","x","y","rot","op"]);
     return false;
@@ -13180,11 +12889,11 @@ async function importarBackupSalvo(arquivo){
     var ver=await verificarTextoBackup(await arquivo.text()), pacote=ver.pacote;
     if(!ver.ok) throw new Error("A verificação SHA-256 falhou; a importação foi cancelada.");
     if(ver.pacote&&ver.pacote.versao===4) throw new Error("Esta é uma cópia da nuvem com mídia guardada na nuvem. Use Baixar cópia da nuvem e importe o arquivo baixado.");
-    var plano=validarBackupParaImportacao(pacote),preferenciasReabertura=(plano.preferencias||[]).some(function(p){return p.chave!=="mesa.ed.mobile.v1"&&p.chave!=="mesa.ed.poses3d.v1"&&p.chave!=="mesa.ed.letreiro.v1";});
+    var plano=validarBackupParaImportacao(pacote),preferenciasReabertura=(plano.preferencias||[]).some(function(p){return p.chave!=="mesa.ed.mobile.v1"&&p.chave!=="mesa.ed.poses3d.v1";});
     /* etapa 60: confirmação em linguagem simples, com a contagem do que vem no arquivo */
     var conta=function(n,um,varios){return n+" "+(n===1?um:varios);},partes=[],quando="";
     var nObras=(pacote.obras||[]).length,nCaps=(pacote.capitulos||[]).length,nNotas=(pacote.notas||[]).length,nLivres=Array.isArray(pacote.desenhosLivres)?pacote.desenhosLivres.length:0,nFichas=pacote.fichasPersonagem&&Array.isArray(pacote.fichasPersonagem.fichas)?pacote.fichasPersonagem.fichas.length:0;
-    if(nObras)partes.push(conta(nObras,"obra","obras"));if(nCaps)partes.push(conta(nCaps,"capítulo","capítulos"));if(nNotas)partes.push(conta(nNotas,"nota","notas"));if(nLivres)partes.push(conta(nLivres,"desenho livre","desenhos livres"));if(nFichas)partes.push(conta(nFichas,"ficha de personagem","fichas de personagem"));var nFontesLt=Array.isArray(pacote.letreiroFontes)?pacote.letreiroFontes.length:0;if(nFontesLt)partes.push(conta(nFontesLt,"fonte do Letreiro","fontes do Letreiro"));var nBibLt=Array.isArray(pacote.letreiros)?pacote.letreiros.length:0;if(nBibLt)partes.push(conta(nBibLt,"letreiro da biblioteca","letreiros da biblioteca"));
+    if(nObras)partes.push(conta(nObras,"obra","obras"));if(nCaps)partes.push(conta(nCaps,"capítulo","capítulos"));if(nNotas)partes.push(conta(nNotas,"nota","notas"));if(nLivres)partes.push(conta(nLivres,"desenho livre","desenhos livres"));if(nFichas)partes.push(conta(nFichas,"ficha de personagem","fichas de personagem"));var temLetreiroAntigo=(Array.isArray(pacote.letreiroFontes)&&pacote.letreiroFontes.length>0)||(Array.isArray(pacote.letreiros)&&pacote.letreiros.length>0);
     try{if(pacote.criadoEm)quando=" de "+new Date(pacote.criadoEm).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});}catch(e){quando="";}
     var mensagem="Trazer o backup"+quando+" para este aparelho?\n\nNo arquivo: "+(partes.length?(partes.length>1?partes.slice(0,-1).join(", ")+" e "+partes[partes.length-1]:partes[0]):conta(plano.total,"item","itens"))+".\n\nComo funciona:\n• O que existe só neste aparelho continua como está.\n• O que existe aqui e também no arquivo fica com a versão do arquivo.";
     if(nLivres)mensagem+="\n• Desenhos livres: fica a versão mais recente, a daqui ou a do arquivo. Se o arquivo vier sem a imagem de um desenho, o daqui é mantido.";
@@ -13211,8 +12920,6 @@ async function importarBackupSalvo(arquivo){
     var resultado=await comTravaImportacao(function(){if(backupNuvemEmCurso)throw new Error("Aguarde a cópia da nuvem terminar.");return ar.recuperacao.executar(operacoes.textos,operacoes.imagens);});
     if(!resultado||resultado.importado!==true)throw new Error("Não foi possível confirmar a importação.");
     confirmada=true;
-    if(nBibLt&&typeof importarLetreirosBiblioteca==="function"){try{await importarLetreirosBiblioteca(pacote.letreiros);}catch(e){aviso("O backup foi trazido, mas a biblioteca de letreiros não pôde ser gravada neste aparelho. Importe o arquivo de novo depois.");}}
-    if(nFontesLt&&typeof importarFontesLetreiro==="function"){try{await importarFontesLetreiro(pacote.letreiroFontes);}catch(e){aviso("O backup foi trazido, mas as fontes do Letreiro não puderam ser gravadas neste aparelho. Importe o arquivo de novo depois.");}}
     if(preferenciasReabertura&&ed&&ed.exigirReaberturaPreferencias)ed.exigirReaberturaPreferencias();
     if(typeof COPIA_NUVEM!=="undefined")COPIA_NUVEM.pendente=null;
     /* Modelos antigos não podem voltar a gravar por cima da versão confirmada. */
@@ -13226,7 +12933,7 @@ async function importarBackupSalvo(arquivo){
     if(operacoes.preferenciasRestauradas)el("integridadeBackup").textContent+=" "+operacoes.preferenciasRestauradas+" configuração(ões) do editor restaurada(s).";
     if(preferenciasReabertura)el("integridadeBackup").textContent+=" Reabra a página antes de usar o desenho para aplicar as configurações restauradas.";
     if((plano.avisosPreferencias||[]).length)el("integridadeBackup").textContent+=" Configurações não aplicadas: "+plano.avisosPreferencias.join("; ")+".";
-    aviso(plano.avisos.length?"Backup importado com pendências de imagem.":(plano.avisosPreferencias||[]).length?"Backup importado com avisos de configurações.":"Backup importado com sucesso.");
+    aviso((plano.avisos.length?"Backup importado com pendências de imagem.":(plano.avisosPreferencias||[]).length?"Backup importado com avisos de configurações.":"Backup importado com sucesso.")+(temLetreiroAntigo?" Os letreiros e as fontes do Letreiro que vinham nele foram deixados de lado, porque o Letreiro saiu do site.":""));
     agendarBackupNuvem();
     return true;
   }catch(e){
@@ -14684,12 +14391,10 @@ function desenhar(){
             '<span class="entrada-icone" aria-hidden="true">✎</span><span class="entrada-texto"><strong>Desenho livre</strong><small>Desenhe sem criar uma obra antes.</small></span><span class="entrada-seta" aria-hidden="true">→</span>'+
           '</button>'+
           '<button type="button" class="entrada-acao" id="boasVindasCaderno"><span class="entrada-icone" aria-hidden="true">❐</span><span class="entrada-texto"><strong>Sketchbook</strong><small>Seu caderno para desenhos caprichados, com páginas datadas.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
-          '<button type="button" class="entrada-acao" id="boasVindasLetreiro"><span class="entrada-icone" aria-hidden="true">✦</span><span class="entrada-texto"><strong>Letreiro</strong><small>Crie títulos e nomes com fontes, contornos, 3D e sombra.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
         '</section>'+htmlLembreteBackup()+htmlEntradaBiblioteca()+RODAPE_PRIVACIDADE+'</div>';
       el("boasVindasNotas").onclick=abrirNotas;
       el("boasVindasDesenho").onclick=abrirEscolhaLivre;
       el("boasVindasCaderno").onclick=abrirEscolhaCaderno;
-      el("boasVindasLetreiro").onclick=abrirLetreiro;
       ligarEntradaBiblioteca(); ligarLembreteBackup();
       el("formBoasVindas").addEventListener("submit",function(ev){
         ev.preventDefault();
@@ -14712,7 +14417,6 @@ function desenhar(){
         '<button type="button" class="entrada-acao" id="comecarNotas"><span class="entrada-icone" aria-hidden="true">▤</span><span class="entrada-texto"><strong>Notas</strong><small>Crie e organize anotações livres.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
         '<button type="button" class="entrada-acao" id="comecarDesenhoLivre"><span class="entrada-icone" aria-hidden="true">✎</span><span class="entrada-texto"><strong>Desenho livre</strong><small>Abra uma folha para desenhar agora.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
         '<button type="button" class="entrada-acao" id="comecarCaderno"><span class="entrada-icone" aria-hidden="true">❐</span><span class="entrada-texto"><strong>Sketchbook</strong><small>Seu caderno para desenhos caprichados, com páginas datadas.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
-        '<button type="button" class="entrada-acao" id="comecarLetreiro"><span class="entrada-icone" aria-hidden="true">✦</span><span class="entrada-texto"><strong>Letreiro</strong><small>Crie títulos e nomes com fontes, contornos, 3D e sombra.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
       '</section>'+htmlLembreteBackup()+htmlEntradaBiblioteca()+RODAPE_PRIVACIDADE+'</div>';
     var b=el("comecar");
     if(b) b.onclick=criarCapitulo;
@@ -14720,7 +14424,6 @@ function desenhar(){
     var bn=el("comecarNotas"); if(bn) bn.onclick=abrirNotas;
     var bl=el("comecarDesenhoLivre"); if(bl) bl.onclick=abrirEscolhaLivre;
     var bc=el("comecarCaderno"); if(bc) bc.onclick=abrirEscolhaCaderno;
-    var blt=el("comecarLetreiro"); if(blt) blt.onclick=abrirLetreiro;
     ligarEntradaBiblioteca(); ligarLembreteBackup();
     return;
   }
@@ -15738,957 +15441,19 @@ async function exportarCapituloPDF(btn){
   btn.textContent=rot; btn.disabled=false;
 }
 
-/* ========== Letreiro (etapas 77 a 79, 83 e 84): títulos e nomes das obras ==========
-   As letras das fontes do site e das fontes importadas viram contornos (opentype.js, arquivo local
-   letreiro/opentype.min.js); as fontes do aparelho são desenhadas como texto. Os efeitos são montados
-   em camadas: sombra, 3D, contornos (de fora para dentro) e preenchimento. */
-var LETREIRO_CHAVE="mesa.ed.letreiro.v1",LETREIRO_FONTE_MAX=15*1024*1024,LETREIRO_FONTES_MAX=40;
-var LETREIRO_FONTES_SISTEMA=[["Impact","Impact"],["Arial Black","Arial Black"],["Georgia","Georgia"],["Trebuchet MS","Trebuchet MS"],["Verdana","Verdana"],["Courier New","Courier New"],["Comic Sans MS","Comic Sans MS"],["serif","Serifada do aparelho"],["sans-serif","Sem serifa do aparelho"]];
-var LETREIRO_FONTES_SITE=["bangers","bebas-neue","titan-one","permanent-marker","dela-gothic-one","creepster"];
-var LETREIRO_PADRAO={v:1,texto:"Minha Obra",fonte:{tipo:"site",id:"bangers"},tam:140,espaco:2,linhas:1.05,alinhar:"centro",
-  preench:{tipo:"solido",c1:"#111111",c2:"#ff7a00",ang:90,forma:"linear",rcx:50,rcy:50,cores:null},
-  contornos:[{on:false,cor:"#000000",esp:6},{on:false,cor:"#ffffff",esp:6},{on:false,cor:"#000000",esp:4}],
-  sombra:{on:false,cor:"#000000",blur:12,dx:6,dy:8,op:50},
-  d3:{on:false,prof:16,ang:60,cor:"#7c2d12"},
-  inclinar:0,arco:0,girar:0,deform:{tipo:"nenhuma",forca:50,ondas:1.5},letras:[]};
-/* etapa 84: deformações (o desenho das letras entorta junto) */
-var LETREIRO_DEFORM=[["nenhuma","Nenhuma"],["onda","Onda"],["bandeira","Bandeira"],["perspectiva","Perspectiva"],["inflar","Inflar (meio maior)"]];
-var LETREIRO_ESTILOS=[
-  {id:"shonen",nome:"Shōnen",d:{fonte:{tipo:"site",id:"bangers"},tam:150,espaco:3,preench:{tipo:"gradiente",c1:"#fff36b",c2:"#ff7b00",ang:90},contornos:[{on:true,cor:"#111111",esp:7},{on:true,cor:"#ffffff",esp:6},{on:true,cor:"#111111",esp:4}],inclinar:8}},
-  {id:"duplo",nome:"Contorno duplo",d:{fonte:{tipo:"site",id:"bebas-neue"},tam:160,espaco:6,preench:{tipo:"solido",c1:"#ffffff",c2:"#ffffff",ang:90},contornos:[{on:true,cor:"#e11d48",esp:7},{on:true,cor:"#111111",esp:6},{on:false,cor:"#000000",esp:4}]}},
-  {id:"3d",nome:"3D com sombra",d:{fonte:{tipo:"site",id:"titan-one"},tam:130,espaco:2,preench:{tipo:"solido",c1:"#ffd43b",c2:"#ffd43b",ang:90},contornos:[{on:true,cor:"#1f1f1f",esp:5},{on:false,cor:"#ffffff",esp:6},{on:false,cor:"#000000",esp:4}],d3:{on:true,prof:18,ang:55,cor:"#c2410c"},sombra:{on:true,cor:"#000000",blur:18,dx:0,dy:14,op:45}}},
-  {id:"metal",nome:"Metálico",d:{fonte:{tipo:"site",id:"bebas-neue"},tam:160,espaco:8,preench:{tipo:"gradiente",c1:"#ffffff",c2:"#6b7280",ang:90},contornos:[{on:true,cor:"#374151",esp:3},{on:true,cor:"#0f172a",esp:4},{on:false,cor:"#000000",esp:4}],d3:{on:true,prof:8,ang:90,cor:"#1f2937"}}},
-  {id:"arco",nome:"Arco heroico",d:{fonte:{tipo:"site",id:"bangers"},tam:140,espaco:4,preench:{tipo:"solido",c1:"#ffffff",c2:"#ffffff",ang:90},contornos:[{on:true,cor:"#1d4ed8",esp:8},{on:true,cor:"#0b1020",esp:5},{on:false,cor:"#000000",esp:4}],d3:{on:true,prof:10,ang:90,cor:"#1e3a8a"},arco:40}},
-  {id:"terror",nome:"Terror",d:{fonte:{tipo:"site",id:"creepster"},tam:140,espaco:4,preench:{tipo:"gradiente",c1:"#f87171",c2:"#450a0a",ang:90},contornos:[{on:true,cor:"#000000",esp:3},{on:false,cor:"#ffffff",esp:6},{on:false,cor:"#000000",esp:4}],sombra:{on:true,cor:"#7f1d1d",blur:22,dx:0,dy:0,op:85}}},
-  {id:"marcador",nome:"Marcador",d:{fonte:{tipo:"site",id:"permanent-marker"},tam:120,espaco:0,preench:{tipo:"solido",c1:"#111827",c2:"#111827",ang:90},girar:-4}},
-  {id:"onda",nome:"Onda pop",d:{fonte:{tipo:"site",id:"bangers"},tam:140,espaco:4,preench:{tipo:"gradiente",forma:"linear",ang:0,cores:[{c:"#ff4fa3",p:0},{c:"#ffe14d",p:.5},{c:"#3ad7ff",p:1}]},contornos:[{on:true,cor:"#111111",esp:6},{on:true,cor:"#ffffff",esp:5},{on:false,cor:"#000000",esp:4}],deform:{tipo:"onda",forca:40,ondas:1}}},
-  {id:"bandeira",nome:"Bandeira ao vento",d:{fonte:{tipo:"site",id:"titan-one"},tam:130,espaco:2,preench:{tipo:"gradiente",forma:"linear",ang:90,cores:[{c:"#fde68a",p:0},{c:"#f97316",p:.55},{c:"#dc2626",p:1}]},contornos:[{on:true,cor:"#3b0d0c",esp:5},{on:true,cor:"#ffffff",esp:4},{on:false,cor:"#000000",esp:4}],deform:{tipo:"bandeira",forca:55,ondas:1.5}}},
-  {id:"perspectiva",nome:"Perspectiva épica",d:{fonte:{tipo:"site",id:"bebas-neue"},tam:170,espaco:6,preench:{tipo:"gradiente",forma:"radial",rcx:70,rcy:40,cores:[{c:"#fffbe0",p:0},{c:"#fbbf24",p:.5},{c:"#b45309",p:1}]},contornos:[{on:true,cor:"#1c1917",esp:4},{on:false,cor:"#ffffff",esp:6},{on:false,cor:"#000000",esp:4}],d3:{on:true,prof:12,ang:70,cor:"#78350f"},deform:{tipo:"perspectiva",forca:55,ondas:1.5}}},
-  {id:"inflado",nome:"Inflado",d:{fonte:{tipo:"site",id:"titan-one"},tam:130,espaco:0,preench:{tipo:"gradiente",forma:"radial",rcx:50,rcy:35,cores:[{c:"#e0f2fe",p:0},{c:"#60a5fa",p:.45},{c:"#1d4ed8",p:1}]},contornos:[{on:true,cor:"#ffffff",esp:7},{on:true,cor:"#0b1e4d",esp:4},{on:false,cor:"#000000",esp:4}],deform:{tipo:"inflar",forca:60,ondas:1.5}}},
-  {id:"arcoiris",nome:"Arco-íris",d:{fonte:{tipo:"site",id:"dela-gothic-one"},tam:120,espaco:2,preench:{tipo:"gradiente",forma:"linear",ang:0,cores:[{c:"#ef4444",p:0},{c:"#f59e0b",p:.25},{c:"#facc15",p:.5},{c:"#22c55e",p:.75},{c:"#3b82f6",p:1}]},contornos:[{on:true,cor:"#111111",esp:6},{on:false,cor:"#ffffff",esp:6},{on:false,cor:"#000000",esp:4}],deform:{tipo:"onda",forca:22,ondas:1}}},
-  {id:"neon",nome:"Neon",d:{fonte:{tipo:"site",id:"bebas-neue"},tam:160,espaco:8,preench:{tipo:"gradiente",forma:"radial",rcx:50,rcy:50,cores:[{c:"#ffffff",p:0},{c:"#f5b4ff",p:.6},{c:"#e879f9",p:1}]},contornos:[{on:true,cor:"#a21caf",esp:3},{on:false,cor:"#ffffff",esp:6},{on:false,cor:"#000000",esp:4}],sombra:{on:true,cor:"#e879f9",blur:26,dx:0,dy:0,op:95}}},
-  {id:"fogo",nome:"Fogo",d:{fonte:{tipo:"site",id:"bangers"},tam:150,espaco:3,preench:{tipo:"gradiente",forma:"linear",ang:90,cores:[{c:"#fef08a",p:0},{c:"#f97316",p:.5},{c:"#b91c1c",p:1}]},contornos:[{on:true,cor:"#1c0a00",esp:6},{on:true,cor:"#fde047",esp:3},{on:false,cor:"#000000",esp:4}],inclinar:6,deform:{tipo:"bandeira",forca:28,ondas:2}}},
-  {id:"gelo",nome:"Gelo",d:{fonte:{tipo:"site",id:"bebas-neue"},tam:160,espaco:6,preench:{tipo:"gradiente",forma:"linear",ang:90,cores:[{c:"#ffffff",p:0},{c:"#bae6fd",p:.45},{c:"#0ea5e9",p:1}]},contornos:[{on:true,cor:"#0c4a6e",esp:4},{on:true,cor:"#ffffff",esp:5},{on:false,cor:"#000000",esp:4}],d3:{on:true,prof:10,ang:90,cor:"#0369a1"},deform:{tipo:"perspectiva",forca:-40,ondas:1.5}}},
-  {id:"impacto",nome:"Mangá impacto",d:{fonte:{tipo:"site",id:"dela-gothic-one"},tam:130,espaco:2,preench:{tipo:"solido",c1:"#111111",c2:"#111111",ang:90},contornos:[{on:true,cor:"#ffffff",esp:9},{on:true,cor:"#111111",esp:3},{on:false,cor:"#000000",esp:4}],inclinar:10,sombra:{on:true,cor:"#000000",blur:0,dx:10,dy:10,op:30}}}
-];
-var LETREIRO={janela:null,L:null,fontes:Object.create(null),proprias:[],preparo:null,pend:0,salvar:0,fundo:"xadrez",cache:null,medidor:null,origem:null,avisoFonte:false,
-  sel:null,pontos:false,hist:[],refazer:[],ultGrupo:null,ultT:0,vista:null,fixa:null,arrasto:null,modo:"livre",aoAplicar:null,bibId:null,bibNome:null,inicial:null,
-  zoom:1,pan:{x:0,y:0},ancoraZoom:null,fitEsc:1,espaco:false,toques:{},pinca:null,guias:null};
-/* ---------- etapa 78: letras editáveis ---------- */
-/* Letras contadas sem espaços nem quebras: a edição fica presa à posição (k) e à letra (ch). */
-function letreiroSeq(t){return Array.from(String(t||"")).filter(function(ch){return !/\s/.test(ch);});}
-/* Mantém as edições das letras que continuam quando o texto muda (maior sequência em comum). */
-function letreiroRemapear(letras,antes,depois){
-  var n=antes.length,m=depois.length,w=m+1,T=new Uint16Array((n+1)*w),mapa=Object.create(null),i,j;
-  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)T[i*w+j]=antes[i]===depois[j]?T[(i+1)*w+j+1]+1:Math.max(T[(i+1)*w+j],T[i*w+j+1]);
-  i=0;j=0;while(i<n&&j<m){if(antes[i]===depois[j]){mapa[i]=j;i++;j++;}else if(T[(i+1)*w+j]>=T[i*w+j+1])i++;else j++;}
-  var out=[];(letras||[]).forEach(function(e){if(e&&Object.prototype.hasOwnProperty.call(mapa,e.k)){var c=JSON.parse(JSON.stringify(e));c.k=mapa[e.k];out.push(c);}});
-  return{letras:out,mapa:mapa};
-}
-var LETREIRO_ARGS={M:2,L:2,Q:4,C:6,Z:0};
-function letreiroPathParse(d){
-  if(typeof d!=="string"||d.length>30000||!/^[MLQCZ0-9eE.+\- ]*$/.test(d))return null;
-  var tk=d.match(/[MLQCZ]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g)||[],out=[],i=0;
-  while(i<tk.length){var t=tk[i++];if(!Object.prototype.hasOwnProperty.call(LETREIRO_ARGS,t))return null;var v=[];for(var a=0;a<LETREIRO_ARGS[t];a++){var x=Number(tk[i++]);if(!isFinite(x)||Math.abs(x)>20)return null;v.push(x);}out.push({t:t,v:v});}
-  if(!out.length||out[0].t!=="M"||out.length>3000)return null;return out;
-}
-function letreiroPathTexto(cmds){return cmds.map(function(c){return c.t+c.v.map(function(x){return String(Math.round(x*10000)/10000);}).join(" ");}).join("");}
-function letreiroNormalizarLetras(lista,seq){
-  var vistos=Object.create(null),total=0,out=[];
-  (Array.isArray(lista)?lista:[]).forEach(function(e){
-    if(!e||typeof e!=="object"||out.length>=300)return;var k=e.k;if(typeof k!=="number"||k!==Math.floor(k)||k<0||k>=seq.length||vistos[k]||e.ch!==seq[k])return;
-    var n={k:k,ch:seq[k],dx:Math.round(letreiroNum(e.dx,-3000,3000,0)*100)/100,dy:Math.round(letreiroNum(e.dy,-3000,3000,0)*100)/100,esc:Math.round(letreiroNum(e.esc,10,500,100)*10)/10,rot:Math.round(letreiroNum(e.rot,-180,180,0)*10)/10,cor:e.cor==null?null:letreiroCor(e.cor,null),pts:null};
-    var p=e.pts;if(p&&typeof p==="object"&&typeof p.f==="string"&&/^(site|propria):[\w-]{1,60}$/.test(p.f)){var c=letreiroPathParse(p.d);if(c){var d=letreiroPathTexto(c);if(total+d.length<=400000){total+=d.length;n.pts={f:p.f,d:d};}}}
-    if(!n.dx&&!n.dy&&n.esc===100&&!n.rot&&!n.cor&&!n.pts)return;vistos[k]=true;out.push(n);
-  });
-  return out.sort(function(a,b){return a.k-b.k;});
-}
-function letreiroInv(m){var det=m[0]*m[3]-m[1]*m[2];if(!det)return[1,0,0,1,0,0];var a=m[3]/det,b=-m[1]/det,c=-m[2]/det,d=m[0]/det;return[a,b,c,d,-(a*m[4]+c*m[5]),-(b*m[4]+d*m[5])];}
-
-function letreiroNum(v,a,b,d){v=typeof v==="string"&&v.trim()!==""?Number(v):v;return typeof v==="number"&&isFinite(v)?Math.min(b,Math.max(a,v)):d;}
-function letreiroCor(v,d){return typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():d;}
-/* Deixa qualquer valor dentro dos limites; o resultado sempre passa na validação do backup. */
-function letreiroNormalizar(x){
-  var P=LETREIRO_PADRAO,o=x&&typeof x==="object"&&!Array.isArray(x)?x:{},L={v:1};
-  var t=typeof o.texto==="string"?o.texto.replace(/\r\n?/g,"\n"):P.texto;t=t.split("\n").slice(0,6).join("\n");L.texto=Array.from(t).slice(0,300).join("");
-  var f=o.fonte&&typeof o.fonte==="object"?o.fonte:{};
-  if(f.tipo==="site"&&LETREIRO_FONTES_SITE.indexOf(f.id)>=0)L.fonte={tipo:"site",id:f.id};
-  else if(f.tipo==="propria"&&typeof f.id==="string"&&/^lf_[a-z0-9]{1,40}$/.test(f.id))L.fonte={tipo:"propria",id:f.id};
-  else if(f.tipo==="sistema"&&LETREIRO_FONTES_SISTEMA.some(function(s){return s[0]===f.familia;}))L.fonte={tipo:"sistema",familia:f.familia};
-  else L.fonte={tipo:P.fonte.tipo,id:P.fonte.id};
-  L.tam=Math.round(letreiroNum(o.tam,16,600,P.tam));L.espaco=letreiroNum(o.espaco,-30,120,P.espaco);L.linhas=letreiroNum(o.linhas,0.6,3,P.linhas);
-  L.alinhar=["esquerda","centro","direita"].indexOf(o.alinhar)>=0?o.alinhar:P.alinhar;
-  var p=o.preench&&typeof o.preench==="object"?o.preench:{};
-  L.preench={tipo:p.tipo==="gradiente"?"gradiente":"solido",c1:letreiroCor(p.c1,P.preench.c1),c2:letreiroCor(p.c2,P.preench.c2),ang:letreiroNum(p.ang,0,360,P.preench.ang),
-    forma:p.forma==="radial"?"radial":"linear",rcx:letreiroNum(p.rcx,0,100,50),rcy:letreiroNum(p.rcy,0,100,50)};
-  /* etapa 84: de 2 a 5 cores no gradiente; sem a lista, vale o par antigo (cor inicial e final) */
-  var cs0=Array.isArray(p.cores)?p.cores.filter(function(q){return q&&typeof q==="object";}).map(function(q){return{c:letreiroCor(q.c,null),p:letreiroNum(q.p,0,1,null)};}).filter(function(q){return q.c&&q.p!=null;}).slice(0,5):[];
-  L.preench.cores=cs0.length>=2?cs0.sort(function(a,b){return a.p-b.p;}):[{c:L.preench.c1,p:0},{c:L.preench.c2,p:1}];
-  var cs=Array.isArray(o.contornos)?o.contornos:[];
-  L.contornos=P.contornos.map(function(d,i){var c=cs[i]&&typeof cs[i]==="object"?cs[i]:{};return{on:c.on===true,cor:letreiroCor(c.cor,d.cor),esp:letreiroNum(c.esp,0,60,d.esp)};});
-  var s=o.sombra&&typeof o.sombra==="object"?o.sombra:{};
-  L.sombra={on:s.on===true,cor:letreiroCor(s.cor,P.sombra.cor),blur:letreiroNum(s.blur,0,80,P.sombra.blur),dx:letreiroNum(s.dx,-120,120,P.sombra.dx),dy:letreiroNum(s.dy,-120,120,P.sombra.dy),op:letreiroNum(s.op,0,100,P.sombra.op)};
-  var d=o.d3&&typeof o.d3==="object"?o.d3:{};
-  L.d3={on:d.on===true,prof:Math.round(letreiroNum(d.prof,1,80,P.d3.prof)),ang:letreiroNum(d.ang,0,360,P.d3.ang),cor:letreiroCor(d.cor,P.d3.cor)};
-  L.inclinar=letreiroNum(o.inclinar,-45,45,0);L.arco=letreiroNum(o.arco,-100,100,0);L.girar=letreiroNum(o.girar,-180,180,0);
-  var df=o.deform&&typeof o.deform==="object"?o.deform:{};
-  L.deform={tipo:LETREIRO_DEFORM.some(function(x){return x[0]===df.tipo;})?df.tipo:"nenhuma",forca:letreiroNum(df.forca,-100,100,P.deform.forca),ondas:Math.round(letreiroNum(df.ondas,0.5,4,P.deform.ondas)*2)/2};
-  L.letras=letreiroNormalizarLetras(o.letras,letreiroSeq(L.texto));
-  return L;
-}
-function letreiroComEstilo(L,idEstilo){
-  var e=LETREIRO_ESTILOS.filter(function(x){return x.id===idEstilo;})[0];if(!e)return letreiroNormalizar(L);
-  var base=JSON.parse(JSON.stringify(LETREIRO_PADRAO)),d=e.d;Object.keys(d).forEach(function(k){base[k]=JSON.parse(JSON.stringify(d[k]));});
-  base.texto=L&&typeof L.texto==="string"?L.texto:base.texto;base.alinhar=L&&L.alinhar||base.alinhar;base.letras=L&&Array.isArray(L.letras)?JSON.parse(JSON.stringify(L.letras)):[];
-  return letreiroNormalizar(base);
-}
-/* matriz 2D no formato do canvas: [a,b,c,d,e,f] → x'=a·x+c·y+e, y'=b·x+d·y+f */
-function letreiroMul(m,n){return[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];}
-function letreiroSt(g,m){g.setTransform(m[0],m[1],m[2],m[3],m[4],m[5]);}
-function letreiroPt(m,x,y){return[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]];}
-function letreiroFmt(v){return String(Math.round(v*100)/100);}
-/* Posição de cada letra: linhas, alinhamento, espaço, arco, inclinação e giro. medir(ch) dá a largura
-   de uma letra desenhada como texto (fontes do aparelho ou letras que a fonte não tem). */
-function letreiroLayout(L,fonte,medir){
-  var tam=L.tam,lh=tam*L.linhas,linhas=L.texto.split("\n"),ot=fonte&&fonte.ot,lin=[],Wmax=0,kk=0,ed=Object.create(null),chaveFonte=fonte&&fonte.chave;
-  (L.letras||[]).forEach(function(e){ed[e.k]=e;});
-  linhas.forEach(function(t){
-    var gl=[],x=0,chars=Array.from(t),gs=null,esc=ot?tam/ot.unitsPerEm:1;
-    if(ot){try{gs=ot.stringToGlyphs(t);}catch(e){gs=null;}if(gs&&gs.length!==chars.length)gs=null;}
-    for(var k=0;k<chars.length;k++){
-      var ch=chars[k],g=gs&&gs[k],w,q;
-      if(g&&g.index>0){if(k>0&&gs[k-1]&&gs[k-1].index>0){try{x+=(ot.getKerningValue(gs[k-1],g)||0)*esc;}catch(e){}}w=(g.advanceWidth||0)*esc;q={x:x,w:w,g:g,ch:ch};}
-      else{w=medir(ch);q={x:x,w:w,ch:ch,texto:true};}
-      if(!/\s/.test(ch))q.k=kk++;gl.push(q);
-      x+=w+L.espaco;
-    }
-    var W=gl.length?Math.max(0,x-L.espaco):0;if(W>Wmax)Wmax=W;lin.push({gl:gl,W:W});
-  });
-  var tg=Math.tan(L.inclinar*Math.PI/180),sk=[1,0,-tg,1,0,0],gir=L.girar*Math.PI/180;
-  var cx=Wmax/2,cy=(linhas.length-1)*lh/2-tam*0.35,G=[1,0,0,1,0,0];
-  if(gir){var cg=Math.cos(gir),sg=Math.sin(gir);G=letreiroMul(letreiroMul([1,0,0,1,cx,cy],[cg,sg,-sg,cg,0,0]),[1,0,0,1,-cx,-cy]);}
-  var glifos=[],letras=[],partes=[],caixa={x1:Infinity,y1:Infinity,x2:-Infinity,y2:-Infinity},temTexto=false;
-  function inclui(p){if(p[0]<caixa.x1)caixa.x1=p[0];if(p[0]>caixa.x2)caixa.x2=p[0];if(p[1]<caixa.y1)caixa.y1=p[1];if(p[1]>caixa.y2)caixa.y2=p[1];}
-  lin.forEach(function(l,i){
-    var y0=i*lh,ox=L.alinhar==="esquerda"?0:L.alinhar==="direita"?Wmax-l.W:(Wmax-l.W)/2,th=l.W>0?L.arco/100*Math.PI:0,R=Math.abs(th)>1e-4?l.W/th:0;
-    l.gl.forEach(function(q){
-      if(/\s/.test(q.ch))return;
-      var s=q.x+q.w/2-l.W/2,phi=R?s/R:0,px=R?R*Math.sin(phi):s,py=R?R*(1-Math.cos(phi)):0,c=Math.cos(phi),sn=Math.sin(phi);
-      var e=ed[q.k]&&ed[q.k].ch===q.ch?ed[q.k]:null,E=[1,0,0,1,0,0],Tq=[1,0,0,1,0,0];
-      if(e){var c0=q.w/2,c1=-tam*0.35,a=e.rot*Math.PI/180,sc=e.esc/100,ca=Math.cos(a)*sc,sa=Math.sin(a)*sc;E=letreiroMul(letreiroMul([1,0,0,1,c0,c1],[ca,sa,-sa,ca,0,0]),[1,0,0,1,-c0,-c1]);Tq=[1,0,0,1,e.dx,e.dy];}
-      var M=letreiroMul(Tq,letreiroMul(G,letreiroMul(letreiroMul(letreiroMul(letreiroMul([1,0,0,1,ox+l.W/2+px,y0+py],[c,sn,-sn,c,0,0]),sk),[1,0,0,1,-q.w/2,0]),E)));
-      var it={k:q.k,ch:q.ch,m:M,w:q.w,texto:!!q.texto,cor:e&&e.cor||null,editada:!!e,pts:false,caixa:{x1:0,y1:-tam*0.85,x2:q.w,y2:tam*0.25}};
-      if(q.texto){temTexto=true;glifos.push({texto:true,ch:q.ch,m:M,k:q.k});letras.push(it);[[0,-tam*0.85],[q.w,-tam*0.85],[0,tam*0.25],[q.w,tam*0.25]].forEach(function(p){inclui(letreiroPt(M,p[0],p[1]));});return;}
-      var cmds=null;
-      if(e&&e.pts&&e.pts.f===chaveFonte){var pp=letreiroPathParse(e.pts.d);if(pp){cmds=pp.map(function(c){return{t:c.t,v:c.v.map(function(x){return x*tam;})};});it.pts=true;}}
-      if(!cmds)cmds=(q.g.getPath(0,0,tam).commands||[]).map(function(cm){return{t:cm.type,v:cm.type==="Z"?[]:cm.type==="C"?[cm.x1,cm.y1,cm.x2,cm.y2,cm.x,cm.y]:cm.type==="Q"?[cm.x1,cm.y1,cm.x,cm.y]:[cm.x,cm.y]};});
-      var d=[],bx={x1:Infinity,y1:Infinity,x2:-Infinity,y2:-Infinity};
-      cmds.forEach(function(cm){
-        if(cm.t==="Z"){d.push("Z");return;}var a=[];
-        for(var z=0;z<cm.v.length;z+=2){var lx=cm.v[z],ly=cm.v[z+1];if(lx<bx.x1)bx.x1=lx;if(lx>bx.x2)bx.x2=lx;if(ly<bx.y1)bx.y1=ly;if(ly>bx.y2)bx.y2=ly;var r=letreiroPt(M,lx,ly);inclui(r);a.push(letreiroFmt(r[0])+" "+letreiroFmt(r[1]));}
-        d.push(cm.t+a.join(" "));
-      });
-      it.cmds=cmds;if(bx.x2>bx.x1)it.caixa=bx;it.d=d.join("");if(it.d)partes.push(it.d);letras.push(it);
-    });
-  });
-  if(L.deform&&L.deform.tipo!=="nenhuma"&&L.deform.forca)partes=letreiroDeformar(L,letras,glifos,G,caixa);
-  var ok=caixa.x2>caixa.x1&&caixa.y2>caixa.y1;
-  return{d:partes.join(""),glifos:glifos,letras:letras,temTexto:temTexto,caixa:ok?{x:caixa.x1,y:caixa.y1,w:caixa.x2-caixa.x1,h:caixa.y2-caixa.y1}:null,css:fonte&&fonte.css||"sans-serif",tam:tam};
-}
-/* ---------- etapa 84: deformações ----------
-   A deformação age antes do giro do letreiro: cada ponto do desenho (com as retas e curvas divididas
-   em pedaços menores) é levado para o lugar novo; a letra "de texto" (fonte do aparelho) só muda de
-   lugar, tamanho e inclinação, pela aproximação da deformação no meio dela. */
-function letreiroFuncaoDeform(D,bb){
-  var w=Math.max(1,bb.x1-bb.x0),h=Math.max(1,bb.y1-bb.y0),cy=(bb.y0+bb.y1)/2,f=D.forca/100,n=D.ondas,T=2*Math.PI;
-  return function(p){
-    var x=p[0],y=p[1],u=(x-bb.x0)/w,dy=y-cy;
-    if(D.tipo==="onda")return[x,y+f*0.45*h*Math.sin(T*n*u)];
-    if(D.tipo==="bandeira"){var s1=Math.sin(T*n*u),c1=Math.cos(T*n*u);return[x-f*0.04*w*s1*(0.3+0.7*u)/n,cy+dy*(1+0.25*f*c1)+f*0.4*h*s1*(0.35+0.65*u)];}
-    if(D.tipo==="perspectiva"){var k=0.35*f,s=Math.max(0.15,1+f*(u-0.5)*1.3);return[bb.x0+w*(u+k*u*(u-1)),cy+dy*s];}
-    var b=1-(2*u-1)*(2*u-1),k2=0.3*f;return[bb.x0+w*(u-k2*Math.sin(T*u)/T),cy+dy*Math.max(0.15,1+0.7*f*b)];
-  };
-}
-function letreiroDividirC(p0,p1,p2,p3,t){
-  var l=function(a,b){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];},a=l(p0,p1),b=l(p1,p2),cc=l(p2,p3),d=l(a,b),e=l(b,cc),m=l(d,e);
-  return[[p0,a,d,m],[m,e,cc,p3]];
-}
-function letreiroDeformar(L,letras,glifos,G,caixa){
-  var Gi=letreiroInv(G),bb={x0:Infinity,y0:Infinity,x1:-Infinity,y1:-Infinity},inc=function(q){if(q[0]<bb.x0)bb.x0=q[0];if(q[0]>bb.x1)bb.x1=q[0];if(q[1]<bb.y0)bb.y0=q[1];if(q[1]>bb.y1)bb.y1=q[1];};
-  letras.forEach(function(it){var Mp=letreiroMul(Gi,it.m);it.mpre=Mp;
-    if(it.cmds)it.cmds.forEach(function(cm){for(var z=0;z<cm.v.length;z+=2)inc(letreiroPt(Mp,cm.v[z],cm.v[z+1]));});
-    else{var b=it.caixa;[[b.x1,b.y1],[b.x2,b.y1],[b.x1,b.y2],[b.x2,b.y2]].forEach(function(q){inc(letreiroPt(Mp,q[0],q[1]));});}});
-  if(!(bb.x1>bb.x0))return letras.filter(function(it){return it.d;}).map(function(it){return it.d;});
-  var Wf=letreiroFuncaoDeform(L.deform,bb),passo=Math.max(4,L.tam*0.1),fmt=letreiroFmt,partes=[];
-  caixa.x1=caixa.y1=Infinity;caixa.x2=caixa.y2=-Infinity;
-  var inclui=function(q){if(q[0]<caixa.x1)caixa.x1=q[0];if(q[0]>caixa.x2)caixa.x2=q[0];if(q[1]<caixa.y1)caixa.y1=q[1];if(q[1]>caixa.y2)caixa.y2=q[1];};
-  var fim=function(q){var r=letreiroPt(G,q[0],q[1]);inclui(r);return fmt(r[0])+" "+fmt(r[1]);};
-  letras.forEach(function(it){
-    var Mp=it.mpre;delete it.mpre;
-    /* aproximação no meio da letra: posição, tamanho e inclinação */
-    var c0=letreiroPt(Mp,it.w/2,-L.tam*0.35),e=Math.max(1,L.tam*0.05),wx1=Wf([c0[0]+e,c0[1]]),wx0=Wf([c0[0]-e,c0[1]]),wy1=Wf([c0[0],c0[1]+e]),wy0=Wf([c0[0],c0[1]-e]),wc=Wf(c0);
-    var J=[(wx1[0]-wx0[0])/(2*e),(wx1[1]-wx0[1])/(2*e),(wy1[0]-wy0[0])/(2*e),(wy1[1]-wy0[1])/(2*e)];
-    var A=[J[0],J[1],J[2],J[3],wc[0]-(J[0]*c0[0]+J[2]*c0[1]),wc[1]-(J[1]*c0[0]+J[3]*c0[1])];
-    it.m=letreiroMul(G,letreiroMul(A,Mp));
-    if(it.texto){glifos.forEach(function(q){if(q.k===it.k)q.m=it.m;});var b=it.caixa;[[0,-L.tam*0.85],[it.w,-L.tam*0.85],[0,L.tam*0.25],[it.w,L.tam*0.25]].forEach(function(q){inclui(letreiroPt(it.m,q[0],q[1]));});return;}
-    if(!it.cmds)return;
-    var d=[],cur=[0,0],ini=[0,0],P=function(q){return Wf(letreiroPt(Mp,q[0],q[1]));};
-    it.cmds.forEach(function(cm){
-      var v=cm.v;
-      if(cm.t==="Z"){d.push("Z");cur=ini;return;}
-      if(cm.t==="M"){cur=ini=[v[0],v[1]];d.push("M"+fim(P(cur)));return;}
-      var Mc=function(q){var r=letreiroPt(Mp,q[0],q[1]);return r;},a=cur,dest=[v[v.length-2],v[v.length-1]];
-      if(cm.t==="L"){var la=Mc(a),lb=Mc(dest),n=Math.max(1,Math.min(24,Math.ceil(Math.hypot(lb[0]-la[0],lb[1]-la[1])/passo)));
-        for(var i=1;i<=n;i++){var t=i/n;d.push("L"+fim(Wf([la[0]+(lb[0]-la[0])*t,la[1]+(lb[1]-la[1])*t])));}}
-      else{
-        var c1,c2;if(cm.t==="Q"){var q1=[v[0],v[1]];c1=[a[0]+2/3*(q1[0]-a[0]),a[1]+2/3*(q1[1]-a[1])];c2=[dest[0]+2/3*(q1[0]-dest[0]),dest[1]+2/3*(q1[1]-dest[1])];}else{c1=[v[0],v[1]];c2=[v[2],v[3]];}
-        var seg=[Mc(a),Mc(c1),Mc(c2),Mc(dest)],comp=Math.hypot(seg[1][0]-seg[0][0],seg[1][1]-seg[0][1])+Math.hypot(seg[2][0]-seg[1][0],seg[2][1]-seg[1][1])+Math.hypot(seg[3][0]-seg[2][0],seg[3][1]-seg[2][1]),n2=Math.max(1,Math.min(16,Math.ceil(comp/passo)));
-        for(var k=n2;k>=1;k--){var par=k===1?[seg,null]:letreiroDividirC(seg[0],seg[1],seg[2],seg[3],1/k),pd=par[0];d.push("C"+fim(Wf(pd[1]))+" "+fim(Wf(pd[2]))+" "+fim(Wf(pd[3])));if(par[1])seg=par[1];}
-      }
-      cur=dest;
-    });
-    it.d=d.join("");if(it.d)partes.push(it.d);
-  });
-  return partes;
-}
-function letreiroMargem(L){
-  var ext=0;L.contornos.forEach(function(c){if(c.on&&c.esp>0)ext+=c.esp;});
-  var m=ext+(L.d3.on?L.d3.prof:0)+(L.sombra.on?L.sombra.blur*1.5+Math.max(Math.abs(L.sombra.dx),Math.abs(L.sombra.dy)):0)+4;
-  return{ext:ext,m:Math.ceil(m)};
-}
-function letreiroMistura(a,b,t){var pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16),r=function(s){return Math.round(((pa>>s)&255)*(1-t)+((pb>>s)&255)*t);};return"#"+((1<<24)|(r(16)<<16)|(r(8)<<8)|r(0)).toString(16).slice(1);}
-function letreiroRgba(h,op){var p=parseInt(h.slice(1),16);return"rgba("+((p>>16)&255)+","+((p>>8)&255)+","+(p&255)+","+(op/100)+")";}
-function letreiroGradRadial(L,c){var x=c.x+c.w*L.preench.rcx/100,y=c.y+c.h*L.preench.rcy/100,r=Math.max(Math.hypot(x-c.x,y-c.y),Math.hypot(x-c.x-c.w,y-c.y),Math.hypot(x-c.x,y-c.y-c.h),Math.hypot(x-c.x-c.w,y-c.y-c.h))||1;return{x:x,y:y,r:r};}
-function letreiroCoresGrad(L){var cs=L.preench.cores&&L.preench.cores.length>=2?L.preench.cores:[{c:L.preench.c1,p:0},{c:L.preench.c2,p:1}];return cs.slice().sort(function(a,b){return a.p-b.p;});}
-function letreiroGradiente(L,cx){var c=cx,a=L.preench.ang*Math.PI/180,vx=Math.cos(a),vy=Math.sin(a),meio=(Math.abs(vx)*c.w+Math.abs(vy)*c.h)/2||1,mx=c.x+c.w/2,my=c.y+c.h/2;return{x1:mx-vx*meio,y1:my-vy*meio,x2:mx+vx*meio,y2:my+vy*meio};}
-/* Desenha no canvas. opc.escala fixa a escala; opc.caber ajusta ao espaço (prévia). */
-function letreiroDesenhar(L,fonte,opc){
-  opc=opc||{};
-  if(!LETREIRO.medidor)LETREIRO.medidor=document.createElement("canvas").getContext("2d");
-  var med=LETREIRO.medidor,fam=fonte&&fonte.css||"sans-serif",chave=JSON.stringify([L.texto,L.fonte,L.tam,L.espaco,L.linhas,L.alinhar,L.inclinar,L.arco,L.girar,L.deform,fonte&&fonte.chave,L.letras]),lay;
-  if(LETREIRO.cache&&LETREIRO.cache.chave===chave)lay=LETREIRO.cache.lay;
-  else{med.font=L.tam+"px "+(fonte&&fonte.ot?"sans-serif":fam);lay=letreiroLayout(L,fonte,function(ch){return med.measureText(ch).width;});LETREIRO.cache={chave:chave,lay:lay,p2d:null};}
-  if(!lay.caixa)return null;
-  var mg=letreiroMargem(L),ox=lay.caixa.x-mg.m,oy=lay.caixa.y-mg.m,W=lay.caixa.w+2*mg.m,H=lay.caixa.h+2*mg.m,esc=opc.escala||1,reduzida=false;
-  var Wc=W,Hc=H;
-  if(opc.fixo){ox=opc.fixo.ox;oy=opc.fixo.oy;W=opc.fixo.W;H=opc.fixo.H;esc=opc.fixo.escala;}
-  else{
-  if(opc.caber){
-    /* prévia: sobra de 36 px em volta para as alças de giro e de tamanho */
-    var sobra=opc.folga==null?36:opc.folga,d0=opc.maxEscala||1,fx=Math.max(10,opc.caber.w-2*sobra*d0),fy=Math.max(10,opc.caber.h-2*sobra*d0);esc=Math.min(d0,fx/W,fy/H)*(opc.zoom||1);
-    if(sobra){var fg=sobra*d0/esc;ox-=fg;oy-=fg;W+=2*fg;H+=2*fg;}
-  }
-  var lim=Math.min(1,8000/(W*esc),8000/(H*esc),Math.sqrt(36e6/(W*H*esc*esc)));if(lim<1){esc*=lim;reduzida=!opc.caber;}
-  }
-  var pw=Math.max(1,Math.ceil(W*esc)),ph=Math.max(1,Math.ceil(H*esc)),base=[esc,0,0,esc,-ox*esc,-oy*esc];
-  if(!LETREIRO.cache.p2d&&lay.d&&typeof Path2D!=="undefined")LETREIRO.cache.p2d=new Path2D(lay.d);
-  var p2d=LETREIRO.cache.p2d,textoFam=fonte&&fonte.ot?"sans-serif":fam;
-  function silhueta(g,dx,dy,cor,borda){
-    g.fillStyle=cor;g.strokeStyle=cor;g.lineJoin="round";g.lineCap="round";g.lineWidth=borda*2;
-    if(p2d){letreiroSt(g,letreiroMul(base,[1,0,0,1,dx,dy]));g.fill(p2d);if(borda>0)g.stroke(p2d);}
-    if(lay.temTexto){g.font=L.tam+"px "+textoFam;g.textBaseline="alphabetic";lay.glifos.forEach(function(q){letreiroSt(g,letreiroMul(letreiroMul(base,[1,0,0,1,dx,dy]),q.m));g.fillText(q.ch,0,0);if(borda>0)g.strokeText(q.ch,0,0);});}
-    g.setTransform(1,0,0,1,0,0);
-  }
-  var cv=document.createElement("canvas");cv.width=pw;cv.height=ph;var g=cv.getContext("2d");
-  if(L.d3.on){var a=L.d3.ang*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a);for(var i=L.d3.prof;i>=1;i--)silhueta(g,ux*i,uy*i,letreiroMistura(L.d3.cor,"#000000",0.45*i/L.d3.prof),mg.ext);}
-  var soma=[],acc=0;L.contornos.forEach(function(c,k){if(c.on&&c.esp>0)acc+=c.esp;soma[k]=acc;});
-  for(var k=2;k>=0;k--){var c=L.contornos[k];if(c.on&&c.esp>0)silhueta(g,0,0,c.cor,soma[k]);}
-  if(L.preench.tipo==="gradiente"){
-    var t=document.createElement("canvas");t.width=pw;t.height=ph;var tg=t.getContext("2d");silhueta(tg,0,0,"#ffffff",0);
-    var gp=letreiroGradiente(L,lay.caixa);tg.globalCompositeOperation="source-in";tg.setTransform(base[0],0,0,base[3],base[4],base[5]);
-    var gr;if(L.preench.forma==="radial"){var gq=letreiroGradRadial(L,lay.caixa);gr=tg.createRadialGradient(gq.x,gq.y,0,gq.x,gq.y,gq.r);}else gr=tg.createLinearGradient(gp.x1,gp.y1,gp.x2,gp.y2);
-    letreiroCoresGrad(L).forEach(function(q){gr.addColorStop(q.p,q.c);});tg.fillStyle=gr;tg.fillRect(ox,oy,W,H);
-    g.drawImage(t,0,0);
-  }else silhueta(g,0,0,L.preench.c1,0);
-  /* etapa 78: letras com cor própria por cima do preenchimento */
-  lay.letras.forEach(function(it){if(!it.cor)return;g.fillStyle=it.cor;if(it.texto){letreiroSt(g,letreiroMul(base,it.m));g.font=L.tam+"px "+textoFam;g.textBaseline="alphabetic";g.fillText(it.ch,0,0);}else if(it.d&&typeof Path2D!=="undefined"){letreiroSt(g,base);g.fill(new Path2D(it.d));}});g.setTransform(1,0,0,1,0,0);
-  if(L.sombra.on&&L.sombra.op>0){
-    var f=document.createElement("canvas");f.width=pw;f.height=ph;var fg=f.getContext("2d");
-    fg.shadowColor=letreiroRgba(L.sombra.cor,L.sombra.op);fg.shadowBlur=L.sombra.blur*esc;fg.shadowOffsetX=L.sombra.dx*esc;fg.shadowOffsetY=L.sombra.dy*esc;fg.drawImage(cv,0,0);cv=f;
-  }
-  return{cv:cv,ox:ox,oy:oy,escala:esc,W:W,H:H,Wc:Wc,Hc:Hc,lay:lay,reduzida:reduzida,ext:mg.ext};
-}
-/* Retângulo com pixels visíveis (para cortar a sobra transparente). */
-function letreiroRecorte(cv){
-  var w=cv.width,h=cv.height,d=cv.getContext("2d").getImageData(0,0,w,h).data,x1=w,y1=h,x2=-1,y2=-1;
-  for(var y=0;y<h;y++){var lin=y*w*4;for(var x=0;x<w;x++)if(d[lin+x*4+3]>2){if(x<x1)x1=x;if(x>x2)x2=x;if(y<y1)y1=y;if(y>y2)y2=y;}}
-  return x2<0?null:{x:x1,y:y1,w:x2-x1+1,h:y2-y1+1};
-}
-function letreiroEscXml(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c];});}
-/* SVG com as mesmas camadas. vb: área em coordenadas do letreiro. */
-function letreiroSvg(L,lay,vb,ext){
-  var f=letreiroFmt,defs=[],corpo=[],ref='href="#lt" xlink:href="#lt"';
-  var forma=(lay.d?'<path d="'+lay.d+'"/>':'')+(lay.temTexto?lay.glifos.map(function(q){return'<text transform="matrix('+q.m.map(f).join(" ")+')">'+letreiroEscXml(q.ch)+'</text>';}).join(""):'');
-  defs.push('<g id="lt" font-family="'+letreiroEscXml(lay.textoCss||lay.css)+'" font-size="'+f(L.tam)+'">'+forma+'</g>');
-  function uso(cor,borda,dx,dy){return'<use '+ref+(dx||dy?' transform="translate('+f(dx)+' '+f(dy)+')"':'')+' fill="'+cor+'"'+(borda>0?' stroke="'+cor+'" stroke-width="'+f(borda*2)+'" stroke-linejoin="round" stroke-linecap="round"':'')+'/>';}
-  if(L.d3.on){var a=L.d3.ang*Math.PI/180;for(var i=L.d3.prof;i>=1;i--)corpo.push(uso(letreiroMistura(L.d3.cor,"#000000",0.45*i/L.d3.prof),ext,Math.cos(a)*i,Math.sin(a)*i));}
-  var soma=[],acc=0;L.contornos.forEach(function(c,k){if(c.on&&c.esp>0)acc+=c.esp;soma[k]=acc;});
-  for(var k=2;k>=0;k--){var c=L.contornos[k];if(c.on&&c.esp>0)corpo.push(uso(c.cor,soma[k],0,0));}
-  if(L.preench.tipo==="gradiente"){
-    var gp=letreiroGradiente(L,lay.caixa);
-    var paradas=letreiroCoresGrad(L).map(function(q){return'<stop offset="'+f(q.p)+'" stop-color="'+q.c+'"/>';}).join("");
-    if(L.preench.forma==="radial"){var gq=letreiroGradRadial(L,lay.caixa);defs.push('<radialGradient id="lg" gradientUnits="userSpaceOnUse" cx="'+f(gq.x)+'" cy="'+f(gq.y)+'" r="'+f(gq.r)+'">'+paradas+'</radialGradient>');}
-    else defs.push('<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="'+f(gp.x1)+'" y1="'+f(gp.y1)+'" x2="'+f(gp.x2)+'" y2="'+f(gp.y2)+'">'+paradas+'</linearGradient>');
-    if(lay.temTexto){defs.push('<mask id="lm" maskUnits="userSpaceOnUse" x="'+f(vb.x)+'" y="'+f(vb.y)+'" width="'+f(vb.w)+'" height="'+f(vb.h)+'"><use '+ref+' fill="#fff"/></mask>');corpo.push('<rect x="'+f(vb.x)+'" y="'+f(vb.y)+'" width="'+f(vb.w)+'" height="'+f(vb.h)+'" fill="url(#lg)" mask="url(#lm)"/>');}
-    else corpo.push('<use '+ref+' fill="url(#lg)"/>');
-  }else corpo.push(uso(L.preench.c1,0,0,0));
-  (lay.letras||[]).forEach(function(it){if(!it.cor)return;if(it.texto)corpo.push('<text transform="matrix('+it.m.map(f).join(" ")+')" font-family="'+letreiroEscXml(lay.textoCss||lay.css)+'" font-size="'+f(L.tam)+'" fill="'+it.cor+'">'+letreiroEscXml(it.ch)+'</text>');else if(it.d)corpo.push('<path d="'+it.d+'" fill="'+it.cor+'"/>');});
-  var g='<g>';
-  if(L.sombra.on&&L.sombra.op>0){defs.push('<filter id="ls" filterUnits="userSpaceOnUse" x="'+f(vb.x)+'" y="'+f(vb.y)+'" width="'+f(vb.w)+'" height="'+f(vb.h)+'"><feDropShadow dx="'+f(L.sombra.dx)+'" dy="'+f(L.sombra.dy)+'" stdDeviation="'+f(L.sombra.blur/2)+'" flood-color="'+L.sombra.cor+'" flood-opacity="'+f(L.sombra.op/100)+'"/></filter>');g='<g filter="url(#ls)">';}
-  return'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="'+[vb.x,vb.y,vb.w,vb.h].map(f).join(" ")+'" width="'+f(vb.w)+'" height="'+f(vb.h)+'">\n<title>'+letreiroEscXml(L.texto.split("\n").join(" "))+'</title>\n<defs>'+defs.join("")+'</defs>\n'+g+corpo.join("")+'</g>\n</svg>\n';
-}
-
-/* ---------- fontes ---------- */
-function letreiroB64Buffer(b64){var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer;}
-function letreiroBufferB64(buf){var u=new Uint8Array(buf),partes=[];for(var i=0;i<u.length;i+=32768)partes.push(String.fromCharCode.apply(null,u.subarray(i,i+32768)));return btoa(partes.join(""));}
-function letreiroScript(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.async=true;s.onload=function(){res();};s.onerror=function(){s.remove();rej(new Error(src));};document.head.appendChild(s);});}
-function letreiroNomeFonte(f,arquivo){var n=f&&f.names&&(f.names.fontFamily||f.names.fullName),v=n&&(n.en||n[Object.keys(n)[0]]);v=String(v||arquivo||"Fonte").replace(/[\u0000-\u001f]/g,"").trim();return v.slice(0,160)||"Fonte";}
-function letreiroRegistrarFace(chave,buf){try{if(!window.FontFace||!document.fonts)return;var ff=new FontFace("MesaLetreiro-"+chave,buf);document.fonts.add(ff);ff.load().then(function(){if(LETREIRO.janela)letreiroPintarFontes();}).catch(function(){});}catch(e){}}
-function letreiroBd(){
-  if(LETREIRO.bd)return LETREIRO.bd;
-  LETREIRO.bd=new Promise(function(res){try{var rq=indexedDB.open("mesa-letreiro",2);rq.onupgradeneeded=function(){var db=rq.result;if(!db.objectStoreNames.contains("fontes"))db.createObjectStore("fontes");if(!db.objectStoreNames.contains("letreiros"))db.createObjectStore("letreiros");};rq.onsuccess=function(){res(rq.result);};rq.onerror=rq.onblocked=function(){res(null);};}catch(e){res(null);}});
-  LETREIRO.bd.then(function(db){if(!db)LETREIRO.bd=null;});return LETREIRO.bd;
-}
-function letreiroBdPedido(modo,fazer,loja){loja=loja||"fontes";
-  return letreiroBd().then(function(db){
-    if(!db)return modo==="readonly"?null:Promise.reject(new Error("O armazenamento deste aparelho não está disponível."));
-    return new Promise(function(res,rej){var rq;try{var tx=db.transaction(loja,modo);rq=fazer(tx.objectStore(loja));tx.oncomplete=function(){res(rq?rq.result:true);};tx.onerror=tx.onabort=function(){rej(new Error("Não foi possível acessar as fontes do Letreiro."));};}catch(e){rej(e);}});
-  });
-}
-/* Só lê se o banco já existir: listar não deve criar um banco vazio em quem nunca importou fonte. */
-function letreiroBdExiste(){try{if(LETREIRO.bd||!window.indexedDB||typeof indexedDB.databases!=="function")return Promise.resolve(true);return indexedDB.databases().then(function(l){return(l||[]).some(function(d){return d&&d.name==="mesa-letreiro";});},function(){return true;});}catch(e){return Promise.resolve(true);}}
-function letreiroFontesListar(){return letreiroBdExiste().then(function(existe){if(!existe)return[];return letreiroBdPedido("readonly",function(st){return st.getAll();}).then(function(l){return Array.isArray(l)?l:[];});});}
-/* ---------- etapa 79: biblioteca de letreiros ---------- */
-function letreiroBibListar(){return letreiroBdExiste().then(function(existe){if(!existe)return[];return letreiroBdPedido("readonly",function(st){return st.getAll();},"letreiros").then(function(l){return(Array.isArray(l)?l:[]).filter(function(r){return r&&typeof r.id==="string"&&r.L;}).sort(function(a,b){return(b.atualizadoEm||0)-(a.atualizadoEm||0);});});});}
-function letreiroBibGravar(rec){return letreiroBdPedido("readwrite",function(st){return st.put(rec,rec.id);},"letreiros");}
-function letreiroBibApagar(idr){return letreiroBdPedido("readwrite",function(st){return st.delete(idr);},"letreiros");}
-async function exportarLetreirosBiblioteca(){
-  var l;try{l=await letreiroBibListar();}catch(e){var erro=new Error("Backup interrompido: não foi possível ler a biblioteca de letreiros. Tente novamente.");erro.code="backup_incompleto";throw erro;}
-  return l.map(function(r){var o={id:r.id,nome:r.nome,criadoEm:r.criadoEm||0,atualizadoEm:r.atualizadoEm||0,L:letreiroNormalizar(r.L)};if(typeof r.miniatura==="string"&&r.miniatura.indexOf("data:image/png;base64,")===0&&r.miniatura.length<=300000)o.miniatura=r.miniatura;return o;});
-}
-async function importarLetreirosBiblioteca(lista){
-  for(var i=0;i<lista.length;i++){var r=lista[i],rec={id:r.id,nome:String(r.nome).slice(0,160),criadoEm:Number(r.criadoEm)||Date.now(),atualizadoEm:Number(r.atualizadoEm)||Date.now(),L:letreiroNormalizar(r.L)};if(r.miniatura)rec.miniatura=r.miniatura;await letreiroBibGravar(rec);}
-  return lista.length;
-}
-/* Backup: as fontes importadas vão como dados (data:font/...) junto do arquivo de backup. */
-async function exportarFontesLetreiro(){
-  var lista;try{lista=await letreiroFontesListar();}catch(e){var erro=new Error("Backup interrompido: não foi possível ler as fontes do Letreiro. Tente novamente.");erro.code="backup_incompleto";throw erro;}
-  return lista.filter(function(r){return r&&r.dados&&r.dados.byteLength>0;}).sort(function(a,b){return(a.criadoEm||0)-(b.criadoEm||0);}).map(function(r){return{id:r.id,nome:r.nome,formato:r.formato,tamanho:r.dados.byteLength,criadoEm:r.criadoEm||0,src:"data:font/"+r.formato+";base64,"+letreiroBufferB64(r.dados)};});
-}
-async function importarFontesLetreiro(lista){
-  var n=0;for(var i=0;i<lista.length;i++){var f=lista[i],b64=f.src.slice(f.src.indexOf(",")+1),buf=letreiroB64Buffer(b64);
-    await letreiroBdPedido("readwrite",function(st){return st.put({id:f.id,nome:f.nome,formato:f.formato,tamanho:buf.byteLength,criadoEm:Number(f.criadoEm)||Date.now(),dados:buf},f.id);});n++;
-    delete LETREIRO.fontes["propria:"+f.id];}
-  LETREIRO.preparo=null;return n;
-}
-function letreiroPreparar(){
-  if(LETREIRO.preparo)return LETREIRO.preparo;
-  LETREIRO.preparo=(async function(){
-    var falhaSite=false;
-    try{if(!window.opentype)await letreiroScript("letreiro/opentype.min.js");if(!window.MESA_FONTES_LETREIRO)await letreiroScript("letreiro/fontes-letreiro.js");}catch(e){falhaSite=true;}
-    var pacote=window.MESA_FONTES_LETREIRO;
-    if(window.opentype&&pacote&&Array.isArray(pacote.fontes))pacote.fontes.forEach(function(x){var k="site:"+x.id;if(LETREIRO.fontes[k])return;try{var buf=letreiroB64Buffer(x.dados),ot=opentype.parse(buf);LETREIRO.fontes[k]={ot:ot,nome:x.nome,estilo:x.estilo,css:'"MesaLetreiro-'+x.id+'", sans-serif',chave:k};letreiroRegistrarFace(x.id,buf);}catch(e){}});
-    else falhaSite=true;
-    var lista=[];try{lista=await letreiroFontesListar();}catch(e){lista=[];}
-    LETREIRO.proprias=lista.filter(function(r){return r&&typeof r.id==="string";}).sort(function(a,b){return(a.criadoEm||0)-(b.criadoEm||0);}).map(function(r){return{id:r.id,nome:r.nome};});
-    if(window.opentype)lista.forEach(function(r){var k="propria:"+r.id;if(LETREIRO.fontes[k])return;try{var ot=opentype.parse(r.dados);LETREIRO.fontes[k]={ot:ot,nome:r.nome,css:'"MesaLetreiro-'+r.id+'", sans-serif',chave:k};letreiroRegistrarFace(r.id,r.dados);}catch(e){}});
-    LETREIRO.falhaSite=falhaSite;return true;
-  })();
-  return LETREIRO.preparo;
-}
-function letreiroCssSistema(f){return /^(serif|sans-serif)$/.test(f)?f:'"'+f+'", sans-serif';}
-function letreiroFonteAtual(){return letreiroFonteDe(LETREIRO.L);}
-function letreiroFonteDe(L){
-  var f=L.fonte;
-  if(f.tipo==="sistema")return{ot:null,css:letreiroCssSistema(f.familia),chave:"sistema:"+f.familia};
-  var x=LETREIRO.fontes[f.tipo+":"+f.id];if(x)return x;
-  return{ot:null,css:'Impact, "Arial Black", sans-serif',chave:"reserva",reserva:true};
-}
-
-/* ---------- tela ---------- */
-/* etapa 83: cada slider tem ao lado uma caixa para digitar o valor exato */
-function letreiroNumCaixa(attr,rot,p,min,max,passo,un){return'<span class="lt-num-caixa"><input type="number" class="lt-num" '+attr+'="'+p+'" min="'+min+'" max="'+max+'" step="'+(passo||1)+'" inputmode="decimal" aria-label="'+rot.replace(/\s+$/,"")+' (valor)">'+(un?'<small>'+un+'</small>':'')+'</span>';}
-function letreiroFaixa(rot,p,min,max,passo,un){return'<div class="lt-faixa"><label><span>'+rot+'</span><input type="range" data-lc="'+p+'" min="'+min+'" max="'+max+'" step="'+(passo||1)+'"></label>'+letreiroNumCaixa("data-lnum",rot,p,min,max,passo,un)+'</div>';}
-function letreiroFaixaLetra(rot,p,min,max,passo,un){return'<div class="lt-faixa"><label><span>'+rot+'</span><input type="range" data-ll="'+p+'" min="'+min+'" max="'+max+'" step="'+(passo||1)+'"></label>'+letreiroNumCaixa("data-llnum",rot,p,min,max,passo,un)+'</div>';}
-function letreiroCorCampo(rot,p){return'<label class="lt-cor"><span>'+rot+'</span><input type="color" data-lc="'+p+'"></label>';}
-function letreiroHtml(){
-  var est=LETREIRO_ESTILOS.map(function(e){return'<button type="button" class="lt-estilo" data-lt-estilo="'+e.id+'" title="Estilo: '+esc(e.nome)+'"><canvas width="168" height="64" aria-hidden="true"></canvas><span>'+esc(e.nome)+'</span></button>';}).join("");
-  var cont=[0,1,2].map(function(k){return'<div class="lt-linha-contorno"><label class="lt-chk"><input type="checkbox" data-lc="contornos.'+k+'.on"> Contorno '+(k+1)+(k===0?' <small>(de dentro)</small>':k===2?' <small>(de fora)</small>':'')+'</label><input type="color" data-lc="contornos.'+k+'.cor" aria-label="Cor do contorno '+(k+1)+'">'+letreiroFaixa("Espessura","contornos."+k+".esp",1,60,1,"px")+'</div>';}).join("");
-  return'<header class="lt-cab"><button type="button" class="bt" data-lt="voltar">← Voltar</button><div class="lt-titulo"><h2>Letreiro</h2><span data-lt-subtitulo>Títulos e nomes das suas obras</span></div><span class="lt-esp"></span>'+
-    '<button type="button" class="bt mini" data-lt="biblioteca" title="Letreiros guardados">Biblioteca</button><button type="button" class="bt mini" data-lt="salvar" title="Guardar este letreiro na biblioteca">Salvar</button>'+
-    '<button type="button" class="bt mini" data-lt="desfazer" title="Desfazer (Ctrl+Z)" aria-label="Desfazer" disabled>↶</button><button type="button" class="bt mini" data-lt="refazer" title="Refazer (Ctrl+Y)" aria-label="Refazer" disabled>↷</button>'+
-    (LETREIRO.modo==="livre"?'':'<button type="button" class="bt forte lt-aplicar" data-lt="aplicar">'+(LETREIRO.modo==="inserir"?"Colocar na folha":"Aplicar na camada")+'</button>')+
-    '<button type="button" class="bt'+(LETREIRO.modo==="livre"?' forte':'')+'" data-lt="png" title="Imagem com fundo transparente">Baixar PNG</button><button type="button" class="bt" data-lt="svg" title="Desenho em vetor, para editar ou imprimir grande">Baixar SVG</button></header>'+
-    (LETREIRO.modo==="livre"?'':'<p class="lt-modo">'+(LETREIRO.modo==="inserir"?"Escolha ou crie o letreiro e toque em <strong>Colocar na folha</strong>. Na folha, ele vira uma camada que dá para mover, aumentar e editar depois.":"Editando o letreiro desta camada. <strong>Aplicar na camada</strong> redesenha na folha; <strong>← Voltar</strong> descarta.")+'</p>')+
-    '<div class="lt-bib" data-lt-bib hidden role="dialog" aria-label="Biblioteca de letreiros"><div class="lt-bib-cab"><h3>Biblioteca de letreiros</h3><span class="lt-esp"></span><button type="button" class="bt mini" data-lt="salvar-novo">+ Salvar o atual como novo</button><button type="button" class="bt mini" data-lt="bib-fechar">Fechar</button></div><div class="lt-bib-lista" data-lt-bib-lista></div></div>'+
-    '<div class="lt-corpo"><section class="lt-palco" aria-label="Prévia do letreiro"><div class="lt-area xadrez" data-lt-area><div class="lt-tela" data-lt-tela><canvas data-lt-canvas role="img" aria-label="Prévia do letreiro"></canvas><canvas data-lt-sobre class="lt-sobre" aria-hidden="true"></canvas></div><p class="lt-vazio" data-lt-vazio hidden>Escreva o texto do letreiro.</p></div>'+
-      '<div class="lt-rodape"><span>Fundo da prévia:</span><button type="button" class="bt mini" data-lt-fundo="xadrez" aria-pressed="true">Transparente</button><button type="button" class="bt mini" data-lt-fundo="branco" aria-pressed="false">Branco</button><button type="button" class="bt mini" data-lt-fundo="preto" aria-pressed="false">Preto</button><span class="lt-info" data-lt-info></span></div>'+
-      '<div class="lt-zoom" role="group" aria-label="Zoom da prévia"><button type="button" class="bt mini" data-lt="zoom-menos" aria-label="Diminuir o zoom" title="Diminuir (Ctrl + roda)">−</button><span class="lt-zoom-valor" data-lt-zoom aria-live="polite">100%</span><button type="button" class="bt mini" data-lt="zoom-mais" aria-label="Aumentar o zoom" title="Aumentar (Ctrl + roda)">+</button><button type="button" class="bt mini" data-lt="zoom-ajustar" title="Mostrar o letreiro inteiro">Ajustar</button><button type="button" class="bt mini" data-lt="zoom-real" title="1 pixel do letreiro = 1 pixel da tela">Tamanho real</button><small class="lt-zoom-dica">Ctrl + roda amplia · Espaço + arrastar move a vista · no celular, dois dedos</small></div>'+
-      '<p class="lt-dica-letras">Sem letra escolhida, mexa no letreiro inteiro: <b>⌒</b> curva, <b>◇</b> da direita inclina, <b>↻</b> gira e <b>□</b> muda o tamanho; com deformação, <b>≈</b> embaixo muda a força. Toque numa letra para mexer só nela.</p>'+
-      '<p class="lt-aviso" data-lt-aviso hidden></p>'+
-      '<div class="lt-estilos-cab"><strong>Estilos prontos</strong><small>Mudam tudo menos o texto. Depois ajuste como quiser.</small></div><div class="lt-estilos">'+est+'</div></section>'+
-    '<aside class="lt-painel" aria-label="Ajustes do letreiro">'+
-      '<details open><summary>Texto</summary><textarea data-lc="texto" rows="3" maxlength="300" placeholder="Título ou nome" aria-label="Texto do letreiro"></textarea><label class="lt-sel"><span>Alinhar linhas</span><select data-lc="alinhar"><option value="esquerda">À esquerda</option><option value="centro">No centro</option><option value="direita">À direita</option></select></label></details>'+
-      '<details data-lt-letras-det><summary>Letras <small data-lt-letras-conta></small></summary>'+
-        '<p class="lt-nota" data-lt-letra-info>Toque numa letra da prévia. Arraste para mover; a alça redonda gira e a quadrada aumenta.</p>'+
-        '<div class="lt-letra-nav"><button type="button" class="bt mini" data-lt="letra-ant" aria-label="Letra anterior">‹</button><strong data-lt-letra-nome>Nenhuma letra escolhida</strong><button type="button" class="bt mini" data-lt="letra-prox" aria-label="Próxima letra">›</button></div>'+
-        '<fieldset class="lt-letra-campos" data-lt-letra-campos disabled>'+letreiroFaixaLetra("Mover →","dx",-600,600,1,"px")+letreiroFaixaLetra("Mover ↓","dy",-600,600,1,"px")+letreiroFaixaLetra("Tamanho","esc",10,500,1,"%")+letreiroFaixaLetra("Girar","rot",-180,180,1,"°")+
-        '<div class="lt-cor"><label class="lt-chk"><input type="checkbox" data-ll="corOn"> Cor própria</label><input type="color" data-ll="cor" aria-label="Cor própria da letra"></div>'+
-        '<div class="lt-letra-acoes"><button type="button" class="bt mini" data-lt="pontos" aria-pressed="false">Editar pontos</button><button type="button" class="bt mini" data-lt="pontos-original" hidden>Desenho original</button><button type="button" class="bt mini" data-lt="letra-normal">Voltar letra ao normal</button></div>'+
-        '<p class="lt-nota" data-lt-pontos-nota hidden></p></fieldset>'+
-        '<button type="button" class="bt mini" data-lt="letras-normais">Voltar todas as letras ao normal</button></details>'+
-      '<details open><summary>Fonte</summary><div class="lt-fontes" data-lt-fontes></div><div class="lt-fonte-acoes"><button type="button" class="bt mini" data-lt="importar">+ Importar fonte…</button><button type="button" class="bt mini risco" data-lt="apagar-fonte" hidden>Apagar esta fonte</button><input type="file" data-lt-arquivo accept=".ttf,.otf,.woff,font/ttf,font/otf,font/woff" hidden></div><p class="lt-nota">TTF, OTF ou WOFF. Sua fonte fica neste aparelho e entra no backup.</p>'+
-        letreiroFaixa("Tamanho","tam",16,600,1,"px")+letreiroFaixa("Espaço entre letras","espaco",-30,120,1,"px")+letreiroFaixa("Espaço entre linhas","linhas",0.6,3,0.05,"×")+'</details>'+
-      '<details open><summary>Preenchimento</summary><label class="lt-sel"><span>Tipo</span><select data-lc="preench.tipo"><option value="solido">Cor sólida</option><option value="gradiente">Gradiente (até 5 cores)</option></select></label><div class="lt-so-solido">'+letreiroCorCampo("Cor","preench.c1")+'</div>'+
-        '<div class="lt-so-grad"><label class="lt-sel"><span>Forma</span><select data-lc="preench.forma"><option value="linear">Linear</option><option value="radial">Radial (do centro)</option></select></label>'+
-        '<div class="lt-grad-barra" data-lt-grad title="Toque na barra para pôr uma cor; arraste os pontos"><div class="lt-grad-fundo" data-lt-grad-fundo></div><div class="lt-grad-paradas" data-lt-grad-paradas></div></div>'+
-        '<div class="lt-grad-acoes"><label class="lt-cor"><span>Cor do ponto</span><input type="color" data-lt-grad-cor aria-label="Cor do ponto escolhido"></label><button type="button" class="bt mini" data-lt="grad-mais" title="Pôr mais uma cor">+ cor</button><button type="button" class="bt mini" data-lt="grad-menos" title="Tirar a cor escolhida">− cor</button><button type="button" class="bt mini" data-lt="grad-inverter" title="Inverter a ordem das cores">⇄</button></div>'+
-        '<div class="lt-so-linear">'+letreiroFaixa("Direção","preench.ang",0,360,1,"°")+'</div><div class="lt-so-radial">'+letreiroFaixa("Centro →","preench.rcx",0,100,1,"%")+letreiroFaixa("Centro ↓","preench.rcy",0,100,1,"%")+'</div></div></details>'+
-      '<details><summary>Contornos</summary><p class="lt-nota">Até 3, um por fora do outro.</p>'+cont+'</details>'+
-      '<details><summary>Sombra</summary><label class="lt-chk"><input type="checkbox" data-lc="sombra.on"> Usar sombra</label>'+letreiroCorCampo("Cor","sombra.cor")+letreiroFaixa("Desfoque","sombra.blur",0,80,1,"px")+letreiroFaixa("Distância → ","sombra.dx",-120,120,1,"px")+letreiroFaixa("Distância ↓","sombra.dy",-120,120,1,"px")+letreiroFaixa("Opacidade","sombra.op",0,100,1,"%")+'</details>'+
-      '<details><summary>Efeito 3D</summary><label class="lt-chk"><input type="checkbox" data-lc="d3.on"> Usar 3D</label>'+letreiroFaixa("Profundidade","d3.prof",1,80,1,"px")+letreiroFaixa("Direção","d3.ang",0,360,1,"°")+letreiroCorCampo("Cor da lateral","d3.cor")+'</details>'+
-      '<details open><summary>Forma</summary>'+letreiroFaixa("Inclinar","inclinar",-45,45,1,"°")+letreiroFaixa("Curvar em arco","arco",-100,100,1,"")+letreiroFaixa("Girar","girar",-180,180,1,"°")+
-        '<label class="lt-sel"><span>Deformação</span><select data-lc="deform.tipo">'+LETREIRO_DEFORM.map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>';}).join("")+'</select></label>'+
-        '<div class="lt-so-deform">'+letreiroFaixa("Força","deform.forca",-100,100,1,"")+'<div class="lt-so-ondas">'+letreiroFaixa("Ondas","deform.ondas",0.5,4,0.5,"")+'</div><p class="lt-nota">Na prévia, a alça ≈ embaixo muda a força.</p></div>'+
-        '<button type="button" class="bt mini" data-lt="zerar-forma">Zerar forma</button></details>'+
-      '<div class="lt-fim"><button type="button" class="bt mini" data-lt="recomecar">Recomeçar (mantém o texto)</button></div>'+
-    '</aside></div>';
-}
-function letreiroLer(p){return p.split(".").reduce(function(o,k){return o==null?o:o[k];},LETREIRO.L);}
-function letreiroGravarCampo(p,v){var ks=p.split("."),o=LETREIRO.L;for(var i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=v;}
-function letreiroSincronizar(forcar){
-  var j=LETREIRO.janela;if(!j)return;
-  Array.prototype.forEach.call(j.querySelectorAll("[data-lc]"),function(inp){var v=letreiroLer(inp.getAttribute("data-lc"));if(inp.type==="checkbox")inp.checked=!!v;else if(forcar||document.activeElement!==inp||inp.type!=="textarea"){if(inp.value!==String(v))inp.value=v;}});
-  letreiroSaidas();letreiroClassesPainel();letreiroPintarGrad();letreiroPintarFontes();letreiroSincLetra();letreiroBotoesHist();
-}
-function letreiroSaidas(){var j=LETREIRO.janela;Array.prototype.forEach.call(j.querySelectorAll("[data-lnum]"),function(o){if(document.activeElement===o)return;var v=letreiroLer(o.getAttribute("data-lnum"));o.value=String(Math.round(v*100)/100);});}
-/* atualiza só os campos de alguns valores (durante o arrasto na prévia) */
-function letreiroSincCampos(ps){var j=LETREIRO.janela;if(!j)return;ps.forEach(function(p){var v=letreiroLer(p),r=j.querySelector('input[type="range"][data-lc="'+p+'"]');if(r)r.value=v;});letreiroSaidas();}
-function letreiroPintarFontes(){
-  var j=LETREIRO.janela;if(!j)return;var host=j.querySelector("[data-lt-fontes]"),f=LETREIRO.L.fonte,atual=f.tipo==="sistema"?"sistema:"+f.familia:f.tipo+":"+f.id,html="";
-  function bt(chave,nome,css,sub){return'<button type="button" class="lt-fonte'+(chave===atual?' ativa':'')+'" data-lt-fonte="'+esc(chave)+'" aria-pressed="'+(chave===atual)+'" style="font-family:'+esc(css)+'"><span>'+esc(nome)+'</span>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>';}
-  var site=(window.MESA_FONTES_LETREIRO&&window.MESA_FONTES_LETREIRO.fontes)||[];
-  html+='<div class="lt-grupo-fontes"><strong>Do site</strong>'+(site.length?site.map(function(x){return bt("site:"+x.id,x.nome,'"MesaLetreiro-'+x.id+'", sans-serif',x.estilo);}).join(""):'<small class="lt-nota">'+(LETREIRO.preparo&&LETREIRO.falhaSite?'As fontes do site não carregaram. Confira se a pasta "letreiro" foi publicada junto com o site.':'Carregando…')+'</small>')+'</div>';
-  if(LETREIRO.proprias.length)html+='<div class="lt-grupo-fontes"><strong>Suas fontes</strong>'+LETREIRO.proprias.map(function(r){return bt("propria:"+r.id,r.nome,'"MesaLetreiro-'+r.id+'", sans-serif',LETREIRO.fontes["propria:"+r.id]?"":"não pôde ser lida");}).join("")+'</div>';
-  html+='<div class="lt-grupo-fontes"><strong>Do aparelho</strong>'+LETREIRO_FONTES_SISTEMA.map(function(s){return bt("sistema:"+s[0],s[1],letreiroCssSistema(s[0]),"");}).join("")+'</div>';
-  host.innerHTML=html;
-  var ap=j.querySelector('[data-lt="apagar-fonte"]');if(ap)ap.hidden=f.tipo!=="propria";
-}
-function letreiroAgendar(salvar){
-  if(!LETREIRO.pend)LETREIRO.pend=requestAnimationFrame(letreiroRedesenhar);
-  if(salvar!==false){clearTimeout(LETREIRO.salvar);LETREIRO.salvar=setTimeout(letreiroGuardar,400);}
-}
-function letreiroGuardar(){clearTimeout(LETREIRO.salvar);LETREIRO.salvar=0;if(!LETREIRO.L||LETREIRO.modo==="camada")return;try{localStorage.setItem(LETREIRO_CHAVE,JSON.stringify(LETREIRO.L));}catch(e){}}
-function letreiroRedesenhar(){
-  LETREIRO.pend=0;var j=LETREIRO.janela;if(!j)return;
-  var area=j.querySelector("[data-lt-area]"),cv=j.querySelector("[data-lt-canvas]"),r=area.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),fonte=letreiroFonteAtual();
-  var res=null;try{res=letreiroDesenhar(LETREIRO.L,fonte,LETREIRO.fixa?{fixo:LETREIRO.fixa}:{caber:{w:Math.max(40,r.width-28)*dpr,h:Math.max(40,r.height-28)*dpr},maxEscala:dpr,zoom:LETREIRO.zoom});}catch(e){res=null;}
-  j.querySelector("[data-lt-vazio]").hidden=!!res;j.querySelector("[data-lt-tela]").hidden=!res;
-  LETREIRO.vista=res?{ox:res.ox,oy:res.oy,escala:res.escala,W:res.W,H:res.H,dpr:dpr,lay:res.lay}:null;
-  var info=j.querySelector("[data-lt-info]"),av=j.querySelector("[data-lt-aviso]");
-  if(!res){info.textContent="";return;}
-  cv.width=res.cv.width;cv.height=res.cv.height;cv.getContext("2d").drawImage(res.cv,0,0);cv.style.width=(res.cv.width/dpr)+"px";cv.style.height=(res.cv.height/dpr)+"px";
-  if(!LETREIRO.fixa)LETREIRO.fitEsc=res.escala/(LETREIRO.zoom||1);
-  area.classList.toggle("lt-ampliada",LETREIRO.zoom!==1);
-  var az=LETREIRO.ancoraZoom;LETREIRO.ancoraZoom=null;
-  if(az){var cw=res.cv.width/dpr,ch=res.cv.height/dpr,l0=r.left+r.width/2-cw/2,t0=r.top+r.height/2-ch/2;LETREIRO.pan.x=az.cx-l0-(az.gx-res.ox)*res.escala/dpr;LETREIRO.pan.y=az.cy-t0-(az.gy-res.oy)*res.escala/dpr;}
-  letreiroAplicarPan();
-  var zv=j.querySelector("[data-lt-zoom]");if(zv)zv.textContent=Math.round(res.escala/dpr*100)+"%";
-  letreiroSobre();
-  info.textContent="PNG: até "+Math.round(res.Wc*2)+" × "+Math.round(res.Hc*2)+" px";
-  var msg="";if(fonte.reserva&&LETREIRO.L.fonte.tipo!=="sistema")msg=LETREIRO.preparo?(LETREIRO.L.fonte.tipo==="propria"?"Sua fonte não está neste aparelho; a prévia usa outra fonte até ela ser importada de novo.":"As fontes do site ainda não carregaram; a prévia usa uma fonte do aparelho."):"";
-  else if(fonte.ot&&res.lay.temTexto)msg="Algumas letras não existem nesta fonte e aparecem com uma fonte do aparelho.";
-  else if(!fonte.ot)msg="Fonte do aparelho: o SVG guarda o texto (não o desenho das letras) e depende da fonte instalada em quem abrir.";
-  av.textContent=msg;av.hidden=!msg;
-}
-async function letreiroPintarEstilos(){
-  var j=LETREIRO.janela;if(!j)return;
-  Array.prototype.forEach.call(j.querySelectorAll("[data-lt-estilo]"),function(b){
-    var L=letreiroComEstilo({texto:"Título",alinhar:"centro"},b.getAttribute("data-lt-estilo")),f=L.fonte,fo=LETREIRO.fontes[f.tipo+":"+f.id]||{ot:null,css:"Impact, sans-serif",chave:"reserva"},guarda=LETREIRO.cache,c=b.querySelector("canvas");
-    try{var res=letreiroDesenhar(L,fo,{caber:{w:c.width-8,h:c.height-8},maxEscala:1,folga:0});LETREIRO.cache=guarda;var g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);if(res)g.drawImage(res.cv,(c.width-res.cv.width)/2,(c.height-res.cv.height)/2);}catch(e){LETREIRO.cache=guarda;}
-  });
-}
-async function letreiroBaixar(tipo){
-  var L=LETREIRO.L,fonte=letreiroFonteAtual(),nome="letreiro-"+(L.texto.split("\n")[0].normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w \-]/g,"").trim().slice(0,40).trim().replace(/\s+/g,"-")||"titulo");
-  if(tipo==="png"){
-    var res=letreiroDesenhar(L,fonte,{escala:2});if(!res){aviso("Escreva o texto do letreiro antes de baixar.");return;}
-    var rc=letreiroRecorte(res.cv);if(!rc){aviso("O letreiro ficou vazio.");return;}
-    var out=document.createElement("canvas");out.width=rc.w+4;out.height=rc.h+4;out.getContext("2d").drawImage(res.cv,rc.x,rc.y,rc.w,rc.h,2,2,rc.w,rc.h);
-    var blob=await canvasBlob(out,"image/png");if(!blob){aviso("Não foi possível gerar o PNG.");return;}
-    baixarArquivo(blob,nome+".png");aviso("PNG transparente baixado ("+out.width+" × "+out.height+" px)."+(res.reduzida?" O tamanho foi reduzido para caber no limite do navegador.":""));return;
-  }
-  var r1=letreiroDesenhar(L,fonte,{escala:1});if(!r1){aviso("Escreva o texto do letreiro antes de baixar.");return;}
-  var rc1=letreiroRecorte(r1.cv);if(!rc1){aviso("O letreiro ficou vazio.");return;}
-  var vb={x:r1.ox+(rc1.x-1)/r1.escala,y:r1.oy+(rc1.y-1)/r1.escala,w:(rc1.w+2)/r1.escala,h:(rc1.h+2)/r1.escala};
-  r1.lay.textoCss=fonte.ot?"sans-serif":fonte.css.replace(/"MesaLetreiro-[^"]*",\s*/,"");
-  baixarArquivo(new Blob([letreiroSvg(L,r1.lay,vb,r1.ext)],{type:"image/svg+xml"}),nome+".svg");
-  aviso(fonte.ot&&!r1.lay.temTexto?"SVG baixado com as letras em vetor.":"SVG baixado. As letras de fontes do aparelho ficam como texto no arquivo.");
-}
-async function letreiroImportar(arq){
-  if(!arq)return;var ext=(String(arq.name||"").split(".").pop()||"").toLowerCase();
-  if(ext==="woff2"){aviso("Fontes WOFF2 ainda não são aceitas. Use TTF, OTF ou WOFF.");return;}
-  if(["ttf","otf","woff"].indexOf(ext)<0){aviso("Escolha um arquivo de fonte TTF, OTF ou WOFF.");return;}
-  if(arq.size>LETREIRO_FONTE_MAX){aviso("Esta fonte passa de 15 MB. Escolha um arquivo menor.");return;}
-  if(LETREIRO.proprias.length>=LETREIRO_FONTES_MAX){aviso("Já há "+LETREIRO_FONTES_MAX+" fontes importadas. Apague alguma antes.");return;}
-  await letreiroPreparar();if(!window.opentype){aviso("O leitor de fontes não carregou. Confira se a pasta \"letreiro\" foi publicada junto com o site.");return;}
-  var buf=await arq.arrayBuffer(),ot;try{ot=opentype.parse(buf);if(!ot||ot.supported===false||!ot.unitsPerEm)throw new Error("x");}catch(e){aviso("Este arquivo não pôde ser lido como fonte.");return;}
-  var rec={id:id("lf").replace(/[^a-z0-9_]/g,"").toLowerCase(),nome:letreiroNomeFonte(ot,String(arq.name).replace(/\.[^.]+$/,"")),formato:ext,tamanho:buf.byteLength,criadoEm:Date.now(),dados:buf};
-  try{await letreiroBdPedido("readwrite",function(st){return st.put(rec,rec.id);});}catch(e){aviso("Não foi possível guardar a fonte neste aparelho.");return;}
-  LETREIRO.fontes["propria:"+rec.id]={ot:ot,nome:rec.nome,css:'"MesaLetreiro-'+rec.id+'", sans-serif',chave:"propria:"+rec.id};letreiroRegistrarFace(rec.id,buf);
-  LETREIRO.proprias.push({id:rec.id,nome:rec.nome});letreiroMarcar(null);LETREIRO.L.fonte={tipo:"propria",id:rec.id};letreiroSincronizar();letreiroAgendar();
-  try{if(window.agendarBackupNuvem)window.agendarBackupNuvem();}catch(e){}
-  aviso("Fonte “"+rec.nome+"” importada. Ela fica neste aparelho e entra no backup.");
-}
-async function letreiroApagarFonte(){
-  var f=LETREIRO.L.fonte;if(f.tipo!=="propria")return;letreiroMarcar(null);var r=LETREIRO.proprias.filter(function(x){return x.id===f.id;})[0];
-  if(!window.confirm("Apagar a fonte “"+(r?r.nome:"importada")+"” deste aparelho?\n\nLetreiros que usam essa fonte passam a usar outra até você importá-la de novo."))return;
-  try{await letreiroBdPedido("readwrite",function(st){return st.delete(f.id);});}catch(e){aviso("Não foi possível apagar a fonte.");return;}
-  delete LETREIRO.fontes["propria:"+f.id];LETREIRO.proprias=LETREIRO.proprias.filter(function(x){return x.id!==f.id;});
-  LETREIRO.L.fonte={tipo:"site",id:"bangers"};letreiroSincronizar();letreiroAgendar();aviso("Fonte apagada.");
-}
-function letreiroEstadoSalvo(){var L=null;try{var t=localStorage.getItem(LETREIRO_CHAVE);if(t)L=JSON.parse(t);}catch(e){L=null;}return L;}
-function abrirLetreiro(opc){
-  opc=opc&&typeof opc==="object"&&!opc.target?opc:{};
-  if(LETREIRO.janela){if(opc.modo&&opc.modo!==LETREIRO.modo)fecharLetreiro(true);else{LETREIRO.janela.querySelector('[data-lt="voltar"]').focus();return;}}
-  LETREIRO.modo=opc.modo==="inserir"||opc.modo==="camada"?opc.modo:"livre";LETREIRO.aoAplicar=typeof opc.aoAplicar==="function"?opc.aoAplicar:null;LETREIRO.bibId=null;LETREIRO.bibNome=null;
-  var salvo=LETREIRO.modo==="camada"?opc.L:letreiroEstadoSalvo(),L=letreiroNormalizar(salvo||LETREIRO_PADRAO);LETREIRO.inicial=LETREIRO.modo==="camada"?JSON.stringify(L):null;
-  if(!salvo){var ob=typeof obraObjAtual==="function"?obraObjAtual():null;if(ob&&ob.titulo)L.texto=Array.from(String(ob.titulo)).slice(0,300).join("");}
-  LETREIRO.L=L;LETREIRO.origem=document.activeElement;LETREIRO.cache=null;LETREIRO.sel=null;LETREIRO.pontos=false;LETREIRO.hist=[];LETREIRO.refazer=[];LETREIRO.ultGrupo=null;LETREIRO.fixa=null;LETREIRO.arrasto=null;
-  var j=document.createElement("div");j.id="letreiroJanela";j.className="letreiro-janela";j.setAttribute("role","dialog");j.setAttribute("aria-modal","true");j.setAttribute("aria-label","Letreiro");j.innerHTML=letreiroHtml();
-  document.body.appendChild(j);document.body.classList.add("com-letreiro");LETREIRO.janela=j;
-  letreiroFundo(LETREIRO.fundo);letreiroSincronizar();letreiroAgendar(false);
-  j.addEventListener("input",letreiroAoMudar);j.addEventListener("change",letreiroAoMudar);j.addEventListener("click",letreiroAoClicar);
-  var sobre=j.querySelector("[data-lt-sobre]");sobre.addEventListener("pointerdown",letreiroPonteiroBaixo);sobre.addEventListener("pointermove",letreiroPonteiroMove);sobre.addEventListener("pointerup",letreiroPonteiroFim);sobre.addEventListener("pointercancel",letreiroPonteiroFim);
-  document.addEventListener("keydown",letreiroTecla,true);window.addEventListener("resize",letreiroAoRedimensionar);
-  document.addEventListener("keyup",letreiroTeclaSolta,true);j.querySelector("[data-lt-grad]").addEventListener("pointerdown",letreiroGradBaixo);LETREIRO.parada=0;j.querySelector("[data-lt-area]").addEventListener("wheel",letreiroRoda,{passive:false});
-  LETREIRO.zoom=1;LETREIRO.pan={x:0,y:0};LETREIRO.ancoraZoom=null;LETREIRO.espaco=false;LETREIRO.toques={};LETREIRO.pinca=null;LETREIRO.guias=null;
-  var ta=j.querySelector('[data-lc="texto"]');if(ta)ta.focus();
-  letreiroPreparar().then(function(){if(LETREIRO.janela!==j)return;LETREIRO.cache=null;letreiroSincronizar();letreiroAgendar(false);letreiroPintarEstilos();});
-}
-function fecharLetreiro(forcar){
-  var j=LETREIRO.janela;if(!j)return;
-  if(forcar!==true&&LETREIRO.modo==="camada"&&LETREIRO.inicial&&JSON.stringify(LETREIRO.L)!==LETREIRO.inicial&&!window.confirm("Descartar as mudanças deste letreiro?\n\nA camada na folha continua como estava."))return;
-  letreiroGuardar();if(LETREIRO.pend)cancelAnimationFrame(LETREIRO.pend);LETREIRO.pend=0;
-  document.removeEventListener("keydown",letreiroTecla,true);window.removeEventListener("resize",letreiroAoRedimensionar);document.removeEventListener("keyup",letreiroTeclaSolta,true);
-  j.remove();LETREIRO.janela=null;document.body.classList.remove("com-letreiro");LETREIRO.aoAplicar=null;LETREIRO.modo="livre";
-  var o=LETREIRO.origem;LETREIRO.origem=null;try{if(o&&o.focus&&document.body.contains(o))o.focus();}catch(e){}
-}
-function letreiroAoRedimensionar(){letreiroAgendar(false);}
-function letreiroTecla(e){
-  if(!LETREIRO.janela)return;var alvo=e.target,campo=alvo&&alvo.matches&&alvo.matches("input,textarea,select"),ctrl=e.ctrlKey||e.metaKey,k=(e.key||"").toLowerCase();
-  if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();if(LETREIRO.arrasto)return;var bibAberta=LETREIRO.janela.querySelector("[data-lt-bib]");if(bibAberta&&!bibAberta.hidden){letreiroBibFechar();return;}if(LETREIRO.pontos){LETREIRO.pontos=false;letreiroSincLetra();letreiroSobre();}else if(LETREIRO.sel!=null){LETREIRO.sel=null;letreiroSincLetra();letreiroSobre();}else fecharLetreiro();return;}
-  if(ctrl&&!e.altKey&&(k==="z"||k==="y")){e.preventDefault();e.stopImmediatePropagation();if(k==="y"||e.shiftKey)letreiroRefazer();else letreiroDesfazer();return;}
-  if(letreiroGradTecla(e))return;
-  if(campo&&alvo.matches(".lt-num")&&e.shiftKey&&(e.key==="ArrowUp"||e.key==="ArrowDown")){e.preventDefault();var st=Number(alvo.step)||1,nv=(Number(alvo.value)||0)+(e.key==="ArrowUp"?10:-10)*st;nv=Math.min(Number(alvo.max),Math.max(Number(alvo.min),nv));alvo.value=String(Math.round(nv*100)/100);alvo.dispatchEvent(new Event("input",{bubbles:true}));return;}
-  if(!campo&&(e.key===" "||e.code==="Space")&&!(alvo&&alvo.closest&&alvo.closest("button,summary,a,label,[role=button]"))){e.preventDefault();if(!LETREIRO.espaco){LETREIRO.espaco=true;var sb=LETREIRO.janela.querySelector("[data-lt-sobre]");if(sb)sb.style.cursor="grab";}return;}
-  if(!campo&&ctrl&&(e.key==="+"||e.key==="="||e.key==="-"||e.key==="0")){e.preventDefault();e.stopImmediatePropagation();if(e.key==="0")letreiroZoomAjustar();else letreiroZoom(e.key==="-"?1/1.25:1.25);return;}
-  if(!campo&&LETREIRO.sel!=null&&/^Arrow/.test(e.key)){e.preventDefault();var passo=e.shiftKey?10:1,ed=letreiroGarantirEdicao(LETREIRO.sel);if(!ed)return;letreiroMarcar("seta");
-    if(e.key==="ArrowLeft")ed.dx-=passo;else if(e.key==="ArrowRight")ed.dx+=passo;else if(e.key==="ArrowUp")ed.dy-=passo;else ed.dy+=passo;LETREIRO.L=letreiroNormalizar(LETREIRO.L);letreiroSincLetra();letreiroAgendar();}
-}
-function letreiroFundo(f){var j=LETREIRO.janela;LETREIRO.fundo=f;var a=j.querySelector("[data-lt-area]");a.classList.remove("xadrez","branco","preto");a.classList.add(f);Array.prototype.forEach.call(j.querySelectorAll("[data-lt-fundo]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lt-fundo")===f));});}
-function letreiroAoMudar(e){
-  var t=e.target;
-  /* número digitado: leva o valor ao slider do lado (que já sabe gravar); ao confirmar, mostra o valor aceito */
-  if(t.matches&&t.matches("[data-lnum],[data-llnum]")){
-    var ehLetra=t.hasAttribute("data-llnum"),pn=t.getAttribute(ehLetra?"data-llnum":"data-lnum"),rg=LETREIRO.janela.querySelector('input[type="range"]['+(ehLetra?"data-ll":"data-lc")+'="'+pn+'"]');
-    if(!rg)return;
-    if(t.value!==""&&isFinite(Number(t.value))){var antesV=rg.value;rg.value=t.value;if(rg.value!==antesV||e.type==="change")letreiroAoMudar({target:rg,type:"input"});}
-    if(e.type==="change"){t.value=String(Math.round(Number(rg.value)*(ehLetra?10:100))/(ehLetra?10:100));}
-    return;
-  }if(t.matches("[data-lt-arquivo]")){if(e.type==="change"){var a=t.files&&t.files[0];t.value="";letreiroImportar(a);}return;}
-  if(t.matches("[data-ll]")){letreiroCampoLetra(t);return;}
-  if(t.matches("[data-lt-grad-cor]")){var qs=LETREIRO.L.preench.cores[letreiroGradSel()];if(qs){letreiroMarcar("grad-cor");qs.c=t.value.toLowerCase();letreiroPintarGrad();letreiroAgendar();}return;}
-  if(!t.matches("[data-lc]"))return;var p=t.getAttribute("data-lc"),v;
-  if(t.type==="checkbox")v=t.checked;else if(t.type==="range"||t.type==="number")v=Number(t.value);else v=t.value;
-  letreiroMarcar(p);
-  if(p==="texto"){var antes=letreiroSeq(LETREIRO.L.texto);letreiroGravarCampo(p,v);var rm=letreiroRemapear(LETREIRO.L.letras,antes,letreiroSeq(LETREIRO.L.texto));LETREIRO.L.letras=rm.letras;
-    if(LETREIRO.sel!=null){LETREIRO.sel=Object.prototype.hasOwnProperty.call(rm.mapa,LETREIRO.sel)?rm.mapa[LETREIRO.sel]:null;if(LETREIRO.sel==null)LETREIRO.pontos=false;}}
-  else letreiroGravarCampo(p,v);
-  LETREIRO.L=letreiroNormalizar(LETREIRO.L);if(p==="texto")letreiroSincLetra();
-  if(/^contornos\.\d\.(esp|cor)$/.test(p)){var k=p.split(".")[1];if(!LETREIRO.L.contornos[k].on){LETREIRO.L.contornos[k].on=true;var ck=LETREIRO.janela.querySelector('[data-lc="contornos.'+k+'.on"]');if(ck)ck.checked=true;}}
-  if(/^sombra\.(?!on)/.test(p)&&!LETREIRO.L.sombra.on){LETREIRO.L.sombra.on=true;LETREIRO.janela.querySelector('[data-lc="sombra.on"]').checked=true;}
-  if(/^d3\.(?!on)/.test(p)&&!LETREIRO.L.d3.on){LETREIRO.L.d3.on=true;LETREIRO.janela.querySelector('[data-lc="d3.on"]').checked=true;}
-  if(p==="preench.tipo"||p==="preench.forma"||p==="deform.tipo"){letreiroClassesPainel();letreiroPintarGrad();}
-  letreiroSaidas();letreiroAgendar();
-}
-function letreiroAoClicar(e){
-  var bp=e.target.closest("[data-lt-parada]");if(bp){if(!bp.isConnected)return;LETREIRO.parada=Number(bp.getAttribute("data-lt-parada"));letreiroPintarGrad();var nb=LETREIRO.janela.querySelector('[data-lt-parada="'+LETREIRO.parada+'"]');if(nb)nb.focus();return;}
-  var b=e.target.closest("[data-lt],[data-lt-fonte],[data-lt-estilo],[data-lt-fundo]");if(!b)return;
-  if(b.hasAttribute("data-lt-fundo")){letreiroFundo(b.getAttribute("data-lt-fundo"));return;}
-  if(b.hasAttribute("data-lt-estilo")){letreiroMarcar(null);LETREIRO.L=letreiroComEstilo(LETREIRO.L,b.getAttribute("data-lt-estilo"));letreiroSincronizar();letreiroAgendar();return;}
-  if(b.hasAttribute("data-lt-fonte")){letreiroMarcar(null);var k=b.getAttribute("data-lt-fonte"),i=k.indexOf(":"),tp=k.slice(0,i),v=k.slice(i+1);LETREIRO.L.fonte=tp==="sistema"?{tipo:"sistema",familia:v}:{tipo:tp,id:v};LETREIRO.L=letreiroNormalizar(LETREIRO.L);if(LETREIRO.pontos)LETREIRO.pontos=false;letreiroPintarFontes();letreiroSincLetra();letreiroAgendar();return;}
-  var a=b.getAttribute("data-lt");
-  if(a==="voltar")fecharLetreiro();
-  else if(a==="png"||a==="svg")letreiroBaixar(a);
-  else if(a==="importar")LETREIRO.janela.querySelector("[data-lt-arquivo]").click();
-  else if(a==="apagar-fonte")letreiroApagarFonte();
-  else if(a==="aplicar")letreiroAplicar();
-  else if(a==="biblioteca")letreiroBibAbrir();
-  else if(a==="bib-fechar")letreiroBibFechar();
-  else if(a==="salvar")letreiroSalvarBib(false);
-  else if(a==="salvar-novo")letreiroSalvarBib(true);
-  else if(a==="bib-abrir"||a==="bib-renomear"||a==="bib-duplicar"||a==="bib-apagar")letreiroBibAcao(a,b.getAttribute("data-lt-id"));
-  else if(a==="desfazer")letreiroDesfazer();
-  else if(a==="zoom-mais")letreiroZoom(1.25);
-  else if(a==="zoom-menos")letreiroZoom(1/1.25);
-  else if(a==="zoom-ajustar")letreiroZoomAjustar();
-  else if(a==="zoom-real")letreiroZoomReal();
-  /* clique de mouse nos botões de zoom não deixa o foco preso neles (o Espaço fica livre para mover a vista) */
-  if(/^zoom-/.test(a)&&e.detail>0&&b.blur)b.blur();
-  else if(a==="refazer")letreiroRefazer();
-  else if(a==="letra-ant"||a==="letra-prox")letreiroPassarLetra(a==="letra-prox"?1:-1);
-  else if(a==="pontos")letreiroAlternarPontos();
-  else if(a==="pontos-original"){var e0=letreiroEdicaoDe(LETREIRO.sel);if(e0&&e0.pts){letreiroMarcar(null);e0.pts=null;LETREIRO.L=letreiroNormalizar(LETREIRO.L);letreiroSincLetra();letreiroAgendar();}}
-  else if(a==="letra-normal"){if(LETREIRO.sel!=null){letreiroMarcar(null);LETREIRO.L.letras=LETREIRO.L.letras.filter(function(x){return x.k!==LETREIRO.sel;});LETREIRO.pontos=false;letreiroSincLetra();letreiroAgendar();}}
-  else if(a==="letras-normais"){if(LETREIRO.L.letras.length){letreiroMarcar(null);LETREIRO.L.letras=[];LETREIRO.pontos=false;letreiroSincLetra();letreiroAgendar();aviso("Todas as letras voltaram ao normal. Ctrl+Z desfaz.");}}
-  else if(a==="zerar-forma"){letreiroMarcar(null);LETREIRO.L.inclinar=0;LETREIRO.L.arco=0;LETREIRO.L.girar=0;LETREIRO.L.deform={tipo:"nenhuma",forca:50,ondas:1.5};letreiroSincronizar();letreiroAgendar();}
-  else if(a==="grad-mais"||a==="grad-menos"||a==="grad-inverter")letreiroGradAcao(a);
-  else if(a==="recomecar"){letreiroMarcar(null);LETREIRO.sel=null;LETREIRO.pontos=false;var t=LETREIRO.L.texto;LETREIRO.L=letreiroNormalizar(LETREIRO_PADRAO);LETREIRO.L.texto=t;letreiroSincronizar();letreiroAgendar();}
-}
-/* ---------- etapa 84: editor do gradiente (barra com pontos de cor) e alça da deformação ---------- */
-function letreiroClassesPainel(){
-  var j=LETREIRO.janela;if(!j)return;var pn=j.querySelector(".lt-painel"),L=LETREIRO.L;
-  pn.classList.toggle("lt-gradiente",L.preench.tipo==="gradiente");pn.classList.toggle("lt-radial",L.preench.forma==="radial");
-  pn.classList.toggle("lt-deformado",L.deform.tipo!=="nenhuma");pn.classList.toggle("lt-com-ondas",L.deform.tipo==="onda"||L.deform.tipo==="bandeira");
-}
-function letreiroGradSel(){var cs=LETREIRO.L.preench.cores;if(LETREIRO.parada==null||LETREIRO.parada>=cs.length)LETREIRO.parada=0;return LETREIRO.parada;}
-function letreiroPintarGrad(){
-  var j=LETREIRO.janela;if(!j)return;var host=j.querySelector("[data-lt-grad-paradas]"),fundo=j.querySelector("[data-lt-grad-fundo]");if(!host)return;
-  var cs=LETREIRO.L.preench.cores,sel=letreiroGradSel(),ord=cs.slice().sort(function(a,b){return a.p-b.p;});
-  fundo.style.background="linear-gradient(90deg,"+ord.map(function(q){return q.c+" "+Math.round(q.p*1000)/10+"%";}).join(",")+")";
-  host.innerHTML=cs.map(function(q,i){return'<button type="button" class="lt-parada'+(i===sel?' ativa':'')+'" data-lt-parada="'+i+'" style="left:'+(q.p*100)+'%;background:'+q.c+'" aria-label="Cor '+(i+1)+' em '+Math.round(q.p*100)+'%" aria-pressed="'+(i===sel)+'"></button>';}).join("");
-  var ci=j.querySelector("[data-lt-grad-cor]");if(ci&&document.activeElement!==ci)ci.value=cs[sel].c;
-  var mais=j.querySelector('[data-lt="grad-mais"]'),menos=j.querySelector('[data-lt="grad-menos"]');if(mais)mais.disabled=cs.length>=5;if(menos)menos.disabled=cs.length<=2;
-}
-function letreiroCorNoPonto(p){
-  var ord=letreiroCoresGrad(LETREIRO.L);if(p<=ord[0].p)return ord[0].c;for(var i=1;i<ord.length;i++)if(p<=ord[i].p){var a=ord[i-1],b=ord[i],t=(p-a.p)/Math.max(1e-6,b.p-a.p);return letreiroMistura(a.c,b.c,t);}return ord[ord.length-1].c;
-}
-function letreiroGradAcao(a,pos){
-  var cs=LETREIRO.L.preench.cores,sel=letreiroGradSel();
-  if(a==="grad-mais"){if(cs.length>=5)return;letreiroMarcar(null);var p=pos;if(p==null){var ord=cs.slice().sort(function(x,y){return x.p-y.p;}),gap=0,meio=.5;for(var i=1;i<ord.length;i++)if(ord[i].p-ord[i-1].p>gap){gap=ord[i].p-ord[i-1].p;meio=(ord[i].p+ord[i-1].p)/2;}p=meio;}
-    cs.push({c:letreiroCorNoPonto(p),p:Math.round(p*1000)/1000});LETREIRO.parada=cs.length-1;}
-  else if(a==="grad-menos"){if(cs.length<=2)return;letreiroMarcar(null);cs.splice(sel,1);LETREIRO.parada=Math.max(0,sel-1);}
-  else{letreiroMarcar(null);cs.forEach(function(q){q.p=Math.round((1-q.p)*1000)/1000;});var qs0=cs[sel];cs.sort(function(x,y){return x.p-y.p;});LETREIRO.parada=Math.max(0,cs.indexOf(qs0));}
-  if(LETREIRO.L.preench.tipo!=="gradiente"){LETREIRO.L.preench.tipo="gradiente";var st=LETREIRO.janela.querySelector('[data-lc="preench.tipo"]');if(st)st.value="gradiente";letreiroClassesPainel();}
-  letreiroPintarGrad();letreiroAgendar();
-}
-function letreiroGradBaixo(e){
-  var j=LETREIRO.janela,barra=e.currentTarget,r=barra.getBoundingClientRect(),pos=function(ev){return Math.max(0,Math.min(1,(ev.clientX-r.left)/Math.max(1,r.width)));},b=e.target.closest("[data-lt-parada]");
-  if(!b){if(LETREIRO.L.preench.cores.length<5)letreiroGradAcao("grad-mais",pos(e));return;}
-  e.preventDefault();var i=Number(b.getAttribute("data-lt-parada")),q=LETREIRO.L.preench.cores[i];if(!q)return;LETREIRO.parada=i;letreiroMarcar("grad-p");letreiroPintarGrad();
-  var mover=function(ev){q.p=Math.round(pos(ev)*1000)/1000;letreiroPintarGrad();letreiroAgendar(false);},soltar=function(){document.removeEventListener("pointermove",mover);document.removeEventListener("pointerup",soltar);document.removeEventListener("pointercancel",soltar);LETREIRO.L=letreiroNormalizarCores(LETREIRO.L);letreiroPintarGrad();letreiroAgendar();var nb=j.querySelector('[data-lt-parada="'+LETREIRO.parada+'"]');if(nb)nb.focus();};
-  document.addEventListener("pointermove",mover);document.addEventListener("pointerup",soltar);document.addEventListener("pointercancel",soltar);
-}
-/* depois de arrastar, a ordem dos pontos segue a posição (o ponto escolhido continua o mesmo) */
-function letreiroNormalizarCores(L){var cs=L.preench.cores,q=cs[LETREIRO.parada];cs.sort(function(a,b){return a.p-b.p;});LETREIRO.parada=Math.max(0,cs.indexOf(q));return L;}
-function letreiroGradTecla(e){
-  var b=e.target.closest&&e.target.closest("[data-lt-parada]");if(!b||(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"&&e.key!=="Delete"&&e.key!=="Backspace"))return false;
-  e.preventDefault();var i=Number(b.getAttribute("data-lt-parada")),q=LETREIRO.L.preench.cores[i];if(!q)return true;LETREIRO.parada=i;
-  if(e.key==="Delete"||e.key==="Backspace"){letreiroGradAcao("grad-menos");return true;}
-  letreiroMarcar("grad-p");q.p=Math.max(0,Math.min(1,Math.round((q.p+(e.key==="ArrowRight"?1:-1)*(e.shiftKey?.1:.01))*1000)/1000));letreiroNormalizarCores(LETREIRO.L);letreiroPintarGrad();letreiroAgendar();
-  var nb=LETREIRO.janela.querySelector('[data-lt-parada="'+LETREIRO.parada+'"]');if(nb)nb.focus();return true;
-}
-/* ---------- etapa 83: mexer direto na prévia (zoom, alças do letreiro inteiro e guias com ímã) ---------- */
-function letreiroAplicarPan(){
-  var j=LETREIRO.janela;if(!j)return;var area=j.querySelector("[data-lt-area]"),tela=j.querySelector("[data-lt-tela]"),cv=j.querySelector("[data-lt-canvas]");if(!area||!tela)return;
-  var r=area.getBoundingClientRect(),cw=cv.offsetWidth||0,ch=cv.offsetHeight||0,mx=Math.max(0,(cw-r.width)/2)+r.width*.4,my=Math.max(0,(ch-r.height)/2)+r.height*.4;
-  if(LETREIRO.zoom===1&&!LETREIRO.pinca){LETREIRO.pan.x=0;LETREIRO.pan.y=0;}
-  LETREIRO.pan.x=Math.max(-mx,Math.min(mx,LETREIRO.pan.x));LETREIRO.pan.y=Math.max(-my,Math.min(my,LETREIRO.pan.y));
-  tela.style.transform=LETREIRO.pan.x||LETREIRO.pan.y?"translate("+Math.round(LETREIRO.pan.x)+"px,"+Math.round(LETREIRO.pan.y)+"px)":"";
-}
-/* ponto do letreiro que está sob (cx,cy) da tela, para o zoom não "fugir" do dedo ou do mouse */
-function letreiroPontoTela(cx,cy){
-  var j=LETREIRO.janela,v=LETREIRO.vista;if(!j||!v)return null;var sc=j.querySelector("[data-lt-sobre]"),r=sc.getBoundingClientRect();if(!r.width)return null;
-  if(cx==null){var a=j.querySelector("[data-lt-area]").getBoundingClientRect();cx=a.left+a.width/2;cy=a.top+a.height/2;}
-  return{cx:cx,cy:cy,gx:(cx-r.left)*(sc.width/r.width)/v.escala+v.ox,gy:(cy-r.top)*(sc.height/r.height)/v.escala+v.oy};
-}
-function letreiroZoom(f,cx,cy){
-  if(!LETREIRO.janela||LETREIRO.arrasto)return;var nz=Math.max(.5,Math.min(8,(LETREIRO.zoom||1)*f));if(Math.abs(nz-1)<.04)nz=1;if(nz===LETREIRO.zoom)return;
-  LETREIRO.ancoraZoom=nz===1&&cx==null?null:letreiroPontoTela(cx,cy);LETREIRO.zoom=nz;if(nz===1&&cx==null){LETREIRO.pan.x=0;LETREIRO.pan.y=0;}letreiroAgendar(false);
-}
-function letreiroZoomAjustar(){LETREIRO.zoom=1;LETREIRO.pan={x:0,y:0};LETREIRO.ancoraZoom=null;letreiroAgendar(false);}
-function letreiroZoomReal(){var v=LETREIRO.vista;if(!v)return;var nz=Math.max(.5,Math.min(8,v.dpr/(LETREIRO.fitEsc||1)));LETREIRO.ancoraZoom=letreiroPontoTela();LETREIRO.zoom=Math.abs(nz-1)<.01?1:nz;letreiroAgendar(false);}
-function letreiroRoda(e){
-  if(!LETREIRO.janela)return;
-  if(e.ctrlKey||e.metaKey){e.preventDefault();letreiroZoom(Math.exp(-e.deltaY*(e.deltaMode===1?.05:.0018)),e.clientX,e.clientY);return;}
-  if(LETREIRO.zoom>1){e.preventDefault();var dx=e.shiftKey?e.deltaY:e.deltaX,dy=e.shiftKey?0:e.deltaY,k=e.deltaMode===1?16:1;LETREIRO.pan.x-=dx*k;LETREIRO.pan.y-=dy*k;letreiroAplicarPan();}
-}
-function letreiroTeclaSolta(e){if(e.key===" "||e.code==="Space"){LETREIRO.espaco=false;var j=LETREIRO.janela,sb=j&&j.querySelector("[data-lt-sobre]");if(sb&&!(LETREIRO.arrasto&&LETREIRO.arrasto.tipo==="vista"))sb.style.cursor="";}}
-/* alças do letreiro inteiro, em coordenadas do letreiro */
-function letreiroAlcasTudo(){
-  var v=LETREIRO.vista;if(!v||!v.lay||!v.lay.caixa)return null;var c0=v.lay.caixa,d=26*v.dpr/v.escala;
-  /* a caixa abraça também os contornos */
-  var m=4+(LETREIRO.L.contornos||[]).reduce(function(t,k){return t+(k.on?k.esp:0);},0),c={x:c0.x-m,y:c0.y-m,w:c0.w+2*m,h:c0.h+2*m};
-  return{caixa:[[c.x,c.y],[c.x+c.w,c.y],[c.x+c.w,c.y+c.h],[c.x,c.y+c.h]],centro:[c.x+c.w/2,c.y+c.h/2],topo:[c.x+c.w/2,c.y],giro:[c.x+c.w/2,c.y-d],arco:[c.x+c.w/2,c.y],deform:LETREIRO.L.deform.tipo!=="nenhuma"?[c.x+c.w/2,c.y+c.h]:null,
-    inclinar:[c.x+c.w,c.y+c.h/2],escala:[c.x+c.w,c.y+c.h],w:c.w,h:c.h};
-}
-function letreiroDesenharTudo(g,v){
-  var A=letreiroAlcasTudo();if(!A)return;var d=v.dpr,T=function(p){return letreiroParaTela(v,p);};
-  g.save();g.lineWidth=1.2*d;g.strokeStyle="rgba(37,99,235,.7)";g.setLineDash([4*d,4*d]);g.beginPath();A.caixa.forEach(function(p,i){var t=T(p);if(i)g.lineTo(t[0],t[1]);else g.moveTo(t[0],t[1]);});g.closePath();g.stroke();
-  var a=T(A.topo),b=T(A.giro);g.beginPath();g.moveTo(a[0],a[1]-7*d);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);g.strokeStyle="#2563eb";g.lineWidth=1.5*d;
-  function losango(p,txt){var t=T(p),r=7*d;g.beginPath();g.moveTo(t[0],t[1]-r);g.lineTo(t[0]+r,t[1]);g.lineTo(t[0],t[1]+r);g.lineTo(t[0]-r,t[1]);g.closePath();g.fillStyle="#fff";g.fill();g.stroke();g.fillStyle="#2563eb";g.font="bold "+(9*d)+"px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(txt,t[0],t[1]+.5*d);}
-  var gb=T(A.giro);g.beginPath();g.arc(gb[0],gb[1],7*d,0,Math.PI*2);g.fillStyle="#fff";g.fill();g.stroke();g.fillStyle="#2563eb";g.font="bold "+(10*d)+"px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("↻",gb[0],gb[1]+.5*d);
-  losango(A.arco,"⌒");losango(A.inclinar,"/");if(A.deform)losango(A.deform,"≈");
-  var e=T(A.escala);g.fillStyle="#fff";g.fillRect(e[0]-5*d,e[1]-5*d,10*d,10*d);g.strokeRect(e[0]-5*d,e[1]-5*d,10*d,10*d);
-  g.restore();
-}
-function letreiroDesenharGuias(g,v){
-  var G=LETREIRO.guias;if(!G||!G.length)return;var d=v.dpr;g.save();g.strokeStyle="#db2777";g.lineWidth=1*d;g.setLineDash([6*d,3*d]);
-  G.forEach(function(q){g.beginPath();if(q.x!=null){var x=letreiroParaTela(v,[q.x,0])[0];g.moveTo(x,0);g.lineTo(x,g.canvas.height);}else{var y=letreiroParaTela(v,[0,q.y])[1];g.moveTo(0,y);g.lineTo(g.canvas.width,y);}g.stroke();});g.restore();
-}
-/* pontos de referência de uma letra: meio (x, y) e base */
-function letreiroRefLetra(it){var t=LETREIRO.L.tam;return{c:letreiroPt(it.m,it.w/2,-t*0.35),b:letreiroPt(it.m,it.w/2,0)};}
-function letreiroPrepararGuias(a,it){
-  var v=LETREIRO.vista,xs=[],yc=[],yb=[],me=letreiroRefLetra(it);
-  v.lay.letras.forEach(function(o){if(o.k===it.k)return;var r=letreiroRefLetra(o);xs.push(r.c[0]);yc.push(r.c[1]);yb.push(r.b[1]);});
-  xs.push(me.c[0]-a.ed0.dx);yc.push(me.c[1]-a.ed0.dy);yb.push(me.b[1]-a.ed0.dy);
-  if(v.lay.caixa)xs.push(v.lay.caixa.x+v.lay.caixa.w/2);
-  a.guia={me:me,xs:xs,yc:yc,yb:yb};
-}
-function letreiroImaLetra(a,ed,semIma){
-  LETREIRO.guias=null;if(semIma||!a.guia)return;var v=LETREIRO.vista,tol=7*v.dpr/v.escala,ddx=ed.dx-a.ed0.dx,ddy=ed.dy-a.ed0.dy,me=a.guia.me,G=[];
-  var cx=me.c[0]+ddx,best=null;a.guia.xs.forEach(function(x){var dd=Math.abs(x-cx);if(dd<=tol&&(!best||dd<best.d))best={d:dd,x:x};});
-  if(best){ed.dx+=best.x-cx;G.push({x:best.x});}
-  var cy=me.c[1]+ddy,by=me.b[1]+ddy,bY=null;
-  a.guia.yc.forEach(function(y){var dd=Math.abs(y-cy);if(dd<=tol&&(!bY||dd<bY.d))bY={d:dd,y:y,m:y-cy};});
-  a.guia.yb.forEach(function(y){var dd=Math.abs(y-by);if(dd<=tol&&(!bY||dd<bY.d))bY={d:dd,y:y,m:y-by};});
-  if(bY){ed.dy+=bY.m;G.push({y:bY.y});}
-  LETREIRO.guias=G.length?G:null;
-}
-/* começar um arrasto do letreiro inteiro */
-function letreiroArrastoTudo(e,P,tipo,A){
-  e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId);}catch(x){}
-  var v=LETREIRO.vista,L=LETREIRO.L;letreiroMarcar(null);LETREIRO.fixa={ox:v.ox,oy:v.oy,escala:v.escala,W:v.W,H:v.H};
-  LETREIRO.arrasto={tipo:tipo,id:e.pointerId,selAntes:null,gx0:P.gx,gy0:P.gy,A:A,L0:{tam:L.tam,arco:L.arco,inclinar:L.inclinar,girar:L.girar,forca:L.deform.forca},ang0:Math.atan2(P.gy-A.centro[1],P.gx-A.centro[0]),dist0:Math.hypot(P.gx-A.centro[0],P.gy-A.centro[1])||1};
-  letreiroSobre();
-}
-function letreiroMoverTudo(a,P,e){
-  var L=LETREIRO.L,L0=a.L0,A=a.A;
-  if(a.tipo==="t-arco"){L.arco=Math.max(-100,Math.min(100,Math.round(L0.arco-800*(P.gy-a.gy0)/(Math.PI*Math.max(20,A.w)))));}
-  else if(a.tipo==="t-inclinar"){var r=L0.inclinar+Math.atan2(P.gx-a.gx0,Math.max(10,A.h/2))*180/Math.PI;if(e.shiftKey)r=Math.round(r/5)*5;L.inclinar=Math.max(-45,Math.min(45,Math.round(r)));}
-  else if(a.tipo==="t-giro"){var g=L0.girar+(Math.atan2(P.gy-A.centro[1],P.gx-A.centro[0])-a.ang0)*180/Math.PI;while(g>180)g-=360;while(g<-180)g+=360;if(e.shiftKey)g=Math.round(g/15)*15;L.girar=Math.round(g*10)/10;}
-  else if(a.tipo==="t-escala"){L.tam=Math.max(16,Math.min(600,Math.round(L0.tam*Math.hypot(P.gx-A.centro[0],P.gy-A.centro[1])/a.dist0)));}
-  else if(a.tipo==="t-deform"){L.deform.forca=Math.max(-100,Math.min(100,Math.round(L0.forca+(P.gy-a.gy0)/Math.max(20,A.h)*150)));}
-  letreiroSincCampos(["arco","inclinar","girar","tam","deform.forca"]);letreiroAgendar(false);
-}
-/* o segundo dedo chegou: o toque do primeiro não vale (desfaz o que ele começou e a escolha da letra) */
-function letreiroCancelarArrasto(){
-  var a=LETREIRO.arrasto;LETREIRO.arrasto=null;LETREIRO.guias=null;if(!a||a.tipo==="vista")return;LETREIRO.fixa=null;
-  if(LETREIRO.hist.length){LETREIRO.L=letreiroNormalizar(JSON.parse(LETREIRO.hist.pop()));LETREIRO.cache=null;letreiroBotoesHist();}
-  LETREIRO.sel=a.selAntes==null?null:a.selAntes;LETREIRO.pontos=false;letreiroSincronizar(true);letreiroAgendar(false);
-}
-/* dois dedos: ampliar e mover a vista */
-function letreiroToque(e,fase){
-  if(e.pointerType!=="touch")return false;var T=LETREIRO.toques;
-  if(fase==="baixo")T[e.pointerId]={x:e.clientX,y:e.clientY};else if(fase==="move"){if(!T[e.pointerId])return false;T[e.pointerId]={x:e.clientX,y:e.clientY};}else delete T[e.pointerId];
-  var ids=Object.keys(T);
-  if(ids.length===2){var a=T[ids[0]],b=T[ids[1]],dist=Math.hypot(a.x-b.x,a.y-b.y)||1,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-    if(!LETREIRO.pinca){letreiroCancelarArrasto();LETREIRO.pinca={d0:dist,z0:LETREIRO.zoom,mx:mx,my:my,px:LETREIRO.pan.x,py:LETREIRO.pan.y,p:letreiroPontoTela(mx,my)};return true;}
-    var pc=LETREIRO.pinca,nz=Math.max(.5,Math.min(8,pc.z0*dist/pc.d0));
-    if(Math.abs(nz-LETREIRO.zoom)>.02){LETREIRO.zoom=nz;if(pc.p)LETREIRO.ancoraZoom={cx:mx,cy:my,gx:pc.p.gx,gy:pc.p.gy};letreiroAgendar(false);}
-    else{LETREIRO.pan.x=pc.px+(mx-pc.mx);LETREIRO.pan.y=pc.py+(my-pc.my);letreiroAplicarPan();}
-    return true;}
-  if(LETREIRO.pinca){if(ids.length<2){var pz=LETREIRO.pinca;LETREIRO.pinca=null;if(Math.abs(LETREIRO.zoom-1)<.06&&pz.z0!==1){letreiroZoomAjustar();}}return true;}
-  return false;
-}
-/* ---------- etapa 78: seleção, alças, pontos e desfazer ---------- */
-function letreiroMarcar(grupo){
-  var agora=Date.now();if(grupo&&grupo===LETREIRO.ultGrupo&&agora-LETREIRO.ultT<800){LETREIRO.ultT=agora;return;}
-  LETREIRO.hist.push(JSON.stringify(LETREIRO.L));if(LETREIRO.hist.length>80)LETREIRO.hist.shift();LETREIRO.refazer=[];LETREIRO.ultGrupo=grupo;LETREIRO.ultT=agora;letreiroBotoesHist();
-}
-function letreiroBotoesHist(){var j=LETREIRO.janela;if(!j)return;var a=j.querySelector('[data-lt="desfazer"]'),b=j.querySelector('[data-lt="refazer"]');if(a)a.disabled=!LETREIRO.hist.length;if(b)b.disabled=!LETREIRO.refazer.length;}
-function letreiroTrocarEstado(de,para){
-  if(!de.length)return;para.push(JSON.stringify(LETREIRO.L));LETREIRO.L=letreiroNormalizar(JSON.parse(de.pop()));LETREIRO.ultGrupo=null;LETREIRO.cache=null;
-  var n=letreiroSeq(LETREIRO.L.texto).length;if(LETREIRO.sel!=null&&LETREIRO.sel>=n){LETREIRO.sel=null;LETREIRO.pontos=false;}
-  letreiroSincronizar(true);letreiroAgendar();
-}
-function letreiroDesfazer(){letreiroTrocarEstado(LETREIRO.hist,LETREIRO.refazer);}
-function letreiroRefazer(){letreiroTrocarEstado(LETREIRO.refazer,LETREIRO.hist);}
-function letreiroEdicaoDe(k){if(k==null)return null;return LETREIRO.L.letras.filter(function(x){return x.k===k;})[0]||null;}
-function letreiroGarantirEdicao(k){
-  var e=letreiroEdicaoDe(k);if(e)return e;var seq=letreiroSeq(LETREIRO.L.texto);if(k==null||k>=seq.length)return null;
-  e={k:k,ch:seq[k],dx:0,dy:0,esc:100,rot:0,cor:null,pts:null};LETREIRO.L.letras.push(e);LETREIRO.L.letras.sort(function(a,b){return a.k-b.k;});return e;
-}
-function letreiroItem(k){var v=LETREIRO.vista;if(!v||!v.lay||k==null)return null;return v.lay.letras.filter(function(x){return x.k===k;})[0]||null;}
-function letreiroPassarLetra(dir){var n=letreiroSeq(LETREIRO.L.texto).length;if(!n)return;LETREIRO.sel=LETREIRO.sel==null?(dir>0?0:n-1):(LETREIRO.sel+dir+n)%n;LETREIRO.pontos=false;letreiroSincLetra();letreiroSobre();}
-function letreiroSincLetra(){
-  var j=LETREIRO.janela;if(!j)return;var L=LETREIRO.L,seq=letreiroSeq(L.texto),k=LETREIRO.sel,e=letreiroEdicaoDe(k),campos=j.querySelector("[data-lt-letra-campos]");
-  if(k!=null&&k>=seq.length){k=LETREIRO.sel=null;LETREIRO.pontos=false;}
-  var conta=j.querySelector("[data-lt-letras-conta]");conta.textContent=L.letras.length?"· "+L.letras.length+(L.letras.length===1?" editada":" editadas"):"";
-  j.querySelector("[data-lt-letra-nome]").textContent=k==null?"Nenhuma letra escolhida":"Letra "+(k+1)+" de "+seq.length+" · “"+seq[k]+"”";
-  campos.disabled=k==null;
-  var v={dx:e?e.dx:0,dy:e?e.dy:0,esc:e?e.esc:100,rot:e?e.rot:0};
-  Array.prototype.forEach.call(j.querySelectorAll("[data-ll]"),function(inp){var c=inp.getAttribute("data-ll");if(c==="corOn")inp.checked=!!(e&&e.cor);else if(c==="cor")inp.value=e&&e.cor||L.preench.c1;else inp.value=v[c];});
-  Array.prototype.forEach.call(j.querySelectorAll("[data-llnum]"),function(o){if(document.activeElement===o)return;var c=o.getAttribute("data-llnum");o.value=String(Math.round(v[c]*10)/10);o.disabled=k==null;});
-  var fonte=letreiroFonteAtual(),it=letreiroItem(k),podePontos=k!=null&&!!fonte.ot&&!(it&&it.texto),bp=j.querySelector('[data-lt="pontos"]'),nota=j.querySelector("[data-lt-pontos-nota]"),orig=j.querySelector('[data-lt="pontos-original"]');
-  if(!podePontos)LETREIRO.pontos=false;
-  bp.disabled=!podePontos;bp.setAttribute("aria-pressed",String(!!LETREIRO.pontos));bp.textContent=LETREIRO.pontos?"Terminar pontos":"Editar pontos";
-  orig.hidden=!(e&&e.pts&&e.pts.f===fonte.chave);
-  var msg=k==null?"":!fonte.ot?"Os pontos só podem ser editados com fontes do site ou suas.":it&&it.texto?"Esta letra não existe na fonte; ela vem de uma fonte do aparelho e não tem pontos para editar.":LETREIRO.pontos?"Arraste os quadrados (pontos) e os círculos (curvas). Esc termina.":(e&&e.pts&&e.pts.f!==fonte.chave?"Os pontos editados desta letra são de outra fonte e voltam quando você usar aquela fonte.":"");
-  nota.textContent=msg;nota.hidden=!msg;
-  j.querySelector("[data-lt-letra-info]").hidden=k!=null;
-}
-function letreiroCampoLetra(t){
-  var k=LETREIRO.sel;if(k==null)return;var c=t.getAttribute("data-ll");letreiroMarcar("ll:"+c+":"+k);var e=letreiroGarantirEdicao(k);if(!e)return;
-  if(c==="corOn")e.cor=t.checked?LETREIRO.janela.querySelector('[data-ll="cor"]').value:null;
-  else if(c==="cor"){e.cor=t.value;LETREIRO.janela.querySelector('[data-ll="corOn"]').checked=true;}
-  else e[c]=Number(t.value);
-  LETREIRO.L=letreiroNormalizar(LETREIRO.L);
-  var o=LETREIRO.janela.querySelector('[data-llnum="'+c+'"]');if(o&&o!==document.activeElement)o.value=String(Math.round(Number(t.value)*10)/10);
-  LETREIRO.janela.querySelector("[data-lt-letras-conta]").textContent=LETREIRO.L.letras.length?"· "+LETREIRO.L.letras.length+(LETREIRO.L.letras.length===1?" editada":" editadas"):"";
-  letreiroAgendar();
-}
-function letreiroAlternarPontos(){
-  var k=LETREIRO.sel,it=letreiroItem(k),fonte=letreiroFonteAtual();if(k==null||!it||it.texto||!fonte.ot)return;
-  if(LETREIRO.pontos){LETREIRO.pontos=false;letreiroSincLetra();letreiroSobre();return;}
-  var e=letreiroEdicaoDe(k);
-  if(!(e&&e.pts&&e.pts.f===fonte.chave)){letreiroMarcar(null);e=letreiroGarantirEdicao(k);var tam=LETREIRO.L.tam;e.pts={f:fonte.chave,d:letreiroPathTexto(it.cmds.map(function(c){return{t:c.t,v:c.v.map(function(x){return x/tam;})};}))};LETREIRO.L=letreiroNormalizar(LETREIRO.L);}
-  LETREIRO.pontos=true;letreiroSincLetra();letreiroAgendar(false);
-}
-/* lista de pontos da letra escolhida: âncoras e controles, em coordenadas da letra */
-function letreiroPontosDe(it){
-  var out=[],ant=null;(it.cmds||[]).forEach(function(c,ci){
-    if(c.t==="Z")return;var n=c.v.length/2;
-    for(var z=0;z<n;z++){var ancora=z===n-1;out.push({ci:ci,z:z,x:c.v[z*2],y:c.v[z*2+1],ancora:ancora,liga:ancora?null:(c.t==="Q"?[ant,{x:c.v[2],y:c.v[3]}]:z===0?[ant]:[{x:c.v[4],y:c.v[5]}])});}
-    ant={x:c.v[c.v.length-2],y:c.v[c.v.length-1]};
-  });return out;
-}
-function letreiroParaTela(v,p){return[(p[0]-v.ox)*v.escala,(p[1]-v.oy)*v.escala];}
-function letreiroAlcas(it){
-  var b=it.caixa,cx=(b.x1+b.x2)/2,topo=letreiroPt(it.m,cx,b.y1),base=letreiroPt(it.m,cx,b.y2),vx=topo[0]-base[0],vy=topo[1]-base[1],n=Math.hypot(vx,vy)||1,v=LETREIRO.vista,dist=26*v.dpr/v.escala;
-  return{giro:[topo[0]+vx/n*dist,topo[1]+vy/n*dist],topo:topo,escala:letreiroPt(it.m,b.x2,b.y2),centro:letreiroPt(it.m,it.w/2,-LETREIRO.L.tam*0.35),quad:[[b.x1,b.y1],[b.x2,b.y1],[b.x2,b.y2],[b.x1,b.y2]].map(function(p){return letreiroPt(it.m,p[0],p[1]);})};
-}
-function letreiroSobre(){
-  var j=LETREIRO.janela;if(!j)return;var sc=j.querySelector("[data-lt-sobre]"),cv=j.querySelector("[data-lt-canvas]"),v=LETREIRO.vista;
-  if(sc.width!==cv.width)sc.width=cv.width;if(sc.height!==cv.height)sc.height=cv.height;var g=sc.getContext("2d");g.clearRect(0,0,sc.width,sc.height);
-  if(v&&LETREIRO.sel==null&&!LETREIRO.pontos&&!(LETREIRO.arrasto&&LETREIRO.arrasto.tipo==="vista"))letreiroDesenharTudo(g,v);
-  if(v)letreiroDesenharGuias(g,v);
-  var it=letreiroItem(LETREIRO.sel);if(!v||!it)return;var d=v.dpr,T=function(p){return letreiroParaTela(v,p);},A=letreiroAlcas(it);
-  g.lineWidth=1.5*d;g.strokeStyle="#2563eb";g.setLineDash([5*d,4*d]);g.beginPath();A.quad.forEach(function(p,i){var t=T(p);if(i)g.lineTo(t[0],t[1]);else g.moveTo(t[0],t[1]);});g.closePath();g.stroke();g.setLineDash([]);
-  function bola(p,r,cheia){var t=T(p);g.beginPath();g.arc(t[0],t[1],r*d,0,Math.PI*2);g.fillStyle=cheia?"#2563eb":"#fff";g.fill();g.strokeStyle="#2563eb";g.stroke();}
-  function quadrado(p,r,cheio){var t=T(p);g.fillStyle=cheio?"#2563eb":"#fff";g.fillRect(t[0]-r*d,t[1]-r*d,2*r*d,2*r*d);g.strokeStyle="#2563eb";g.strokeRect(t[0]-r*d,t[1]-r*d,2*r*d,2*r*d);}
-  if(!LETREIRO.pontos){var a=T(A.topo),b=T(A.giro);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();bola(A.giro,6,false);quadrado(A.escala,5,false);return;}
-  var pts=letreiroPontosDe(it),G=function(p){return letreiroPt(it.m,p.x,p.y);};
-  g.strokeStyle="rgba(37,99,235,.7)";g.lineWidth=1*d;
-  pts.forEach(function(p){if(p.ancora||!p.liga)return;p.liga.forEach(function(q){if(!q)return;var a=T(G(p)),b=T(G(q));g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();});});
-  g.lineWidth=1.2*d;pts.forEach(function(p){if(p.ancora)quadrado(G(p),3.5,false);else bola(G(p),3,true);});
-}
-function letreiroNoQuad(q,x,y){var dentro=false;for(var i=0,j=q.length-1;i<q.length;j=i++){var a=q[i],b=q[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))dentro=!dentro;}return dentro;}
-function letreiroPosicao(e){var sc=e.currentTarget,r=sc.getBoundingClientRect(),v=LETREIRO.vista,fx=sc.width/r.width,fy=sc.height/r.height,px=(e.clientX-r.left)*fx,py=(e.clientY-r.top)*fy;return{px:px,py:py,gx:px/v.escala+v.ox,gy:py/v.escala+v.oy,tol:(e.pointerType==="touch"?16:9)*fx};}
-function letreiroPonteiroBaixo(e){
-  if(letreiroToque(e,"baixo"))return;
-  var v=LETREIRO.vista,selAntes=LETREIRO.sel;if(!v)return;
-  if(LETREIRO.espaco||e.button===1){e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId);}catch(x){}LETREIRO.arrasto={tipo:"vista",id:e.pointerId,cx:e.clientX,cy:e.clientY,px:LETREIRO.pan.x,py:LETREIRO.pan.y};e.currentTarget.style.cursor="grabbing";letreiroSobre();return;}
-  if(e.button!=null&&e.button>0)return;var P=letreiroPosicao(e),it=letreiroItem(LETREIRO.sel),perto=function(p){var t=letreiroParaTela(v,p);return Math.hypot(t[0]-P.px,t[1]-P.py)<=P.tol;},alvo=null;
-  if(it&&LETREIRO.pontos){var lista=letreiroPontosDe(it),melhor=null,md=Infinity;lista.forEach(function(p,idx){var t=letreiroParaTela(v,letreiroPt(it.m,p.x,p.y)),dd=Math.hypot(t[0]-P.px,t[1]-P.py);if(dd<=P.tol&&(dd<md||(dd===md&&p.ancora))){md=dd;melhor=p;}});if(melhor)alvo={tipo:"ponto",p:melhor};}
-  if(!alvo&&it&&!LETREIRO.pontos){var A=letreiroAlcas(it);if(perto(A.giro))alvo={tipo:"giro",A:A};else if(perto(A.escala))alvo={tipo:"escala",A:A};}
-  if(!alvo&&LETREIRO.sel==null&&!LETREIRO.pontos){var AT=letreiroAlcasTudo();if(AT){var tt=perto(AT.giro)?"t-giro":perto(AT.arco)?"t-arco":perto(AT.inclinar)?"t-inclinar":perto(AT.escala)?"t-escala":AT.deform&&perto(AT.deform)?"t-deform":null;if(tt){letreiroArrastoTudo(e,P,tt,AT);return;}}}
-  if(!alvo){var ls=v.lay.letras;for(var i=ls.length-1;i>=0;i--){if(letreiroNoQuad(letreiroAlcas(ls[i]).quad,P.gx,P.gy)){if(LETREIRO.sel!==ls[i].k){LETREIRO.sel=ls[i].k;if(LETREIRO.pontos&&(ls[i].texto))LETREIRO.pontos=false;if(LETREIRO.pontos)letreiroAlternarPontosParaNova();}alvo={tipo:"mover"};it=ls[i];break;}}}
-  if(!alvo){if(LETREIRO.sel!=null){LETREIRO.sel=null;LETREIRO.pontos=false;letreiroSincLetra();letreiroSobre();}return;}
-  e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId);}catch(x){}
-  var det=LETREIRO.janela.querySelector("[data-lt-letras-det]");if(det&&!det.open)det.open=true;
-  letreiroMarcar(null);var ed=letreiroGarantirEdicao(LETREIRO.sel);if(!ed)return;
-  LETREIRO.fixa={ox:v.ox,oy:v.oy,escala:v.escala,W:v.W,H:v.H};
-  alvo.gx0=P.gx;alvo.gy0=P.gy;alvo.ed0={dx:ed.dx,dy:ed.dy,esc:ed.esc,rot:ed.rot};alvo.k=LETREIRO.sel;alvo.id=e.pointerId;
-  if(alvo.tipo==="giro"||alvo.tipo==="escala"){var c=alvo.A.centro;alvo.ang0=Math.atan2(P.gy-c[1],P.gx-c[0]);alvo.dist0=Math.hypot(P.gx-c[0],P.gy-c[1])||1;}
-  if(alvo.tipo==="mover"){var itg=letreiroItem(LETREIRO.sel);if(itg)letreiroPrepararGuias(alvo,itg);}
-  if(alvo.tipo==="ponto"){var it2=letreiroItem(LETREIRO.sel),tam=LETREIRO.L.tam;alvo.cmds=it2.cmds.map(function(c){return{t:c.t,v:c.v.map(function(x){return x/tam;})};});alvo.orig=JSON.parse(JSON.stringify(alvo.cmds));alvo.inv=letreiroInv(letreiroMul(it2.m,[tam,0,0,tam,0,0]));
-    var p0=alvo.p,l0=letreiroPt(alvo.inv,P.gx,P.gy);alvo.l0=l0;alvo.mover=[{ci:p0.ci,z:p0.z}];
-    if(p0.ancora){var c0=alvo.cmds[p0.ci],ax=c0.v[p0.z*2],ay=c0.v[p0.z*2+1];if(c0.t==="C")alvo.mover.push({ci:p0.ci,z:1});var nx=alvo.cmds[p0.ci+1];if(nx&&nx.t==="C")alvo.mover.push({ci:p0.ci+1,z:0});
-      alvo.cmds.forEach(function(c,ci){if(c.t==="Z"||ci===p0.ci)return;var n=c.v.length/2-1;if(Math.abs(c.v[n*2]-ax)<1e-6&&Math.abs(c.v[n*2+1]-ay)<1e-6){alvo.mover.push({ci:ci,z:n});if(c.t==="C")alvo.mover.push({ci:ci,z:1});var nx2=alvo.cmds[ci+1];if(nx2&&nx2.t==="C")alvo.mover.push({ci:ci+1,z:0});}});}}
-  alvo.selAntes=selAntes;LETREIRO.arrasto=alvo;letreiroSincLetra();letreiroSobre();
-}
-function letreiroAlternarPontosParaNova(){var it=letreiroItem(LETREIRO.sel);if(!it||it.texto){LETREIRO.pontos=false;return;}LETREIRO.pontos=false;letreiroAlternarPontos();}
-function letreiroPonteiroMove(e){
-  if(letreiroToque(e,"move"))return;
-  var a=LETREIRO.arrasto;
-  if(!a){letreiroCursor(e);return;}
-  if(a.id!==e.pointerId)return;
-  if(a.tipo==="vista"){LETREIRO.pan.x=a.px+(e.clientX-a.cx);LETREIRO.pan.y=a.py+(e.clientY-a.cy);letreiroAplicarPan();return;}
-  var P=letreiroPosicao(e);
-  if(/^t-/.test(a.tipo)){letreiroMoverTudo(a,P,e);return;}
-  var ed=letreiroGarantirEdicao(a.k);if(!ed)return;
-  if(a.tipo==="mover"){ed.dx=a.ed0.dx+(P.gx-a.gx0);ed.dy=a.ed0.dy+(P.gy-a.gy0);letreiroImaLetra(a,ed,e.altKey);}
-  else if(a.tipo==="giro"){var c=a.A.centro,an=Math.atan2(P.gy-c[1],P.gx-c[0]),r=a.ed0.rot+(an-a.ang0)*180/Math.PI;while(r>180)r-=360;while(r<-180)r+=360;ed.rot=Math.round(r*10)/10;}
-  else if(a.tipo==="escala"){var c2=a.A.centro;ed.esc=Math.max(10,Math.min(500,Math.round(a.ed0.esc*Math.hypot(P.gx-c2[0],P.gy-c2[1])/a.dist0*10)/10));}
-  else if(a.tipo==="ponto"){var l=letreiroPt(a.inv,P.gx,P.gy),ddx=l[0]-a.l0[0],ddy=l[1]-a.l0[1];a.mover.forEach(function(m){var o=a.orig[m.ci].v,c=a.cmds[m.ci].v;c[m.z*2]=Math.max(-19,Math.min(19,o[m.z*2]+ddx));c[m.z*2+1]=Math.max(-19,Math.min(19,o[m.z*2+1]+ddy));});ed.pts={f:letreiroFonteAtual().chave,d:letreiroPathTexto(a.cmds)};}
-  letreiroAgendar(false);
-}
-function letreiroPonteiroFim(e){
-  if(e&&e.pointerType&&letreiroToque(e,"fim"))return;
-  var a=LETREIRO.arrasto;if(!a||a.id!==e.pointerId)return;LETREIRO.arrasto=null;LETREIRO.guias=null;
-  if(a.tipo==="vista"){var sb=LETREIRO.janela&&LETREIRO.janela.querySelector("[data-lt-sobre]");if(sb)sb.style.cursor=LETREIRO.espaco?"grab":"";letreiroSobre();return;}
-  LETREIRO.fixa=null;
-  LETREIRO.L=letreiroNormalizar(LETREIRO.L);
-  /* um toque sem mudança não deixa passo vazio no desfazer */
-  if(LETREIRO.hist.length&&LETREIRO.hist[LETREIRO.hist.length-1]===JSON.stringify(LETREIRO.L)){LETREIRO.hist.pop();letreiroBotoesHist();}
-  if(/^t-/.test(a.tipo))letreiroSincCampos(["arco","inclinar","girar","tam","deform.forca"]);
-  letreiroSincLetra();letreiroAgendar();
-}
-/* cursor que diz o que o arrasto vai fazer */
-function letreiroCursor(e){
-  var v=LETREIRO.vista,sc=e.currentTarget;if(!v||!sc||e.pointerType==="touch")return;if(LETREIRO.espaco){sc.style.cursor="grab";return;}
-  var P=letreiroPosicao(e),perto=function(p){var t=letreiroParaTela(v,p);return Math.hypot(t[0]-P.px,t[1]-P.py)<=P.tol;},cur="";
-  if(LETREIRO.sel==null&&!LETREIRO.pontos){var A=letreiroAlcasTudo();if(A)cur=perto(A.giro)?"alias":perto(A.arco)?"ns-resize":perto(A.inclinar)?"ew-resize":perto(A.escala)?"nwse-resize":A.deform&&perto(A.deform)?"ns-resize":"";}
-  sc.style.cursor=cur;
-}
-/* ---------- etapa 79: biblioteca, colocar na folha e ponte com o editor ---------- */
-function letreiroMiniatura(L){
-  try{var c=document.createElement("canvas");c.width=240;c.height=90;var guarda=LETREIRO.cache;LETREIRO.cache=null;var res=letreiroDesenhar(L,letreiroFonteDe(L),{caber:{w:232,h:82},maxEscala:1,folga:0});LETREIRO.cache=guarda;
-    if(!res)return null;c.getContext("2d").drawImage(res.cv,(c.width-res.cv.width)/2,(c.height-res.cv.height)/2);return c.toDataURL("image/png");}catch(e){return null;}
-}
-async function letreiroSalvarBib(comoNovo){
-  var L=LETREIRO.L,novo=comoNovo||!LETREIRO.bibId,nome=LETREIRO.bibNome;
-  if(novo){var sug=L.texto.split("\n")[0].trim().slice(0,60)||"Letreiro";var r=window.prompt("Nome do letreiro na biblioteca:",comoNovo&&LETREIRO.bibNome?LETREIRO.bibNome+" (cópia)":sug);if(r==null)return;nome=String(r).trim().slice(0,160)||sug;}
-  var agora=Date.now(),rec={id:novo?id("lt").replace(/[^a-z0-9_]/g,"").toLowerCase():LETREIRO.bibId,nome:nome,L:JSON.parse(JSON.stringify(L)),criadoEm:agora,atualizadoEm:agora},m=letreiroMiniatura(L);if(m)rec.miniatura=m;
-  if(!novo){try{var l=await letreiroBibListar(),v=l.filter(function(x){return x.id===rec.id;})[0];if(v)rec.criadoEm=v.criadoEm||agora;}catch(e){}}
-  try{await letreiroBibGravar(rec);}catch(e){aviso("Não foi possível guardar na biblioteca deste aparelho.");return;}
-  LETREIRO.bibId=rec.id;LETREIRO.bibNome=rec.nome;letreiroSubtitulo();
-  try{if(window.agendarBackupNuvem)window.agendarBackupNuvem();}catch(e){}
-  aviso((novo?"Guardado na biblioteca: “":"Atualizado na biblioteca: “")+rec.nome+"”.");
-  var bib=LETREIRO.janela&&LETREIRO.janela.querySelector("[data-lt-bib]");if(bib&&!bib.hidden)letreiroBibPintar();
-}
-function letreiroSubtitulo(){var j=LETREIRO.janela;if(!j)return;var s=j.querySelector("[data-lt-subtitulo]");if(s)s.textContent=LETREIRO.bibNome?"Da biblioteca: "+LETREIRO.bibNome:"Títulos e nomes das suas obras";}
-function letreiroBibAbrir(){var j=LETREIRO.janela;j.querySelector("[data-lt-bib]").hidden=false;letreiroBibPintar();var f=j.querySelector('[data-lt="bib-fechar"]');if(f)f.focus();}
-function letreiroBibFechar(){var j=LETREIRO.janela;if(!j)return;j.querySelector("[data-lt-bib]").hidden=true;var b=j.querySelector('[data-lt="biblioteca"]');if(b)b.focus();}
-async function letreiroBibPintar(){
-  var j=LETREIRO.janela;if(!j)return;var host=j.querySelector("[data-lt-bib-lista]"),l=[];host.innerHTML='<p class="lt-nota">Carregando…</p>';
-  try{l=await letreiroBibListar();}catch(e){host.innerHTML='<p class="lt-nota">Não foi possível ler a biblioteca.</p>';return;}
-  if(LETREIRO.janela!==j)return;
-  host.innerHTML=l.length?l.map(function(r){var data="";try{data=new Date(r.atualizadoEm||r.criadoEm).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"});}catch(e){}
-    return'<div class="lt-bib-item'+(r.id===LETREIRO.bibId?' atual':'')+'"><button type="button" class="lt-bib-mini" data-lt="bib-abrir" data-lt-id="'+esc(r.id)+'" title="Abrir “'+esc(r.nome)+'”">'+(r.miniatura?'<img alt="" src="'+esc(r.miniatura)+'">':'<span>'+esc(r.nome)+'</span>')+'</button>'+
-      '<div class="lt-bib-info"><strong>'+esc(r.nome)+'</strong><small>'+esc(data)+(r.id===LETREIRO.bibId?' · aberto agora':'')+'</small></div>'+
-      '<div class="lt-bib-acoes"><button type="button" class="bt mini" data-lt="bib-abrir" data-lt-id="'+esc(r.id)+'">Abrir</button><button type="button" class="bt mini" data-lt="bib-renomear" data-lt-id="'+esc(r.id)+'">Renomear</button><button type="button" class="bt mini" data-lt="bib-duplicar" data-lt-id="'+esc(r.id)+'">Duplicar</button><button type="button" class="bt mini risco" data-lt="bib-apagar" data-lt-id="'+esc(r.id)+'">Apagar</button></div></div>';}).join(""):'<p class="lt-nota">Nenhum letreiro guardado ainda. Use <strong>Salvar</strong> no topo para guardar o atual.</p>';
-}
-async function letreiroBibAcao(a,idr){
-  var l=[];try{l=await letreiroBibListar();}catch(e){return;}var r=l.filter(function(x){return x.id===idr;})[0];if(!r)return;
-  if(a==="bib-abrir"){letreiroMarcar(null);LETREIRO.L=letreiroNormalizar(r.L);LETREIRO.bibId=r.id;LETREIRO.bibNome=r.nome;LETREIRO.sel=null;LETREIRO.pontos=false;LETREIRO.cache=null;letreiroSincronizar(true);letreiroSubtitulo();letreiroAgendar();letreiroBibFechar();aviso("“"+r.nome+"” aberto. Ctrl+Z volta ao anterior.");return;}
-  if(a==="bib-renomear"){var n=window.prompt("Novo nome do letreiro:",r.nome);if(n==null)return;n=String(n).trim().slice(0,160);if(!n)return;r.nome=n;r.atualizadoEm=Date.now();await letreiroBibGravar(r);if(LETREIRO.bibId===r.id){LETREIRO.bibNome=n;letreiroSubtitulo();}}
-  else if(a==="bib-duplicar"){var c=JSON.parse(JSON.stringify(r));c.id=id("lt").replace(/[^a-z0-9_]/g,"").toLowerCase();c.nome=(r.nome+" (cópia)").slice(0,160);c.criadoEm=c.atualizadoEm=Date.now();await letreiroBibGravar(c);}
-  else if(a==="bib-apagar"){if(!window.confirm("Apagar “"+r.nome+"” da biblioteca?\n\nOs desenhos onde ele já foi colocado não mudam."))return;await letreiroBibApagar(r.id);if(LETREIRO.bibId===r.id){LETREIRO.bibId=null;LETREIRO.bibNome=null;letreiroSubtitulo();}}
-  try{if(window.agendarBackupNuvem)window.agendarBackupNuvem();}catch(e){}
-  letreiroBibPintar();
-}
-function letreiroAplicar(){
-  var cb=LETREIRO.aoAplicar,L=JSON.parse(JSON.stringify(LETREIRO.L));
-  if(!letreiroSeq(L.texto).length){aviso("Escreva o texto do letreiro antes.");return;}
-  letreiroGuardar();fecharLetreiro(true);if(cb)try{cb(L);}catch(e){}
-}
-/* Renderiza um estado do Letreiro já cortado no desenho (para a camada do editor). */
-async function letreiroRenderizar(L,escala){
-  await letreiroPreparar();L=letreiroNormalizar(L);var guarda=LETREIRO.cache;LETREIRO.cache=null;var res;
-  try{res=letreiroDesenhar(L,letreiroFonteDe(L),{escala:escala||1});}finally{LETREIRO.cache=guarda;}
-  if(!res)return null;var rc=letreiroRecorte(res.cv);if(!rc)return null;
-  var cv=document.createElement("canvas");cv.width=rc.w+2;cv.height=rc.h+2;cv.getContext("2d").drawImage(res.cv,rc.x,rc.y,rc.w,rc.h,1,1,rc.w,rc.h);
-  return{cv:cv,w:cv.width,h:cv.height,escala:res.escala,reduzida:res.reduzida};
-}
-window.MesaLetreiro={normalizar:letreiroNormalizar,renderizar:letreiroRenderizar,abrir:abrirLetreiro,preparar:letreiroPreparar};
-
+/* etapa 85: o Letreiro saiu do site; apaga o que ele guardou neste aparelho (biblioteca, fontes e o último letreiro) */
+(function limparLetreiroAntigo(){
+  try{localStorage.removeItem("mesa.ed.letreiro.v1");}catch(e){}
+  try{
+    if(!window.indexedDB)return;
+    if(indexedDB.databases)indexedDB.databases().then(function(l){if((l||[]).some(function(d){return d&&d.name==="mesa-letreiro";}))indexedDB.deleteDatabase("mesa-letreiro");}).catch(function(){});
+    else indexedDB.deleteDatabase("mesa-letreiro");
+  }catch(e){}
+})();
 /* ========== eventos ========== */
 el("novaObra").onclick=abrirFormObra;
 el("abrirDesenhoLivre").onclick=abrirEscolhaLivre;
 el("abrirSketchbook").onclick=abrirEscolhaCaderno;
-el("abrirLetreiro").onclick=abrirLetreiro;
 el("listaCadernosLateral").addEventListener("click",function(ev){var b=ev.target.closest("[data-caderno-lateral]");if(b)mostrarCaderno(b.getAttribute("data-caderno-lateral"));});
 el("voltarEntrada").onclick=voltarEntrada;
 el("abrirNotas").onclick=abrirNotas;
