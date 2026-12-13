@@ -720,8 +720,8 @@ body.ed-aberto{overflow:hidden}
 .ed.preencher-tela .ed-palco{background:var(--e-entorno,var(--e-entorno-auto,#a4a4a4))}
 /* Folha inteira: o palco vira a própria folha. Não há área externa cinza. */
 .ed.modo-foco{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:10000;background:#fff;padding:0!important}.ed.modo-foco .ed-menus,.ed.modo-foco .ed-cmd,.ed.modo-foco .ed-acesso-tableta,.ed.modo-foco .ed-tools,.ed.modo-foco .ed-lat,.ed.modo-foco .ed-abas,.ed.modo-foco .ed-status{display:none!important}.ed.modo-foco .ed-corpo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:100%;height:100%}.ed.modo-foco .ed-centro{grid-column:1;grid-row:1;width:100%;height:100%;background:#fff}.ed.modo-foco .ed-palco{width:100%;height:100%;background:var(--e-entorno,var(--e-entorno-auto,#a4a4a4))}
-/* etapa 88: aba das favoritas presa na borda da folha */
-.ed-fav-aba{position:absolute;left:8px;top:8px;z-index:25;display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-height:calc(100% - 16px);pointer-events:none}
+/* etapa 88: aba das favoritas presa na borda da folha (etapa 89: canto direito, abaixo do botão ★ Favoritas) */
+.ed-fav-aba{position:absolute;right:8px;top:8px;z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-height:calc(100% - 16px);pointer-events:none}
 .ed-fav-aba>*{pointer-events:auto}
 .ed-fav-aba-ling{display:inline-flex;align-items:center;gap:5px;height:28px;min-width:30px;padding:0 8px;border:1px solid var(--e-bd,#b5b5b5);border-radius:7px;background:var(--e-menu,#fff);color:#c98a00;font:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .ed-fav-aba-ling small{font-size:11.5px;font-weight:600;color:var(--e-tx,#1d1d1d)}
@@ -11636,9 +11636,17 @@ async function chamarApiR2(c,rota,corpo){
   });
 }
 function validarUrlAssinadaR2(c,res,metodo,nome,hash){
-  /* etapa 87: o relógio do aparelho pode estar alguns segundos (ou minutos) fora; aceita até 5 min de diferença com o servidor */
-  conferirOperacaoR2(c);var t=c.transporte,u,agora=Date.now(),folga=300000;
-  if(!res||typeof res!=="object"||Array.isArray(res)||typeof res.url!=="string"||!Number.isSafeInteger(res.expiresAt)||res.expiresAt<=agora-folga||!res.headers||typeof res.headers!=="object"||Array.isArray(res.headers))throw erroCopiaNuvem("nuvem_integridade","A autorização temporária R2 é inválida ou expirou.");
+  /* etapa 89: não compara com o relógio do aparelho (o R2 já recusa link vencido); confere só a coerência entre a assinatura e o prazo dado pelo servidor */
+  conferirOperacaoR2(c);var t=c.transporte,u;
+  /* etapa 89: diz qual conferência da validade falhou ("" = tudo certo); servidor assina e calcula o prazo no mesmo instante, até 5 s de diferença é aceito */
+  function assinaturaR2Motivo(instante,data,fim,expiresAt,cred){
+    if(!isFinite(instante)||new Date(instante).toISOString().replace(/[-:]/g,"").replace(".000","")!==data)return "data da assinatura";
+    if(String(cred).split("/")[1]!==String(data).slice(0,8))return "dia da credencial";
+    var dif=Math.abs(fim-expiresAt);
+    if(!(dif<=5000))return "prazo do servidor difere "+(isFinite(dif)?Math.round(dif/100)/10+" s ":"")+"da assinatura";
+    return "";
+  }
+  if(!res||typeof res!=="object"||Array.isArray(res)||typeof res.url!=="string"||!Number.isSafeInteger(res.expiresAt)||!res.headers||typeof res.headers!=="object"||Array.isArray(res.headers))throw erroCopiaNuvem("nuvem_integridade","A autorização temporária R2 é inválida ou expirou.");
   try{u=new URL(res.url);}catch(e){throw erroCopiaNuvem("nuvem_integridade","A autorização R2 contém um endereço inválido.");}
   var caminho="/"+t.bucket+"/"+c.uid+"/sincronizacao/versoes/"+nome;
   if(!caminhoVersaoCopia(c.uid+"/sincronizacao/versoes/"+nome,c.uid)||u.protocol!=="https:"||u.host!==t.accountId+".r2.cloudflarestorage.com"||u.username||u.password||u.hash||u.pathname!==caminho)throw erroCopiaNuvem("nuvem_integridade","O endereço autorizado não corresponde ao destino e à conta esperados.");
@@ -11647,7 +11655,8 @@ function validarUrlAssinadaR2(c,res,metodo,nome,hash){
   var exp=q.get("X-Amz-Expires"),data=q.get("X-Amz-Date"),cred=q.get("X-Amz-Credential")||"";
   if(vistos.size!==6||q.get("X-Amz-Algorithm")!=="AWS4-HMAC-SHA256"||! /^[1-9][0-9]{0,2}$/.test(exp||"")||+exp>900||! /^\d{8}T\d{6}Z$/.test(data||"")||! /^[A-Za-z0-9]+\/\d{8}\/auto\/s3\/aws4_request$/.test(cred)||! /^[a-f0-9]{64}$/.test(q.get("X-Amz-Signature")||""))throw erroCopiaNuvem("nuvem_integridade","A assinatura R2 não corresponde ao formato esperado.");
   var instante=Date.parse(data.slice(0,4)+"-"+data.slice(4,6)+"-"+data.slice(6,8)+"T"+data.slice(9,11)+":"+data.slice(11,13)+":"+data.slice(13,15)+"Z"),fim=instante+(+exp)*1000;
-  if(!isFinite(instante)||new Date(instante).toISOString().replace(/[-:]/g,"").replace(".000","")!==data||Math.abs(instante-agora)>folga||fim<=agora-folga||Math.abs(fim-res.expiresAt)>1500||cred.split("/")[1]!==data.slice(0,8))throw erroCopiaNuvem("nuvem_integridade","A validade da assinatura R2 não pôde ser confirmada.");
+  var motivo=assinaturaR2Motivo(instante,data,fim,res.expiresAt,cred);
+  if(motivo)throw erroCopiaNuvem("nuvem_integridade","A validade da assinatura R2 não pôde ser confirmada ("+motivo+").");
   var headers=Object.create(null),esperados=metodo==="PUT"?{"content-type":"application/json","if-none-match":"*","x-amz-meta-write-id":nome,"x-amz-meta-sha256":hash}:{};
   if(metodo!=="PUT"&&metodo!=="GET")throw erroCopiaNuvem("nuvem_integridade","O método de transferência R2 é inválido.");
   Object.keys(res.headers).forEach(function(k){var chave=k.toLowerCase(),v=res.headers[k];if(Object.prototype.hasOwnProperty.call(headers,chave)||!Object.prototype.hasOwnProperty.call(esperados,chave)||typeof v!=="string"||v!==esperados[chave])throw erroCopiaNuvem("nuvem_integridade","Os cabeçalhos da autorização R2 divergem do envio esperado.");headers[chave]=v;});
@@ -11875,10 +11884,18 @@ async function midiaToken(c,assinatura){
 }
 /* Confere a autorização antes de usar: host, bucket, prefixo do uid, validade e cabeçalhos exatos. */
 function midiaValidarAutorizacao(a,c,metodo,sha,tipo,tamanhoEsperado){
-  /* etapa 87: aceita até 5 min de diferença entre o relógio do aparelho e o do servidor */
-  var agora=Date.now(),folga=300000,falha=function(m){return erroCopiaNuvem("nuvem_integridade",m);};
+  /* etapa 89: não compara com o relógio do aparelho (o R2 já recusa link vencido); confere só a coerência entre a assinatura e o prazo dado pelo servidor */
+  var falha=function(m){return erroCopiaNuvem("nuvem_integridade",m);};
+  /* etapa 89: diz qual conferência da validade falhou ("" = tudo certo); servidor assina e calcula o prazo no mesmo instante, até 5 s de diferença é aceito */
+  function assinaturaR2Motivo(instante,data,fim,expiresAt,cred){
+    if(!isFinite(instante)||new Date(instante).toISOString().replace(/[-:]/g,"").replace(".000","")!==data)return "data da assinatura";
+    if(String(cred).split("/")[1]!==String(data).slice(0,8))return "dia da credencial";
+    var dif=Math.abs(fim-expiresAt);
+    if(!(dif<=5000))return "prazo do servidor difere "+(isFinite(dif)?Math.round(dif/100)/10+" s ":"")+"da assinatura";
+    return "";
+  }
   if((metodo!=="PUT"&&metodo!=="GET")||!MIDIA_RE_SHA.test(sha||""))throw falha("A operação de mídia não corresponde ao formato esperado.");
-  if(!a||typeof a!=="object"||Array.isArray(a)||typeof a.url!=="string"||!Number.isSafeInteger(a.expiresAt)||a.expiresAt<=agora-folga||!a.headers||typeof a.headers!=="object"||Array.isArray(a.headers))throw falha("A autorização da mídia é inválida ou expirou.");
+  if(!a||typeof a!=="object"||Array.isArray(a)||typeof a.url!=="string"||!Number.isSafeInteger(a.expiresAt)||!a.headers||typeof a.headers!=="object"||Array.isArray(a.headers))throw falha("A autorização da mídia é inválida ou expirou.");
   var u;try{u=new URL(a.url);}catch(e){throw falha("A autorização da mídia contém um endereço inválido.");}
   if(u.protocol!=="https:"||u.host!==MIDIA_NUVEM.accountId+".r2.cloudflarestorage.com"||u.username||u.password||u.hash||u.pathname!=="/"+MIDIA_NUVEM.bucket+"/"+c.uid+"/midia/"+sha)throw falha("O endereço autorizado não corresponde ao destino da mídia.");
   var q=u.searchParams,nomes=[];q.forEach(function(v,k){nomes.push(k);});
@@ -11887,7 +11904,8 @@ function midiaValidarAutorizacao(a,c,metodo,sha,tipo,tamanhoEsperado){
   var exp=q.get("X-Amz-Expires"),data=q.get("X-Amz-Date")||"",cred=q.get("X-Amz-Credential")||"";
   if(q.get("X-Amz-Algorithm")!=="AWS4-HMAC-SHA256"||!/^[1-9][0-9]{0,2}$/.test(exp||"")||+exp>900||!/^\d{8}T\d{6}Z$/.test(data)||!/^[A-Za-z0-9]+\/\d{8}\/auto\/s3\/aws4_request$/.test(cred)||!/^[a-f0-9]{64}$/.test(q.get("X-Amz-Signature")||""))throw falha("A assinatura da mídia não corresponde ao formato esperado.");
   var instante=Date.parse(data.slice(0,4)+"-"+data.slice(4,6)+"-"+data.slice(6,8)+"T"+data.slice(9,11)+":"+data.slice(11,13)+":"+data.slice(13,15)+"Z"),fim=instante+(+exp)*1000;
-  if(!isFinite(instante)||new Date(instante).toISOString().replace(/[-:]/g,"").replace(".000","")!==data||Math.abs(instante-agora)>folga||fim<=agora-folga||Math.abs(fim-a.expiresAt)>1500||cred.split("/")[1]!==data.slice(0,8))throw falha("A validade da assinatura da mídia não pôde ser confirmada.");
+  var motivo=assinaturaR2Motivo(instante,data,fim,a.expiresAt,cred);
+  if(motivo)throw falha("A validade da assinatura da mídia não pôde ser confirmada ("+motivo+").");
   if(metodo==="PUT"&&(!Number.isSafeInteger(tamanhoEsperado)||tamanhoEsperado<1||tamanhoEsperado>MIDIA_LIMITE_BYTES||!Number.isSafeInteger(a.bytes)||a.bytes!==tamanhoEsperado||MIDIA_TIPOS.indexOf(tipo)<0))throw falha("A autorização não corresponde ao tamanho ou tipo preparado para o envio.");
   var esperados=metodo==="PUT"?{"content-type":tipo,"if-none-match":"*","x-amz-meta-sha256":sha}:{};
   var nomesAssinados=metodo==="PUT"?"content-length;content-type;host;if-none-match;x-amz-meta-sha256":"host";
