@@ -720,6 +720,26 @@ body.ed-aberto{overflow:hidden}
 .ed.preencher-tela .ed-palco{background:var(--e-entorno,var(--e-entorno-auto,#a4a4a4))}
 /* Folha inteira: o palco vira a própria folha. Não há área externa cinza. */
 .ed.modo-foco{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:10000;background:#fff;padding:0!important}.ed.modo-foco .ed-menus,.ed.modo-foco .ed-cmd,.ed.modo-foco .ed-acesso-tableta,.ed.modo-foco .ed-tools,.ed.modo-foco .ed-lat,.ed.modo-foco .ed-abas,.ed.modo-foco .ed-status{display:none!important}.ed.modo-foco .ed-corpo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:100%;height:100%}.ed.modo-foco .ed-centro{grid-column:1;grid-row:1;width:100%;height:100%;background:#fff}.ed.modo-foco .ed-palco{width:100%;height:100%;background:var(--e-entorno,var(--e-entorno-auto,#a4a4a4))}
+/* etapa 88: aba das favoritas presa na borda da folha */
+.ed-fav-aba{position:absolute;left:8px;top:8px;z-index:25;display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-height:calc(100% - 16px);pointer-events:none}
+.ed-fav-aba>*{pointer-events:auto}
+.ed-fav-aba-ling{display:inline-flex;align-items:center;gap:5px;height:28px;min-width:30px;padding:0 8px;border:1px solid var(--e-bd,#b5b5b5);border-radius:7px;background:var(--e-menu,#fff);color:#c98a00;font:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.ed-fav-aba-ling small{font-size:11.5px;font-weight:600;color:var(--e-tx,#1d1d1d)}
+.ed-fav-aba-ling:hover{border-color:var(--e-acb,#4f8fdc)}
+.ed-fav-aba-lista{display:flex;flex-direction:column;gap:2px;min-height:0;max-width:176px;padding:4px;border:1px solid var(--e-bd,#b5b5b5);border-radius:8px;background:var(--e-menu,#fff);box-shadow:0 2px 8px rgba(0,0,0,.2);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.ed-fav-aba[data-aberta="0"] .ed-fav-aba-lista{display:none}
+.ed-fav-aba-it{display:flex;align-items:center;gap:7px;width:100%;min-height:28px;padding:3px 9px 3px 5px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--e-tx,#1d1d1d);font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.ed-fav-aba-it:hover{background:var(--e-hd,#d8d8d8)}
+.ed-fav-aba-it.ativo{background:var(--e-ac,#cfe2f8);border-color:var(--e-acb,#4f8fdc)}
+.ed-fav-aba-it svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ed-fav-aba-it span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-fav-aba-it.ed-fav-aba-esc{margin-top:2px;border-top:1px solid var(--e-bd,#b5b5b5);border-radius:0 0 6px 6px;color:var(--e-fr,#697281)}
+.ed-fav-aba-vazio{margin:3px 5px;max-width:160px;font-size:11.5px;line-height:1.35;color:var(--e-fr,#697281)}
+.ed-mobile-ui .ed-fav-aba-ling{height:40px;min-width:44px;font-size:19px}
+.ed-mobile-ui .ed-fav-aba-ling small{font-size:13px}
+.ed-mobile-ui .ed-fav-aba-lista{max-width:190px}
+.ed-mobile-ui .ed-fav-aba-it{min-height:40px;font-size:14px}
+.ed-mobile-ui .ed-fav-aba-it svg{width:20px;height:20px}
 .ed-carregando{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:14px;background:rgba(0,0,0,.25);pointer-events:none}
 .ed-status{display:flex;align-items:center;gap:12px;padding:2px 8px;background:var(--e-bg);border-top:1px solid var(--e-bd);color:var(--e-fr);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
 .ed-status .estado{min-width:0;color:var(--e-fr);font-size:11.5px}
@@ -4231,8 +4251,8 @@ var TAMS_PRE=[1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,150,200];
 var PAINEIS=[["ferr","Sub ferramenta"],["prop","Propriedade da ferramenta"],["tam","Tamanho do pincel"],["cor","Roda de cor"],["sim","Simetria"],
   ["guias","Guias de construção"],["mat","Material [Balão]"],["nav","Navegador"],["cprop","Propriedade da camada"],["cam","Camadas"]];
 var ESTADO_PN={sim:{f:1}};
-var INTERFACE_EDITOR={esq:true,dir:true,estudio:false,entorno:"#a4a4a4"};
-try{var uiSalva=JSON.parse(localStorage.getItem("mesa.ed.interface.v1")||"null");if(uiSalva){INTERFACE_EDITOR.esq=uiSalva.esq!==false;INTERFACE_EDITOR.dir=uiSalva.dir!==false;INTERFACE_EDITOR.estudio=false;if(/^#[0-9a-f]{6}$/i.test(uiSalva.entorno||""))INTERFACE_EDITOR.entorno=uiSalva.entorno;}}catch(e){}
+var INTERFACE_EDITOR={esq:true,dir:true,estudio:false,entorno:"#a4a4a4",favAba:true};
+try{var uiSalva=JSON.parse(localStorage.getItem("mesa.ed.interface.v1")||"null");if(uiSalva){INTERFACE_EDITOR.esq=uiSalva.esq!==false;INTERFACE_EDITOR.dir=uiSalva.dir!==false;INTERFACE_EDITOR.estudio=false;if(uiSalva.favAba===false)INTERFACE_EDITOR.favAba=false;if(/^#[0-9a-f]{6}$/i.test(uiSalva.entorno||""))INTERFACE_EDITOR.entorno=uiSalva.entorno;}}catch(e){}
 /* etapa 62: no tablet deitado (toque, 901 a 1400 px) o painel "Informações" começa recolhido para a folha ficar maior; depois vale a escolha guardada */
 try{if(localStorage.getItem("mesa.ed.interface.v1")===null&&window.matchMedia&&window.matchMedia("(pointer:coarse) and (min-width:901px) and (max-width:1400px)").matches)INTERFACE_EDITOR.dir=false;}catch(e){}
 /* etapa 58: ferramentas que a pessoa escondeu ("g:grupo", "f:pincel", "a:botão lateral") e cor do entorno que segue o tema */
@@ -4244,7 +4264,7 @@ try{var uiBolsa=JSON.parse(localStorage.getItem("mesa.ed.interface.v1")||"null")
 
 var ENTORNO_PADRAO="#a4a4a4";
 var ENTORNO_CORES=[["auto","Automático (segue o tema)"],["#a5a5a5","Cinza claro"],["#6e6e6e","Cinza médio"],["#3a3a3a","Cinza escuro"],["#161616","Preto"],["#e9e4d8","Creme"],["#c9d3dc","Azul-acinzentado"],["#d6cfc4","Bege"]];
-function guardarInterfaceEditor(){try{var copia={esq:INTERFACE_EDITOR.esq,dir:INTERFACE_EDITOR.dir,estudio:INTERFACE_EDITOR.estudio,entorno:INTERFACE_EDITOR.entorno};if(INTERFACE_EDITOR.ocultas&&INTERFACE_EDITOR.ocultas.length)copia.ocultas=INTERFACE_EDITOR.ocultas.slice();copia.bolsa=INTERFACE_EDITOR.bolsa!==false;if(Array.isArray(INTERFACE_EDITOR.bolsaItens))copia.bolsaItens=INTERFACE_EDITOR.bolsaItens.slice(0,300);localStorage.setItem("mesa.ed.interface.v1",JSON.stringify(copia));}catch(e){}}
+function guardarInterfaceEditor(){try{var copia={esq:INTERFACE_EDITOR.esq,dir:INTERFACE_EDITOR.dir,estudio:INTERFACE_EDITOR.estudio,entorno:INTERFACE_EDITOR.entorno};if(INTERFACE_EDITOR.ocultas&&INTERFACE_EDITOR.ocultas.length)copia.ocultas=INTERFACE_EDITOR.ocultas.slice();copia.bolsa=INTERFACE_EDITOR.bolsa!==false;copia.favAba=INTERFACE_EDITOR.favAba!==false;if(Array.isArray(INTERFACE_EDITOR.bolsaItens))copia.bolsaItens=INTERFACE_EDITOR.bolsaItens.slice(0,300);localStorage.setItem("mesa.ed.interface.v1",JSON.stringify(copia));}catch(e){}}
 function aplicarEntornoEditor(){
   if(!$ed)return;var cor=INTERFACE_EDITOR.entorno;
   /* a cor padrão (#a4a4a4) significa "automático": cinza claro no tema claro e grafite no escuro */
@@ -4277,6 +4297,28 @@ function mostrarFavoritas(){
   if(E.buscaFerr)E.buscaFerr.value="";if(E.grupoFerr)E.grupoFerr.value="fav";filtrarFerramentas();atualizarBolsaUI();
   if(!favoritas().length)aviso("Ainda não há favoritas: toque na ☆ de uma ferramenta na Biblioteca para favoritar.");
 }
+/* ---------- etapa 88: aba ★ na borda da folha ----------
+   Mostra tudo que tem ★ (pincéis, borrachas e botões como a Régua) com ícone e nome.
+   A lingueta ★ abre e recolhe a aba; a escolha fica guardada. */
+function iconeFavorita(k){
+  var id=String(k).slice(2),svg="";
+  if(String(k).charAt(0)==="f"){var g=grupoDe(id);if(g&&ICO[g.id])svg=ICO[g.id];}
+  else{var a=ACOES_LATERAIS_ESCOLHA.filter(function(x){return x[0]===id;})[0],el=a&&$ed&&$ed.querySelector(".ed-tools "+a[2]+" svg");if(el)svg=el.innerHTML;}
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(svg||'<path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>')+'</svg>';
+}
+function renderAbaFavoritas(){
+  if(!$ed||!E.favAba)return;
+  var aba=E.favAba,aberta=INTERFACE_EDITOR.favAba!==false,fl=favoritas().filter(function(k){return k.charAt(0)!=="f"||!!grupoDe(k.slice(2));});
+  var assinatura=JSON.stringify([aberta,fl,S?S.ferr:""]);if(aba._ass===assinatura)return;aba._ass=assinatura;
+  var tinhaFoco=aba.contains(document.activeElement)&&document.activeElement.classList.contains("ed-fav-aba-ling");
+  aba.setAttribute("data-aberta",aberta?"1":"0");
+  var html='<button type="button" class="ed-fav-aba-ling" data-ed="fav-aba" aria-expanded="'+aberta+'" aria-label="'+(aberta?'Recolher a aba das favoritas':'Abrir a aba das favoritas')+'" title="'+(aberta?'Recolher as favoritas':'Abrir as favoritas')+'">★'+(aberta?'<small>Favoritas</small>':'')+'</button>';
+  if(aberta)html+='<div class="ed-fav-aba-lista" role="group" aria-label="Ferramentas favoritas">'+(fl.length?fl.map(function(k){var at=k.charAt(0)==="f"&&!!S&&S.ferr===k.slice(2),nm=nomeFavorita(k);return '<button type="button" class="ed-fav-aba-it'+(at?' ativo':'')+'" data-fav-usar="'+esc(k)+'" aria-pressed="'+at+'" title="'+esc(nm)+'">'+iconeFavorita(k)+'<span>'+esc(nm)+'</span></button>';}).join(""):'<p class="ed-fav-aba-vazio">Nenhuma favorita ainda. Toque na ☆ de uma ferramenta para ela aparecer aqui.</p>')+
+    '<button type="button" class="ed-fav-aba-it ed-fav-aba-esc" data-ed="bolsa-montar" title="Escolher as favoritas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Escolher…</span></button></div>';
+  aba.innerHTML=html;
+  if(tinhaFoco){var l=aba.querySelector(".ed-fav-aba-ling");if(l)l.focus();}
+}
+function alternarAbaFavoritas(){INTERFACE_EDITOR.favAba=INTERFACE_EDITOR.favAba===false;guardarInterfaceEditor();renderAbaFavoritas();}
 function ferrVisivel(f){return !ferramentaOculta("f:"+f);}
 /* ferramenta que o botão do grupo escolhe: a última usada, se estiver à mostra; senão a primeira à mostra */
 function ferrDoGrupo(g){var v=g.ferrs.filter(ferrVisivel);if(!v.length)v=g.ferrs.filter(function(f){return !ferramentaOculta("f:"+f);});if(!v.length)v=g.ferrs;return v.indexOf(CFG.ultimo[g.id])>-1?CFG.ultimo[g.id]:v[0];}
@@ -4338,6 +4380,7 @@ function abrirEscolhaFerramentas(){
 function atualizarBolsaUI(){
   if(!$ed)return;
   qa('[data-ed="bolsa"]').forEach(function(b){b.setAttribute("aria-pressed",String(FAV_VISTA));b.classList.toggle("ativo",FAV_VISTA);});
+  renderAbaFavoritas();
   /* a lista de grupos da Biblioteca esconde o Balão no desenho livre */
   var livre=!!(S&&S.opts&&S.opts.modoLivre);
   qa('[data-r="grupoFerr"] option').forEach(function(o){var g=null,i;for(i=0;i<GRUPOS.length;i++)if(GRUPOS[i].id===o.value)g=GRUPOS[i];var esconder=o.value==="balao"&&livre;o.hidden=esconder;o.disabled=esconder;});
@@ -4766,7 +4809,7 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
     menu("Editar",mi("desfazer","Desfazer","Ctrl+Z")+mi("refazer","Refazer","Ctrl+Y")+'<hr>'+mi("m-cortar","Cortar","Ctrl+X")+mi("m-copiar","Copiar","Ctrl+C")+mi("m-colar","Colar","Ctrl+V")+mi("m-apagar","Apagar seleção","Del"))+
     menu("Camada",mi("c-nova","Nova camada")+mi("c-dup","Duplicar camada")+mi("c-mescla","Mesclar com a de baixo")+mi("c-apaga","Apagar camada")+'<hr>'+mi("c-sobe","Subir camada")+mi("c-desce","Descer camada")+'<hr>'+mi("camadas-preparar","Preparar camadas de mangá")+'<hr>'+mi("c-parte","Inserir parte do corpo…")+mi("c-parte-ajustar","Ajustar parte do corpo na folha"))+
     menu("Seleção",mi("sel-retangulo","Área retangular")+mi("sel-elipse","Área elíptica")+mi("sel-laco","Laço livre")+'<hr>'+mi("m-sel-tudo","Selecionar tudo","Ctrl+A")+mi("m-sel-nada","Desfazer seleção","Esc")+mi("sel-copiar","Copiar área")+mi("sel-cortar","Recortar área")+mi("sel-duplicar","Duplicar área")+mi("sel-nova-camada","Duplicar em nova camada")+'<hr>'+mi("s-fh","Espelhar horizontalmente")+mi("s-fv","Espelhar verticalmente")+mi("s-gira","Girar 90°"))+
-    menu("Imagem",seletorFerrConversao+mi("img-converter-ferr","Converter com a ferramenta escolhida")+mi("img-tom-desenho","Escolher tom de lápis/caneta…")+'<hr>'+mi("img-ajustar-folha","Ajustar imagem à folha")+mi("img-preencher-folha","Preencher folha (cortar bordas)")+mi("img-traco-manga","Transformar em traço de mangá… (fundo transparente)")+'<hr>'+mi("img-desenho-lapis","Transformar em desenho: Lápis")+mi("img-desenho-caneta","Transformar em desenho: Caneta / mangá")+mi("img-desenho-nanquim","Transformar em desenho: Nanquim")+mi("img-desenho-colorido","Transformar em desenho: Lápis de cor")+mi("img-desenho-aquarela","Transformar em desenho: Aquarela")+mi("img-remover","Retirar imagem da camada ativa")+mi("img-original","Restaurar imagem original")+mi("img-saturacao","Ajustar saturação…")+mi("img-filtro-sepia","Filtro: Sépia")+mi("img-filtro-quente","Filtro: Quente")+mi("img-filtro-frio","Filtro: Frio")+mi("img-filtro-contraste","Filtro: Alto contraste")+mi("img-filtro-vintage","Filtro: Vintage")+mi("img-filtro-negativo","Filtro: Negativo")+mi("img-cinza","Converter camada ativa para tons de cinza")+mi("img-recortar","Recortar camada à seleção"))+ 
+    menu("Imagem",seletorFerrConversao+mi("img-converter-ferr","Converter com a ferramenta escolhida")+mi("img-tom-desenho","Escolher tom de lápis/caneta…")+'<hr>'+mi("img-ajustar-folha","Ajustar imagem à folha")+mi("img-preencher-folha","Preencher folha (cortar bordas)")+mi("img-traco-manga","Transformar em traço de mangá… (fundo transparente)")+mi("img-tornar-editavel","Tornar editável (vira camada de desenho)")+'<hr>'+mi("img-desenho-lapis","Transformar em desenho: Lápis")+mi("img-desenho-caneta","Transformar em desenho: Caneta / mangá")+mi("img-desenho-nanquim","Transformar em desenho: Nanquim")+mi("img-desenho-colorido","Transformar em desenho: Lápis de cor")+mi("img-desenho-aquarela","Transformar em desenho: Aquarela")+mi("img-remover","Retirar imagem da camada ativa")+mi("img-original","Restaurar imagem original")+mi("img-saturacao","Ajustar saturação…")+mi("img-filtro-sepia","Filtro: Sépia")+mi("img-filtro-quente","Filtro: Quente")+mi("img-filtro-frio","Filtro: Frio")+mi("img-filtro-contraste","Filtro: Alto contraste")+mi("img-filtro-vintage","Filtro: Vintage")+mi("img-filtro-negativo","Filtro: Negativo")+mi("img-cinza","Converter camada ativa para tons de cinza")+mi("img-recortar","Recortar camada à seleção"))+ 
     menu("Balão",mi("b-novo","Novo balão no centro")+mi("b-dup","Duplicar balão")+mi("b-frente","Trazer para a frente")+mi("b-apaga","Apagar balão"))+
     menu("Texto",mi("txt-novo","Novo texto no centro")+mi("txt-abrir","Janela de textos","Shift+X")+'<hr>'+mi("sfx-novo","Nova onomatopeia")+mi("sfx-abrir","Janela de onomatopeias","Shift+O"))+
     menu("Visualizar",mi("entorno-abrir","Cor do entorno…")+mi("capa-guias","Guias da capa")+mi("capa-guias-exp","Guias da capa na exportação")+mi("papel-guias","Guias do papel")+mi("ferramentas-escolher","Escolher ferramentas visíveis…")+mi("tema","Tema: claro, escuro ou automático")+'<hr>'+mi("zoom+","Aumentar zoom","Ctrl+ +")+mi("zoom-","Diminuir zoom","Ctrl+ −")+mi("ajustar","Ajustar à tela","0")+mi("preencher","Preencher toda a área")+mi("zoom100","Tamanho real (100%)"))+
@@ -5103,7 +5146,7 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
     '<div class="ed-centro">'+
       '<div class="ed-abas"><div class="ed-aba"><span class="ed-titulo" data-r="titulo"></span>'+
         '<button type="button" class="ed-aba-x" data-ed="voltar" aria-label="Fechar e voltar ao roteiro" title="Fechar e voltar ao roteiro">×</button></div></div>'+
-      '<div class="ed-palco" data-r="palco"><canvas data-r="view"></canvas><canvas data-r="over"></canvas>'+htmlBarraParteCorpo()+'<div class="ed-m3d-posar" data-r="m3dPosarBarra" role="toolbar" aria-label="Posar o manequim na folha" hidden><span class="ed-m3d-posar-txt"><strong>Posar o manequim:</strong> arraste uma parte para dobrar · puxe a mão ou o pé · arraste o quadril para mover</span><span class="ed-m3d-posar-curto">Posar: arraste as partes</span><button type="button" class="bt mini" data-ed="m3d-posar-janela">Janela 3D…</button><button type="button" class="bt mini forte" data-ed="m3d-posar-fim">✓ Pronto</button></div>'+
+      '<div class="ed-palco" data-r="palco"><canvas data-r="view"></canvas><canvas data-r="over"></canvas>'+htmlBarraParteCorpo()+'<div class="ed-fav-aba" data-r="favAba" data-aberta="1"></div><div class="ed-m3d-posar" data-r="m3dPosarBarra" role="toolbar" aria-label="Posar o manequim na folha" hidden><span class="ed-m3d-posar-txt"><strong>Posar o manequim:</strong> arraste uma parte para dobrar · puxe a mão ou o pé · arraste o quadril para mover</span><span class="ed-m3d-posar-curto">Posar: arraste as partes</span><button type="button" class="bt mini" data-ed="m3d-posar-janela">Janela 3D…</button><button type="button" class="bt mini forte" data-ed="m3d-posar-fim">✓ Pronto</button></div>'+
         '<div class="ed-carregando" data-r="carregando">Abrindo o desenho…</div></div>'+
       '<div class="ed-status"><span class="ed-zoom" data-r="zoom">100%</span><span class="ed-dim" data-r="dimTxt"></span>'+
         '<span id="coord" data-r="coord"></span><span class="ed-esp"></span><span class="estado" data-r="estado" role="status"></span><button type="button" class="bt mini oculto" data-ed="salvar" data-r="tentarSalvar">Tentar salvar</button></div>'+
@@ -5272,6 +5315,34 @@ function criarCamada(nome,id){
 function porId(id){ for(var i=0;i<S.camadas.length;i++) if(S.camadas[i].id===id) return S.camadas[i]; return null; }
 function camadaAtiva(){ return porId(S.ativa); }
 function ehCamadaImagem(L){ return !!L&&(L.tipo==="imagem"||/^Imagem:/i.test(L.nome||"")); }
+/* ---------- etapa 87: tornar uma camada de imagem editável ----------
+   Camada de imagem protege a foto: o pincel e a borracha vão para a camada "Desenho sobre" por cima.
+   "Tornar editável" transforma a imagem (ou o traço convertido nela) em camada de desenho comum:
+   as ferramentas passam a agir direto nela. Ctrl+Z volta a ser imagem. */
+function tornarImagemEditavel(L){
+  if(!S)return;commitFlut();
+  if(!L||!ehCamadaImagem(L))L=camadaImagemAlvo();
+  if(!L||!ehCamadaImagem(L)){aviso("Escolha uma camada de imagem para tornar editável.");return;}
+  var nome=String(L.nome||"Imagem").replace(/^Imagem:\s*/i,"").trim()||"imagem";
+  var antes={tipo:L.tipo||null,nome:L.nome,originalBlob:L.originalBlob||null},depois={tipo:"desenho",nome:("Desenho: "+nome).slice(0,40),originalBlob:null};
+  L.tipo=depois.tipo;L.nome=depois.nome;L.originalBlob=null;L.sujo=true;S.ativa=L.id;S.tocou=true;
+  empurrar({t:"prop",id:L.id,antes:antes,depois:depois});
+  listaCamadas();pedir(true);agendarSalvar();
+  aviso("A camada \""+depois.nome+"\" agora é de desenho: lápis, borracha, seleção e as outras ferramentas agem direto nela. Ctrl+Z desfaz.");
+}
+/* a imagem escondida depois de "Transformar em traço de mangá": as ferramentas vão para a camada do traço */
+function tracoDaImagem(L){for(var i=S.camadas.length-1;i>=0;i--){var C=S.camadas[i];if(C.sobreImagemId===L.id&&!ehCamadaImagem(C)&&/^Traço de mangá/i.test(C.nome||""))return C;}return null;}
+function irParaTracoDaImagem(L){
+  if(!ehCamadaImagem(L)||L.vis!==false)return L;var tr=tracoDaImagem(L);if(!tr||tr.vis===false)return L;
+  S.ativa=tr.id;listaCamadas();aviso("A imagem está escondida; o traço dela fica na camada “"+tr.nome+"”. As ferramentas passaram a agir nela.");return tr;
+}
+var AVISOU_IMAGEM_PROTEGIDA=false;
+function avisarImagemProtegida(ferr){
+  if(AVISOU_IMAGEM_PROTEGIDA)return;var B=PINCEIS[ferr];if(!B||!(B.borracha||ferr==="esfumar"||ferr==="liquify"))return;
+  AVISOU_IMAGEM_PROTEGIDA=true;
+  aviso("A imagem fica protegida: esta ferramenta age na camada de desenho por cima dela. Para mexer direto na imagem, use Imagem → Tornar editável (ou o ✎ na lista de camadas).");
+}
+
 function camadaImagemAlvo(){
   var A=camadaAtiva();
   if(ehCamadaImagem(A)) return A;
@@ -5283,7 +5354,7 @@ function camadaImagemAlvo(){
 }
 function criarCamadaDesenhoSobreImagem(L){
   if(!S||!ehCamadaImagem(L)) return L;
-  for(var i=0;i<S.camadas.length;i++) if(S.camadas[i].sobreImagemId===L.id) { S.ativa=S.camadas[i].id; listaCamadas(); return S.camadas[i]; }
+  for(var i=0;i<S.camadas.length;i++) if(S.camadas[i].sobreImagemId===L.id&&S.camadas[i].tipo==="desenho") { S.ativa=S.camadas[i].id; listaCamadas(); return S.camadas[i]; }
   var desenho=criarCamada("Desenho sobre: "+String(L.nome||"Imagem").replace(/^Imagem:\s*/i,"").slice(0,28));
   desenho.tipo="desenho"; desenho.sobreImagemId=L.id;
   var idx=S.camadas.indexOf(L); S.camadas.splice(idx+1,0,desenho); S.ativa=desenho.id;
@@ -6930,8 +7001,9 @@ function aproximarTracoParado(agora){
 function iniciarTraco(e,w){
   commitFlut();
   var L=camadaAtiva(); if(!L) return;
+  L=irParaTracoDaImagem(L);
   if(ehCamadaImagem(L)&&(L.bloqueada||!L.vis)){ aviso(L.bloqueada?"Desbloqueie a camada da imagem antes de desenhar.":"Mostre a camada da imagem antes de desenhar."); return; }
-  if(ehCamadaImagem(L)) L=criarCamadaDesenhoSobreImagem(L);
+  if(ehCamadaImagem(L)){ L=criarCamadaDesenhoSobreImagem(L); avisarImagemProtegida(S.ferr); }
   if(!L.vis){ aviso("A camada está oculta. Mostre-a para desenhar."); return; } if(L.bloqueada){ aviso("Desbloqueie a camada antes de desenhar."); return; } if(L.bloqueada){ aviso("Desbloqueie a camada antes de desenhar."); return; }
   var B=PINCEIS[S.ferr], aj=CFG.ajust[S.ferr];
   var vv={B:B,aj:Object.assign({},aj),L:L,cv:S.live,cx:S.live.getContext("2d"),borracha:!!B.borracha,op:aj.op/100,
@@ -7006,8 +7078,9 @@ function finalizarTraco(){
 function iniciarForma(e,w){
   commitFlut();
   var L=camadaAtiva(); if(!L) return;
+  L=irParaTracoDaImagem(L);
   if(ehCamadaImagem(L)&&(L.bloqueada||!L.vis)){ aviso(L.bloqueada?"Desbloqueie a camada da imagem antes de desenhar.":"Mostre a camada da imagem antes de desenhar."); return; }
-  if(ehCamadaImagem(L)) L=criarCamadaDesenhoSobreImagem(L);
+  if(ehCamadaImagem(L)){ L=criarCamadaDesenhoSobreImagem(L); avisarImagemProtegida(S.ferr); }
   if(!L.vis){ aviso("A camada está oculta. Mostre-a para desenhar."); return; } if(L.bloqueada){ aviso("Desbloqueie a camada antes de desenhar."); return; } if(L.bloqueada){ aviso("Desbloqueie a camada antes de desenhar."); return; }
   var aj=CFG.ajust[S.ferr];
   var vv={forma:{tipo:S.ferr,x0:w.x,y0:w.y,x1:w.x,y1:w.y,rot:CFG.formaRot||0,traco:CFG.formaTraco||"solido"},L:L,cv:S.live,cx:S.live.getContext("2d"),
@@ -7874,6 +7947,7 @@ function atualizarFerr(){
   $ed.classList.toggle("sem-tamanho",!B&&!F);
   qa("[data-ferr]").forEach(function(b){ b.classList.toggle("forte",b.getAttribute("data-ferr")===n); });
   E.ferrNome.textContent=nomeFerr(n);
+  renderAbaFavoritas();
   renderFavoritos();
   if(E.curvaPressao) E.curvaPressao.value=CFG.curvaPressao;
   if(E.perfilTraco) E.perfilTraco.value=CFG.perfilTraco;
@@ -9305,7 +9379,7 @@ function listaCamadas(){
     var L=S.camadas[i];
     h+='<div class="ed-cam'+(L.id===S.ativa?" ativa":"")+'" data-id="'+esc(L.id)+'">'+
        '<input type="checkbox" data-cam="vis"'+(L.vis?" checked":"")+' aria-label="Mostrar camada">'+
-       '<span class="ed-cam-nome">'+esc(L.nome)+'</span><button type="button" class="ed-cam-trava'+(L.bloqueada?" ativa":"")+'" data-cam="trava" title="'+(L.bloqueada?"Desbloquear camada":"Bloquear camada")+'" aria-label="'+(L.bloqueada?"Desbloquear camada":"Bloquear camada")+'">'+(L.bloqueada?"🔒":"🔓")+'</button></div>';
+       '<span class="ed-cam-nome">'+esc(L.nome)+'</span>'+(ehCamadaImagem(L)?'<button type="button" class="ed-cam-trava ed-cam-editavel" data-ed="img-tornar-editavel" data-cam-id="'+esc(L.id)+'" title="Tornar editável: vira camada de desenho e as ferramentas agem direto nela" aria-label="Tornar editável a camada '+esc(L.nome)+'">✎</button>':'')+'<button type="button" class="ed-cam-trava'+(L.bloqueada?" ativa":"")+'" data-cam="trava" title="'+(L.bloqueada?"Desbloquear camada":"Bloquear camada")+'" aria-label="'+(L.bloqueada?"Desbloquear camada":"Bloquear camada")+'">'+(L.bloqueada?"🔒":"🔓")+'</button></div>';
   }
   if(S.modoPagina) h+='<div class="ed-cam-base">🔒 Base da página e dos painéis</div>';
   E.camadas.innerHTML=h;
@@ -9638,7 +9712,7 @@ function transformarFotoDesenho(estilo,ferramenta){
   var nomes={lapis:"Lápis",caneta:"Caneta / mangá",nanquim:"Nanquim",colorido:"Lápis de cor",aquarela:"Aquarela"};
   var nomeEfeito=ferramentaEscolhida?B.nome:nomes[estilo];
   var detalheTom=(modo==="lapis"||modo==="caneta"||modo==="nanquim")?" no tom "+CFG.tomDesenho.toUpperCase():"";
-  aviso("Efeito "+nomeEfeito+detalheTom+" aplicado. A imagem original continua guardada; use Restaurar imagem original ou Ctrl+Z.");
+  aviso("Efeito "+nomeEfeito+detalheTom+" aplicado. A imagem original continua guardada; use Restaurar imagem original ou Ctrl+Z. Para apagar ou mexer no resultado com as ferramentas, use Imagem → Tornar editável.");
 }
 /* ---------- imagem → traço de mangá, com fundo transparente (etapa 43) ---------- */
 /* Função pura: recebe RGBA de origem e devolve RGBA do traço (cor = tom, branco e transparente viram transparente).
@@ -9862,6 +9936,7 @@ function acao(n,b){
     case "bolsa": mostrarFavoritas(); break;
     case "bolsa-montar": if(ED_MOVEL.ativo)fecharPainelMovel(false); abrirMontarBolsa(false); break;
     case "fav-atual": if(S)alternarFavorita("f:"+S.ferr); break;
+    case "fav-aba": alternarAbaFavoritas(); break;
     case "estudio-fechar": abrirEstudioEditor(false); break;
     case "entorno-reset": INTERFACE_EDITOR.entorno=ENTORNO_PADRAO;guardarInterfaceEditor();aplicarEntornoEditor();pedir(true);break;
     case "entorno-cor": {var corE=b&&b.getAttribute("data-entorno-cor");if(corE==="auto")INTERFACE_EDITOR.entorno=ENTORNO_PADRAO;else if(/^#[0-9a-f]{6}$/i.test(corE||""))INTERFACE_EDITOR.entorno=corE;guardarInterfaceEditor();aplicarEntornoEditor();pedir(true);break;}
@@ -9951,6 +10026,7 @@ case "folha-aplicar-papel": case "folha-aplicar-lados": case "folha-ocupar": con
     case "img-ajustar-folha": ajustarImagemFolha("contain"); break;
     case "img-preencher-folha": ajustarImagemFolha("cover"); break;
     case "img-traco-manga": abrirTracoImagem(); break;
+    case "img-tornar-editavel": tornarImagemEditavel(b&&b.getAttribute("data-cam-id")?porId(b.getAttribute("data-cam-id")):null); break;
 case "traco-img-fechar": fecharTracoImagem(); break;
 case "traco-img-aplicar": aplicarTracoImagem(b); break;
 case "img-desenho-lapis": transformarFotoDesenho("lapis"); break;
@@ -11560,8 +11636,9 @@ async function chamarApiR2(c,rota,corpo){
   });
 }
 function validarUrlAssinadaR2(c,res,metodo,nome,hash){
-  conferirOperacaoR2(c);var t=c.transporte,u,agora=Date.now();
-  if(!res||typeof res!=="object"||Array.isArray(res)||typeof res.url!=="string"||!Number.isSafeInteger(res.expiresAt)||res.expiresAt<=agora||!res.headers||typeof res.headers!=="object"||Array.isArray(res.headers))throw erroCopiaNuvem("nuvem_integridade","A autorização temporária R2 é inválida ou expirou.");
+  /* etapa 87: o relógio do aparelho pode estar alguns segundos (ou minutos) fora; aceita até 5 min de diferença com o servidor */
+  conferirOperacaoR2(c);var t=c.transporte,u,agora=Date.now(),folga=300000;
+  if(!res||typeof res!=="object"||Array.isArray(res)||typeof res.url!=="string"||!Number.isSafeInteger(res.expiresAt)||res.expiresAt<=agora-folga||!res.headers||typeof res.headers!=="object"||Array.isArray(res.headers))throw erroCopiaNuvem("nuvem_integridade","A autorização temporária R2 é inválida ou expirou.");
   try{u=new URL(res.url);}catch(e){throw erroCopiaNuvem("nuvem_integridade","A autorização R2 contém um endereço inválido.");}
   var caminho="/"+t.bucket+"/"+c.uid+"/sincronizacao/versoes/"+nome;
   if(!caminhoVersaoCopia(c.uid+"/sincronizacao/versoes/"+nome,c.uid)||u.protocol!=="https:"||u.host!==t.accountId+".r2.cloudflarestorage.com"||u.username||u.password||u.hash||u.pathname!==caminho)throw erroCopiaNuvem("nuvem_integridade","O endereço autorizado não corresponde ao destino e à conta esperados.");
@@ -11570,7 +11647,7 @@ function validarUrlAssinadaR2(c,res,metodo,nome,hash){
   var exp=q.get("X-Amz-Expires"),data=q.get("X-Amz-Date"),cred=q.get("X-Amz-Credential")||"";
   if(vistos.size!==6||q.get("X-Amz-Algorithm")!=="AWS4-HMAC-SHA256"||! /^[1-9][0-9]{0,2}$/.test(exp||"")||+exp>900||! /^\d{8}T\d{6}Z$/.test(data||"")||! /^[A-Za-z0-9]+\/\d{8}\/auto\/s3\/aws4_request$/.test(cred)||! /^[a-f0-9]{64}$/.test(q.get("X-Amz-Signature")||""))throw erroCopiaNuvem("nuvem_integridade","A assinatura R2 não corresponde ao formato esperado.");
   var instante=Date.parse(data.slice(0,4)+"-"+data.slice(4,6)+"-"+data.slice(6,8)+"T"+data.slice(9,11)+":"+data.slice(11,13)+":"+data.slice(13,15)+"Z"),fim=instante+(+exp)*1000;
-  if(!isFinite(instante)||new Date(instante).toISOString().replace(/[-:]/g,"").replace(".000","")!==data||instante>agora+1500||fim<=agora||Math.abs(fim-res.expiresAt)>1500||cred.split("/")[1]!==data.slice(0,8))throw erroCopiaNuvem("nuvem_integridade","A validade da assinatura R2 não pôde ser confirmada.");
+  if(!isFinite(instante)||new Date(instante).toISOString().replace(/[-:]/g,"").replace(".000","")!==data||Math.abs(instante-agora)>folga||fim<=agora-folga||Math.abs(fim-res.expiresAt)>1500||cred.split("/")[1]!==data.slice(0,8))throw erroCopiaNuvem("nuvem_integridade","A validade da assinatura R2 não pôde ser confirmada.");
   var headers=Object.create(null),esperados=metodo==="PUT"?{"content-type":"application/json","if-none-match":"*","x-amz-meta-write-id":nome,"x-amz-meta-sha256":hash}:{};
   if(metodo!=="PUT"&&metodo!=="GET")throw erroCopiaNuvem("nuvem_integridade","O método de transferência R2 é inválido.");
   Object.keys(res.headers).forEach(function(k){var chave=k.toLowerCase(),v=res.headers[k];if(Object.prototype.hasOwnProperty.call(headers,chave)||!Object.prototype.hasOwnProperty.call(esperados,chave)||typeof v!=="string"||v!==esperados[chave])throw erroCopiaNuvem("nuvem_integridade","Os cabeçalhos da autorização R2 divergem do envio esperado.");headers[chave]=v;});
@@ -11798,9 +11875,10 @@ async function midiaToken(c,assinatura){
 }
 /* Confere a autorização antes de usar: host, bucket, prefixo do uid, validade e cabeçalhos exatos. */
 function midiaValidarAutorizacao(a,c,metodo,sha,tipo,tamanhoEsperado){
-  var agora=Date.now(),falha=function(m){return erroCopiaNuvem("nuvem_integridade",m);};
+  /* etapa 87: aceita até 5 min de diferença entre o relógio do aparelho e o do servidor */
+  var agora=Date.now(),folga=300000,falha=function(m){return erroCopiaNuvem("nuvem_integridade",m);};
   if((metodo!=="PUT"&&metodo!=="GET")||!MIDIA_RE_SHA.test(sha||""))throw falha("A operação de mídia não corresponde ao formato esperado.");
-  if(!a||typeof a!=="object"||Array.isArray(a)||typeof a.url!=="string"||!Number.isSafeInteger(a.expiresAt)||a.expiresAt<=agora||!a.headers||typeof a.headers!=="object"||Array.isArray(a.headers))throw falha("A autorização da mídia é inválida ou expirou.");
+  if(!a||typeof a!=="object"||Array.isArray(a)||typeof a.url!=="string"||!Number.isSafeInteger(a.expiresAt)||a.expiresAt<=agora-folga||!a.headers||typeof a.headers!=="object"||Array.isArray(a.headers))throw falha("A autorização da mídia é inválida ou expirou.");
   var u;try{u=new URL(a.url);}catch(e){throw falha("A autorização da mídia contém um endereço inválido.");}
   if(u.protocol!=="https:"||u.host!==MIDIA_NUVEM.accountId+".r2.cloudflarestorage.com"||u.username||u.password||u.hash||u.pathname!=="/"+MIDIA_NUVEM.bucket+"/"+c.uid+"/midia/"+sha)throw falha("O endereço autorizado não corresponde ao destino da mídia.");
   var q=u.searchParams,nomes=[];q.forEach(function(v,k){nomes.push(k);});
@@ -11809,7 +11887,7 @@ function midiaValidarAutorizacao(a,c,metodo,sha,tipo,tamanhoEsperado){
   var exp=q.get("X-Amz-Expires"),data=q.get("X-Amz-Date")||"",cred=q.get("X-Amz-Credential")||"";
   if(q.get("X-Amz-Algorithm")!=="AWS4-HMAC-SHA256"||!/^[1-9][0-9]{0,2}$/.test(exp||"")||+exp>900||!/^\d{8}T\d{6}Z$/.test(data)||!/^[A-Za-z0-9]+\/\d{8}\/auto\/s3\/aws4_request$/.test(cred)||!/^[a-f0-9]{64}$/.test(q.get("X-Amz-Signature")||""))throw falha("A assinatura da mídia não corresponde ao formato esperado.");
   var instante=Date.parse(data.slice(0,4)+"-"+data.slice(4,6)+"-"+data.slice(6,8)+"T"+data.slice(9,11)+":"+data.slice(11,13)+":"+data.slice(13,15)+"Z"),fim=instante+(+exp)*1000;
-  if(!isFinite(instante)||new Date(instante).toISOString().replace(/[-:]/g,"").replace(".000","")!==data||instante>agora+1500||fim<=agora||Math.abs(fim-a.expiresAt)>1500||cred.split("/")[1]!==data.slice(0,8))throw falha("A validade da assinatura da mídia não pôde ser confirmada.");
+  if(!isFinite(instante)||new Date(instante).toISOString().replace(/[-:]/g,"").replace(".000","")!==data||Math.abs(instante-agora)>folga||fim<=agora-folga||Math.abs(fim-a.expiresAt)>1500||cred.split("/")[1]!==data.slice(0,8))throw falha("A validade da assinatura da mídia não pôde ser confirmada.");
   if(metodo==="PUT"&&(!Number.isSafeInteger(tamanhoEsperado)||tamanhoEsperado<1||tamanhoEsperado>MIDIA_LIMITE_BYTES||!Number.isSafeInteger(a.bytes)||a.bytes!==tamanhoEsperado||MIDIA_TIPOS.indexOf(tipo)<0))throw falha("A autorização não corresponde ao tamanho ou tipo preparado para o envio.");
   var esperados=metodo==="PUT"?{"content-type":tipo,"if-none-match":"*","x-amz-meta-sha256":sha}:{};
   var nomesAssinados=metodo==="PUT"?"content-length;content-type;host;if-none-match;x-amz-meta-sha256":"host";
@@ -12688,7 +12766,7 @@ function preferenciasParaImportacao(lista){
       faixaOpcional(v,"op",10,80)&&faixaOpcional(v,"passo",24,240)&&faixaOpcional(v,"div",4,24)&&faixaOpcional(v,"h",.05,.95)&&
       ["v1","v2","v3","v3y"].every(function(k){return faixaOpcional(v,k,.02,.98);});
     if(chave==="mesa.ed.manequim")return numerosOpcionais(v,["angulo","escala","opacidade"])&&(!propria(v,"pose")||(typeof v.pose==="string"&&v.pose.trim().length>0&&v.pose.length<=160));
-    if(chave==="mesa.ed.interface.v1")return booleanosOpcionais(v,["esq","dir","estudio","bolsa"])&&corOpcional(v,"entorno")&&(!propria(v,"ocultas")||(Array.isArray(v.ocultas)&&v.ocultas.length<=300&&v.ocultas.every(function(x){return typeof x==="string"&&/^[gfa]:[\w-]{1,60}$/.test(x);})))&&(!propria(v,"bolsaItens")||(Array.isArray(v.bolsaItens)&&v.bolsaItens.length<=300&&v.bolsaItens.every(function(x){return typeof x==="string"&&/^[fa]:[\w-]{1,60}$/.test(x);})));
+    if(chave==="mesa.ed.interface.v1")return booleanosOpcionais(v,["esq","dir","estudio","bolsa","favAba"])&&corOpcional(v,"entorno")&&(!propria(v,"ocultas")||(Array.isArray(v.ocultas)&&v.ocultas.length<=300&&v.ocultas.every(function(x){return typeof x==="string"&&/^[gfa]:[\w-]{1,60}$/.test(x);})))&&(!propria(v,"bolsaItens")||(Array.isArray(v.bolsaItens)&&v.bolsaItens.length<=300&&v.bolsaItens.every(function(x){return typeof x==="string"&&/^[fa]:[\w-]{1,60}$/.test(x);})));
     if(chave==="mesa.ed.paineis")return objeto(v)&&Object.keys(v).every(function(id){
       return idsPaineis.indexOf(id)>=0&&objeto(v[id])&&["f","o"].every(function(k){return !propria(v[id],k)||v[id][k]===0||v[id][k]===1;});
     });
