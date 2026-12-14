@@ -12110,7 +12110,8 @@ async function formaNuvemDiretaSalva(c,opcoes){
 async function criarFormaNuvemDireta(c,opcoes){
   if(acaoTextoAtiva){var ocupado=new Error("Backup adiado: uma operação local ainda está em andamento.");ocupado.code="backup_ocupado";throw ocupado;}
   var forma=await executarAcaoTexto(function(){return formaNuvemDiretaSalva(c,opcoes);},true);
-  if(!forma)throw new Error("Backup interrompido: aguarde a operação em andamento e confirme o salvamento das alterações antes de tentar novamente.");
+  /* etapa 90: um salvamento local em andamento não é falha da nuvem; a cópia espera e tenta de novo */
+  if(!forma){var salvandoF=new Error("Backup interrompido: aguarde a operação em andamento e confirme o salvamento das alterações antes de tentar novamente.");salvandoF.code="backup_salvando";throw salvandoF;}
   return forma;
 }
 /* Valida a forma v4 sem depender de dados embutidos: referências bem formadas e todas no catálogo. */
@@ -12224,6 +12225,21 @@ function agendarBackupNuvem(){
 /* O editor usa este ponto de entrada depois de confirmar uma transação. */
 window.agendarBackupNuvem=agendarBackupNuvem;
 async function enviarBackupNuvemAutomatico(forcar){
+  /* etapa 90: erros que só dizem que o trabalho ainda estava sendo salvo (ou que uma imagem foi regravada no meio da leitura) */
+  function copiaEsbarrouEmSalvamento(e){
+    return !!e&&(e.code==="backup_salvando"||!e.code&&/^(NotReadableError|NotFoundError|InvalidStateError|TransactionInactiveError|AbortError)$/.test(e.name||""));
+  }
+  /* etapa 90: frase com a causa real para erros que não vêm da própria cópia (antes: texto genérico sobre o mesa-arquivos) */
+  function explicarFalhaCopia(e,c){
+    var nome=String(e&&e.name||"Erro"),msg=String(e&&e.message||"").replace(/\s+/g," ").trim().slice(0,140);
+    if(typeof navigator!=="undefined"&&navigator.onLine===false)return "Sem conexão com a internet.";
+    if(nome==="QuotaExceededError")return "O armazenamento do navegador está cheio. Libere espaço no aparelho e tente de novo.";
+    if(e&&e.code==="backup_salvando")return "O trabalho continuou sendo salvo durante várias tentativas seguidas; a cópia não pôde ser montada.";
+    if(/^(NotReadableError|NotFoundError|InvalidStateError|TransactionInactiveError|AbortError)$/.test(nome))return "Uma imagem estava sendo salva e não pôde ser lida ("+nome+").";
+    if(nome==="TypeError"&&/fetch|network|load failed/i.test(msg))return "Não foi possível falar com a nuvem (conexão).";
+    if(!(c&&c.transporte&&c.transporte.provedor==="r2")&&e&&(e.statusCode||/^Storage/.test(nome)))return "O armazenamento mesa-arquivos recusou a cópia"+(msg?" ("+msg+")":"")+".";
+    return "Erro inesperado ("+nome+(msg?": "+msg:"")+").";
+  }
   try{if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();}catch(e){var pend=el("estadoNuvem");if(pend)pend.textContent="Importação em recuperação · cópia adiada";return false;}
   if(backupNuvemEmCurso)return false;
   var alvo=el("estadoNuvem");
@@ -12261,7 +12277,7 @@ async function enviarBackupNuvemAutomatico(forcar){
         if(antiga.pacote.versao===4&&alvo)alvo.textContent="Conferindo imagens da cópia anterior…";
         var midiasAnteriores=await verificarMidiasDaCopia(antiga.pacote,c);await confirmarContaCopia(c);midiaConferirContexto(c,midiasAnteriores);conferirPreparoMidia();
         if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();
-        COPIA_NUVEM.ultima=anterior;COPIA_NUVEM.tentativas=0;
+        COPIA_NUVEM.ultima=anterior;COPIA_NUVEM.tentativas=0;COPIA_NUVEM.adiamentos=0;
         confirmou=true;limparFalhaCopiaNuvem();
         if(alvo)alvo.textContent="Cópia anterior verificada · sem novas alterações";return true;
       }
@@ -12319,7 +12335,7 @@ async function enviarBackupNuvemAutomatico(forcar){
     conferirContextoConta(c);
     if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();
     var meta=Object.assign({uid:c.uid,resumo:p.resumo,caminho:p.caminho,em:Date.now()},referenciaDestinoCopia(c));
-    COPIA_NUVEM.ultima=meta;COPIA_NUVEM.pendente=null;COPIA_NUVEM.tentativas=0;
+    COPIA_NUVEM.ultima=meta;COPIA_NUVEM.pendente=null;COPIA_NUVEM.tentativas=0;COPIA_NUVEM.adiamentos=0;
     gravarMetaLocal("backup-nuvem-versao-v1",meta);
     confirmou=true;limparFalhaCopiaNuvem();
     if(alvo)alvo.textContent="Versão na nuvem verificada · "+horaCurta(meta.em);
@@ -12330,9 +12346,12 @@ async function enviarBackupNuvemAutomatico(forcar){
     if(e&&e.code==="nuvem_conta"){if(alvo)alvo.textContent="Conta não confirmada · confira a sessão antes de tentar novamente";return false;}
     if(e&&e.pendente){COPIA_NUVEM.pendente=null;adiar=true;if(alvo)alvo.textContent="Importação em recuperação · cópia adiada";return false;}
     if(e&&e.code==="backup_ocupado"){adiar=true;if(alvo)alvo.textContent="Cópia adiada · operação local em andamento";return false;}
+    /* etapa 90: a cópia começou enquanto o trabalho ainda era salvo (ou uma imagem estava sendo regravada).
+       Ainda montando a versão: espera e tenta de novo em 2 min; só vira falha depois de 3 vezes seguidas. */
+    if(!p&&copiaEsbarrouEmSalvamento(e)&&(COPIA_NUVEM.adiamentos||0)<3){COPIA_NUVEM.adiamentos=(COPIA_NUVEM.adiamentos||0)+1;adiar=true;if(alvo)alvo.textContent="Cópia adiada · o trabalho ainda estava sendo salvo; nova tentativa em 2 min";return false;}
     falhou=true;COPIA_NUVEM.tentativas++;
     var leituraLocal=e&&/^(leitura_local|leitura_imagem|registro_imagem|desenho_ausente)$/.test(e.code||"");
-    var detalhe=e&&(leituraLocal||/^(nuvem_|backup_)/.test(e.code||""))?e.message:"Confira conexão, conta, espaço e permissões do bucket mesa-arquivos.";
+    var detalhe=e&&(leituraLocal||/^(nuvem_|backup_)/.test(e.code||"")&&e.code!=="backup_salvando")?e.message:explicarFalhaCopia(e,c);
     if(e&&e.permanente===true){
       COPIA_NUVEM.pendente=null;
       COPIA_NUVEM.bloqueio={uid:c.uid,geracao:c.geracao,mensagem:detalhe,assinaturaDestino:c.assinaturaDestino};
@@ -12470,7 +12489,7 @@ function atualizarPastaBackup(){
 async function criarBackup(opcoes){
   if(acaoTextoAtiva){var ocupado=new Error("Backup adiado: uma operação local ainda está em andamento.");ocupado.code="backup_ocupado";throw ocupado;}
   var pacote=await executarAcaoTexto(function(){return criarBackupSalvo(opcoes);},true);
-  if(!pacote)throw new Error("Backup interrompido: aguarde a operação em andamento e confirme o salvamento das alterações antes de tentar novamente.");
+  if(!pacote){var salvandoP=new Error("Backup interrompido: aguarde a operação em andamento e confirme o salvamento das alterações antes de tentar novamente.");salvandoP.code="backup_salvando";throw salvandoP;}
   return pacote;
 }
 async function criarBackupSalvo(opcoes){
