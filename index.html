@@ -4809,7 +4809,7 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
     menu("Editar",mi("desfazer","Desfazer","Ctrl+Z")+mi("refazer","Refazer","Ctrl+Y")+'<hr>'+mi("m-cortar","Cortar","Ctrl+X")+mi("m-copiar","Copiar","Ctrl+C")+mi("m-colar","Colar","Ctrl+V")+mi("m-apagar","Apagar seleção","Del"))+
     menu("Camada",mi("c-nova","Nova camada")+mi("c-dup","Duplicar camada")+mi("c-mescla","Mesclar com a de baixo")+mi("c-apaga","Apagar camada")+'<hr>'+mi("c-sobe","Subir camada")+mi("c-desce","Descer camada")+'<hr>'+mi("camadas-preparar","Preparar camadas de mangá")+'<hr>'+mi("c-parte","Inserir parte do corpo…")+mi("c-parte-ajustar","Ajustar parte do corpo na folha"))+
     menu("Seleção",mi("sel-retangulo","Área retangular")+mi("sel-elipse","Área elíptica")+mi("sel-laco","Laço livre")+'<hr>'+mi("m-sel-tudo","Selecionar tudo","Ctrl+A")+mi("m-sel-nada","Desfazer seleção","Esc")+mi("sel-copiar","Copiar área")+mi("sel-cortar","Recortar área")+mi("sel-duplicar","Duplicar área")+mi("sel-nova-camada","Duplicar em nova camada")+'<hr>'+mi("s-fh","Espelhar horizontalmente")+mi("s-fv","Espelhar verticalmente")+mi("s-gira","Girar 90°"))+
-    menu("Imagem",seletorFerrConversao+mi("img-converter-ferr","Converter com a ferramenta escolhida")+mi("img-tom-desenho","Escolher tom de lápis/caneta…")+'<hr>'+mi("img-ajustar-folha","Ajustar imagem à folha")+mi("img-preencher-folha","Preencher folha (cortar bordas)")+mi("img-traco-manga","Transformar em traço de mangá… (fundo transparente)")+mi("img-tornar-editavel","Tornar editável (vira camada de desenho)")+'<hr>'+mi("img-desenho-lapis","Transformar em desenho: Lápis")+mi("img-desenho-caneta","Transformar em desenho: Caneta / mangá")+mi("img-desenho-nanquim","Transformar em desenho: Nanquim")+mi("img-desenho-colorido","Transformar em desenho: Lápis de cor")+mi("img-desenho-aquarela","Transformar em desenho: Aquarela")+mi("img-remover","Retirar imagem da camada ativa")+mi("img-original","Restaurar imagem original")+mi("img-saturacao","Ajustar saturação…")+mi("img-filtro-sepia","Filtro: Sépia")+mi("img-filtro-quente","Filtro: Quente")+mi("img-filtro-frio","Filtro: Frio")+mi("img-filtro-contraste","Filtro: Alto contraste")+mi("img-filtro-vintage","Filtro: Vintage")+mi("img-filtro-negativo","Filtro: Negativo")+mi("img-cinza","Converter camada ativa para tons de cinza")+mi("img-recortar","Recortar camada à seleção"))+ 
+    menu("Imagem",seletorFerrConversao+mi("img-converter-ferr","Converter com a ferramenta escolhida")+mi("img-tom-desenho","Escolher tom de lápis/caneta…")+'<hr>'+mi("img-ajustar-folha","Ajustar imagem à folha")+mi("img-esticar-folha","Esticar na folha (cobrir sem cortar)")+mi("img-preencher-folha","Preencher folha (cortar bordas)")+mi("img-traco-manga","Transformar em traço de mangá… (fundo transparente)")+mi("img-tornar-editavel","Tornar editável (vira camada de desenho)")+'<hr>'+mi("img-desenho-lapis","Transformar em desenho: Lápis")+mi("img-desenho-caneta","Transformar em desenho: Caneta / mangá")+mi("img-desenho-nanquim","Transformar em desenho: Nanquim")+mi("img-desenho-colorido","Transformar em desenho: Lápis de cor")+mi("img-desenho-aquarela","Transformar em desenho: Aquarela")+mi("img-remover","Retirar imagem da camada ativa")+mi("img-original","Restaurar imagem original")+mi("img-saturacao","Ajustar saturação…")+mi("img-filtro-sepia","Filtro: Sépia")+mi("img-filtro-quente","Filtro: Quente")+mi("img-filtro-frio","Filtro: Frio")+mi("img-filtro-contraste","Filtro: Alto contraste")+mi("img-filtro-vintage","Filtro: Vintage")+mi("img-filtro-negativo","Filtro: Negativo")+mi("img-cinza","Converter camada ativa para tons de cinza")+mi("img-recortar","Recortar camada à seleção"))+ 
     menu("Balão",mi("b-novo","Novo balão no centro")+mi("b-dup","Duplicar balão")+mi("b-frente","Trazer para a frente")+mi("b-apaga","Apagar balão"))+
     menu("Texto",mi("txt-novo","Novo texto no centro")+mi("txt-abrir","Janela de textos","Shift+X")+'<hr>'+mi("sfx-novo","Nova onomatopeia")+mi("sfx-abrir","Janela de onomatopeias","Shift+O"))+
     menu("Visualizar",mi("entorno-abrir","Cor do entorno…")+mi("capa-guias","Guias da capa")+mi("capa-guias-exp","Guias da capa na exportação")+mi("papel-guias","Guias do papel")+mi("ferramentas-escolher","Escolher ferramentas visíveis…")+mi("tema","Tema: claro, escuro ou automático")+'<hr>'+mi("zoom+","Aumentar zoom","Ctrl+ +")+mi("zoom-","Diminuir zoom","Ctrl+ −")+mi("ajustar","Ajustar à tela","0")+mi("preencher","Preencher toda a área")+mi("zoom100","Tamanho real (100%)"))+
@@ -9520,12 +9520,11 @@ function importarImagemDireto(arquivo){
     if(!S) return;
     try{
       commitFlut(); fecharEdicaoBal();
-      var maxW=Math.round(S.dim.w*0.82), maxH=Math.round(S.dim.h*0.82);
-      var escala=Math.min(1,maxW/img.naturalWidth,maxH/img.naturalHeight);
-      var w=Math.max(1,Math.round(img.naturalWidth*escala)), h=Math.max(1,Math.round(img.naturalHeight*escala));
+      /* etapa 91: a imagem nova estica até cobrir a folha inteira (nada é cortado; se a proporção for diferente, deforma um pouco) */
+      var w=S.dim.w, h=S.dim.h;
       var listaAntes=S.camadas.slice(), ativaAntes=S.ativa;
       var nome=(arquivo.name||"Imagem").replace(/\.[^.]+$/,"").slice(0,26)||"Imagem";
-      var L=criarCamada("Imagem: "+nome); L.tipo="imagem"; L.cx.drawImage(img,Math.round((S.dim.w-w)/2),Math.round((S.dim.h-h)/2),w,h); L.sujo=true;
+      var L=criarCamada("Imagem: "+nome); L.tipo="imagem"; L.cx.imageSmoothingEnabled=true; L.cx.imageSmoothingQuality="high"; L.cx.drawImage(img,Math.round((S.dim.w-w)/2),Math.round((S.dim.h-h)/2),w,h); L.sujo=true;
       /* A base dos efeitos deve ser ImageData, não um elemento canvas. */
       L._baseEfeitos=L.cx.getImageData(0,0,S.dim.w,S.dim.h);
       /* Guarda uma cópia original para restaurar mesmo depois de filtros e ao reabrir o projeto. */
@@ -9536,7 +9535,7 @@ function importarImagemDireto(arquivo){
       S.tocou=true;
       empurrar({t:"estrutura",antes:{lista:listaAntes,ativa:ativaAntes},depois:{lista:S.camadas.slice(),ativa:S.ativa}});
       trocarFerr("selecionar"); listaCamadas(); atualizarBotoesHist(); pedir(true);
-      aviso("Imagem importada em uma camada própria, com uma camada de desenho separada por cima. Use Referências ou Camadas para editar cada parte.");
+      aviso("Imagem esticada para cobrir a folha inteira, numa camada própria, com uma camada de desenho separada por cima. Imagem → Ajustar imagem à folha volta à proporção original.");
     }catch(e){ aviso("Não foi possível importar essa imagem. Tente uma imagem menor ou em JPG/PNG."); }
   };
   img.onerror=function(){ URL.revokeObjectURL(url); aviso("Não foi possível abrir essa imagem. Tente JPG, PNG ou WebP."); };
@@ -9661,12 +9660,13 @@ function ajustarImagemFolha(modo){
   if(maxX<minX||maxY<minY){ aviso("A camada não contém uma imagem visível."); return; }
   var sw=maxX-minX+1,sh=maxY-minY+1,src=novoCanvas(sw,sh); src.getContext("2d").putImageData(ctx.getImageData(minX,minY,sw,sh),0,0);
   var escala=modo==="cover"?Math.max(w/sw,h/sh):Math.min(w/sw,h/sh),dw=Math.max(1,Math.round(sw*escala)),dh=Math.max(1,Math.round(sh*escala));
+  if(modo==="esticar"){dw=w;dh=h;}
   var antes=recortar(L.cv,0,0,w,h),novo=novoCanvas(w,h),nc=novo.getContext("2d");
   nc.imageSmoothingEnabled=true; nc.imageSmoothingQuality="high"; nc.drawImage(src,Math.round((w-dw)/2),Math.round((h-dh)/2),dw,dh);
   L.cv=novo;L.cx=nc;L.sujo=true;L._baseEfeitos=null;
   var depois=recortar(L.cv,0,0,w,h); empurrar({t:"px",layer:L.id,x:0,y:0,antes:antes,depois:depois});
   S.sel={x:0,y:0,w:w,h:h}; pedir(true);
-  aviso(modo==="cover"?"Imagem ampliada para preencher a folha; as bordas podem ser cortadas. Use Ctrl+Z para desfazer.":"Imagem ajustada e centralizada na folha, sem deformar. Use Ctrl+Z para desfazer.");
+  aviso(modo==="esticar"?"Imagem esticada para cobrir a folha inteira, sem cortar. Use Ctrl+Z para desfazer.":modo==="cover"?"Imagem ampliada para preencher a folha; as bordas podem ser cortadas. Use Ctrl+Z para desfazer.":"Imagem ajustada e centralizada na folha, sem deformar. Use Ctrl+Z para desfazer.");
 }
 function transformarFotoDesenho(estilo,ferramenta){
   if(!S) return;
@@ -9716,60 +9716,117 @@ function transformarFotoDesenho(estilo,ferramenta){
 }
 /* ---------- imagem → traço de mangá, com fundo transparente (etapa 43) ---------- */
 /* Função pura: recebe RGBA de origem e devolve RGBA do traço (cor = tom, branco e transparente viram transparente).
-   Linhas pelo método de Canny (gradiente, afinamento e histerese), para sair traço fino e contínuo; a borda
-   entre a foto e a área vazia não vira linha. o.escala e o.ladoReal mantêm a prévia reduzida parecida com o resultado. */
+   Etapa 91: em vez de procurar bordas, procura o que é mais escuro que o papel em volta.
+   1) estima o fundo (papel, luz desigual, manchas) e divide por ele; 2) linha forte + trechos fracos ligados a ela
+   (histerese), o que mantém detalhe fino e descarta sujeira solta; 3) tira pontinhos isolados pelo tamanho e formato.
+   A borda entre a foto e a área vazia não vira linha (médias só dentro da imagem). o.escala e o.ladoReal mantêm a
+   prévia reduzida parecida com o resultado. */
 function processarTracoManga(src,w,h,o,tom){
   var n=w*h,g=new Float32Array(n),a=new Uint8Array(n),i,p,x,y,k;
   var estilo=o.estilo==="nanquim"||o.estilo==="lapis"?o.estilo:"contorno",det=clamp(+o.detalhe||0,0,100)/100,esp=clamp(Math.round(+o.espessura||1),1,12),limp=clamp(+o.limpeza||0,0,100)/100;
-  var escala=o.escala||1,ladoReal=o.ladoReal||Math.max(w,h);
+  var escala=o.escala||1,ladoReal=o.ladoReal||Math.max(w,h),s=Math.max(1,ladoReal/1000)*escala;
   for(i=0,p=0;p<n;i+=4,p++){var al0=src[i+3]/255,lum=0.299*src[i]+0.587*src[i+1]+0.114*src[i+2];g[p]=255-(255-lum)*al0;a[p]=al0>0.5?1:0;}
-  /* desfoque proporcional ao tamanho real da imagem: menos detalhe = mais desfoque */
-  var rb=Math.round((0.5+(1-det)*2.5)*Math.max(1,ladoReal/900)*escala);
-  function caixa(r){var t=new Float32Array(n);for(y=0;y<h;y++){var acc=0,c=0;for(x=-r;x<w+r;x++){if(x+r<w){acc+=g[y*w+x+r];c++;}if(x-r-1>=0){acc-=g[y*w+x-r-1];c--;}if(x>=0&&x<w)t[y*w+x]=acc/c;}}
-    for(x=0;x<w;x++){var acc2=0,c2=0;for(y=-r;y<h+r;y++){if(y+r<h){acc2+=t[(y+r)*w+x];c2++;}if(y-r-1>=0){acc2-=t[(y-r-1)*w+x];c2--;}if(y>=0&&y<h)g[y*w+x]=acc2/c2;}}}
-  if(rb>=1){caixa(rb);caixa(Math.max(1,Math.round(rb/2)));}
-  /* só conta borda dentro da foto, longe da área vazia o bastante para o desfoque não criar moldura */
-  var er=(rb>=1?rb+Math.max(1,Math.round(rb/2)):0)+2,dentro=new Uint8Array(n),tmpE=new Uint8Array(n);
-  for(y=0;y<h;y++){var corrida=0;for(x=0;x<w;x++){corrida=a[y*w+x]?corrida+1:0;tmpE[y*w+x]=corrida>er?1:0;}corrida=0;for(x=w-1;x>=0;x--){corrida=a[y*w+x]?corrida+1:0;if(corrida<=er)tmpE[y*w+x]=0;}}
-  for(x=0;x<w;x++){var c1=0;for(y=0;y<h;y++){c1=tmpE[y*w+x]?c1+1:0;dentro[y*w+x]=c1>er?1:0;}c1=0;for(y=h-1;y>=0;y--){c1=tmpE[y*w+x]?c1+1:0;if(c1<=er)dentro[y*w+x]=0;}}
-  var mag=new Float32Array(n),dir=new Uint8Array(n);
-  for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){p=y*w+x;if(!dentro[p])continue;
-    var gx=-g[p-w-1]+g[p-w+1]-2*g[p-1]+2*g[p+1]-g[p+w-1]+g[p+w+1],gy=-g[p-w-1]-2*g[p-w]-g[p-w+1]+g[p+w-1]+2*g[p+w]+g[p+w+1];
-    mag[p]=Math.sqrt(gx*gx+gy*gy)/400;var an=Math.atan2(gy,gx);if(an<0)an+=Math.PI;dir[p]=Math.round(an/(Math.PI/4))%4;}
-  /* afinamento: mantém só o máximo ao longo do gradiente */
+  var dentroImg=0;for(p=0;p<n;p++)dentroImg+=a[p];
+  var out=new Uint8ClampedArray(n*4);if(!dentroImg)return out;
+  /* média em caixa só com pixels de dentro da imagem (soma/contagem), separável */
+  function mediaDentro(v,r,w,h,n,a){
+    var t=new Float32Array(n),tc=new Float32Array(n),res=new Float32Array(n),xx,yy,b,acc,cnt,xa,xs,ya,ys;
+    for(yy=0;yy<h;yy++){acc=0;cnt=0;b=yy*w;
+      for(xx=-r;xx<w+r;xx++){xa=xx+r;xs=xx-r-1;if(xa<w&&a[b+xa]){acc+=v[b+xa];cnt++;}if(xs>=0&&a[b+xs]){acc-=v[b+xs];cnt--;}if(xx>=0&&xx<w){t[b+xx]=acc;tc[b+xx]=cnt;}}}
+    for(xx=0;xx<w;xx++){acc=0;cnt=0;
+      for(yy=-r;yy<h+r;yy++){ya=yy+r;ys=yy-r-1;if(ya<h){acc+=t[ya*w+xx];cnt+=tc[ya*w+xx];}if(ys>=0){acc-=t[ys*w+xx];cnt-=tc[ys*w+xx];}if(yy>=0&&yy<h)res[yy*w+xx]=cnt>0?acc/cnt:255;}}
+    return res;
+  }
+  /* máximo em janela (tira as linhas antes de estimar o papel), separável, só dentro */
+  function maximoDentro(v,r,w,h,n,a){
+    var t=new Float32Array(n),res=new Float32Array(n),xx,yy,kk,b,m,ini,fim;
+    for(yy=0;yy<h;yy++){b=yy*w;for(xx=0;xx<w;xx++){m=0;ini=xx-r<0?0:xx-r;fim=xx+r>w-1?w-1:xx+r;for(kk=ini;kk<=fim;kk++)if(a[b+kk]&&v[b+kk]>m)m=v[b+kk];t[b+xx]=m;}}
+    for(xx=0;xx<w;xx++)for(yy=0;yy<h;yy++){m=0;ini=yy-r<0?0:yy-r;fim=yy+r>h-1?h-1:yy+r;for(kk=ini;kk<=fim;kk++)if(t[kk*w+xx]>m)m=t[kk*w+xx];res[yy*w+xx]=m;}
+    return res;
+  }
+  function minimoDentro(v,r,w,h,n,a){
+    var t=new Float32Array(n),res=new Float32Array(n),xx,yy,kk,b,m,ini,fim;
+    for(yy=0;yy<h;yy++){b=yy*w;for(xx=0;xx<w;xx++){m=255;ini=xx-r<0?0:xx-r;fim=xx+r>w-1?w-1:xx+r;for(kk=ini;kk<=fim;kk++)if(a[b+kk]&&v[b+kk]<m)m=v[b+kk];t[b+xx]=m;}}
+    for(xx=0;xx<w;xx++)for(yy=0;yy<h;yy++){m=255;ini=yy-r<0?0:yy-r;fim=yy+r>h-1?h-1:yy+r;for(kk=ini;kk<=fim;kk++)if(t[kk*w+xx]<m)m=t[kk*w+xx];res[yy*w+xx]=m;}
+    return res;
+  }
+  /* histerese: começa no que passa do limite alto e se estende pelo que passa do baixo, ligado (8 vizinhos) */
+  function histerese(v,alto,baixo,w,n,pilha){
+    var m=new Uint8Array(n),topo=0,p,q,qx,r2,dx,dy;
+    for(p=0;p<n;p++)if(v[p]>=alto&&!m[p]){m[p]=1;pilha[topo++]=p;
+      while(topo){q=pilha[--topo];qx=q%w;for(dy=-1;dy<=1;dy++)for(dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;r2=q+dx+dy*w;if(qx+dx<0||qx+dx>=w||r2<0||r2>=n)continue;if(!m[r2]&&v[r2]>=baixo){m[r2]=1;pilha[topo++]=r2;}}}}
+    return m;
+  }
+  /* borda macia de 1 px e cor final */
+  function pintarSaida(al,w,h,n,tom,out){
+    var x,y,p,i,v0,sm,t0=tom[0],t1=tom[1],t2=tom[2];
+    for(y=0;y<h;y++)for(x=0;x<w;x++){p=y*w+x;v0=al[p];if(v0<1){sm=0;if(x>0)sm+=al[p-1];if(x<w-1)sm+=al[p+1];if(y>0)sm+=al[p-w];if(y<h-1)sm+=al[p+w];sm*=0.12;if(sm>v0)v0=sm;}
+      if(v0>1)v0=1;else if(v0<0)v0=0;i=p*4;out[i]=t0;out[i+1]=t1;out[i+2]=t2;out[i+3]=Math.round(v0*255);}
+    return out;
+  }
+  /* 1) papel em volta: "fechamento" (máximo e depois mínimo) apaga só o que é fino — a linha; área escura larga
+     continua escura e por isso não vira linha (no Contorno ela fica vazia por dentro e ganha contorno pela borda) */
+  var rMax=Math.max(1,Math.round(4*s));
+  var fundo=mediaDentro(minimoDentro(maximoDentro(g,rMax,w,h,n,a),rMax,w,h,n,a),Math.max(1,Math.round(2*s)),w,h,n,a);
+  /* escuridão relativa ao papel, já com um leve desfoque contra o granulado (menos desfoque com mais detalhe) */
+  var esc0=new Float32Array(n);for(p=0;p<n;p++)esc0[p]=a[p]?clamp(1-g[p]/Math.max(24,fundo[p]),0,1):0;
+  /* mistura o valor de cada ponto com a média em volta: o granulado cai pela metade e a linha de 1 px continua forte */
+  var rS=Math.max(1,Math.round((1-det)*1.4*s)),kS=(1-det)*0.8,D=mediaDentro(esc0,rS,w,h,n,a);
+  for(p=0;p<n;p++)D[p]=a[p]?esc0[p]*(1-kS)+D[p]*kS:0;
+  /* 2) limiares pelo nível de ruído do papel (percentil 90 da escuridão dentro da imagem) */
+  var hist=new Uint32Array(1001),tot=0;for(p=0;p<n;p++)if(a[p]){hist[Math.min(1000,Math.round(D[p]*1000))]++;tot++;}
+  var ac=0,p90=0;for(k=0;k<=1000;k++){ac+=hist[k];if(ac>=tot*0.9){p90=k/1000;break;}}
+  var ruido=Math.min(p90,0.2);
+  var alto=Math.max(ruido*1.6+0.05,0.1+0.14*(1-det)),baixo=Math.max(ruido*1.05+0.015,alto*(0.62-0.3*det));
+  var pilha=new Int32Array(n),topo=0,lin=histerese(D,alto,baixo,w,n,pilha);
+  /* 2b) fotos: bordas fortes entre áreas de cores diferentes (que não são linha escura). Gradiente afinado e com
+     histerese, só longe da borda da imagem; a borda colada numa linha escura é descartada (senão a linha sai dupla). */
+  var rgbC=[new Float32Array(n),new Float32Array(n),new Float32Array(n)];
+  for(i=0,p=0;p<n;i+=4,p++){var alC=src[i+3]/255;rgbC[0][p]=255-(255-src[i])*alC;rgbC[1][p]=255-(255-src[i+1])*alC;rgbC[2][p]=255-(255-src[i+2])*alC;}
+  var rB=Math.max(1,Math.round(s));rgbC=[mediaDentro(rgbC[0],rB,w,h,n,a),mediaDentro(rgbC[1],rB,w,h,n,a),mediaDentro(rgbC[2],rB,w,h,n,a)];
+  var er=Math.round(2*s)+2,longe=new Uint8Array(n),cont=new Uint8Array(n),corr,xx2,yy2;
+  for(yy2=0;yy2<h;yy2++){corr=0;for(xx2=0;xx2<w;xx2++){corr=a[yy2*w+xx2]?corr+1:0;cont[yy2*w+xx2]=corr>er?1:0;}corr=0;for(xx2=w-1;xx2>=0;xx2--){corr=a[yy2*w+xx2]?corr+1:0;if(corr<=er)cont[yy2*w+xx2]=0;}}
+  for(xx2=0;xx2<w;xx2++){corr=0;for(yy2=0;yy2<h;yy2++){corr=cont[yy2*w+xx2]?corr+1:0;longe[yy2*w+xx2]=corr>er?1:0;}corr=0;for(yy2=h-1;yy2>=0;yy2--){corr=cont[yy2*w+xx2]?corr+1:0;if(corr<=er)longe[yy2*w+xx2]=0;}}
+  /* contraste de cor: o maior entre vermelho, verde e azul (pega bordas de mesma claridade e cores diferentes) */
+  /* na prévia reduzida a mancha suave parece borda mais forte: lá o limite sobe um pouco (escala < 1) */
+  var dd=1,dW=dd*w,mag=new Float32Array(n),dirG=new Uint8Array(n);
+  var C0=rgbC[0],C1=rgbC[1],C2=rgbC[2];
+  for(y=dd;y<h-dd;y++)for(x=dd;x<w-dd;x++){p=y*w+x;if(!longe[p])continue;var melhor=0,bgx=0,bgy=0,gx,gy,m2,q0=p-dW-dd,q1b=p-dW+dd,q2b=p+dW-dd,q3=p+dW+dd;
+    gx=-C0[q0]+C0[q1b]-2*C0[p-dd]+2*C0[p+dd]-C0[q2b]+C0[q3];gy=-C0[q0]-2*C0[p-dW]-C0[q1b]+C0[q2b]+2*C0[p+dW]+C0[q3];m2=gx*gx+gy*gy;if(m2>melhor){melhor=m2;bgx=gx;bgy=gy;}
+    gx=-C1[q0]+C1[q1b]-2*C1[p-dd]+2*C1[p+dd]-C1[q2b]+C1[q3];gy=-C1[q0]-2*C1[p-dW]-C1[q1b]+C1[q2b]+2*C1[p+dW]+C1[q3];m2=gx*gx+gy*gy;if(m2>melhor){melhor=m2;bgx=gx;bgy=gy;}
+    gx=-C2[q0]+C2[q1b]-2*C2[p-dd]+2*C2[p+dd]-C2[q2b]+C2[q3];gy=-C2[q0]-2*C2[p-dW]-C2[q1b]+C2[q2b]+2*C2[p+dW]+C2[q3];m2=gx*gx+gy*gy;if(m2>melhor){melhor=m2;bgx=gx;bgy=gy;}
+    mag[p]=Math.sqrt(melhor)/4;
+    /* direção em 4 faixas (0°, 45°, 90°, 135°) sem atan2 */
+    var ax=bgx<0?-bgx:bgx,ay=bgy<0?-bgy:bgy;dirG[p]=ay<=ax*0.41421356?0:(ay>=ax*2.41421356?2:((bgx>0)===(bgy>0)?1:3));}
   var fina=new Float32Array(n),viz=[[1,0],[1,1],[0,1],[-1,1]];
-  for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){p=y*w+x;var m=mag[p];if(!m)continue;var v=viz[dir[p]],q1=p+v[0]+v[1]*w,q2=p-v[0]-v[1]*w;if(m>=mag[q1]&&m>=mag[q2])fina[p]=m;}
-  var hist=new Uint32Array(301),tot=0;for(p=0;p<n;p++)if(fina[p]>0.02){hist[Math.min(300,Math.round(fina[p]*200))]++;tot++;}
-  var alvoFr=0.06+0.24*det,acum=0,alto=0.3;for(k=300;k>=0;k--){acum+=hist[k];if(acum>=tot*alvoFr){alto=k/200;break;}}
-  alto=clamp(alto,0.05,0.6);var baixo=alto*0.5,lin=new Uint8Array(n),pilha=new Int32Array(n),topo=0;
-  for(p=0;p<n;p++)if(fina[p]>=alto&&!lin[p]){lin[p]=1;pilha[topo++]=p;
-    while(topo){var q=pilha[--topo],qx=q%w;for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;var r2=q+dx+dy*w;if(qx+dx<0||qx+dx>=w||r2<0||r2>=n)continue;if(!lin[r2]&&fina[r2]>=baixo){lin[r2]=1;pilha[topo++]=r2;}}}}
-  var al=new Float32Array(n);
+  for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){p=y*w+x;var mg=mag[p];if(!mg)continue;var vv=viz[dirG[p]],q1=p+vv[0]+vv[1]*w,q2=p-vv[0]-vv[1]*w;if(mg>=mag[q1]&&mg>=mag[q2])fina[p]=mg;}
+  var altoB=(12-5*det)*Math.max(1,1/Math.sqrt(escala)),baixoB=altoB*0.55,borda=histerese(fina,altoB,baixoB,w,n,pilha);
+  /* perto de linha escura = a própria linha; não repete */
+  var rp=Math.round(2*s)+2,perto=new Uint8Array(n),tmpP=new Uint8Array(n);
+  for(y=0;y<h;y++){var ult=-1e9;for(x=0;x<w;x++){if(lin[y*w+x])ult=x;tmpP[y*w+x]=x-ult<=rp?1:0;}ult=1e9;for(x=w-1;x>=0;x--){if(lin[y*w+x])ult=x;if(ult-x<=rp)tmpP[y*w+x]=1;}}
+  for(x=0;x<w;x++){var ulty=-1e9;for(y=0;y<h;y++){if(tmpP[y*w+x])ulty=y;perto[y*w+x]=y-ulty<=rp?1:0;}ulty=1e9;for(y=h-1;y>=0;y--){if(tmpP[y*w+x])ulty=y;if(ulty-y<=rp)perto[y*w+x]=1;}}
+  var soBorda=new Uint8Array(n);for(p=0;p<n;p++)if(borda[p]&&!perto[p]&&!lin[p]){lin[p]=1;soBorda[p]=1;D[p]=Math.max(D[p],alto);}
+  /* 3) limpeza: pontinho = pequeno e redondinho; traço curto e comprido fica */
+  var minArea=(3+limp*limp*60)*s*s,minDiag=(3+limp*14)*s,lab=new Uint8Array(n),lista=[];
+  for(p=0;p<n;p++){if(!lin[p]||lab[p])continue;var area=0,nBorda=0,bx0=w,by0=h,bx1=0,by1=0;lista.length=0;pilha[topo++]=p;lab[p]=1;
+    while(topo){var c=pilha[--topo];lista.push(c);area++;nBorda+=soBorda[c];var cx=c%w,cy=(c-cx)/w;if(cx<bx0)bx0=cx;if(cx>bx1)bx1=cx;if(cy<by0)by0=cy;if(cy>by1)by1=cy;
+      for(var ey=-1;ey<=1;ey++)for(var ex=-1;ex<=1;ex++){if(!ex&&!ey)continue;var nx=cx+ex,ny=cy+ey;if(nx<0||ny<0||nx>=w||ny>=h)continue;var e2=ny*w+nx;if(!lab[e2]&&lin[e2]){lab[e2]=1;pilha[topo++]=e2;}}}
+    /* pedaço feito só de borda de cor (anel em volta de sujeira) precisa ser maior para ficar */
+    var diag=Math.hypot(bx1-bx0+1,by1-by0+1),limDiag=nBorda>area*0.6?minDiag*1.8:minDiag;
+    if(area<minArea&&diag<limDiag*2.2||diag<limDiag)for(var z=0;z<lista.length;z++)lin[lista[z]]=0;}
+  /* intensidade: linha cheia, borda macia */
+  var al=new Float32Array(n),faixa=Math.max(0.02,alto-baixo);
   if(estilo==="lapis"){
-    for(p=0;p<n;p++){if(!a[p])continue;var traco=lin[p]?0.9:(fina[p]>=baixo*0.8?0.2:0),sombra=dentro[p]?clamp((150-g[p])/150,0,1)*0.42*(0.45+det*0.55):0,ruido=0.86+0.14*(((p*2654435761)>>>0)%997)/997;al[p]=Math.max(traco,sombra)*ruido;}
+    for(p=0;p<n;p++){if(!a[p])continue;var tr=lin[p]?0.35+0.6*clamp((D[p]-baixo)/faixa,0,1):0,sombra=clamp((150-g[p])/150,0,1)*0.42*(0.45+det*0.55),ruidoL=0.86+0.14*(((p*2654435761)>>>0)%997)/997;al[p]=Math.max(tr,sombra)*ruidoL;}
   }else{
     var limS=estilo==="nanquim"?40+det*55:-1;
-    for(p=0;p<n;p++)al[p]=(lin[p]||(dentro[p]&&g[p]<limS))?1:0;
+    for(p=0;p<n;p++){if(!a[p])continue;al[p]=lin[p]?clamp(0.55+0.45*(D[p]-baixo)/faixa,0,1):0;if(g[p]<limS)al[p]=1;}
   }
   var raio=Math.round((esp-1)*escala);
   if(raio>0){var tmp=new Float32Array(n);
     for(y=0;y<h;y++)for(x=0;x<w;x++){var mx=0;for(k=Math.max(0,x-raio);k<=Math.min(w-1,x+raio);k++)if(al[y*w+k]>mx)mx=al[y*w+k];tmp[y*w+x]=mx;}
     for(x=0;x<w;x++)for(y=0;y<h;y++){var my=0;for(k=Math.max(0,y-raio);k<=Math.min(h-1,y+raio);k++)if(tmp[k*w+x]>my)my=tmp[k*w+x];al[y*w+x]=my;}}
-  var minArea=Math.round(limp*limp*0.00035*n),minDiag=limp*0.035*ladoReal*escala;
-  if(minArea>1||minDiag>2){
-    var corte=estilo==="lapis"?0.08:0.2,lab=new Uint8Array(n),lista=[];topo=0;
-    for(p=0;p<n;p++){if(al[p]<corte||lab[p])continue;var area=0;lista.length=0;pilha[topo++]=p;lab[p]=1;
-      var bx0=w,by0=h,bx1=0,by1=0;
-      while(topo){var c=pilha[--topo];lista.push(c);area++;var cx=c%w,cy=(c-cx)/w;if(cx<bx0)bx0=cx;if(cx>bx1)bx1=cx;if(cy<by0)by0=cy;if(cy>by1)by1=cy;
-        for(var ey=-1;ey<=1;ey++)for(var ex=-1;ex<=1;ex++){if(!ex&&!ey)continue;var nx=cx+ex,ny=cy+ey;if(nx<0||ny<0||nx>=w||ny>=h)continue;var e2=ny*w+nx;if(!lab[e2]&&al[e2]>=corte){lab[e2]=1;pilha[topo++]=e2;}}}
-      if(area<minArea||Math.hypot(bx1-bx0,by1-by0)<minDiag)for(var z=0;z<lista.length;z++)al[lista[z]]=0;}
-  }
-  var suave=new Float32Array(n);
-  for(y=0;y<h;y++)for(x=0;x<w;x++){p=y*w+x;var v0=al[p];if(v0>=1){suave[p]=1;continue;}var sm=0;
-    if(x>0)sm+=al[p-1];if(x<w-1)sm+=al[p+1];if(y>0)sm+=al[p-w];if(y<h-1)sm+=al[p+w];suave[p]=Math.max(v0,sm*0.12);}
-  var out=new Uint8ClampedArray(n*4);
-  for(i=0,p=0;p<n;i+=4,p++){out[i]=tom[0];out[i+1]=tom[1];out[i+2]=tom[2];out[i+3]=Math.round(clamp(suave[p],0,1)*255);}
-  return out;
+  return pintarSaida(al,w,h,n,tom,out);
 }
 /* Retângulo que contém a parte visível (alfa > 0) da camada. */
 function caixaVisivel(cx,w,h){
@@ -10025,6 +10082,7 @@ case "folha-aplicar-papel": case "folha-aplicar-lados": case "folha-ocupar": con
       break;
     case "img-ajustar-folha": ajustarImagemFolha("contain"); break;
     case "img-preencher-folha": ajustarImagemFolha("cover"); break;
+    case "img-esticar-folha": ajustarImagemFolha("esticar"); break;
     case "img-traco-manga": abrirTracoImagem(); break;
     case "img-tornar-editavel": tornarImagemEditavel(b&&b.getAttribute("data-cam-id")?porId(b.getAttribute("data-cam-id")):null); break;
 case "traco-img-fechar": fecharTracoImagem(); break;
@@ -14421,6 +14479,7 @@ function desenhar(){
           '<button type="button" class="entrada-acao" id="boasVindasNotas">'+
             '<span class="entrada-icone" aria-hidden="true">▤</span><span class="entrada-texto"><strong>Notas</strong><small>Escreva ideias, lembretes ou qualquer texto.</small></span><span class="entrada-seta" aria-hidden="true">→</span>'+
           '</button>'+
+          '<button type="button" class="entrada-acao" id="boasVindasNotaImagem"><span class="entrada-icone" aria-hidden="true">▣</span><span class="entrada-texto"><strong>+ Nota de imagem</strong><small>Uma nota para guardar imagens e referências.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
           '<button type="button" class="entrada-acao" id="boasVindasDesenho">'+
             '<span class="entrada-icone" aria-hidden="true">✎</span><span class="entrada-texto"><strong>Desenho livre</strong><small>Desenhe sem criar uma obra antes.</small></span><span class="entrada-seta" aria-hidden="true">→</span>'+
           '</button>'+
@@ -14429,6 +14488,7 @@ function desenhar(){
       el("boasVindasNotas").onclick=abrirNotas;
       el("boasVindasDesenho").onclick=abrirEscolhaLivre;
       el("boasVindasCaderno").onclick=abrirEscolhaCaderno;
+      el("boasVindasNotaImagem").onclick=function(){criarNota({titulo:"Imagens",tipo:"imagens"});};
       ligarEntradaBiblioteca(); ligarLembreteBackup();
       el("formBoasVindas").addEventListener("submit",function(ev){
         ev.preventDefault();
@@ -14449,6 +14509,7 @@ function desenhar(){
       '<section class="entrada-acoes" aria-label="Ações principais">'+
         acaoRoteiro+
         '<button type="button" class="entrada-acao" id="comecarNotas"><span class="entrada-icone" aria-hidden="true">▤</span><span class="entrada-texto"><strong>Notas</strong><small>Crie e organize anotações livres.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
+        '<button type="button" class="entrada-acao" id="comecarNotaImagem"><span class="entrada-icone" aria-hidden="true">▣</span><span class="entrada-texto"><strong>+ Nota de imagem</strong><small>Uma nota para guardar imagens e referências.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
         '<button type="button" class="entrada-acao" id="comecarDesenhoLivre"><span class="entrada-icone" aria-hidden="true">✎</span><span class="entrada-texto"><strong>Desenho livre</strong><small>Abra uma folha para desenhar agora.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
         '<button type="button" class="entrada-acao" id="comecarCaderno"><span class="entrada-icone" aria-hidden="true">❐</span><span class="entrada-texto"><strong>Sketchbook</strong><small>Seu caderno para desenhos caprichados, com páginas datadas.</small></span><span class="entrada-seta" aria-hidden="true">→</span></button>'+
       '</section>'+htmlLembreteBackup()+htmlEntradaBiblioteca()+RODAPE_PRIVACIDADE+'</div>';
@@ -14458,6 +14519,7 @@ function desenhar(){
     var bn=el("comecarNotas"); if(bn) bn.onclick=abrirNotas;
     var bl=el("comecarDesenhoLivre"); if(bl) bl.onclick=abrirEscolhaLivre;
     var bc=el("comecarCaderno"); if(bc) bc.onclick=abrirEscolhaCaderno;
+    var bni=el("comecarNotaImagem"); if(bni) bni.onclick=function(){criarNota({titulo:"Imagens",tipo:"imagens"});};
     ligarEntradaBiblioteca(); ligarLembreteBackup();
     return;
   }
