@@ -1,6 +1,6 @@
 // O cache pertence à instalação deste escopo, não à origem inteira.
 const CACHE_PREFIX = "mesa-de-roteiro-local:" + self.registration.scope + ":";
-const CACHE = CACHE_PREFIX + "v105-offline-isolado";
+const CACHE = CACHE_PREFIX + "v109-offline-isolado";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -31,7 +31,11 @@ self.addEventListener("fetch", (event) => {
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
 
-  const network = fetch(event.request).then((response) => {
+  // etapa 93: a página principal sempre confere a versão no servidor (revalida; não usa a cópia de até 10 min
+  // do cache do navegador), para a correção publicada valer na próxima abertura ou recarga.
+  const network = (event.request.mode === "navigate"
+    ? fetch(event.request.url, { cache: "no-cache", credentials: "same-origin" })
+    : fetch(event.request)).then((response) => {
     let copy = null;
     // A página pode consumir o corpo assim que receber a resposta. Clone antes
     // de devolvê-la, sem aguardar a abertura assíncrona do cache.

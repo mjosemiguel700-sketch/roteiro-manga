@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://qtydeqbrouoclyczplhx.supabase.co https://mesa-roteiro-backups-api.mesa-roteiro-d90994b6.workers.dev https://mesa-midia.mesa-roteiro-d90994b6.workers.dev https://d90994b604856f19411d68d5fedfc888.r2.cloudflarestorage.com; manifest-src 'self'; worker-src 'self'; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://qtydeqbrouoclyczplhx.supabase.co https://mesa-roteiro-backups-api.mesa-roteiro-d90994b6.workers.dev https://mesa-midia.mesa-roteiro-d90994b6.workers.dev https://d90994b604856f19411d68d5fedfc888.r2.cloudflarestorage.com; manifest-src 'self'; worker-src 'self' blob:; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mesa de Desenho</title>
 <meta name="theme-color" content="#FFFFFF">
@@ -779,6 +779,11 @@ body.ed-aberto{overflow:hidden}
 .ed-traco-img-previa{width:100%;max-height:min(62vh,560px);object-fit:contain;background:#fff;border:1px solid var(--e-bd);border-radius:4px;display:block}
 .ed-traco-img-ctl{display:grid;gap:10px}.ed-traco-img-ctl label{display:grid;gap:4px;font-size:12px}.ed-traco-img-ctl label.ed-chk{display:flex;align-items:center;gap:6px}
 .ed-traco-img-ctl output{font-variant-numeric:tabular-nums;color:var(--e-fr)}.ed-traco-img-acoes{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+/* etapa 94: barra de progresso do traço */
+.ed-traco-img-prog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px}
+.ed-traco-img-prog.oculto{display:none}
+.ed-traco-img-prog-barra{flex:1;height:8px;border-radius:4px;background:var(--e-hd,#d8d8d8);overflow:hidden}
+.ed-traco-img-prog-barra>span{display:block;height:100%;width:0;background:var(--e-acb,#4f8fdc);transition:width .15s}
 @media (max-width:700px){.ed-traco-img-corpo{grid-template-columns:1fr}}
 .ed-fig-3d{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}.ed-fig-3d label{display:inline-flex;gap:4px;align-items:center}.ed-fig-3d input{width:90px}
 .ed-grad-barra{position:absolute;z-index:130;left:50%;top:58px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);background:var(--e-menu,var(--e-bg));color:var(--e-tx);border:1px solid var(--e-bd);border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.25);padding:6px 10px;font-size:12px}
@@ -5500,7 +5505,10 @@ function miniatura(s){
 /* ---------- composição ---------- */
 function camadaEfetiva(s,L){
   if(L.id!==s.ativa||(!s.vivo&&!s.flut)) return L.cv;
-  var t=s.tmp, c=t.getContext("2d");
+  var t=s.tmp, c=t.getContext("2d"), rf=s.recorteView&&s.recorteView.folha;
+  c.save();
+  /* etapa 95: durante o traço, só a área que a tela vai mostrar é recomposta */
+  if(rf){ var mx=Math.max(0,Math.floor(rf.x0)-2),my=Math.max(0,Math.floor(rf.y0)-2); c.beginPath(); c.rect(mx,my,Math.min(s.dim.w,Math.ceil(rf.x1)+2)-mx,Math.min(s.dim.h,Math.ceil(rf.y1)+2)-my); c.clip(); }
   c.globalAlpha=1; c.globalCompositeOperation="source-over";
   c.clearRect(0,0,s.dim.w,s.dim.h); c.drawImage(L.cv,0,0);
   var f=s.flut;
@@ -5511,6 +5519,7 @@ function camadaEfetiva(s,L){
     c.drawImage(v.cv,0,0);
     c.globalAlpha=1; c.globalCompositeOperation="source-over";
   }
+  c.restore();
   return t;
 }
 function camadasEm(c,efetivas,s){
@@ -5888,9 +5897,12 @@ function atualizarZoom(){
   E.navZoom.value=clamp(100*Math.log(S.z/0.05)/Math.log(320),0,100);
   pedirNav();
 }
-function pedir(view){
+/* etapa 95: pedir(true, ret) marca só o retângulo ret (coordenadas da folha: x0,y0,x1,y1) para redesenhar;
+   pedir(true) continua marcando a tela inteira. Qualquer pedido da tela inteira vence o retângulo. */
+function uniaoRet(a,b){if(!a)return {x0:b.x0,y0:b.y0,x1:b.x1,y1:b.y1};return {x0:Math.min(a.x0,b.x0),y0:Math.min(a.y0,b.y0),x1:Math.max(a.x1,b.x1),y1:Math.max(a.y1,b.y1)};}
+function pedir(view,ret){
   if(!S) return;
-  if(view) S.sujoView=true;
+  if(view){ if(ret&&isFinite(ret.x0)&&isFinite(ret.x1)&&ret.x1>ret.x0&&ret.y1>ret.y0) S.sujoRet=uniaoRet(S.sujoRet,ret); else S.sujoView=true; }
   S.sujoOver=true;
   if(!S.raf) S.raf=requestAnimationFrame(quadro);
 }
@@ -5898,12 +5910,22 @@ function quadro(){
   var s=S; if(!s) return; s.raf=0;
   var seguirTraco=aproximarTracoParado(performance.now());
   if(s.coordPendente!=null){if(E.coord.textContent!==s.coordPendente)E.coord.textContent=s.coordPendente;s.coordPendente=null;}
-  if(s.sujoView){ s.sujoView=false; renderView(); pedirNav(); }
+  if(s.sujoView){ s.sujoView=false; s.sujoRet=null; renderView(); pedirNav(); }
+  else if(s.sujoRet){ var rq=s.sujoRet; s.sujoRet=null; renderView(rq); }
   if(s.sujoOver){ s.sujoOver=false; renderOver(); }
   if(seguirTraco&&!s.raf)s.raf=requestAnimationFrame(quadro);
 }
-function renderView(){
-  var v=E.view, c=v.getContext("2d"), d=S.dpr, z=S.z;
+function renderView(ret){
+  var v=E.view, c=v.getContext("2d"), d=S.dpr, z=S.z, recorte=null;
+  /* etapa 95: com retângulo (e sem rotação da folha), recorta o desenho só naquela área da tela */
+  if(ret&&!S.rot){
+    var rx0=Math.floor(d*(S.tx+ret.x0*z))-2,ry0=Math.floor(d*(S.ty+ret.y0*z))-2,rx1=Math.ceil(d*(S.tx+ret.x1*z))+2,ry1=Math.ceil(d*(S.ty+ret.y1*z))+2;
+    rx0=Math.max(0,rx0);ry0=Math.max(0,ry0);rx1=Math.min(v.width,rx1);ry1=Math.min(v.height,ry1);
+    if(rx1<=rx0||ry1<=ry0)return;
+    recorte={x:rx0,y:ry0,w:rx1-rx0,h:ry1-ry0,folha:ret};
+    c.save(); c.setTransform(1,0,0,1,0,0); c.beginPath(); c.rect(recorte.x,recorte.y,recorte.w,recorte.h); c.clip();
+  }
+  S.recorteView=recorte;
   c.setTransform(1,0,0,1,0,0); c.fillStyle=INTERFACE_EDITOR.entorno; c.fillRect(0,0,v.width,v.height);
   c.setTransform(d*z,0,0,d*z,d*S.tx,d*S.ty);
   if(S.rot){ c.translate(S.dim.w/2,S.dim.h/2); c.rotate(S.rot); c.translate(-S.dim.w/2,-S.dim.h/2); }
@@ -5922,6 +5944,8 @@ function renderView(){
     desenharBorda(c);
     if(!S.carregando) desenharBaloes(c,S.baloes,Math.max(S.dim.w,S.dim.h));
   }
+  if(recorte)c.restore();
+  S.recorteView=null;
 }
 var ALCAS=["nw","n","ne","e","se","s","sw","w"];
 function posAlca(r,h){
@@ -6995,7 +7019,7 @@ function aproximarTracoParado(agora){
   var falta=Math.hypot(vv.alvo.x-vv.ult.x,vv.alvo.y-vv.ult.y),pressaoFalta=Math.abs(vv.alvo.p-vv.ult.p);
   if(falta<=.25&&pressaoFalta<=.003)return false;
   var dt=agora-vv.seguiuEm;
-  if(dt>=8){seguir(vv,kEstab(vv,dt,0));vv.seguiuEm=agora;S.sujoView=true;}
+  if(dt>=8){seguir(vv,kEstab(vv,dt,0));vv.seguiuEm=agora;if(vv.bb)S.sujoRet=uniaoRet(S.sujoRet,vv.bb);else S.sujoView=true;}
   return true;
 }
 function iniciarTraco(e,w){
@@ -7867,7 +7891,7 @@ function onMove(e){
       if(S.vivo.estavel){w=puxarCorda(S.vivo.estavel,w);if(!w)continue;}
       addPonto(S.vivo,w.x,w.y,pressao(evs[i]),evs[i].timeStamp);
     }
-    pedir(true); return;
+    pedir(true,S.vivo.forma?null:S.vivo.bb); return;
   }
   if(S.balOp){ balMove(paraObra(p.x,p.y)); return; }
   if(S.selOp){ selMove(paraObra(p.x,p.y)); return; }
@@ -9722,6 +9746,8 @@ function transformarFotoDesenho(estilo,ferramenta){
    A borda entre a foto e a área vazia não vira linha (médias só dentro da imagem). o.escala e o.ladoReal mantêm a
    prévia reduzida parecida com o resultado. */
 function processarTracoManga(src,w,h,o,tom){
+  /* etapa 94: avisa o andamento (0 a 1) a quem pediu; usado pela barra de progresso no trabalhador em segundo plano */
+  var aoProg=typeof o.aoProgresso==="function"?o.aoProgresso:null,prog=function(v){if(aoProg)aoProg(v);};
   var n=w*h,g=new Float32Array(n),a=new Uint8Array(n),i,p,x,y,k;
   var estilo=o.estilo==="nanquim"||o.estilo==="lapis"?o.estilo:"contorno",det=clamp(+o.detalhe||0,0,100)/100,esp=clamp(Math.round(+o.espessura||1),1,12),limp=clamp(+o.limpeza||0,0,100)/100;
   var escala=o.escala||1,ladoReal=o.ladoReal||Math.max(w,h),s=Math.max(1,ladoReal/1000)*escala;
@@ -9768,17 +9794,20 @@ function processarTracoManga(src,w,h,o,tom){
      continua escura e por isso não vira linha (no Contorno ela fica vazia por dentro e ganha contorno pela borda) */
   var rMax=Math.max(1,Math.round(4*s));
   var fundo=mediaDentro(minimoDentro(maximoDentro(g,rMax,w,h,n,a),rMax,w,h,n,a),Math.max(1,Math.round(2*s)),w,h,n,a);
+  prog(0.25);
   /* escuridão relativa ao papel, já com um leve desfoque contra o granulado (menos desfoque com mais detalhe) */
   var esc0=new Float32Array(n);for(p=0;p<n;p++)esc0[p]=a[p]?clamp(1-g[p]/Math.max(24,fundo[p]),0,1):0;
   /* mistura o valor de cada ponto com a média em volta: o granulado cai pela metade e a linha de 1 px continua forte */
   var rS=Math.max(1,Math.round((1-det)*1.4*s)),kS=(1-det)*0.8,D=mediaDentro(esc0,rS,w,h,n,a);
   for(p=0;p<n;p++)D[p]=a[p]?esc0[p]*(1-kS)+D[p]*kS:0;
+  prog(0.35);
   /* 2) limiares pelo nível de ruído do papel (percentil 90 da escuridão dentro da imagem) */
   var hist=new Uint32Array(1001),tot=0;for(p=0;p<n;p++)if(a[p]){hist[Math.min(1000,Math.round(D[p]*1000))]++;tot++;}
   var ac=0,p90=0;for(k=0;k<=1000;k++){ac+=hist[k];if(ac>=tot*0.9){p90=k/1000;break;}}
   var ruido=Math.min(p90,0.2);
   var alto=Math.max(ruido*1.6+0.05,0.1+0.14*(1-det)),baixo=Math.max(ruido*1.05+0.015,alto*(0.62-0.3*det));
   var pilha=new Int32Array(n),topo=0,lin=histerese(D,alto,baixo,w,n,pilha);
+  prog(0.45);
   /* 2b) fotos: bordas fortes entre áreas de cores diferentes (que não são linha escura). Gradiente afinado e com
      histerese, só longe da borda da imagem; a borda colada numa linha escura é descartada (senão a linha sai dupla). */
   var rgbC=[new Float32Array(n),new Float32Array(n),new Float32Array(n)];
@@ -9801,11 +9830,13 @@ function processarTracoManga(src,w,h,o,tom){
   var fina=new Float32Array(n),viz=[[1,0],[1,1],[0,1],[-1,1]];
   for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){p=y*w+x;var mg=mag[p];if(!mg)continue;var vv=viz[dirG[p]],q1=p+vv[0]+vv[1]*w,q2=p-vv[0]-vv[1]*w;if(mg>=mag[q1]&&mg>=mag[q2])fina[p]=mg;}
   var altoB=(12-5*det)*Math.max(1,1/Math.sqrt(escala)),baixoB=altoB*0.55,borda=histerese(fina,altoB,baixoB,w,n,pilha);
+  prog(0.7);
   /* perto de linha escura = a própria linha; não repete */
   var rp=Math.round(2*s)+2,perto=new Uint8Array(n),tmpP=new Uint8Array(n);
   for(y=0;y<h;y++){var ult=-1e9;for(x=0;x<w;x++){if(lin[y*w+x])ult=x;tmpP[y*w+x]=x-ult<=rp?1:0;}ult=1e9;for(x=w-1;x>=0;x--){if(lin[y*w+x])ult=x;if(ult-x<=rp)tmpP[y*w+x]=1;}}
   for(x=0;x<w;x++){var ulty=-1e9;for(y=0;y<h;y++){if(tmpP[y*w+x])ulty=y;perto[y*w+x]=y-ulty<=rp?1:0;}ulty=1e9;for(y=h-1;y>=0;y--){if(tmpP[y*w+x])ulty=y;if(ulty-y<=rp)perto[y*w+x]=1;}}
   var soBorda=new Uint8Array(n);for(p=0;p<n;p++)if(borda[p]&&!perto[p]&&!lin[p]){lin[p]=1;soBorda[p]=1;D[p]=Math.max(D[p],alto);}
+  prog(0.78);
   /* 3) limpeza: pontinho = pequeno e redondinho; traço curto e comprido fica */
   var minArea=(3+limp*limp*60)*s*s,minDiag=(3+limp*14)*s,lab=new Uint8Array(n),lista=[];
   for(p=0;p<n;p++){if(!lin[p]||lab[p])continue;var area=0,nBorda=0,bx0=w,by0=h,bx1=0,by1=0;lista.length=0;pilha[topo++]=p;lab[p]=1;
@@ -9814,6 +9845,7 @@ function processarTracoManga(src,w,h,o,tom){
     /* pedaço feito só de borda de cor (anel em volta de sujeira) precisa ser maior para ficar */
     var diag=Math.hypot(bx1-bx0+1,by1-by0+1),limDiag=nBorda>area*0.6?minDiag*1.8:minDiag;
     if(area<minArea&&diag<limDiag*2.2||diag<limDiag)for(var z=0;z<lista.length;z++)lin[lista[z]]=0;}
+  prog(0.88);
   /* intensidade: linha cheia, borda macia */
   var al=new Float32Array(n),faixa=Math.max(0.02,alto-baixo);
   if(estilo==="lapis"){
@@ -9826,6 +9858,7 @@ function processarTracoManga(src,w,h,o,tom){
   if(raio>0){var tmp=new Float32Array(n);
     for(y=0;y<h;y++)for(x=0;x<w;x++){var mx=0;for(k=Math.max(0,x-raio);k<=Math.min(w-1,x+raio);k++)if(al[y*w+k]>mx)mx=al[y*w+k];tmp[y*w+x]=mx;}
     for(x=0;x<w;x++)for(y=0;y<h;y++){var my=0;for(k=Math.max(0,y-raio);k<=Math.min(h-1,y+raio);k++)if(tmp[k*w+x]>my)my=tmp[k*w+x];al[y*w+x]=my;}}
+  prog(0.97);
   return pintarSaida(al,w,h,n,tom,out);
 }
 /* Retângulo que contém a parte visível (alfa > 0) da camada. */
@@ -9833,6 +9866,40 @@ function caixaVisivel(cx,w,h){
   var d=cx.getImageData(0,0,w,h).data,x0=w,y0=h,x1=-1,y1=-1;
   for(var y=0;y<h;y++){var lin=y*w*4;for(var x=0;x<w;x++)if(d[lin+x*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}
   return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};
+}
+/* ---------- etapa 94: traço em segundo plano ----------
+   O cálculo roda num Web Worker feito do próprio processarTracoManga (sem arquivo extra e sem internet).
+   A página continua respondendo; dá para cancelar. Se o navegador não deixar criar o trabalhador, roda como antes. */
+var TRACO_TRAB_URL=null;
+function urlTrabalhadorTraco(){
+  if(TRACO_TRAB_URL)return TRACO_TRAB_URL;
+  var codigo='"use strict";function clamp(v,a,b){return v<a?a:(v>b?b:v);}\n'+processarTracoManga.toString()+
+    '\nself.onmessage=function(ev){var m=ev.data;try{var o=m.o;o.aoProgresso=function(v){self.postMessage({tipo:"progresso",v:v});};'+
+    'var out=processarTracoManga(new Uint8ClampedArray(m.dados),m.w,m.h,o,m.tom);self.postMessage({tipo:"pronto",dados:out.buffer},[out.buffer]);}'+
+    'catch(e){self.postMessage({tipo:"erro",msg:String(e&&e.message||e)});}};';
+  TRACO_TRAB_URL=URL.createObjectURL(new Blob([codigo],{type:"text/javascript"}));
+  return TRACO_TRAB_URL;
+}
+/* devolve {promessa, cancelar}; o resultado é um Uint8ClampedArray RGBA igual ao de processarTracoManga */
+function tracoEmSegundoPlano(dados,w,h,o,tom,aoProgresso){
+  var opc={estilo:o.estilo,detalhe:o.detalhe,espessura:o.espessura,limpeza:o.limpeza,escala:o.escala,ladoReal:o.ladoReal},fim=false,resolver,rejeitar,trab=null,recebeu=false;
+  var promessa=new Promise(function(res,rej){resolver=res;rejeitar=rej;});
+  function aqui(){ /* plano B: na própria página, como antes */
+    setTimeout(function(){if(fim)return;try{var out=processarTracoManga(dados,w,h,opc,tom);fim=true;resolver(out);}catch(e){fim=true;rejeitar(e);}},30);
+  }
+  try{trab=new Worker(urlTrabalhadorTraco());}catch(e){trab=null;}
+  if(!trab)aqui();
+  else{
+    trab.onmessage=function(ev){var m=ev.data;recebeu=true;if(fim)return;
+      if(m.tipo==="progresso"){if(aoProgresso)aoProgresso(m.v);return;}
+      fim=true;trab.terminate();
+      if(m.tipo==="pronto")resolver(new Uint8ClampedArray(m.dados));else rejeitar(new Error(m.msg||"erro no cálculo"));};
+    trab.onerror=function(ev){if(fim)return;if(ev&&ev.preventDefault)ev.preventDefault();try{trab.terminate();}catch(e){}
+      if(!recebeu){trab=null;aqui();}else{fim=true;rejeitar(new Error(ev&&ev.message||"erro no cálculo"));}};
+    var copia=new Uint8ClampedArray(dados);
+    trab.postMessage({dados:copia.buffer,w:w,h:h,o:opc,tom:tom},[copia.buffer]);
+  }
+  return {promessa:promessa,cancelar:function(){if(fim)return;fim=true;if(trab)try{trab.terminate();}catch(e){}var e=new Error("cancelado");e.cancelado=true;rejeitar(e);}};
 }
 var TRACO_IMG={estilo:"contorno",detalhe:45,espessura:1,limpeza:50,esconder:true};
 function tracoImgOpcoes(){var box=E.tracoImgConteudo,v=function(k){var e=box.querySelector('[data-ti="'+k+'"]');return e?(e.type==="checkbox"?e.checked:e.value):null;};
@@ -9848,7 +9915,8 @@ function abrirTracoImagem(){
       faixa("detalhe","Detalhe",0,100)+faixa("espessura","Espessura (1 = fina)",1,6)+faixa("limpeza","Limpeza (tira pontinhos)",0,100)+
       '<label class="ed-chk"><input type="checkbox" data-ti="esconder"'+(o.esconder?' checked':'')+'> Esconder a imagem original</label>'+
       '<p class="ed-folha-nota">Cor do traço: <b style="color:'+esc(CFG.tomDesenho||"#1d1d1d")+'">■</b> '+esc((CFG.tomDesenho||"#1d1d1d").toUpperCase())+' (muda em Imagem → Escolher tom de lápis/caneta). Fotos com fundo confuso podem precisar de retoque à mão.</p>'+
-    '</div></div><div class="ed-traco-img-acoes"><button type="button" class="bt" data-ed="traco-img-fechar">Cancelar</button><button type="button" class="bt forte" data-ed="traco-img-aplicar">Criar camada de traço</button></div>';
+    '</div></div><div class="ed-traco-img-prog oculto" data-r="tracoImgProg" role="progressbar" aria-label="Andamento do traço" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ed-traco-img-prog-barra"><span></span></span><span class="ed-traco-img-prog-txt">Calculando… 0%</span></div>'+
+    '<div class="ed-traco-img-acoes"><button type="button" class="bt" data-ed="traco-img-fechar">Cancelar</button><button type="button" class="bt forte" data-ed="traco-img-aplicar">Criar camada de traço</button></div>';
   var cx0=caixaVisivel(L.cx,S.dim.w,S.dim.h);if(!cx0){aviso("A camada de imagem está vazia.");return;}
   var k=Math.min(1,560/Math.max(cx0.w,cx0.h)),pw=Math.max(1,Math.round(cx0.w*k)),ph=Math.max(1,Math.round(cx0.h*k)),pc=novoCanvas(pw,ph),px=pc.getContext("2d");
   px.drawImage(L.cv,cx0.x,cx0.y,cx0.w,cx0.h,0,0,pw,ph);TRACO_IMG._prev={k:k,w:pw,h:ph,caixa:cx0,dados:px.getImageData(0,0,pw,ph),camada:L.id};
@@ -9860,16 +9928,33 @@ function abrirTracoImagem(){
 function desenharPreviaTracoImg(){
   var pv=TRACO_IMG._prev,cv=E.tracoImgConteudo&&E.tracoImgConteudo.querySelector('[data-r="tracoImgPrevia"]');if(!pv||!cv)return;
   var o=tracoImgOpcoes(),oo={estilo:o.estilo,detalhe:o.detalhe,espessura:o.espessura,limpeza:o.limpeza,escala:pv.k,ladoReal:Math.max(pv.caixa.w,pv.caixa.h)};
-  var out=processarTracoManga(pv.dados.data,pv.w,pv.h,oo,hexRgb(CFG.tomDesenho||"#1d1d1d")),x=cv.getContext("2d"),img=x.createImageData(pv.w,pv.h);
-  img.data.set(out);x.clearRect(0,0,pv.w,pv.h);x.putImageData(img,0,0);
+  /* etapa 94: a prévia também é calculada em segundo plano; só a última pedida é desenhada */
+  if(TRACO_IMG._prevJob)TRACO_IMG._prevJob.cancelar();
+  var job=tracoEmSegundoPlano(pv.dados.data,pv.w,pv.h,oo,hexRgb(CFG.tomDesenho||"#1d1d1d"));TRACO_IMG._prevJob=job;
+  job.promessa.then(function(out){if(TRACO_IMG._prevJob!==job||TRACO_IMG._prev!==pv)return;TRACO_IMG._prevJob=null;
+    var x=cv.getContext("2d"),img=x.createImageData(pv.w,pv.h);img.data.set(out);x.clearRect(0,0,pv.w,pv.h);x.putImageData(img,0,0);
+  },function(e){if(TRACO_IMG._prevJob===job)TRACO_IMG._prevJob=null;if(!(e&&e.cancelado))console.error("prévia do traço:",e);});
 }
-function fecharTracoImagem(){if(!E.tracoImgJanela)return;E.tracoImgJanela.classList.add("oculto");E.tracoImgJanela.setAttribute("aria-hidden","true");if(TRACO_IMG._prev)TRACO_IMG._prev=null;}
+function fecharTracoImagem(){if(!E.tracoImgJanela)return;
+  /* etapa 94: com o traço sendo calculado, "Cancelar" interrompe o cálculo e deixa a janela aberta para ajustar */
+  if(TRACO_IMG._job){TRACO_IMG._job.cancelar();return;}
+  if(TRACO_IMG._prevJob){TRACO_IMG._prevJob.cancelar();TRACO_IMG._prevJob=null;}
+  E.tracoImgJanela.classList.add("oculto");E.tracoImgJanela.setAttribute("aria-hidden","true");if(TRACO_IMG._prev)TRACO_IMG._prev=null;}
 function aplicarTracoImagem(b){
   if(!S||!TRACO_IMG._prev)return;var L=porId(TRACO_IMG._prev.camada);if(!L){fecharTracoImagem();return;}
-  var o=tracoImgOpcoes(),rot=b&&b.textContent;if(b){b.disabled=true;b.textContent="Processando…";}
-  setTimeout(function(){
+  if(TRACO_IMG._job)return;
+  var o=tracoImgOpcoes(),rot=b&&b.textContent,pv=TRACO_IMG._prev,cb=pv.caixa,dados=L.cx.getImageData(cb.x,cb.y,cb.w,cb.h);
+  var box=E.tracoImgConteudo,prog=box&&box.querySelector('[data-r="tracoImgProg"]'),barra=prog&&prog.querySelector(".ed-traco-img-prog-barra>span"),txt=prog&&prog.querySelector(".ed-traco-img-prog-txt"),bc=box&&box.querySelector('.ed-traco-img-acoes [data-ed="traco-img-fechar"]');
+  function mostrar(v){var pc=Math.round(v*100);if(barra)barra.style.width=pc+"%";if(txt)txt.textContent="Calculando… "+pc+"%";if(prog)prog.setAttribute("aria-valuenow",String(pc));}
+  function terminar(){TRACO_IMG._job=null;if(prog)prog.classList.add("oculto");if(b&&b.isConnected){b.disabled=false;b.textContent=rot;}if(bc)bc.textContent="Cancelar";}
+  if(b){b.disabled=true;b.textContent="Processando…";}if(prog){prog.classList.remove("oculto");mostrar(0);}if(bc)bc.textContent="Cancelar cálculo";
+  var job=tracoEmSegundoPlano(dados.data,cb.w,cb.h,{estilo:o.estilo,detalhe:o.detalhe,espessura:o.espessura,limpeza:o.limpeza,escala:1,ladoReal:Math.max(cb.w,cb.h)},hexRgb(CFG.tomDesenho||"#1d1d1d"),mostrar);
+  TRACO_IMG._job=job;
+  job.promessa.then(function(out){
+    terminar();
+    /* a janela ou a camada podem ter mudado enquanto calculava */
+    if(!S||TRACO_IMG._prev!==pv||!porId(pv.camada)){return;}
     try{
-      var cb=TRACO_IMG._prev.caixa,dados=L.cx.getImageData(cb.x,cb.y,cb.w,cb.h),out=processarTracoManga(dados.data,cb.w,cb.h,{estilo:o.estilo,detalhe:o.detalhe,espessura:o.espessura,limpeza:o.limpeza,escala:1,ladoReal:Math.max(cb.w,cb.h)},hexRgb(CFG.tomDesenho||"#1d1d1d"));
       commitFlut();var antes=estadoEstrutura(),N=criarCamada("Traço de mangá");
       var img=N.cx.createImageData(cb.w,cb.h);img.data.set(out);N.cx.putImageData(img,cb.x,cb.y);N.sobreImagemId=L.id;
       var i=S.camadas.indexOf(L);S.camadas.splice(i+1,0,N);S.ativa=N.id;
@@ -9878,8 +9963,8 @@ function aplicarTracoImagem(b){
       empurrar(itens.length>1?{t:"grupo",itens:itens}:itens[0]);
       listaCamadas();pedir(true);agendarSalvar();fecharTracoImagem();
       aviso("Traço criado na camada \"Traço de mangá\""+(o.esconder?"; a imagem original foi escondida (o olho na lista de camadas mostra de novo)":"")+". Ctrl+Z desfaz.");
-    }catch(e){console.error("traço da imagem:",e);aviso("Não foi possível transformar esta imagem.");if(b&&b.isConnected){b.disabled=false;b.textContent=rot;}}
-  },30);
+    }catch(e){console.error("traço da imagem:",e);aviso("Não foi possível transformar esta imagem.");}
+  },function(e){terminar();if(e&&e.cancelado){aviso("Cálculo do traço cancelado. Ajuste e tente de novo, ou feche a janela.");return;}console.error("traço da imagem:",e);aviso("Não foi possível transformar esta imagem.");});
 }
 function recortarCamadaSelecao(){
   if(!S) return;
@@ -12166,8 +12251,8 @@ async function formaNuvemDiretaSalva(c,opcoes){
   return {pacote:pacote,pendentes:pendentes};
 }
 async function criarFormaNuvemDireta(c,opcoes){
-  if(acaoTextoAtiva){var ocupado=new Error("Backup adiado: uma operação local ainda está em andamento.");ocupado.code="backup_ocupado";throw ocupado;}
-  var forma=await executarAcaoTexto(function(){return formaNuvemDiretaSalva(c,opcoes);},true);
+  if(acaoTextoAtiva||typeof LEITURA_COPIA!=="undefined"&&LEITURA_COPIA){var ocupado=new Error("Backup adiado: uma operação local ainda está em andamento.");ocupado.code="backup_ocupado";throw ocupado;}
+  var forma=await executarLeituraCopia(function(){return formaNuvemDiretaSalva(c,opcoes);});
   /* etapa 90: um salvamento local em andamento não é falha da nuvem; a cópia espera e tenta de novo */
   if(!forma){var salvandoF=new Error("Backup interrompido: aguarde a operação em andamento e confirme o salvamento das alterações antes de tentar novamente.");salvandoF.code="backup_salvando";throw salvandoF;}
   return forma;
@@ -12319,7 +12404,7 @@ async function enviarBackupNuvemAutomatico(forcar){
       if(alvo)alvo.textContent="Preparando versão da nuvem…";
       /* Com mídia na nuvem, a forma v4 é montada direto do armazenamento, uma imagem por vez (etapa 34). */
       var comMidia=usarMidiaNuvem(c);assinaturaPreparoMidia=comMidia?midiaAssinaturaDestino():null;
-      var forma=comMidia?await criarFormaNuvemDireta(c):{pacote:await criarBackup(),pendentes:[]};
+      var forma=comMidia?await criarFormaNuvemDireta(c):{pacote:await criarBackup({leituraCopia:true}),pendentes:[]};
       conferirContextoConta(c);conferirPreparoMidia();
       if(!backupNuvemTemConteudo(forma.pacote)){if(alvo)alvo.textContent="Nenhum trabalho local · cópias anteriores preservadas";return false;}
       var formaResumo=forma.pacote,resumo=await resumoCopiaNuvem(formaResumo),anterior=COPIA_NUVEM.ultima;
@@ -12545,8 +12630,9 @@ function atualizarPastaBackup(){
 }
 /* Os pixels das camadas e as imagens das notas seguem juntos no arquivo. */
 async function criarBackup(opcoes){
-  if(acaoTextoAtiva){var ocupado=new Error("Backup adiado: uma operação local ainda está em andamento.");ocupado.code="backup_ocupado";throw ocupado;}
-  var pacote=await executarAcaoTexto(function(){return criarBackupSalvo(opcoes);},true);
+  if(acaoTextoAtiva||typeof LEITURA_COPIA!=="undefined"&&LEITURA_COPIA){var ocupado=new Error("Backup adiado: uma operação local ainda está em andamento.");ocupado.code="backup_ocupado";throw ocupado;}
+  /* etapa 92: na cópia automática (opcoes.leituraCopia) a tela não trava; no backup em arquivo continua como antes */
+  var pacote=opcoes&&opcoes.leituraCopia?await executarLeituraCopia(function(){return criarBackupSalvo(opcoes);}):await executarAcaoTexto(function(){return criarBackupSalvo(opcoes);},true);
   if(!pacote){var salvandoP=new Error("Backup interrompido: aguarde a operação em andamento e confirme o salvamento das alterações antes de tentar novamente.");salvandoP.code="backup_salvando";throw salvandoP;}
   return pacote;
 }
@@ -13146,8 +13232,28 @@ async function salvarPendenciasTexto(){
   if(await salvarNota()!==true)return false;
   return !sujo&&!notaSuja&&!salvando&&!salvandoNota;
 }
+/* etapa 92: a cópia na nuvem lê o que já está salvo sem travar a tela.
+   Antes ela usava executarAcaoTexto: a página inteira ficava inerte e todo toque/tecla era descartado enquanto
+   juntava desenhos e imagens (segundos), cortando o traço de quem estava desenhando.
+   Agora: desenhar e mexer na tela continuam livres; o que for feito depois entra na próxima cópia.
+   As ações de texto (abrir/criar nota, importar backup…) esperam a leitura terminar, para não mudarem os dados no meio dela. */
+var LEITURA_COPIA=null;
+async function executarLeituraCopia(acao){
+  if(typeof RECUPERACAO_INICIAL!=="undefined"&&RECUPERACAO_INICIAL)return false;
+  if(acaoTextoAtiva||LEITURA_COPIA)return false;
+  var soltar;LEITURA_COPIA=new Promise(function(r){soltar=r;});
+  try{
+    if(!await salvarPendenciasTexto())return false;
+    return await acao();
+  }finally{
+    LEITURA_COPIA=null;soltar();
+    if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao&&window.__mesaArmazenamento.recuperacao.estado.bloqueada)mostrarBloqueioImportacao();
+  }
+}
 async function executarAcaoTexto(acao,propagarErro){
   if(typeof RECUPERACAO_INICIAL!=="undefined"&&RECUPERACAO_INICIAL){aviso("Aguarde a verificação de recuperação antes de editar.");return false;}
+  /* etapa 92: se a cópia na nuvem estiver lendo os dados, espera ela terminar (alguns segundos) em vez de recusar */
+  if(typeof LEITURA_COPIA!=="undefined"&&LEITURA_COPIA){estado.textContent="aguardando a cópia na nuvem…";try{await LEITURA_COPIA;}catch(e){}atualizarTentativaTexto();}
   if(acaoTextoAtiva){aviso("Aguarde a operação de salvamento em andamento.");return false;}
   acaoTextoAtiva=true; atualizarTentativaTexto();
   var foco=document.activeElement, travas=[];
@@ -16228,10 +16334,46 @@ tela.innerHTML='<div class="centro"><h2>Abrindo a mesa…</h2><p>Buscando suas o
 })();
 </script>
 
+<style>
+/* etapa 93: aviso de versão nova */
+.aviso-versao{position:fixed;top:10px;left:0;right:0;margin:0 auto;width:fit-content;z-index:10200;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;max-width:min(560px,94vw);padding:10px 14px;border:1px solid var(--calha,#c9c3b8);border-left:4px solid var(--tinta,#1d1d1d);border-radius:8px;background:var(--papel,#fffdf8);color:var(--tinta,#1d1d1d);box-shadow:0 4px 18px rgba(0,0,0,.22);font-size:14px;line-height:1.35}
+.aviso-versao .aviso-versao-acoes{display:flex;gap:8px;align-items:center}
+.aviso-versao button{min-height:34px}
+@media (max-width:600px){.aviso-versao{top:6px;font-size:13.5px}.aviso-versao button{min-height:40px}}
+</style>
 <script>
+/* etapa 93: quando uma versão nova do site é publicada, o service worker novo assume e a página mostra
+   "Há uma versão nova do site" com Recarregar (salva antes) e Depois. A primeira instalação não avisa.
+   A conferência é feita ao abrir, ao voltar para a aba e a cada 30 minutos. */
+function mostrarAvisoVersaoNova(){
+  if(document.getElementById("avisoVersaoNova"))return;
+  var d=document.createElement("div");d.id="avisoVersaoNova";d.className="aviso-versao";d.setAttribute("role","status");
+  d.innerHTML='<span><strong>Há uma versão nova do site.</strong> Recarregue para usar as últimas melhorias.</span><span class="aviso-versao-acoes"><button type="button" class="bt" id="btRecarregarVersao">Recarregar</button><button type="button" class="bt mini" id="btDepoisVersao">Depois</button></span>';
+  document.body.appendChild(d);
+  document.getElementById("btRecarregarVersao").onclick=function(){recarregarVersaoNova(this);};
+  document.getElementById("btDepoisVersao").onclick=function(){d.remove();};
+}
+async function recarregarVersaoNova(bt){
+  if(bt){bt.disabled=true;bt.textContent="Salvando…";}
+  /* salva o que estiver aberto; se ainda sobrar algo, o próprio navegador pergunta antes de sair */
+  try{if(window.EditorDesenho&&window.EditorDesenho.estaAberto&&window.EditorDesenho.estaAberto()&&window.EditorDesenho.salvar)await window.EditorDesenho.salvar();}catch(e){}
+  try{if(window.EditorDesenho&&window.EditorDesenho.aguardarOperacoes)await window.EditorDesenho.aguardarOperacoes();}catch(e){}
+  try{if(typeof salvarPendenciasTexto==="function"&&typeof acaoTextoAtiva!=="undefined"&&!acaoTextoAtiva)await salvarPendenciasTexto();}catch(e){}
+  location.reload();
+}
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    var tinhaVersao = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (tinhaVersao) mostrarAvisoVersaoNova();
+      tinhaVersao = true;
+    });
+    navigator.serviceWorker.register("./sw.js").then((reg) => {
+      var ultima = Date.now();
+      var conferir = () => { if (Date.now() - ultima < 60000) return; ultima = Date.now(); reg.update().catch(() => {}); };
+      setInterval(() => { ultima = 0; conferir(); }, 30 * 60 * 1000);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") conferir(); });
+    }).catch(() => {});
   });
 }
 </script>
