@@ -1194,6 +1194,11 @@ body.eimg-aberto{overflow:hidden}
 .arco-acoes{display:flex;flex-wrap:wrap;gap:2px 10px;margin:2px 8px 6px;font-size:11px}
 .arco-vazio{margin:2px 8px 4px;font-size:11px}
 .arco-novo{margin:4px 8px 2px;font-weight:700}
+/* etapa 109: um arco por vez na lateral */
+.arco-lateral-topo{display:flex;align-items:center;gap:6px;padding:4px 6px 2px}
+.arco-lateral-sel{flex:1;min-width:0;font:700 12.5px var(--gotico);color:var(--tinta);background:var(--papel);border:1px solid var(--calha);border-radius:4px;padding:3px 4px}
+.arco-ocultar{font-size:11px;white-space:nowrap}
+.arco-lateral-info{margin:0 8px 4px;font-size:11px}
 .cap-arco{max-width:100%;font-size:11px;padding:2px 4px;background:var(--papel);color:var(--tinta);border:1px solid var(--calha);border-radius:3px}
 #listaCaps .cap-resumo:has(.cap-arco){flex-wrap:wrap}
 #listaCaps .cap-resumo .cap-arco{flex:1 1 100%;margin:2px 0 0}
@@ -15148,6 +15153,18 @@ async function acaoArco(acao,arcoId,botao){
   else return;
   if(await salvarArcosObra(o,arcos)){desenharLateral();if(telaArcos)desenharArcosObra(true);}
 }
+/* etapa 109: a lateral mostra um arco por vez. O arco escolhido e o "ocultar" ficam guardados por obra neste aparelho.
+   Ao abrir um capítulo de outro arco, a lateral passa para o arco dele. */
+var ARCO_LATERAL=(function(){try{var v=JSON.parse(localStorage.getItem("mesaArcoLateral")||"{}");return{sel:v&&v.sel||{},oculto:v&&v.oculto||{},ultimoCap:null};}catch(e){return{sel:{},oculto:{},ultimoCap:null};}})();
+function guardarArcoLateral(){try{localStorage.setItem("mesaArcoLateral",JSON.stringify({sel:ARCO_LATERAL.sel,oculto:ARCO_LATERAL.oculto}));}catch(e){}}
+function arcoLateralEscolhido(arcos,meus,obraId){
+  var sem=capsSemArco(arcos,meus),validos=arcos.map(function(a){return a.id;});if(sem.length)validos.push("");
+  if(capAtual&&capAtual!==ARCO_LATERAL.ultimoCap&&meus.some(function(c){return c.id===capAtual;})){var dele=arcoDoCapitulo(arcos,capAtual);ARCO_LATERAL.sel[obraId]=dele?dele.id:"";}
+  ARCO_LATERAL.ultimoCap=capAtual;
+  var sel=ARCO_LATERAL.sel[obraId];
+  if(sel==null||validos.indexOf(sel)<0)sel=validos.length?validos[0]:"";
+  ARCO_LATERAL.sel[obraId]=sel;return sel;
+}
 function htmlCapsLateral(meus,arcos){
   function itemCap(c){
     var st=statusCapitulo(c.status), pr=progressoCapitulo(c.progresso);
@@ -15156,15 +15173,18 @@ function htmlCapsLateral(meus,arcos){
       '<span class="contagem">'+pr+'%</span></button><div class="cap-resumo">'+seloCapitulo(st)+'<span>'+esc(c.nPaineis)+(+c.nPaineis===1?' painel':' painéis')+' · '+esc(c.paginas||1)+' pág.</span>'+(arcos.length?htmlSeletorArco(arcos,c.id):'')+'</div>';
   }
   if(!arcos.length)return meus.map(itemCap).join("")+'<button type="button" class="bt-texto arco-novo" data-arco-acao="novo">+ Arco</button>';
-  var html=arcos.map(function(a,k){
-    var lista=capsDoArco(a,meus),aberto=!ARCOS_FECHADOS[a.id]||lista.some(function(c){return c.id===capAtual;});
-    return '<details class="arco-grupo" data-arco-id="'+esc(a.id)+'"'+(aberto?' open':'')+'><summary title="'+esc(a.resumo||a.titulo)+'"><span class="arco-bolinha" aria-hidden="true"></span><span class="arco-nome">'+esc(a.titulo)+'</span><span class="contagem">'+lista.length+' cap. · '+andamentoCaps(lista)+'%</span></summary>'+
-      (lista.length?lista.map(itemCap).join(""):'<p class="vazio-lateral arco-vazio">Nenhum capítulo neste arco. Escolha o arco no seletor de um capítulo.</p>')+
-      '<div class="arco-acoes"><button type="button" class="bt-texto" data-arco-acao="renomear" data-arco="'+esc(a.id)+'">renomear</button>'+(k>0?'<button type="button" class="bt-texto" data-arco-acao="subir" data-arco="'+esc(a.id)+'" aria-label="Subir arco">↑</button>':'')+(k<arcos.length-1?'<button type="button" class="bt-texto" data-arco-acao="descer" data-arco="'+esc(a.id)+'" aria-label="Descer arco">↓</button>':'')+'<button type="button" class="bt-texto risco" data-arco-acao="apagar" data-arco="'+esc(a.id)+'">apagar</button></div></details>';
-  }).join("");
-  var sem=capsSemArco(arcos,meus);
-  if(sem.length)html+='<details class="arco-grupo arco-sem" data-arco-id=""'+(ARCOS_FECHADOS[""]?'':' open')+'><summary><span class="arco-bolinha" aria-hidden="true"></span><span class="arco-nome">Sem arco</span><span class="contagem">'+sem.length+' cap.</span></summary>'+sem.map(itemCap).join("")+'</details>';
-  return html+'<button type="button" class="bt-texto arco-novo" data-arco-acao="novo">+ Arco</button>';
+  var obraId=obraAtual||"",sel=arcoLateralEscolhido(arcos,meus,obraId),oculto=!!ARCO_LATERAL.oculto[obraId],sem=capsSemArco(arcos,meus);
+  var k=-1;arcos.forEach(function(a,n){if(a.id===sel)k=n;});var a=k>-1?arcos[k]:null,lista=a?capsDoArco(a,meus):sem;
+  var opcoes=arcos.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===sel?' selected':'')+'>'+esc(x.titulo)+' ('+capsDoArco(x,meus).length+')</option>';}).join("")+(sem.length?'<option value=""'+(sel===""?' selected':'')+'>Sem arco ('+sem.length+')</option>':'');
+  var html='<div class="arco-grupo arco-lateral'+(a?'':' arco-sem')+'" data-arco-id="'+esc(sel)+'">'+
+    '<div class="arco-lateral-topo"><span class="arco-bolinha" aria-hidden="true"></span><select class="arco-lateral-sel" data-arco-lateral aria-label="Arco mostrado na lateral" title="'+esc(a?(a.resumo||a.titulo):"Capítulos sem arco")+'">'+opcoes+'</select>'+
+    '<button type="button" class="bt-texto arco-ocultar" data-arco-ocultar aria-pressed="'+oculto+'" title="'+(oculto?'Mostrar os capítulos do arco':'Ocultar os capítulos do arco')+'">'+(oculto?'Mostrar':'Ocultar')+'</button></div>'+
+    '<p class="arco-lateral-info contagem">'+lista.length+' cap. · '+andamentoCaps(lista)+'%</p>';
+  if(!oculto){
+    html+=(lista.length?lista.map(itemCap).join(""):'<p class="vazio-lateral arco-vazio">Nenhum capítulo neste arco. Escolha o arco no seletor de um capítulo.</p>');
+    if(a)html+='<div class="arco-acoes"><button type="button" class="bt-texto" data-arco-acao="renomear" data-arco="'+esc(a.id)+'">renomear</button>'+(k>0?'<button type="button" class="bt-texto" data-arco-acao="subir" data-arco="'+esc(a.id)+'" aria-label="Subir arco">↑</button>':'')+(k<arcos.length-1?'<button type="button" class="bt-texto" data-arco-acao="descer" data-arco="'+esc(a.id)+'" aria-label="Descer arco">↓</button>':'')+'<button type="button" class="bt-texto risco" data-arco-acao="apagar" data-arco="'+esc(a.id)+'">apagar</button></div>';
+  }
+  return html+'</div><button type="button" class="bt-texto arco-novo" data-arco-acao="novo">+ Arco</button>';
 }
 function abrirArcosObra(){
   if(!obraAtual||modoNotas)return;
@@ -16954,6 +16974,9 @@ document.querySelector(".rolagem").addEventListener("click",function(ev){
   }
   var abrirArc=ev.target.closest('[data-acao="abrir-arcos"]');
   if(abrirArc){ ev.preventDefault(); ev.stopPropagation(); if(telaArcos) sairArcosObra(); else abrirArcosObra(); return; }
+  var ocArc=ev.target.closest("[data-arco-ocultar]");
+  if(ocArc){ ev.preventDefault(); ev.stopPropagation(); var ob=obraAtual||""; if(ARCO_LATERAL.oculto[ob]) delete ARCO_LATERAL.oculto[ob]; else ARCO_LATERAL.oculto[ob]=true; guardarArcoLateral(); desenharLateral(); return; }
+  if(ev.target.closest("[data-arco-lateral]")) return;
   var acArc=ev.target.closest("[data-arco-acao]");
   if(acArc){ ev.preventDefault(); ev.stopPropagation(); var qualArco=acArc.getAttribute("data-arco-acao");
     if(qualArco==="apagar") confirmarClique(acArc,"apagar?",function(){ acaoArco("apagar",acArc.getAttribute("data-arco"),acArc); });
@@ -16976,7 +16999,7 @@ document.querySelector(".rolagem").addEventListener("click",function(ev){
   }
 });
 
-el("listaCaps").addEventListener("change",function(e){var sel=e.target.closest("[data-cap-arco]");if(sel)moverCapituloParaArco(sel.getAttribute("data-cap-arco"),sel.value);});
+el("listaCaps").addEventListener("change",function(e){var esc2=e.target.closest("[data-arco-lateral]");if(esc2){ARCO_LATERAL.sel[obraAtual||""]=esc2.value;guardarArcoLateral();desenharLateral();return;}var sel=e.target.closest("[data-cap-arco]");if(sel)moverCapituloParaArco(sel.getAttribute("data-cap-arco"),sel.value);});
 el("listaCaps").addEventListener("toggle",function(e){var d=e.target;if(d&&d.classList&&d.classList.contains("arco-grupo")){var idA=d.getAttribute("data-arco-id")||"";if(d.open)delete ARCOS_FECHADOS[idA];else ARCOS_FECHADOS[idA]=true;}},true);
 
 function aoClicarTela(ev){
