@@ -1895,6 +1895,8 @@ body.folheando{overflow:hidden}
 .ed .ed-conv-bts{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .ed .ed-conv-bts select{flex:1;min-width:0;max-width:170px}
 .ed.ed-mobile-ui .ed-traco-pop[data-modo="converter"]{width:min(340px,calc(100% - 24px))}
+/* etapa 105: prévia das formas enquanto calcula */
+.ed .ed-traco-img-previa.ed-formas-calculando{opacity:.55;transition:opacity .2s}
 /* etapa 102: editor no celular, novo visual (só cores e formas; botões, alturas e posições continuam os mesmos) */
 .ed.ed-mobile-ui{--e-bg:#FFFFFF;--e-hd:#F4F5F7;--e-bd:#E4E6EA;--e-dock:#F7F8FA;--e-in:#FFFFFF;--e-tx:#1C1E22;--e-fr:#6A6F78;--e-ac:#EBEFFC;--e-acb:#3557D6;--e-menu:#FFFFFF;--e-entorno-auto:#E8EAEE}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ed.ed-mobile-ui{--e-bg:#1A1B1E;--e-hd:#232528;--e-bd:#2E3136;--e-dock:#17181B;--e-in:#1E2023;--e-tx:#ECEDEF;--e-fr:#9A9FA8;--e-ac:#252F55;--e-acb:#7D97F2;--e-menu:#1E2023;--e-entorno-auto:#111214}}
@@ -5380,7 +5382,7 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
     menu("Editar",mi("desfazer","Desfazer","Ctrl+Z")+mi("refazer","Refazer","Ctrl+Y")+'<hr>'+mi("m-cortar","Cortar","Ctrl+X")+mi("m-copiar","Copiar","Ctrl+C")+mi("m-colar","Colar","Ctrl+V")+mi("m-apagar","Apagar seleção","Del"))+
     menu("Camada",mi("c-nova","Nova camada")+mi("c-dup","Duplicar camada")+mi("c-mescla","Mesclar com a de baixo")+mi("c-apaga","Apagar camada")+'<hr>'+mi("c-sobe","Subir camada")+mi("c-desce","Descer camada")+'<hr>'+mi("camadas-preparar","Preparar camadas de mangá")+'<hr>'+mi("c-parte","Inserir parte do corpo…")+mi("c-parte-ajustar","Ajustar parte do corpo na folha"))+
     menu("Seleção",mi("sel-retangulo","Área retangular")+mi("sel-elipse","Área elíptica")+mi("sel-laco","Laço livre")+'<hr>'+mi("m-sel-tudo","Selecionar tudo","Ctrl+A")+mi("m-sel-nada","Desfazer seleção","Esc")+mi("sel-copiar","Copiar área")+mi("sel-cortar","Recortar área")+mi("sel-duplicar","Duplicar área")+mi("sel-nova-camada","Duplicar em nova camada")+'<hr>'+mi("s-fh","Espelhar horizontalmente")+mi("s-fv","Espelhar verticalmente")+mi("s-gira","Girar 90°"))+
-    menu("Imagem",mi("img-converter-ferr","Converter com a ferramenta escolhida")+mi("img-tom-desenho","Escolher tom de lápis/caneta…")+'<hr>'+mi("img-ajustar-folha","Ajustar imagem à folha")+mi("img-esticar-folha","Esticar na folha (cobrir sem cortar)")+mi("img-preencher-folha","Preencher folha (cortar bordas)")+mi("img-traco-manga","Transformar em traço de mangá… (fundo transparente)")+mi("img-separar-contorno","Separar contorno (guia azul e camada para o seu traço)")+mi("img-tornar-editavel","Editar a imagem como desenho")+'<hr>'+mi("img-desenho-colorido","Transformar em desenho: Lápis de cor")+mi("img-desenho-aquarela","Transformar em desenho: Aquarela")+mi("img-remover","Retirar imagem da camada ativa")+mi("img-original","Restaurar imagem original")+mi("img-filtro-vintage","Filtro: Vintage")+mi("img-filtro-negativo","Filtro: Negativo")+mi("img-recortar","Recortar camada à seleção"))+ 
+    menu("Imagem",mi("img-converter-ferr","Converter com a ferramenta escolhida")+mi("img-tom-desenho","Escolher tom de lápis/caneta…")+'<hr>'+mi("img-ajustar-folha","Ajustar imagem à folha")+mi("img-esticar-folha","Esticar na folha (cobrir sem cortar)")+mi("img-preencher-folha","Preencher folha (cortar bordas)")+mi("img-traco-manga","Transformar em traço de mangá… (fundo transparente)")+mi("img-separar-contorno","Separar contorno (guia azul e camada para o seu traço)")+mi("img-formas","Simplificar em formas (formas limpas com ângulos retos)")+mi("img-tornar-editavel","Editar a imagem como desenho")+'<hr>'+mi("img-desenho-colorido","Transformar em desenho: Lápis de cor")+mi("img-desenho-aquarela","Transformar em desenho: Aquarela")+mi("img-remover","Retirar imagem da camada ativa")+mi("img-original","Restaurar imagem original")+mi("img-filtro-vintage","Filtro: Vintage")+mi("img-filtro-negativo","Filtro: Negativo")+mi("img-recortar","Recortar camada à seleção"))+ 
     menu("Balão",mi("b-novo","Novo balão no centro")+mi("b-dup","Duplicar balão")+mi("b-frente","Trazer para a frente")+mi("b-apaga","Apagar balão"))+
     menu("Texto",mi("txt-novo","Novo texto no centro")+mi("txt-abrir","Janela de textos","Shift+X")+'<hr>'+mi("sfx-novo","Nova onomatopeia")+mi("sfx-abrir","Janela de onomatopeias","Shift+O"))+
     menu("Visualizar",mi("entorno-abrir","Cor do entorno…")+mi("capa-guias","Guias da capa")+mi("capa-guias-exp","Guias da capa na exportação")+mi("papel-guias","Guias do papel")+mi("ferramentas-escolher","Escolher ferramentas visíveis…")+mi("tema","Tema: claro, escuro ou automático")+'<hr>'+mi("zoom+","Aumentar zoom","Ctrl+ +")+mi("zoom-","Diminuir zoom","Ctrl+ −")+mi("ajustar","Ajustar à tela","0")+mi("preencher","Preencher toda a área")+mi("zoom100","Tamanho real (100%)"))+
@@ -5452,6 +5454,10 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
       '<label class="ed-lin" data-g="tol">Modo <select data-r="pPreModo" aria-label="Modo de preenchimento"><option value="solido">Preenchimento sólido</option><option value="linear">Degradê linear</option><option value="radial">Degradê radial</option><option value="laco">Preenchimento por laço</option></select></label>'+
       '<label class="ed-lin" data-g="tol">Tolerância <input type="range" data-r="pTol" min="1" max="255"><output data-r="pTolV"></output></label>'+
       '<label class="ed-lin" data-g="ref">Amostrar <select data-r="pAmostra" aria-label="Camadas que limitam o preenchimento"><option value="uma">Esta camada</option><option value="todas">Todas as camadas visíveis</option></select></label>'+
+      '<label class="ed-lin" data-g="tol">Fechar brechas <input type="range" data-r="pBrecha" min="0" max="10" step="1" aria-label="Fechar brechas da linha"><output data-r="pBrechaV"></output></label>'+
+      '<label class="ed-lin" data-g="tol">Expandir <input type="range" data-r="pExpandir" min="0" max="6" step="1" aria-label="Expandir por baixo da linha"><output data-r="pExpandirV"></output></label>'+
+      '<label class="ed-lin ed-chk" data-g="tol"><input type="checkbox" data-r="pFuros"> Tapar furinhos</label>'+
+      '<label class="ed-lin ed-chk" data-g="tol"><input type="checkbox" data-r="pCamCores"> Pintar numa camada “Cores”, abaixo do traço</label>'+
       '<p class="ed-folha-nota" data-g="tol" data-r="preDica"></p>'+
       '<label class="ed-lin ed-chk" data-g="fill"><input type="checkbox" data-r="pFill"> Preencher forma</label>'+
       '<div class="ed-forma-opcoes" data-g="forma">'+
@@ -5862,7 +5868,7 @@ function abrir(opts){
       if(S!==s)return;
       if(!c||!c.blob)throw erroLeituraImagem("Uma camada do desenho não está disponível.","registro_imagem");
       var L=criarCamada(c.nome||"Camada",c.id);
-      L.vis=c.vis!==false; L.bloqueada=!!c.bloqueada; L.op=c.op==null?100:c.op; L.modo=c.modo||"normal"; L.tipo=c.tipo||(/^Imagem:/i.test(L.nome)?"imagem":null); L.sobreImagemId=c.sobreImagemId||null; L.manequim3d=dadosBaseManequim(c.manequim3d); L.parteCorpo=dadosParteCorpo(c.parteCorpo); if(c.letreiro&&!L.parteCorpo)L.bloqueada=false; /* etapa 85: camada que era letreiro vira camada comum */ L.blob=c.blob||null; L.originalBlob=c.originalBlob||null; L.sujo=false;
+      L.vis=c.vis!==false; L.bloqueada=!!c.bloqueada; L.op=c.op==null?100:c.op; L.modo=c.modo||"normal"; L.tipo=c.tipo||(/^Imagem:/i.test(L.nome)?"imagem":null); L.sobreImagemId=c.sobreImagemId||null; L.coresDe=c.coresDe||null; L.manequim3d=dadosBaseManequim(c.manequim3d); L.parteCorpo=dadosParteCorpo(c.parteCorpo); if(c.letreiro&&!L.parteCorpo)L.bloqueada=false; /* etapa 85: camada que era letreiro vira camada comum */ L.blob=c.blob||null; L.originalBlob=c.originalBlob||null; L.sujo=false;
       camadas[indice]=L;
       return decodificar(c.blob).then(function(img){
         if(!img)throw erroLeituraImagem("Uma imagem do desenho não pôde ser aberta.","registro_imagem");
@@ -6036,7 +6042,7 @@ function salvarAgora(){
     revisao=s.revisao||0;camadas=s.camadas.slice();
     rec={v:1,w:s.dim.w,h:s.dim.h,ativa:s.ativa,baloes:s.baloes.map(cloneBal),camadas:[]};if(s.papel)rec.papel=s.papel;
     return Promise.all(camadas.map(function(L){
-      var c={id:L.id,nome:L.nome,tipo:L.tipo||null,sobreImagemId:L.sobreImagemId||null,manequim3d:dadosBaseManequim(L.manequim3d),parteCorpo:dadosParteCorpo(L.parteCorpo),vis:L.vis,bloqueada:!!L.bloqueada,op:L.op,modo:L.modo,blob:L.blob,originalBlob:L.originalBlob||null};
+      var c={id:L.id,nome:L.nome,tipo:L.tipo||null,sobreImagemId:L.sobreImagemId||null,coresDe:L.coresDe||null,manequim3d:dadosBaseManequim(L.manequim3d),parteCorpo:dadosParteCorpo(L.parteCorpo),vis:L.vis,bloqueada:!!L.bloqueada,op:L.op,modo:L.modo,blob:L.blob,originalBlob:L.originalBlob||null};
       if(L.blob&&!L.sujo)return Promise.resolve(c);
       return new Promise(function(res,rejeitar){
         try{L.cv.toBlob(function(b){if(!b||!b.size){rejeitar(new Error("Falha ao preparar a imagem da camada."));return;}c.blob=b;res(c);},"image/png");}catch(e){rejeitar(e);}
@@ -6848,13 +6854,19 @@ function desenharLiquifyOver(c){
   c.save();c.strokeStyle="rgba(26,115,232,.9)";c.lineWidth=1.2;c.setLineDash([4,3]);c.beginPath();c.arc(p.x,p.y,LIQ.tam/2*z,0,TAU);c.stroke();c.restore();
 }
 /* ---------- preenchimento no estilo do Sketchbook: sólido, degradê linear/radial e laço (etapa 44) ---------- */
+function mostrarOpcoesBalde(){
+  var o=opcoesBalde();
+  if(E.pBrecha){E.pBrecha.value=o.brecha;E.pBrechaV.textContent=o.brecha?o.brecha+" px":"desligado";}
+  if(E.pExpandir){E.pExpandir.value=o.expandir;E.pExpandirV.textContent=o.expandir+" px";}
+  if(E.pFuros)E.pFuros.checked=o.furos; if(E.pCamCores)E.pCamCores.checked=o.cores;
+}
 function atualizarDicaPreench(){
   if(!E.preDica)return;var m=CFG.preModo||"solido";
-  E.preDica.textContent=m==="solido"?"Toque numa área fechada para pintá-la com a cor atual.":m==="laco"?"Contorne a área com o dedo ou a caneta: ela é pintada ao soltar.":"Toque na área e arraste para dar direção e tamanho. Depois ajuste os marcadores e toque em ✓ Aplicar (Enter).";
+  E.preDica.textContent=m==="solido"?"Toque numa área fechada para pintá-la com a cor atual; segure e arraste para pintar várias áreas de uma vez. Se vazar por um buraquinho na linha, suba \"Fechar brechas\"; se sobrar borda branca no traço, suba \"Expandir\"."+(opcoesBalde().cores?" As cores vão para a camada \"Cores\", abaixo do traço.":""):m==="laco"?"Contorne a área com o dedo ou a caneta: ela é pintada ao soltar.":"Toque na área e arraste para dar direção e tamanho. Depois ajuste os marcadores e toque em ✓ Aplicar (Enter).";
 }
 function preenchDown(w,e,q){
   var m=CFG.preModo||"solido";
-  if(m==="solido"){balde(w);return;}
+  if(m==="solido"){baldeArrastando(w,e);return;}
   if(m==="laco"){if(!camadaPintavel())return;var pts=[{x:w.x,y:w.y}];S.laco={pts:pts};S.opArr={pid:e.pointerId,move:function(w2){var u=pts[pts.length-1];if(Math.hypot(w2.x-u.x,w2.y-u.y)*S.z>=2)pts.push({x:w2.x,y:w2.y});},up:function(){S.laco=null;preencherLaco(pts);}};return;}
   degradeDown(w,e);
 }
@@ -7029,6 +7041,7 @@ function abrirConversaoImagem(origem){
   function bts(l){return l.map(function(x){return '<button type="button" class="bt mini" data-ed="'+x[0]+'"'+(x[2]?' title="'+esc(x[2])+'"':'')+'>'+x[1]+'</button>';}).join("");}
   pop.innerHTML='<h3>Converter imagem</h3><p>Age na imagem da camada ativa.</p>'+
     '<div class="ed-conv-grupo ed-conv-tracos"><span>Traços</span><div class="ed-conv-bts">'+bts([["img-separar-contorno","Separar contorno","Contorno azul numa camada guia, imagem mais clara e uma camada vazia por cima para o seu traço"],["img-traco-manga","Traço de mangá…","Contorno, nanquim ou lápis numa camada nova, com prévia (fundo transparente)"]])+'</div></div>'+
+    '<div class="ed-conv-grupo ed-conv-formas"><span>Formas</span><div class="ed-conv-bts">'+bts([["img-formas","Simplificar em formas…","Formas chapadas e limpas, com ângulos retos, para contornar e dar o seu estilo"]])+'</div></div>'+
     '<div class="ed-conv-grupo"><span>Desenho em cores</span><div class="ed-conv-bts">'+bts([["img-desenho-colorido","Lápis de cor"],["img-desenho-aquarela","Aquarela"]])+'</div></div>'+
     '<div class="ed-conv-grupo"><span>Com uma ferramenta</span><div class="ed-conv-bts"><select data-r="imgFerr" aria-label="Ferramenta para converter a imagem">'+HTML_OPCOES_CONVERSAO+'</select>'+bts([["img-converter-ferr","Converter"]])+'</div></div>'+
     '<div class="ed-conv-grupo"><span>Outras</span><div class="ed-conv-bts">'+bts([["img-tornar-editavel","Editar","A imagem vira camada de desenho: as ferramentas agem direto nela"],["img-tom-desenho","Tom do lápis/caneta…"]])+'</div></div>'+
@@ -8167,53 +8180,94 @@ function camadaPintavel(){
   if(!L.vis){ aviso("A camada está oculta. Mostre-a para pintar."); return null; } if(L.bloqueada){ aviso("Desbloqueie a camada antes de pintar."); return null; }
   return L;
 }
-/* Região do balde: máscara da área tocada (já crescida 1 px para cobrir o serrilhado). */
-function regiaoPreench(w,L){
-  var W=S.dim.w, H=S.dim.h, sx=Math.floor(w.x), sy=Math.floor(w.y);
-  if(sx<0||sy<0||sx>=W||sy>=H) return null;
-  var ref;
-  if(CFG.ref){
-    ref=novoCanvas(W,H); var rc=ref.getContext("2d");
-    rc.fillStyle="#fff"; rc.fillRect(0,0,W,H); camadasEm(rc,false);
-  }else ref=L.cv;
-  var dt=ref.getContext("2d").getImageData(0,0,W,H).data;
-  var i0=(sy*W+sx)*4, r0=dt[i0], g0=dt[i0+1], b0=dt[i0+2], a0=dt[i0+3];
-  var tol=clamp((CFG.tolerancia==null?61:CFG.tolerancia)-1,0,254);
-  function casa(i){
-    var j=i*4;
-    return (Math.abs(dt[j]-r0)+Math.abs(dt[j+1]-g0)+Math.abs(dt[j+2]-b0)+Math.abs(dt[j+3]-a0))/4<=tol;
+/* etapa 107: opções do balde (valem enquanto o site está aberto, como a Tolerância) */
+function opcoesBalde(){ return {brecha:clamp(CFG.baldeBrecha==null?2:+CFG.baldeBrecha,0,10),expandir:clamp(CFG.baldeExpandir==null?2:+CFG.baldeExpandir,0,6),furos:CFG.baldeFuros!==false,cores:!!CFG.baldeCores}; }
+/* Pixels da referência do balde: todas as camadas visíveis sobre branco, ou só a camada indicada. */
+function dadosAmostraPreench(L){
+  var W=S.dim.w,H=S.dim.h,ref;
+  if(CFG.ref){ ref=novoCanvas(W,H); var rc=ref.getContext("2d"); rc.fillStyle="#fff"; rc.fillRect(0,0,W,H); camadasEm(rc,false); }
+  else ref=L.cv;
+  return ref.getContext("2d").getImageData(0,0,W,H).data;
+}
+/* Núcleo do balde, sem página: dt = RGBA (W×H), semente (sx,sy), o = {tol, brecha, expandir, furos, corSemente}.
+   Devolve {mask (recortada), bx0, by0, bw, bh, cor} ou null.
+   - Fechar brechas: as linhas são engrossadas por metade da brecha só para achar a área; depois a área volta até a linha de verdade.
+   - Tapar furinhos: buracos pequenos dentro da área (lápis com textura, pontinhos) também entram.
+   - Expandir: a cor entra N px por baixo da linha (só por pixels de linha, não invade a área vizinha; com o.sob, só onde algum traço fica por cima). */
+function calcularRegiaoBalde(dt,W,H,sx,sy,o){
+  var i0=(sy*W+sx)*4,r0=dt[i0],g0=dt[i0+1],b0=dt[i0+2],a0=dt[i0+3],tol=o.tol,N=W*H,i,x,y,k;
+  if(o.corSemente){ var c=o.corSemente; if((Math.abs(c[0]-r0)+Math.abs(c[1]-g0)+Math.abs(c[2]-b0)+Math.abs(c[3]-a0))/4>tol) return null; }
+  var casa=new Uint8Array(N);
+  for(i=0;i<N;i++){ var j=i*4; casa[i]=(Math.abs(dt[j]-r0)+Math.abs(dt[j+1]-g0)+Math.abs(dt[j+2]-b0)+Math.abs(dt[j+3]-a0))/4<=tol?1:0; }
+  /* erosão quadrada de raio r: livre só onde não há linha a até r px */
+  function erodir(a,r){
+    var t=new Uint8Array(N),u=new Uint8Array(N),run;
+    for(y=0;y<H;y++){ var base=y*W; run=0; var ult=-1e9; /* última posição de zero */
+      var prox=new Int32Array(W); var nz=1e9; for(x=W-1;x>=0;x--){ if(!a[base+x]) nz=x; prox[x]=nz; }
+      for(x=0;x<W;x++){ if(!a[base+x]) ult=x; t[base+x]=(x-ult>r&&prox[x]-x>r)?1:0; } }
+    for(x=0;x<W;x++){ var ultY=-1e9,nzY=1e9,proxY=new Int32Array(H); for(y=H-1;y>=0;y--){ if(!t[y*W+x]) nzY=y; proxY[y]=nzY; }
+      for(y=0;y<H;y++){ if(!t[y*W+x]) ultY=y; u[y*W+x]=(y-ultY>r&&proxY[y]-y>r)?1:0; } }
+    return u;
   }
-  var mask=new Uint8Array(W*H), pilha=[sx,sy], minx=sx, maxx=sx, miny=sy, maxy=sy;
+  var r=Math.ceil((o.brecha||0)/2),livre=casa;
+  if(r>0){ livre=erodir(casa,r); if(!livre[sy*W+sx]){ livre=casa; r=0; } }
+  if(!livre[sy*W+sx]) return null;
+  /* preenchimento por linhas */
+  var mask=new Uint8Array(N),pilha=[sx,sy],minx=sx,maxx=sx,miny=sy,maxy=sy;
   while(pilha.length){
-    var y=pilha.pop(), x=pilha.pop(), i=y*W+x;
-    if(mask[i]||!casa(i)) continue;
-    var xl=x, xr=x;
-    while(xl>0&&!mask[y*W+xl-1]&&casa(y*W+xl-1)) xl--;
-    while(xr<W-1&&!mask[y*W+xr+1]&&casa(y*W+xr+1)) xr++;
-    var k;
+    y=pilha.pop(); x=pilha.pop(); i=y*W+x;
+    if(mask[i]||!livre[i]) continue;
+    var xl=x,xr=x;
+    while(xl>0&&!mask[y*W+xl-1]&&livre[y*W+xl-1]) xl--;
+    while(xr<W-1&&!mask[y*W+xr+1]&&livre[y*W+xr+1]) xr++;
     for(k=xl;k<=xr;k++) mask[y*W+k]=1;
     if(xl<minx) minx=xl; if(xr>maxx) maxx=xr; if(y<miny) miny=y; if(y>maxy) maxy=y;
-    for(var dy=-1;dy<=1;dy+=2){
-      var ny=y+dy; if(ny<0||ny>=H) continue;
-      var preso=false;
-      for(k=xl;k<=xr;k++){
-        var ok=!mask[ny*W+k]&&casa(ny*W+k);
-        if(ok&&!preso){ pilha.push(k,ny); preso=true; } else if(!ok) preso=false;
-      }
+    for(var dy=-1;dy<=1;dy+=2){ var ny=y+dy; if(ny<0||ny>=H) continue; var preso=false;
+      for(k=xl;k<=xr;k++){ var ok=!mask[ny*W+k]&&livre[ny*W+k]; if(ok&&!preso){ pilha.push(k,ny); preso=true; } else if(!ok) preso=false; } }
+  }
+  /* cresce n passos (vizinhança 4) só por pixels em que pode(i) */
+  function crescer(n,pode){
+    for(var passo=0;passo<n;passo++){
+      var x0=Math.max(0,minx-1),x1=Math.min(W-1,maxx+1),y0=Math.max(0,miny-1),y1=Math.min(H-1,maxy+1),novos=[];
+      for(var yy=y0;yy<=y1;yy++) for(var xx=x0;xx<=x1;xx++){ var q=yy*W+xx; if(mask[q]||!pode(q)) continue;
+        if((xx>0&&mask[q-1]===1)||(xx<W-1&&mask[q+1]===1)||(yy>0&&mask[q-W]===1)||(yy<H-1&&mask[q+W]===1)) novos.push(q); }
+      if(!novos.length) break;
+      for(var m=0;m<novos.length;m++){ var q2=novos[m],qx=q2%W,qy=(q2/W)|0; mask[q2]=1; if(qx<minx)minx=qx; if(qx>maxx)maxx=qx; if(qy<miny)miny=qy; if(qy>maxy)maxy=qy; }
     }
   }
-  /* cresce 1 px para cobrir o serrilhado das linhas */
-  var bx0=Math.max(0,minx-1), by0=Math.max(0,miny-1), bx1=Math.min(W-1,maxx+1), by1=Math.min(H-1,maxy+1);
-  var bw=bx1-bx0+1, bh=by1-by0+1, m2=new Uint8Array(bw*bh), yy, xx;
-  for(yy=by0;yy<=by1;yy++) for(xx=bx0;xx<=bx1;xx++){
-    var q=yy*W+xx, m=mask[q];
-    if(!m){
-      if(xx>0&&mask[q-1]) m=1; else if(xx<W-1&&mask[q+1]) m=1;
-      else if(yy>0&&mask[q-W]) m=1; else if(yy<H-1&&mask[q+W]) m=1;
-    }
-    m2[(yy-by0)*bw+(xx-bx0)]=m;
+  if(r>0) crescer(r+1,function(q){ return casa[q]===1; });
+  /* furinhos: buracos que não tocam a borda da caixa e são pequenos */
+  if(o.furos){
+    var bw0=maxx-minx+1,bh0=maxy-miny+1,vis=new Uint8Array(bw0*bh0),fila=[],lim=Math.max(24,Math.round(N/40000));
+    function idx(xx,yy){ return (yy-miny)*bw0+(xx-minx); }
+    for(x=minx;x<=maxx;x++){ [miny,maxy].forEach(function(yy){ var q=yy*W+x; if(!mask[q]&&!vis[idx(x,yy)]){ vis[idx(x,yy)]=1; fila.push(x,yy); } }); }
+    for(y=miny;y<=maxy;y++){ [minx,maxx].forEach(function(xx){ var q=y*W+xx; if(!mask[q]&&!vis[idx(xx,y)]){ vis[idx(xx,y)]=1; fila.push(xx,y); } }); }
+    function espalhar(f,lista){ var cab=0; while(cab<f.length){ var fx=f[cab++],fy=f[cab++]; if(lista) lista.push(fy*W+fx);
+      var vz=[[fx-1,fy],[fx+1,fy],[fx,fy-1],[fx,fy+1]]; for(var v=0;v<4;v++){ var nx=vz[v][0],ny2=vz[v][1]; if(nx<minx||nx>maxx||ny2<miny||ny2>maxy) continue; var t2=idx(nx,ny2); if(vis[t2]||mask[ny2*W+nx]) continue; vis[t2]=1; f.push(nx,ny2); } } }
+    espalhar(fila,null);
+    for(y=miny;y<=maxy;y++) for(x=minx;x<=maxx;x++){ var t3=idx(x,y); if(vis[t3]||mask[y*W+x]) continue; vis[t3]=1; var lista=[]; espalhar([x,y],lista);
+      if(lista.length<=lim) for(var z=0;z<lista.length;z++) mask[lista[z]]=2; }
+    for(i=0;i<N;i++) if(mask[i]===2) mask[i]=1;
   }
-  return {mask:m2,bx0:bx0,by0:by0,bw:bw,bh:bh};
+  /* expandir por baixo da linha: 1 px sempre (como antes); o resto só onde há traço por cima (o.sob), para não comer linhas de camadas de baixo */
+  crescer(1,function(q){ return casa[q]===0; });
+  if((o.expandir|0)>1) crescer((o.expandir|0)-1,function(q){ return casa[q]===0&&(!o.sob||o.sob[q]===1); });
+  var bx0=minx,by0=miny,bw=maxx-minx+1,bh=maxy-miny+1,m2=new Uint8Array(bw*bh);
+  for(y=by0;y<=maxy;y++) for(x=bx0;x<=maxx;x++) m2[(y-by0)*bw+(x-bx0)]=mask[y*W+x]?1:0;
+  return {mask:m2,bx0:bx0,by0:by0,bw:bw,bh:bh,cor:[r0,g0,b0,a0]};
+}
+/* Onde há algo por cima da pintura: a própria camada (pinta por baixo dela) e as camadas visíveis acima. */
+function mascaraPorCima(L){
+  var W=S.dim.w,H=S.dim.h,c=novoCanvas(W,H),x=c.getContext("2d"),i=S.camadas.indexOf(L);
+  for(var k=Math.max(0,i);k<S.camadas.length;k++){ var C=S.camadas[k]; if(C===L||C.vis!==false) x.drawImage(C.cv,0,0); }
+  var d=x.getImageData(0,0,W,H).data,m=new Uint8Array(W*H); for(var q=0;q<m.length;q++) m[q]=d[q*4+3]>0?1:0; return m;
+}
+/* Região do balde na página (usada também pelos degradês). */
+function regiaoPreench(w,L,o){
+  o=o||{}; var W=S.dim.w,H=S.dim.h,sx=Math.floor(w.x),sy=Math.floor(w.y);
+  if(sx<0||sy<0||sx>=W||sy>=H) return null;
+  var ob=opcoesBalde();
+  return calcularRegiaoBalde(o.dados||dadosAmostraPreench(L),W,H,sx,sy,{tol:clamp((CFG.tolerancia==null?61:CFG.tolerancia)-1,0,254),brecha:ob.brecha,expandir:ob.expandir,furos:ob.furos,corSemente:o.corSemente||null,sob:ob.expandir>1?(o.sob||mascaraPorCima(o.sobDe||L)):null});
 }
 function pintarNaCamada(L,cv,bx0,by0,modoComp){
   var bw=cv.width,bh=cv.height,antes=recortar(L.cv,bx0,by0,bw,bh);
@@ -8223,14 +8277,53 @@ function pintarNaCamada(L,cv,bx0,by0,modoComp){
   empurrar({t:"px",layer:L.id,x:bx0,y:by0,antes:antes,depois:depois});
   pedir(true);
 }
-function balde(w){
-  commitFlut();
-  var L=camadaPintavel(); if(!L) return;
-  var R=regiaoPreench(w,L); if(!R) return;
+/* etapa 107: onde o balde pinta. Sem "camada Cores": na camada ativa, por baixo do traço.
+   Com ela: numa camada "Cores" logo abaixo da camada do traço (criada na primeira vez), e o traço limita a pintura. */
+function ehCamadaCores(C,A){ return !!C&&(A?C.coresDe===A.id||(!C.coresDe&&/^Cores\b/.test(C.nome||"")):!!C.coresDe||/^Cores\b/.test(C.nome||"")); }
+function alvoBalde(){
+  var A=camadaPintavel(); if(!A) return null;
+  if(!opcoesBalde().cores) return {L:A,amostra:A,modo:"destination-over"};
+  var i=S.camadas.indexOf(A);
+  if(ehCamadaCores(A)) return {L:A,amostra:porId(A.coresDe)||S.camadas[i+1]||A,modo:"source-over"};
+  var B=S.camadas[i-1];
+  if(ehCamadaCores(B,A)){ if(!B.vis){ aviso("A camada \""+B.nome+"\" está oculta. Mostre-a para pintar."); return null; } if(B.bloqueada){ aviso("Desbloqueie a camada \""+B.nome+"\" antes de pintar."); return null; } return {L:B,amostra:A,modo:"source-over"}; }
+  return {L:null,linha:A,amostra:A,modo:"source-over"};
+}
+function balde(w,G){
+  if(!G) commitFlut();
+  var W=S.dim.w,H=S.dim.h,px=Math.floor(w.x),py=Math.floor(w.y);
+  if(px<0||py<0||px>=W||py>=H) return false;
+  if(G&&G.feito[py*W+px]) return false;
+  var A=alvoBalde(); if(!A) return false;
+  var R=regiaoPreench(w,A.amostra,{dados:dadosAmostraPreench(A.amostra),corSemente:G?G.cor:null,sobDe:A.L||A.linha}); if(!R) return false;
+  if(G&&!G.cor) G.cor=R.cor;
+  var itens=[],L=A.L;
+  if(!L){
+    var antesE=estadoEstrutura(); L=criarCamada("Cores"); L.coresDe=A.linha.id;
+    S.camadas.splice(S.camadas.indexOf(A.linha),0,L); S.ativa=A.linha.id;
+    itens.push({t:"estrutura",antes:antesE,depois:estadoEstrutura()}); listaCamadas();
+    aviso("Criei a camada \"Cores\" logo abaixo de \""+A.linha.nome+"\". As cores do balde vão para ela e o traço continua por cima.");
+  }
   var tc=novoCanvas(R.bw,R.bh), tcx=tc.getContext("2d"), id=tcx.createImageData(R.bw,R.bh), od=id.data, rgb=hexRgb(CFG.cor);
   for(var q=0;q<R.mask.length;q++) if(R.mask[q]){ var o=q*4; od[o]=rgb[0]; od[o+1]=rgb[1]; od[o+2]=rgb[2]; od[o+3]=255; }
   tcx.putImageData(id,0,0);
-  pintarNaCamada(L,tc,R.bx0,R.by0);
+  var antes=recortar(L.cv,R.bx0,R.by0,R.bw,R.bh);
+  L.cx.save(); L.cx.globalCompositeOperation=A.modo; L.cx.drawImage(tc,R.bx0,R.by0); L.cx.restore();
+  itens.push({t:"px",layer:L.id,x:R.bx0,y:R.by0,antes:antes,depois:recortar(L.cv,R.bx0,R.by0,R.bw,R.bh)}); L.sujo=true;
+  if(G){ for(var yy=0;yy<R.bh;yy++) for(var xx=0;xx<R.bw;xx++) if(R.mask[yy*R.bw+xx]) G.feito[(R.by0+yy)*W+R.bx0+xx]=1; G.itens.push.apply(G.itens,itens); }
+  else empurrar(itens.length>1?{t:"grupo",itens:itens}:itens[0]);
+  pedir(true); return true;
+}
+/* Pintar arrastando: o toque pinta a área; passando por outras áreas da mesma cor, elas também são pintadas. Um só Ctrl+Z. */
+function baldeArrastando(w,e){
+  commitFlut(); if(!camadaPintavel()) return;
+  var G={itens:[],feito:new Uint8Array(S.dim.w*S.dim.h),cor:null,ult:{x:w.x,y:w.y}};
+  balde(w,G);
+  S.opArr={pid:e.pointerId,move:function(w2){
+      var dx=w2.x-G.ult.x,dy=w2.y-G.ult.y,d=Math.hypot(dx,dy),passo=Math.max(1,3/(S.z||1)),n=Math.max(1,Math.ceil(d/passo));
+      for(var k=1;k<=n;k++) balde({x:G.ult.x+dx*k/n,y:G.ult.y+dy*k/n},G);
+      G.ult={x:w2.x,y:w2.y};
+    },up:function(){ if(G.itens.length) empurrar(G.itens.length>1?{t:"grupo",itens:G.itens}:G.itens[0]); }};
 }
 function gota(w){
   var x=Math.floor(w.x), y=Math.floor(w.y);
@@ -8556,8 +8649,12 @@ function trocarFerr(n){
   if(S.retLaco) alternarLacoReticula(false);
   if(S.decoEdit) confirmarDeco();
   if(S.movLinhas) alternarMovLinhas(false);
-  S.ferr=n; CFG.ferr=n; CFG.ultimo[grupoDe(n).id]=n; atualizarFerr(); pedir(true);
+  S.ferr=n; CFG.ferr=n; CFG.ultimo[grupoDe(n).id]=n; if(ehFerrTraco(n)) CFG.ultimoTraco=n; atualizarFerr(); pedir(true);
 }
+/* etapa 106: ferramenta para a camada "Meu traço" — o último lápis, lapiseira ou caneta usado; se nenhum, a Caneta G */
+function ehFerrTraco(f){ if(!f) return false; for(var i=0;i<GRUPOS.length;i++) if(GRUPOS[i].ferrs.indexOf(f)>-1) return GRUPOS[i].id==="lapis"||GRUPOS[i].id==="lapiseira"||GRUPOS[i].id==="caneta"; return false; }
+function ferrParaMeuTraco(){ if(ehFerrTraco(CFG.ultimoTraco)) return CFG.ultimoTraco; if(S&&ehFerrTraco(S.ferr)) return S.ferr; return "caneta"; }
+function irParaMeuTraco(){ var f=ferrParaMeuTraco(); if(S&&S.ferr!==f) trocarFerr(f); return f; }
 function proximaFerramentaGrupo(id){
   var g=GRUPOS.filter(function(g){return g.id===id;})[0]; if(!g) return;
   var visiveis=g.ferrs.filter(ferrVisivel);if(!visiveis.length)visiveis=g.ferrs.filter(function(f){return !ferramentaOculta("f:"+f);});var giro=visiveis.length?visiveis:g.ferrs;
@@ -8605,7 +8702,7 @@ function atualizarFerr(){
   if(ACAO_TIPOS[n])atualizarAcaoProps(n);
   if(FUNDOS[n]){RETICULA_CFG.deco=FUNDOS[n];RETICULA_CFG=RETICULA.normalizar(RETICULA_CFG);try{localStorage.setItem("mesa.ed.reticula.v1",JSON.stringify(RETICULA_CFG));}catch(e){}atualizarFundoProps();}
   if(E.pLiqModo){E.pLiqModo.value=LIQ.modo;E.pLiqTam.value=LIQ.tam;E.pLiqTamV.textContent=LIQ.tam;E.pLiqForca.value=LIQ.forca;E.pLiqForcaV.textContent=LIQ.forca;}
-  E.pTol.value=CFG.tolerancia; E.pTolV.textContent=CFG.tolerancia; if(E.pAmostra)E.pAmostra.value=CFG.ref?"todas":"uma"; if(E.pPreModo)E.pPreModo.value=CFG.preModo||"solido"; atualizarDicaPreench(); E.pFill.checked=CFG.preencher;
+  E.pTol.value=CFG.tolerancia; E.pTolV.textContent=CFG.tolerancia; if(E.pAmostra)E.pAmostra.value=CFG.ref?"todas":"uma"; if(E.pPreModo)E.pPreModo.value=CFG.preModo||"solido"; mostrarOpcoesBalde(); atualizarDicaPreench(); E.pFill.checked=CFG.preencher;
   if(E.pFormaTraco) E.pFormaTraco.value=CFG.formaTraco||"solido";
   if(E.pFormaRot){ E.pFormaRot.value=CFG.formaRot||0; E.pFormaRotV.textContent=(CFG.formaRot||0)+"°"; }
   if(E.linhaAngulo) E.linhaAngulo.value=CFG.linhaAngulo||15;
@@ -8621,7 +8718,7 @@ function atualizarFerr(){
     linha:"Linha: arraste de um ponto a outro. Segure Shift para restringir o ângulo.",
     retangulo:"Retângulo: arraste para desenhar a forma. Shift restringe as proporções; marque Preencher forma para preencher o interior.",
     elipse:"Elipse: arraste para desenhar. Shift cria um círculo; marque Preencher forma para pintar o interior.",
-    balde:"Preenchimento: escolha o Modo (sólido, degradê linear, degradê radial ou laço). Tolerância de 1 (só a cor exata) a 255 (toda a área fechada). Amostrar \"Todas as camadas visíveis\" deixa o traço de outra camada limitar a pintura.",
+    balde:"Preenchimento: escolha o Modo (sólido, degradê linear, degradê radial ou laço). No sólido, arraste para pintar várias áreas. Tolerância de 1 (só a cor exata) a 255 (toda a área fechada). Fechar brechas impede vazar por buraquinhos na linha; Expandir leva a cor para baixo do traço; Tapar furinhos pinta os pontinhos que sobram dentro; a camada \"Cores\" guarda as cores separadas do traço. Amostrar \"Todas as camadas visíveis\" deixa o traço de outra camada limitar a pintura.",
     balao:"Balão: escolha Fala, Pensamento, Grito, Sussurro, Fora de quadro ou Narração em Material [Balão] e clique na página; clique no balão para editá-lo."
   };
   var nomeDica=nomeFerr(n), dicaPincel="";
@@ -10515,6 +10612,7 @@ function tracoImgOpcoes(){var box=E.tracoImgConteudo,v=function(k){var e=box.que
 function abrirTracoImagem(){
   if(!S)return;commitFlut();var L=camadaImagemAlvo();
   if(!L){aviso("Primeiro coloque uma imagem no desenho (ela fica numa camada \"Imagem\") e depois use esta opção.");return;}
+  if(SIMPL_FORMAS._prevJob){SIMPL_FORMAS._prevJob.cancelar();SIMPL_FORMAS._prevJob=null;}SIMPL_FORMAS._prev=null;E.tracoImgConteudo.removeAttribute("data-modo");E.tracoImgJanela.setAttribute("aria-label","Transformar imagem em traço");
   var o=TRACO_IMG,sel=function(v,t){return '<option value="'+v+'"'+(o.estilo===v?' selected':'')+'>'+t+'</option>';},faixa=function(k,t,min,max){return '<label>'+t+' <input type="range" data-ti="'+k+'" min="'+min+'" max="'+max+'" value="'+o[k]+'"><output data-ti-v="'+k+'">'+o[k]+'</output></label>';};
   E.tracoImgConteudo.innerHTML='<div class="ed-pg-cab"><div><h2>Transformar imagem em traço</h2><p>Camada: '+esc(L.nome||"Imagem")+' · o branco vira transparente e o traço vai para uma camada nova.</p></div><button type="button" class="bt mini ed-pg-fechar" data-ed="traco-img-fechar">Fechar</button></div>'+
     '<div class="ed-traco-img-corpo"><canvas class="ed-traco-img-previa" data-r="tracoImgPrevia" aria-label="Prévia do traço"></canvas><div class="ed-traco-img-ctl">'+
@@ -10543,6 +10641,7 @@ function desenharPreviaTracoImg(){
   },function(e){if(TRACO_IMG._prevJob===job)TRACO_IMG._prevJob=null;if(!(e&&e.cancelado))console.error("prévia do traço:",e);});
 }
 function fecharTracoImagem(){if(!E.tracoImgJanela)return;
+  if(E.tracoImgConteudo&&E.tracoImgConteudo.getAttribute("data-modo")==="formas"){fecharFormas();return;}
   /* etapa 94: com o traço sendo calculado, "Cancelar" interrompe o cálculo e deixa a janela aberta para ajustar */
   if(TRACO_IMG._job){TRACO_IMG._job.cancelar();return;}
   if(TRACO_IMG._prevJob){TRACO_IMG._prevJob.cancelar();TRACO_IMG._prevJob=null;}
@@ -10575,6 +10674,277 @@ function aplicarTracoImagem(b){
 }
 /* etapa 104: "Separar contorno": as linhas da imagem vão para uma camada-guia azul, a imagem fica mais clara
    e uma camada vazia por cima já fica escolhida para a pessoa desenhar no próprio estilo. Um Ctrl+Z desfaz tudo. */
+/* ---------- etapa 105: Simplificar em formas ---------- */
+function processarFormas(src,w,h,o){
+  /* etapa 105: "Simplificar em formas". Recebe RGBA (w×h) e devolve {formas, linhas, paleta}.
+     o: limpeza 1..5, cores 3..12, cinza, retos, contorno, corLinha [r,g,b], aoProgresso(v).
+     Passos: reduz para ~800 px; alisa sem apagar bordas (filtro bilateral); reduz as cores (k-médias em Lab);
+     junta pedaços pequenos ao vizinho; vira polígonos (lados retos, sem pontas finas, ângulos retos opcionais);
+     pinta no tamanho original, com o contorno numa camada à parte. */
+  var prog=o.aoProgresso||function(){};
+  var nivel=Math.max(1,Math.min(5,+o.limpeza||3)),t=(nivel-1)/4,K=Math.max(2,Math.min(12,Math.round(+o.cores||6)));
+  var passes=Math.round(4+4*t),sigma=40+15*t,areaFr=0.0006*Math.pow(6.667,t),epsFr=0.006*Math.pow(2.333,t),raioModa=t<0.25?2:4;
+  var s=Math.min(1,800/Math.max(w,h)),ws=Math.max(1,Math.round(w*s)),hs=Math.max(1,Math.round(h*s)),n=ws*hs,i,j,x,y,k,c,q;
+  /* 1. reduz (média dos pixels) */
+  var R=new Float32Array(n),G=new Float32Array(n),B=new Float32Array(n),A=new Float32Array(n),C=new Float32Array(n);
+  for(y=0;y<h;y++){var ty=Math.min(hs-1,(y*hs/h)|0);for(x=0;x<w;x++){var tx=Math.min(ws-1,(x*ws/w)|0),q=ty*ws+tx,p=(y*w+x)*4;R[q]+=src[p];G[q]+=src[p+1];B[q]+=src[p+2];A[q]+=src[p+3];C[q]++;}}
+  var valido=new Uint8Array(n);
+  for(q=0;q<n;q++){var c0=C[q]||1;R[q]/=c0;G[q]/=c0;B[q]/=c0;A[q]/=c0;valido[q]=A[q]>=128?1:0;
+    if(o.cinza){var lu=0.299*R[q]+0.587*G[q]+0.114*B[q];R[q]=G[q]=B[q]=lu;}}
+  prog(0.05);
+  /* 2. filtro bilateral (raio 4), várias passadas */
+  var rb=4,pesoEsp=[],dxs=[],dys=[];
+  for(var dy=-rb;dy<=rb;dy++)for(var dx=-rb;dx<=rb;dx++){if(dx*dx+dy*dy>rb*rb)continue;dxs.push(dx);dys.push(dy);pesoEsp.push(Math.exp(-(dx*dx+dy*dy)/(2*49)));}
+  var nv=dxs.length,lut=new Float32Array(3*256*256);for(i=0;i<lut.length;i++)lut[i]=Math.exp(-i/(2*sigma*sigma));
+  var R2=new Float32Array(n),G2=new Float32Array(n),B2=new Float32Array(n);
+  for(var pa=0;pa<passes;pa++){
+    for(y=0;y<hs;y++)for(x=0;x<ws;x++){q=y*ws+x;if(!valido[q]){R2[q]=R[q];G2[q]=G[q];B2[q]=B[q];continue;}
+      var r0=R[q],g0=G[q],b0=B[q],sr=0,sg=0,sb=0,sw=0;
+      for(k=0;k<nv;k++){var xx=x+dxs[k],yy=y+dys[k];if(xx<0||yy<0||xx>=ws||yy>=hs)continue;var qq=yy*ws+xx;if(!valido[qq])continue;
+        var d1=R[qq]-r0,d2=G[qq]-g0,d3=B[qq]-b0,dd=(d1*d1+d2*d2+d3*d3)|0;var wgt=pesoEsp[k]*(dd<lut.length?lut[dd]:0);
+        sr+=wgt*R[qq];sg+=wgt*G[qq];sb+=wgt*B[qq];sw+=wgt;}
+      R2[q]=sr/sw;G2[q]=sg/sw;B2[q]=sb/sw;}
+    var tr=R;R=R2;R2=tr;tr=G;G=G2;G2=tr;tr=B;B=B2;B2=tr;
+    prog(0.05+0.45*(pa+1)/passes);
+  }
+  /* 3. k-médias em Lab sobre uma amostra */
+  function lin(v){v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+  function f3(v){return v>0.008856?Math.cbrt(v):7.787*v+16/116;}
+  var LL=new Float32Array(n),La=new Float32Array(n),Lb=new Float32Array(n);
+  for(q=0;q<n;q++){var lr=lin(R[q]),lg=lin(G[q]),lbb=lin(B[q]);
+    var X=(0.4124*lr+0.3576*lg+0.1805*lbb)/0.95047,Y=0.2126*lr+0.7152*lg+0.0722*lbb,Z=(0.0193*lr+0.1192*lg+0.9505*lbb)/1.08883;
+    var fx=f3(X),fy=f3(Y),fz=f3(Z);LL[q]=116*fy-16;La[q]=500*(fx-fy);Lb[q]=200*(fy-fz);}
+  var semente=12345;function rnd(){semente=(semente*1103515245+12345)&0x7fffffff;return semente/0x7fffffff;}
+  var idxV=[];for(q=0;q<n;q++)if(valido[q])idxV.push(q);
+  var lab=new Uint8Array(n).fill(255),paleta=[];
+  if(idxV.length){
+    var am=[],nAm=Math.min(idxV.length,20000);for(i=0;i<nAm;i++)am.push(idxV[(rnd()*idxV.length)|0]);
+    var cen=[],d2=new Float64Array(nAm).fill(Infinity),p0=am[(rnd()*nAm)|0];cen.push([LL[p0],La[p0],Lb[p0]]);
+    while(cen.length<K){var soma=0,ul=cen[cen.length-1];
+      for(i=0;i<nAm;i++){var a_=am[i],e1=LL[a_]-ul[0],e2=La[a_]-ul[1],e3=Lb[a_]-ul[2],dv=e1*e1+e2*e2+e3*e3;if(dv<d2[i])d2[i]=dv;soma+=d2[i];}
+      if(soma<=0)break;var alvo=rnd()*soma,acc=0,esc=nAm-1;for(i=0;i<nAm;i++){acc+=d2[i];if(acc>=alvo){esc=i;break;}}var pe=am[esc];cen.push([LL[pe],La[pe],Lb[pe]]);}
+    K=cen.length;
+    function maisPerto(qx){var m=0,md=Infinity;for(var c=0;c<K;c++){var e1=LL[qx]-cen[c][0],e2=La[qx]-cen[c][1],e3=Lb[qx]-cen[c][2],dv=e1*e1+e2*e2+e3*e3;if(dv<md){md=dv;m=c;}}return m;}
+    for(var it=0;it<15;it++){var sm=[];for(c=0;c<K;c++)sm.push([0,0,0,0]);
+      for(i=0;i<nAm;i++){var m_=maisPerto(am[i]),s_=sm[m_];s_[0]+=LL[am[i]];s_[1]+=La[am[i]];s_[2]+=Lb[am[i]];s_[3]++;}
+      for(c=0;c<K;c++)if(sm[c][3])cen[c]=[sm[c][0]/sm[c][3],sm[c][1]/sm[c][3],sm[c][2]/sm[c][3]];}
+    for(i=0;i<idxV.length;i++){q=idxV[i];lab[q]=maisPerto(q);}
+    /* cores quase iguais viram uma só (evita divisa sem diferença de cor) */
+    var junta=[];for(c=0;c<K;c++){junta.push(c);for(var c2=0;c2<c;c2++){if(junta[c2]!==c2)continue;var e1=cen[c][0]-cen[c2][0],e2=cen[c][1]-cen[c2][1],e3=cen[c][2]-cen[c2][2];if(e1*e1+e2*e2+e3*e3<64){junta[c]=c2;break;}}}
+    for(i=0;i<idxV.length;i++){q=idxV[i];lab[q]=junta[lab[q]];}
+  }
+  prog(0.6);
+  /* 4. limpeza: moda (maioria) numa janela e junção dos pedaços pequenos */
+  function moda(raio){
+    var W1=ws+1,I=new Int32Array(W1*(hs+1)),melhor=new Int32Array(n).fill(-1),novo=new Uint8Array(lab);
+    for(var c=0;c<K;c++){
+      for(var yy=0;yy<hs;yy++){var linha=0;for(var xx=0;xx<ws;xx++){linha+=lab[yy*ws+xx]===c?1:0;I[(yy+1)*W1+xx+1]=I[yy*W1+xx+1]+linha;}}
+      for(yy=0;yy<hs;yy++){var y0=Math.max(0,yy-raio),y1=Math.min(hs,yy+raio+1);for(xx=0;xx<ws;xx++){var qx=yy*ws+xx;if(lab[qx]===255)continue;
+        var x0=Math.max(0,xx-raio),x1=Math.min(ws,xx+raio+1),cnt=I[y1*W1+x1]-I[y0*W1+x1]-I[y1*W1+x0]+I[y0*W1+x0];if(cnt>melhor[qx]){melhor[qx]=cnt;novo[qx]=c;}}}
+    }
+    lab=novo;
+  }
+  var comp=new Int32Array(n),fila=new Int32Array(n);
+  function componentes(){ /* devolve {inicio, tamanho, ordem} */
+    comp.fill(-1);var nc=0,topo=0,ini=[],tam=[],ordem=new Int32Array(n),po=0;
+    for(var s0=0;s0<n;s0++){if(comp[s0]>=0||lab[s0]===255)continue;var c=lab[s0];comp[s0]=nc;ini.push(po);var cab=0;topo=0;fila[topo++]=s0;
+      while(cab<topo){var qx=fila[cab++];ordem[po++]=qx;var xx=qx%ws,yy=(qx/ws)|0;
+        if(xx>0&&comp[qx-1]<0&&lab[qx-1]===c){comp[qx-1]=nc;fila[topo++]=qx-1;}
+        if(xx<ws-1&&comp[qx+1]<0&&lab[qx+1]===c){comp[qx+1]=nc;fila[topo++]=qx+1;}
+        if(yy>0&&comp[qx-ws]<0&&lab[qx-ws]===c){comp[qx-ws]=nc;fila[topo++]=qx-ws;}
+        if(yy<hs-1&&comp[qx+ws]<0&&lab[qx+ws]===c){comp[qx+ws]=nc;fila[topo++]=qx+ws;}}
+      tam.push(topo);nc++;}
+    return {ini:ini,tam:tam,ordem:ordem,n:nc};
+  }
+  function juntarPequenos(minA){
+    for(var volta=0;volta<4;volta++){var cs=componentes(),mudou=false,cont=new Int32Array(K);
+      for(var ci=0;ci<cs.n;ci++){if(cs.tam[ci]>=minA)continue;cont.fill(0);
+        for(var z=cs.ini[ci];z<cs.ini[ci]+cs.tam[ci];z++){var qx=cs.ordem[z],xx=qx%ws,yy=(qx/ws)|0,vz=[xx>0?qx-1:-1,xx<ws-1?qx+1:-1,yy>0?qx-ws:-1,yy<hs-1?qx+ws:-1];
+          for(var v=0;v<4;v++){var nb=vz[v];if(nb>=0&&comp[nb]!==ci&&lab[nb]!==255)cont[lab[nb]]++;}}
+        var mel=-1,mc=0;for(var c=0;c<K;c++)if(cont[c]>mc){mc=cont[c];mel=c;}
+        if(mel>=0){for(z=cs.ini[ci];z<cs.ini[ci]+cs.tam[ci];z++)lab[cs.ordem[z]]=mel;mudou=true;}}
+      if(!mudou)break;}
+  }
+  var minA=Math.max(4,Math.round(areaFr*n));
+  moda(1);juntarPequenos(minA);moda(raioModa);juntarPequenos(minA);
+  prog(0.75);
+  /* paleta: média das cores (já alisadas) de cada grupo */
+  var pr=new Float64Array(K*4);for(q=0;q<n;q++){var lq=lab[q];if(lq===255)continue;pr[lq*4]+=R[q];pr[lq*4+1]+=G[q];pr[lq*4+2]+=B[q];pr[lq*4+3]++;}
+  for(c=0;c<K;c++){var cc=pr[c*4+3]||1;paleta.push([Math.round(pr[c*4]/cc),Math.round(pr[c*4+1]/cc),Math.round(pr[c*4+2]/cc)]);}
+  /* 5. polígonos: contorno de cada pedaço (vizinhança de Moore), simplificado */
+  var DX=[1,1,0,-1,-1,-1,0,1],DY=[0,1,1,1,0,-1,-1,-1];
+  function contornar(ci,inicio){
+    var sx=inicio%ws,sy=(inicio/ws)|0,pts=[sx,sy],cx=sx,cy=sy,d=4,lim=8*n,passo=0,segX=-1,segY=-1;
+    function dentro(xx,yy){return xx>=0&&yy>=0&&xx<ws&&yy<hs&&comp[yy*ws+xx]===ci;}
+    while(passo++<lim){var achou=-1;for(var i2=1;i2<=8;i2++){var nd=(d+i2)%8;if(dentro(cx+DX[nd],cy+DY[nd])){achou=nd;break;}}
+      if(achou<0)break;var nx=cx+DX[achou],ny=cy+DY[achou];
+      if(cx===sx&&cy===sy&&segX>=0&&nx===segX&&ny===segY)break;
+      if(segX<0){segX=nx;segY=ny;}
+      cx=nx;cy=ny;d=(achou+4)%8;pts.push(cx,cy);}
+    if(pts.length>=4&&pts[pts.length-2]===sx&&pts[pts.length-1]===sy)pts.length-=2;
+    return pts;
+  }
+  function rdp(px,eps){ /* polígono fechado: divide no ponto mais longe do primeiro */
+    var m=px.length/2;if(m<4)return px.slice();
+    var far=0,fd=-1;for(var i2=1;i2<m;i2++){var ex=px[i2*2]-px[0],ey=px[i2*2+1]-px[1],dv=ex*ex+ey*ey;if(dv>fd){fd=dv;far=i2;}}
+    var manter=new Uint8Array(m);manter[0]=1;manter[far]=1;
+    function rec(a,b){var pilha=[[a,b]];while(pilha.length){var ab=pilha.pop(),a2=ab[0],b2=ab[1];if(b2-a2<2)continue;
+      var ax=px[(a2%m)*2],ay=px[(a2%m)*2+1],bx=px[(b2%m)*2],by=px[(b2%m)*2+1],vx=bx-ax,vy=by-ay,L2=Math.hypot(vx,vy)||1e-9,md=-1,mi=-1;
+      for(var z=a2+1;z<b2;z++){var zx=px[(z%m)*2],zy=px[(z%m)*2+1],dd=Math.abs(vy*(zx-ax)-vx*(zy-ay))/L2;if(dd>md){md=dd;mi=z;}}
+      if(md>eps){manter[mi%m]=1;pilha.push([a2,mi],[mi,b2]);}}}
+    rec(0,far);rec(far,m);
+    var out=[];for(i2=0;i2<m;i2++)if(manter[i2])out.push(px[i2*2],px[i2*2+1]);return out;
+  }
+  function tirarPontas(p){ /* tira vértices com ângulo muito agudo (pontas finas) */
+    for(var volta=0;volta<40;volta++){var m=p.length/2;if(m<=3)break;var pior=-1,pa=999;
+      for(var i2=0;i2<m;i2++){var a2=(i2+m-1)%m,b2=(i2+1)%m,ax=p[a2*2]-p[i2*2],ay=p[a2*2+1]-p[i2*2+1],bx=p[b2*2]-p[i2*2],by=p[b2*2+1]-p[i2*2+1];
+        var la=Math.hypot(ax,ay),lb2=Math.hypot(bx,by);if(la<1e-6||lb2<1e-6){pior=i2;pa=0;break;}
+        var an=Math.acos(Math.max(-1,Math.min(1,(ax*bx+ay*by)/(la*lb2))))*180/Math.PI;if(an<pa){pa=an;pior=i2;}}
+      if(pa>=32)break;p.splice(pior*2,2);}
+    return p;
+  }
+  function endireitar(p){ /* lados perto da horizontal/vertical ficam retos */
+    var m=p.length/2;
+    for(var volta=0;volta<2;volta++)for(var i2=0;i2<m;i2++){var j2=(i2+1)%m,ex=p[j2*2]-p[i2*2],ey=p[j2*2+1]-p[i2*2+1];if(Math.abs(ex)+Math.abs(ey)<1)continue;
+      var an=Math.abs(Math.atan2(ey,ex)*180/Math.PI)%180;
+      if(an<22||an>158){var my=(p[i2*2+1]+p[j2*2+1])/2;p[i2*2+1]=p[j2*2+1]=my;}
+      else if(Math.abs(an-90)<22){var mx=(p[i2*2]+p[j2*2])/2;p[i2*2]=p[j2*2]=mx;}}
+    var q2=[];for(i2=0;i2<m;i2++){var lx=q2.length?q2[q2.length-2]:null,ly=q2.length?q2[q2.length-1]:null;if(lx===null||Math.abs(p[i2*2]-lx)+Math.abs(p[i2*2+1]-ly)>0.5)q2.push(p[i2*2],p[i2*2+1]);}
+    var out=[],mq=q2.length/2;for(i2=0;i2<mq;i2++){var a2=(i2+mq-1)%mq,b2=(i2+1)%mq,cr=(q2[i2*2]-q2[a2*2])*(q2[b2*2+1]-q2[a2*2+1])-(q2[i2*2+1]-q2[a2*2+1])*(q2[b2*2]-q2[a2*2]);if(Math.abs(cr)>0.5)out.push(q2[i2*2],q2[i2*2+1]);}
+    return out;
+  }
+  var cs=componentes(),pecas=[],eps=epsFr*Math.max(ws,hs);
+  for(var ci=0;ci<cs.n;ci++){if(cs.tam[ci]<3)continue;var ini0=n;for(var z=cs.ini[ci];z<cs.ini[ci]+cs.tam[ci];z++)if(cs.ordem[z]<ini0)ini0=cs.ordem[z];
+    var pol=tirarPontas(rdp(contornar(ci,ini0),eps));if(o.retos)pol=endireitar(pol);if(pol.length<6)continue;pecas.push({a:cs.tam[ci],c:lab[ini0],p:pol});}
+  pecas.sort(function(u,v){return v.a-u.a;});
+  prog(0.85);
+  /* 6. pinta no tamanho original: fundo com o resultado em pixels (cobre as frestas) e os polígonos por cima */
+  var N=w*h,Lf=new Uint8Array(N),kx=ws/w,ky=hs/h;
+  for(y=0;y<h;y++){var ly=Math.min(hs-1,(y*ky)|0);for(x=0;x<w;x++)Lf[y*w+x]=lab[ly*ws+Math.min(ws-1,(x*kx)|0)];}
+  var sxF=w/ws,syF=h/hs,xs=[];
+  for(var pi=0;pi<pecas.length;pi++){var pp=pecas[pi].p,m=pp.length/2,cor=pecas[pi].c,Y0=Infinity,Y1=-Infinity,PX=new Float64Array(m),PY=new Float64Array(m);
+    for(i=0;i<m;i++){PX[i]=(pp[i*2]+0.5)*sxF;PY[i]=(pp[i*2+1]+0.5)*syF;if(PY[i]<Y0)Y0=PY[i];if(PY[i]>Y1)Y1=PY[i];}
+    var ya=Math.max(0,Math.ceil(Y0-0.5)),yb=Math.min(h-1,Math.floor(Y1-0.5));
+    for(y=ya;y<=yb;y++){var yc=y+0.5;xs.length=0;
+      for(i=0;i<m;i++){j=(i+1)%m;var ya2=PY[i],yb2=PY[j];if((ya2<=yc&&yb2>yc)||(yb2<=yc&&ya2>yc))xs.push(PX[i]+(yc-ya2)*(PX[j]-PX[i])/(yb2-ya2));}
+      xs.sort(function(u,v){return u-v;});
+      for(i=0;i+1<xs.length;i+=2){var xa=Math.max(0,Math.ceil(xs[i]-0.5)),xb=Math.min(w-1,Math.floor(xs[i+1]-0.5));for(x=xa;x<=xb;x++)Lf[y*w+x]=cor;}}}
+  for(q=0;q<N;q++)if(src[q*4+3]<128)Lf[q]=255;
+  var formas=new Uint8ClampedArray(N*4);
+  for(q=0;q<N;q++){var lq2=Lf[q];if(lq2===255)continue;var pc=paleta[lq2];formas[q*4]=pc[0];formas[q*4+1]=pc[1];formas[q*4+2]=pc[2];formas[q*4+3]=255;}
+  prog(0.95);
+  /* 7. contorno: borda entre formas diferentes, uma linha só */
+  var linhas=null;
+  if(o.contorno){var borda=new Uint8Array(N),cl=o.corLinha||[74,143,224],esp=Math.max(0,Math.round(Math.max(w,h)/1400));
+    for(y=0;y<h;y++)for(x=0;x<w;x++){q=y*w+x;var lv=Lf[q];
+      if(x<w-1&&Lf[q+1]!==lv&&!(lv===255&&Lf[q+1]===255)){borda[q]=1;borda[q+1]=1;}
+      if(y<h-1&&Lf[q+w]!==lv&&!(lv===255&&Lf[q+w]===255)){borda[q]=1;borda[q+w]=1;}}
+    for(var e_=0;e_<esp;e_++){var b2=new Uint8Array(borda);for(y=0;y<h;y++)for(x=0;x<w;x++){q=y*w+x;if(!borda[q])continue;if(x>0)b2[q-1]=1;if(x<w-1)b2[q+1]=1;if(y>0)b2[q-w]=1;if(y<h-1)b2[q+w]=1;}borda=b2;}
+    linhas=new Uint8ClampedArray(N*4);for(q=0;q<N;q++)if(borda[q]){linhas[q*4]=cl[0];linhas[q*4+1]=cl[1];linhas[q*4+2]=cl[2];linhas[q*4+3]=255;}}
+  prog(1);
+  return {formas:formas,linhas:linhas,paleta:paleta};
+}
+var FORMAS_TRAB_URL=null;
+function urlTrabalhadorFormas(){
+  if(FORMAS_TRAB_URL)return FORMAS_TRAB_URL;
+  var codigo='"use strict";\n'+processarFormas.toString()+
+    '\nself.onmessage=function(ev){var m=ev.data;try{var o=m.o;o.aoProgresso=function(v){self.postMessage({tipo:"progresso",v:v});};'+
+    'var r=processarFormas(new Uint8ClampedArray(m.dados),m.w,m.h,o);var tr=[r.formas.buffer];if(r.linhas)tr.push(r.linhas.buffer);'+
+    'self.postMessage({tipo:"pronto",formas:r.formas.buffer,linhas:r.linhas?r.linhas.buffer:null},tr);}'+
+    'catch(e){self.postMessage({tipo:"erro",msg:String(e&&e.message||e)});}};';
+  FORMAS_TRAB_URL=URL.createObjectURL(new Blob([codigo],{type:"text/javascript"}));
+  return FORMAS_TRAB_URL;
+}
+/* devolve {promessa, cancelar}; o resultado é {formas, linhas} (RGBA) */
+function formasEmSegundoPlano(dados,w,h,o,aoProgresso){
+  var opc={limpeza:o.limpeza,cores:o.cores,cinza:!!o.cinza,retos:!!o.retos,contorno:!!o.contorno,corLinha:o.corLinha},fim=false,resolver,rejeitar,trab=null,recebeu=false;
+  var promessa=new Promise(function(res,rej){resolver=res;rejeitar=rej;});
+  function aqui(){setTimeout(function(){if(fim)return;try{var r=processarFormas(dados,w,h,opc);fim=true;resolver(r);}catch(e){fim=true;rejeitar(e);}},30);}
+  try{trab=new Worker(urlTrabalhadorFormas());}catch(e){trab=null;}
+  if(!trab)aqui();
+  else{
+    trab.onmessage=function(ev){var m=ev.data;recebeu=true;if(fim)return;
+      if(m.tipo==="progresso"){if(aoProgresso)aoProgresso(m.v);return;}
+      fim=true;trab.terminate();
+      if(m.tipo==="pronto")resolver({formas:new Uint8ClampedArray(m.formas),linhas:m.linhas?new Uint8ClampedArray(m.linhas):null});else rejeitar(new Error(m.msg||"erro no cálculo"));};
+    trab.onerror=function(ev){if(fim)return;if(ev&&ev.preventDefault)ev.preventDefault();try{trab.terminate();}catch(e){}
+      if(!recebeu){trab=null;aqui();}else{fim=true;rejeitar(new Error(ev&&ev.message||"erro no cálculo"));}};
+    var copia=new Uint8ClampedArray(dados);
+    trab.postMessage({dados:copia.buffer,w:w,h:h,o:opc},[copia.buffer]);
+  }
+  return {promessa:promessa,cancelar:function(){if(fim)return;fim=true;if(trab)try{trab.terminate();}catch(e){}var e=new Error("cancelado");e.cancelado=true;rejeitar(e);}};
+}
+var SIMPL_FORMAS={limpeza:3,cores:6,tons:"cores",retos:true,contorno:true,_prev:null,_prevJob:null,_job:null,_t:0};
+var NOMES_LIMPEZA=["","Pouco","Médio","Limpo","Mais limpo","Bem limpo"];
+function formasOpcoes(){return {limpeza:SIMPL_FORMAS.limpeza,cores:SIMPL_FORMAS.cores,cinza:SIMPL_FORMAS.tons==="cinza",retos:SIMPL_FORMAS.retos,contorno:SIMPL_FORMAS.contorno,corLinha:hexRgb(SEPARAR_CONTORNO.cor)};}
+function abrirFormasImagem(){
+  if(!S)return;commitFlut();var L=camadaImagemAlvo();
+  if(!L){aviso("Primeiro coloque uma imagem no desenho (ela fica numa camada \"Imagem\") e depois use esta opção.");return;}
+  var cx0=caixaVisivel(L.cx,S.dim.w,S.dim.h);if(!cx0){aviso("A camada de imagem está vazia.");return;}
+  var o=SIMPL_FORMAS,box=E.tracoImgConteudo;
+  box.setAttribute("data-modo","formas");E.tracoImgJanela.setAttribute("aria-label","Simplificar em formas");
+  box.innerHTML='<div class="ed-pg-cab"><div><h2>Simplificar em formas</h2><p>Camada: '+esc(L.nome||"Imagem")+' · a imagem vira formas chapadas, numa camada nova acima dela.</p></div><button type="button" class="bt mini ed-pg-fechar" data-ed="formas-fechar">Fechar</button></div>'+
+    '<div class="ed-traco-img-corpo"><canvas class="ed-traco-img-previa" data-r="formasPrevia" aria-label="Prévia das formas"></canvas><div class="ed-traco-img-ctl">'+
+      '<label>Limpeza <input type="range" data-fo="limpeza" min="1" max="5" step="1" value="'+o.limpeza+'"><output data-fo-v="limpeza">'+NOMES_LIMPEZA[o.limpeza]+'</output></label>'+
+      '<label>Cores <input type="range" data-fo="cores" min="3" max="12" step="1" value="'+o.cores+'"><output data-fo-v="cores">'+o.cores+'</output></label>'+
+      '<label>Tons <select data-fo="tons"><option value="cores"'+(o.tons==="cores"?' selected':'')+'>Cores da imagem</option><option value="cinza"'+(o.tons==="cinza"?' selected':'')+'>Tons de cinza (luz e sombra)</option></select></label>'+
+      '<label class="ed-chk"><input type="checkbox" data-fo="retos"'+(o.retos?' checked':'')+'> Ângulos retos</label>'+
+      '<label class="ed-chk"><input type="checkbox" data-fo="contorno"'+(o.contorno?' checked':'')+'> Também separar o contorno das formas (guia azul e camada “Meu traço”)</label>'+
+      '<p class="ed-folha-nota">Funciona melhor com prédios, objetos e pessoas em primeiro plano. Fotos muito cheias de detalhes ficam abstratas: suba a limpeza.</p>'+
+    '</div></div><div class="ed-traco-img-prog oculto" data-r="formasProg" role="progressbar" aria-label="Andamento das formas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ed-traco-img-prog-barra"><span></span></span><span class="ed-traco-img-prog-txt">Calculando… 0%</span></div>'+
+    '<div class="ed-traco-img-acoes"><button type="button" class="bt" data-ed="formas-fechar">Cancelar</button><button type="button" class="bt forte" data-ed="formas-aplicar">Criar camada de formas</button></div>';
+  var k=Math.min(1,520/Math.max(cx0.w,cx0.h)),pw=Math.max(1,Math.round(cx0.w*k)),ph=Math.max(1,Math.round(cx0.h*k)),pc=novoCanvas(pw,ph),px=pc.getContext("2d");
+  px.drawImage(L.cv,cx0.x,cx0.y,cx0.w,cx0.h,0,0,pw,ph);
+  SIMPL_FORMAS._prev={k:k,w:pw,h:ph,caixa:cx0,dados:px.getImageData(0,0,pw,ph),camada:L.id};
+  var cv=box.querySelector('[data-r="formasPrevia"]');cv.width=pw;cv.height=ph;
+  if(!box._ligadoFormas){box._ligadoFormas=true;
+    var mudou=function(ev){var k2=ev.target.getAttribute&&ev.target.getAttribute("data-fo");if(!k2||box.getAttribute("data-modo")!=="formas")return;
+      var el2=ev.target,v=el2.type==="checkbox"?el2.checked:el2.value;
+      if(k2==="limpeza"||k2==="cores")v=+v;SIMPL_FORMAS[k2]=v;
+      var out=box.querySelector('[data-fo-v="'+k2+'"]');if(out)out.textContent=k2==="limpeza"?NOMES_LIMPEZA[v]:String(v);
+      clearTimeout(SIMPL_FORMAS._t);SIMPL_FORMAS._t=setTimeout(desenharPreviaFormas,ev.type==="change"?30:220);};
+    box.addEventListener("input",mudou);box.addEventListener("change",mudou);}
+  E.tracoImgJanela.classList.remove("oculto");E.tracoImgJanela.setAttribute("aria-hidden","false");desenharPreviaFormas();
+}
+function desenharPreviaFormas(){
+  var pv=SIMPL_FORMAS._prev,box=E.tracoImgConteudo,cv=box&&box.querySelector('[data-r="formasPrevia"]');if(!pv||!cv)return;
+  if(SIMPL_FORMAS._prevJob)SIMPL_FORMAS._prevJob.cancelar();
+  var o=formasOpcoes();o.contorno=true;
+  var job=formasEmSegundoPlano(pv.dados.data,pv.w,pv.h,o);SIMPL_FORMAS._prevJob=job;cv.classList.add("ed-formas-calculando");
+  job.promessa.then(function(r){if(SIMPL_FORMAS._prevJob!==job||SIMPL_FORMAS._prev!==pv)return;SIMPL_FORMAS._prevJob=null;cv.classList.remove("ed-formas-calculando");
+    var x=cv.getContext("2d"),img=x.createImageData(pv.w,pv.h);img.data.set(r.formas);x.clearRect(0,0,pv.w,pv.h);x.putImageData(img,0,0);
+    if(SIMPL_FORMAS.contorno&&r.linhas){var c2=novoCanvas(pv.w,pv.h),x2=c2.getContext("2d"),i2=x2.createImageData(pv.w,pv.h);i2.data.set(r.linhas);x2.putImageData(i2,0,0);x.drawImage(c2,0,0);}
+  },function(e){if(SIMPL_FORMAS._prevJob===job){SIMPL_FORMAS._prevJob=null;cv.classList.remove("ed-formas-calculando");}if(!(e&&e.cancelado))console.error("prévia das formas:",e);});
+}
+function fecharFormas(){
+  if(SIMPL_FORMAS._job){SIMPL_FORMAS._job.cancelar();return;}
+  if(SIMPL_FORMAS._prevJob){SIMPL_FORMAS._prevJob.cancelar();SIMPL_FORMAS._prevJob=null;}
+  SIMPL_FORMAS._prev=null;var box=E.tracoImgConteudo;if(box)box.removeAttribute("data-modo");
+  if(E.tracoImgJanela){E.tracoImgJanela.classList.add("oculto");E.tracoImgJanela.setAttribute("aria-hidden","true");E.tracoImgJanela.setAttribute("aria-label","Transformar imagem em traço");}
+}
+function aplicarFormas(b){
+  if(!S||!SIMPL_FORMAS._prev||SIMPL_FORMAS._job)return;var pv=SIMPL_FORMAS._prev,L=porId(pv.camada);if(!L){fecharFormas();return;}
+  var o=formasOpcoes(),cb=pv.caixa,dados=L.cx.getImageData(cb.x,cb.y,cb.w,cb.h),sessao=S,comContorno=!!SIMPL_FORMAS.contorno;
+  var box=E.tracoImgConteudo,prog=box&&box.querySelector('[data-r="formasProg"]'),barra=prog&&prog.querySelector(".ed-traco-img-prog-barra>span"),txt=prog&&prog.querySelector(".ed-traco-img-prog-txt"),bc=box&&box.querySelector('.ed-traco-img-acoes [data-ed="formas-fechar"]'),rot=b&&b.textContent;
+  function mostrar(v){var pc=Math.round(v*100);if(barra)barra.style.width=pc+"%";if(txt)txt.textContent="Calculando… "+pc+"%";if(prog)prog.setAttribute("aria-valuenow",String(pc));}
+  function terminar(){SIMPL_FORMAS._job=null;if(prog)prog.classList.add("oculto");if(b&&b.isConnected){b.disabled=false;b.textContent=rot;}if(bc)bc.textContent="Cancelar";}
+  if(b){b.disabled=true;b.textContent="Processando…";}if(prog){prog.classList.remove("oculto");mostrar(0);}if(bc)bc.textContent="Cancelar cálculo";
+  var job=formasEmSegundoPlano(dados.data,cb.w,cb.h,o,mostrar);SIMPL_FORMAS._job=job;
+  job.promessa.then(function(r){terminar();
+    var L2=S===sessao?porId(pv.camada):null;if(!L2||SIMPL_FORMAS._prev!==pv)return;
+    try{
+      commitFlut();var antes=estadoEstrutura(),F=criarCamada("Formas"),novas=[F];
+      var img=F.cx.createImageData(cb.w,cb.h);img.data.set(r.formas);F.cx.putImageData(img,cb.x,cb.y);F.sobreImagemId=L2.id;
+      if(comContorno&&r.linhas){var G=criarCamada("Contorno (guia)"),M=criarCamada("Meu traço"),i2=G.cx.createImageData(cb.w,cb.h);i2.data.set(r.linhas);G.cx.putImageData(i2,cb.x,cb.y);G.sobreImagemId=L2.id;G.op=SEPARAR_CONTORNO.opGuia;novas.push(G,M);}
+      var i=S.camadas.indexOf(L2);Array.prototype.splice.apply(S.camadas,[i+1,0].concat(novas));S.ativa=novas[novas.length-1].id;
+      var itens=[{t:"estrutura",antes:antes,depois:estadoEstrutura()}];
+      empurrar({t:"grupo",itens:itens});
+      listaCamadas();pedir(true);agendarSalvar();fecharFormas();var fT=novas.length>1?irParaMeuTraco():null;
+      aviso("Formas criadas na camada \"Formas\", acima da imagem"+(fT?", com o contorno em azul em \"Contorno (guia)\" e a camada \"Meu traço\" já escolhida, com a ferramenta \""+nomeFerr(fT)+"\", para você desenhar por cima":"")+". Ctrl+Z desfaz.");
+    }catch(e){console.error("formas da imagem:",e);aviso("Não foi possível simplificar esta imagem.");}
+  },function(e){terminar();if(e&&e.cancelado){aviso("Cálculo das formas cancelado. Ajuste e tente de novo, ou feche a janela.");return;}console.error("formas da imagem:",e);aviso("Não foi possível simplificar esta imagem.");});
+}
+
 var SEPARAR_CONTORNO={job:null,cor:"#4a8fe0",opGuia:70,opImagem:35};
 function separarContornoImagem(){
   if(!S)return;commitFlut();var L=camadaImagemAlvo();
@@ -10596,8 +10966,8 @@ function separarContornoImagem(){
       var itens=[{t:"estrutura",antes:antes,depois:estadoEstrutura()}],opA=L2.op==null?100:L2.op;
       if(opA>SEPARAR_CONTORNO.opImagem){L2.op=SEPARAR_CONTORNO.opImagem;L2.sujo=true;itens.push({t:"prop",id:L2.id,antes:{op:opA},depois:{op:SEPARAR_CONTORNO.opImagem}});}
       empurrar({t:"grupo",itens:itens});
-      listaCamadas();pedir(true);agendarSalvar();
-      aviso("Contorno separado na camada \"Contorno (guia)\", em azul. A imagem ficou mais clara e a camada \"Meu traço\" já está escolhida para você desenhar por cima. Ctrl+Z desfaz.");
+      listaCamadas();pedir(true);agendarSalvar();var fT=irParaMeuTraco();
+      aviso("Contorno separado na camada \"Contorno (guia)\", em azul. A imagem ficou mais clara e a camada \"Meu traço\" já está escolhida, com a ferramenta \""+nomeFerr(fT)+"\", para você desenhar por cima. Ctrl+Z desfaz.");
     }catch(e){console.error("separar contorno:",e);aviso("Não foi possível separar o contorno desta imagem.");}
   },function(e){SEPARAR_CONTORNO.job=null;if(e&&e.cancelado)return;console.error("separar contorno:",e);aviso("Não foi possível separar o contorno desta imagem.");});
 }
@@ -10806,9 +11176,12 @@ case "folha-aplicar-papel": case "folha-aplicar-lados": case "folha-ocupar": con
     case "img-esticar-folha": ajustarImagemFolha("esticar"); break;
     case "img-traco-manga": abrirTracoImagem(); break;
     case "img-separar-contorno": separarContornoImagem(); break;
+    case "img-formas": abrirFormasImagem(); break;
     case "img-tornar-editavel": tornarImagemEditavel(b&&b.getAttribute("data-cam-id")?porId(b.getAttribute("data-cam-id")):null); break;
 case "traco-img-fechar": fecharTracoImagem(); break;
 case "traco-img-aplicar": aplicarTracoImagem(b); break;
+case "formas-fechar": fecharFormas(); break;
+case "formas-aplicar": aplicarFormas(b); break;
 case "img-desenho-lapis": transformarFotoDesenho("lapis"); break;
     case "img-desenho-caneta": transformarFotoDesenho("caneta"); break;
     case "img-desenho-nanquim": transformarFotoDesenho("nanquim"); break;
@@ -10999,6 +11372,10 @@ function ligarEventos(){
     }
     else if(r==="pTol"){ CFG.tolerancia=clamp(Math.round(+t.value),1,255); E.pTolV.textContent=CFG.tolerancia; }
     else if(r==="pAmostra"){ CFG.ref=t.value==="todas"; }
+    else if(r==="pBrecha"){ CFG.baldeBrecha=clamp(Math.round(+t.value),0,10); mostrarOpcoesBalde(); }
+    else if(r==="pExpandir"){ CFG.baldeExpandir=clamp(Math.round(+t.value),0,6); mostrarOpcoesBalde(); }
+    else if(r==="pFuros"){ CFG.baldeFuros=!!t.checked; }
+    else if(r==="pCamCores"){ CFG.baldeCores=!!t.checked; atualizarDicaPreench(); }
     else if(r==="pLiqModo"){ LIQ.modo=t.value; }
     else if(/^pAcao/.test(r)){ var ca={pAcaoDens:"densidade",pAcaoLarg:"largura",pAcaoAbre:"abertura",pAcaoEsp:"espessura",pAcaoTrem:"tremido"}[r]; if(ca){ACAO[ca]=+t.value;atualizarAcaoProps(S.ferr);} }
     else if(r==="pFundoEstilo"){ RETICULA_CFG.estilo=t.value;RETICULA_CFG=RETICULA.normalizar(RETICULA_CFG);try{localStorage.setItem("mesa.ed.reticula.v1",JSON.stringify(RETICULA_CFG));}catch(e){}atualizarFundoProps();decoMudouCfg(false); }
