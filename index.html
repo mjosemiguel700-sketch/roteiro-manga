@@ -10674,9 +10674,78 @@ function aplicarTracoImagem(b){
 }
 /* etapa 104: "Separar contorno": as linhas da imagem vão para uma camada-guia azul, a imagem fica mais clara
    e uma camada vazia por cima já fica escolhida para a pessoa desenhar no próprio estilo. Um Ctrl+Z desfaz tudo. */
+/* ---------- etapa 108: contorno fino (bordas reais da foto) ---------- */
+function processarContornoFino(src,w,h,o){
+  /* etapa 108: contorno fino que segue as bordas que dá para ver na foto (janelas, sacadas, faixas).
+     o: detalhe 0..100 (mais = mais linhas), limpeza 0..100 (mais = tira os pedacinhos), cor [r,g,b], aoProgresso(v).
+     Passos: reduz para ~1400 px; alisa sem apagar bordas (bilateral); gradiente (Sobel) da luz;
+     afina (só o pico da borda); liga as bordas fortes às fracas que encostam (histerese);
+     tira os pedacinhos curtos; devolve RGBA no tamanho original, com a linha suave. */
+  var prog=o.aoProgresso||function(){};
+  var det=Math.max(0,Math.min(100,o.detalhe==null?45:+o.detalhe))/100,limp=Math.max(0,Math.min(100,o.limpeza==null?50:+o.limpeza))/100;
+  var s=Math.min(1,1400/Math.max(w,h)),ws=Math.max(3,Math.round(w*s)),hs=Math.max(3,Math.round(h*s)),n=ws*hs,x,y,q,k,i;
+  /* 1. reduz (média) para luz (L) e canais de cor; transparente vira branco */
+  var R=new Float32Array(n),G=new Float32Array(n),B=new Float32Array(n),C=new Float32Array(n);
+  for(y=0;y<h;y++){var ty=Math.min(hs-1,(y*hs/h)|0);for(x=0;x<w;x++){var tx=Math.min(ws-1,(x*ws/w)|0),p=(y*w+x)*4,a=src[p+3]/255;q=ty*ws+tx;
+    R[q]+=src[p]*a+255*(1-a);G[q]+=src[p+1]*a+255*(1-a);B[q]+=src[p+2]*a+255*(1-a);C[q]++;}}
+  for(q=0;q<n;q++){var c0=C[q]||1;R[q]/=c0;G[q]/=c0;B[q]/=c0;}
+  prog(0.05);
+  /* 2. bilateral (raio 3), 4 passadas */
+  var rb=3,dxs=[],dys=[],pe=[];for(var dy=-rb;dy<=rb;dy++)for(var dx=-rb;dx<=rb;dx++){if(dx*dx+dy*dy>rb*rb)continue;dxs.push(dx);dys.push(dy);pe.push(Math.exp(-(dx*dx+dy*dy)/18));}
+  var nv=dxs.length,sig=40,lut=new Float32Array(3*256*256);for(i=0;i<lut.length;i++)lut[i]=Math.exp(-i/(2*sig*sig));
+  var R2=new Float32Array(n),G2=new Float32Array(n),B2=new Float32Array(n),passes=4;
+  for(var pa=0;pa<passes;pa++){
+    for(y=0;y<hs;y++)for(x=0;x<ws;x++){q=y*ws+x;var r0=R[q],g0=G[q],b0=B[q],sr=0,sg=0,sb=0,sw=0;
+      for(k=0;k<nv;k++){var xx=x+dxs[k],yy=y+dys[k];if(xx<0||yy<0||xx>=ws||yy>=hs)continue;var qq=yy*ws+xx,d1=R[qq]-r0,d2=G[qq]-g0,d3=B[qq]-b0,dd=(d1*d1+d2*d2+d3*d3)|0,wt=pe[k]*(dd<lut.length?lut[dd]:0);
+        sr+=wt*R[qq];sg+=wt*G[qq];sb+=wt*B[qq];sw+=wt;}
+      R2[q]=sr/sw;G2[q]=sg/sw;B2[q]=sb/sw;}
+    var t=R;R=R2;R2=t;t=G;G=G2;G2=t;t=B;B=B2;B2=t;prog(0.05+0.5*(pa+1)/passes);
+  }
+  /* 3. gradiente da luz (Sobel) */
+  var Lm=new Float32Array(n);for(q=0;q<n;q++)Lm[q]=0.299*R[q]+0.587*G[q]+0.114*B[q];
+  var mag=new Float32Array(n),dir=new Uint8Array(n);
+  for(y=1;y<hs-1;y++)for(x=1;x<ws-1;x++){q=y*ws+x;
+    var gx=(Lm[q-ws+1]+2*Lm[q+1]+Lm[q+ws+1])-(Lm[q-ws-1]+2*Lm[q-1]+Lm[q+ws-1]),gy=(Lm[q+ws-1]+2*Lm[q+ws]+Lm[q+ws+1])-(Lm[q-ws-1]+2*Lm[q-ws]+Lm[q-ws+1]);
+    mag[q]=Math.sqrt(gx*gx+gy*gy);var an=Math.atan2(gy,gx)*180/Math.PI;if(an<0)an+=180;dir[q]=an<22.5||an>=157.5?0:an<67.5?1:an<112.5?2:3;}
+  prog(0.65);
+  /* 4. afina: fica só o pico ao longo do gradiente */
+  var fino=new Float32Array(n);
+  for(y=1;y<hs-1;y++)for(x=1;x<ws-1;x++){q=y*ws+x;var m=mag[q];if(m<=0)continue;var a1,a2,dr=dir[q];
+    if(dr===0){a1=mag[q-1];a2=mag[q+1];}else if(dr===1){a1=mag[q-ws-1];a2=mag[q+ws+1];}else if(dr===2){a1=mag[q-ws];a2=mag[q+ws];}else{a1=mag[q-ws+1];a2=mag[q+ws-1];}
+    if(m>=a1&&m>=a2)fino[q]=m;}
+  /* limiares pelo detalhe: as bordas mais fortes (top 3% a 15% dos pixels de borda) */
+  var amostra=[];for(q=0;q<n;q+=3)if(fino[q]>0)amostra.push(fino[q]);amostra.sort(function(u,v){return u-v;});
+  var pct=1-(0.08+det*0.6),alto=amostra.length?amostra[Math.min(amostra.length-1,Math.floor(amostra.length*pct))]:1e9,baixo=alto*0.45;
+  if(alto<6){alto=6;baixo=3;}
+  /* 5. histerese: forte entra; fraca entra se encosta numa forte */
+  var borda=new Uint8Array(n),pilha=[];
+  for(q=0;q<n;q++)if(fino[q]>=alto){borda[q]=1;pilha.push(q);}
+  while(pilha.length){q=pilha.pop();var cx=q%ws,cy=(q/ws)|0;
+    for(var vy=-1;vy<=1;vy++)for(var vx=-1;vx<=1;vx++){if(!vx&&!vy)continue;var nx=cx+vx,ny=cy+vy;if(nx<0||ny<0||nx>=ws||ny>=hs)continue;var nq=ny*ws+nx;if(!borda[nq]&&fino[nq]>=baixo){borda[nq]=1;pilha.push(nq);}}}
+  prog(0.8);
+  /* 6. tira pedacinhos curtos */
+  var minimo=Math.round((6+limp*34)*Math.max(0.6,ws/1000)),vis=new Uint8Array(n),lista=[];
+  for(q=0;q<n;q++){if(!borda[q]||vis[q])continue;lista.length=0;vis[q]=1;pilha=[q];
+    while(pilha.length){var z=pilha.pop();lista.push(z);var zx=z%ws,zy=(z/ws)|0;
+      for(var wy=-1;wy<=1;wy++)for(var wx=-1;wx<=1;wx++){var ax=zx+wx,ay=zy+wy;if(ax<0||ay<0||ax>=ws||ay>=hs)continue;var aq=ay*ws+ax;if(borda[aq]&&!vis[aq]){vis[aq]=1;pilha.push(aq);}}}
+    if(lista.length<minimo)for(k=0;k<lista.length;k++)borda[lista[k]]=0;}
+  prog(0.9);
+  /* 7. tamanho original: linha suave (bilinear) e um pouco mais grossa em imagens grandes */
+  var out=new Uint8ClampedArray(w*h*4),cor=o.cor||[74,143,224],larg=Math.max(1,Math.max(w,h)/1100),kx=ws/w,ky=hs/h;
+  var alfa=new Float32Array(w*h);
+  for(y=0;y<h;y++){var fy=(y+0.5)*ky-0.5,y0=Math.max(0,Math.floor(fy)),y1=Math.min(hs-1,y0+1),uy=Math.max(0,Math.min(1,fy-y0));
+    for(x=0;x<w;x++){var fx=(x+0.5)*kx-0.5,x0=Math.max(0,Math.floor(fx)),x1=Math.min(ws-1,x0+1),ux=Math.max(0,Math.min(1,fx-x0));
+      var v=(borda[y0*ws+x0]*(1-ux)+borda[y0*ws+x1]*ux)*(1-uy)+(borda[y1*ws+x0]*(1-ux)+borda[y1*ws+x1]*ux)*uy;alfa[y*w+x]=v;}}
+  if(larg>1.4){var a2b=new Float32Array(alfa);for(y=0;y<h;y++)for(x=0;x<w;x++){q=y*w+x;var mx=alfa[q];if(x>0&&alfa[q-1]>mx)mx=alfa[q-1];if(x<w-1&&alfa[q+1]>mx)mx=alfa[q+1];if(y>0&&alfa[q-w]>mx)mx=alfa[q-w];if(y<h-1&&alfa[q+w]>mx)mx=alfa[q+w];a2b[q]=mx;}alfa=a2b;}
+  for(q=0;q<w*h;q++){var av=Math.min(1,alfa[q]*(1+s));if(av<0.08)continue;out[q*4]=cor[0];out[q*4+1]=cor[1];out[q*4+2]=cor[2];out[q*4+3]=Math.round(av*255);}
+  prog(1);
+  return out;
+}
 /* ---------- etapa 105: Simplificar em formas ---------- */
 function processarFormas(src,w,h,o){
   /* etapa 105: "Simplificar em formas". Recebe RGBA (w×h) e devolve {formas, linhas, paleta}.
+     etapa 108: o.semSombra junta a mesma cor com luz diferente (cada material vira um tom só, sem sombra);
+     o.pb devolve tons de cinza claros; o contorno vem de processarContornoFino (bordas reais da foto).
      o: limpeza 1..5, cores 3..12, cinza, retos, contorno, corLinha [r,g,b], aoProgresso(v).
      Passos: reduz para ~800 px; alisa sem apagar bordas (filtro bilateral); reduz as cores (k-médias em Lab);
      junta pedaços pequenos ao vizinho; vira polígonos (lados retos, sem pontas finas, ângulos retos opcionais);
@@ -10713,7 +10782,7 @@ function processarFormas(src,w,h,o){
   var LL=new Float32Array(n),La=new Float32Array(n),Lb=new Float32Array(n);
   for(q=0;q<n;q++){var lr=lin(R[q]),lg=lin(G[q]),lbb=lin(B[q]);
     var X=(0.4124*lr+0.3576*lg+0.1805*lbb)/0.95047,Y=0.2126*lr+0.7152*lg+0.0722*lbb,Z=(0.0193*lr+0.1192*lg+0.9505*lbb)/1.08883;
-    var fx=f3(X),fy=f3(Y),fz=f3(Z);LL[q]=116*fy-16;La[q]=500*(fx-fy);Lb[q]=200*(fy-fz);}
+    var fx=f3(X),fy=f3(Y),fz=f3(Z);LL[q]=(116*fy-16)*(o.semSombra?0.3:1);La[q]=500*(fx-fy);Lb[q]=200*(fy-fz);}
   var semente=12345;function rnd(){semente=(semente*1103515245+12345)&0x7fffffff;return semente/0x7fffffff;}
   var idxV=[];for(q=0;q<n;q++)if(valido[q])idxV.push(q);
   var lab=new Uint8Array(n).fill(255),paleta=[];
@@ -10732,6 +10801,13 @@ function processarFormas(src,w,h,o){
     /* cores quase iguais viram uma só (evita divisa sem diferença de cor) */
     var junta=[];for(c=0;c<K;c++){junta.push(c);for(var c2=0;c2<c;c2++){if(junta[c2]!==c2)continue;var e1=cen[c][0]-cen[c2][0],e2=cen[c][1]-cen[c2][1],e3=cen[c][2]-cen[c2][2];if(e1*e1+e2*e2+e3*e3<64){junta[c]=c2;break;}}}
     for(i=0;i<idxV.length;i++){q=idxV[i];lab[q]=junta[lab[q]];}
+    if(o.semSombra){ /* mesma cor com luz diferente (sombra): junta, em cadeia, os grupos de tom (a,b) parecido, sem olhar a luz */
+      var ma=new Float64Array(K),mb=new Float64Array(K),mc=new Float64Array(K);for(i=0;i<idxV.length;i++){q=idxV[i];var g3=lab[q];ma[g3]+=La[q];mb[g3]+=Lb[q];mc[g3]++;}
+      var pai=[];for(c=0;c<K;c++){pai.push(c);if(mc[c]){ma[c]/=mc[c];mb[c]/=mc[c];}}
+      var raiz=function(u){while(pai[u]!==u)u=pai[u]=pai[pai[u]];return u;};
+      for(c=0;c<K;c++)if(mc[c])for(var c3=0;c3<c;c3++)if(mc[c3]){var t1=ma[c]-ma[c3],t2=mb[c]-mb[c3];if(t1*t1+t2*t2<100)pai[raiz(c)]=raiz(c3);}
+      for(i=0;i<idxV.length;i++){q=idxV[i];lab[q]=raiz(lab[q]);}
+    }
   }
   prog(0.6);
   /* 4. limpeza: moda (maioria) numa janela e junção dos pedaços pequenos */
@@ -10771,6 +10847,17 @@ function processarFormas(src,w,h,o){
   /* paleta: média das cores (já alisadas) de cada grupo */
   var pr=new Float64Array(K*4);for(q=0;q<n;q++){var lq=lab[q];if(lq===255)continue;pr[lq*4]+=R[q];pr[lq*4+1]+=G[q];pr[lq*4+2]+=B[q];pr[lq*4+3]++;}
   for(c=0;c<K;c++){var cc=pr[c*4+3]||1;paleta.push([Math.round(pr[c*4]/cc),Math.round(pr[c*4+1]/cc),Math.round(pr[c*4+2]/cc)]);}
+  if(o.semSombra){ /* cor da forma = média da parte mais clara dela (a parte iluminada) */
+    var lums=[];for(c=0;c<K;c++)lums.push([]);for(q=0;q<n;q+=3){var lq3=lab[q];if(lq3!==255)lums[lq3].push(0.299*R[q]+0.587*G[q]+0.114*B[q]);}
+    var corte=[];for(c=0;c<K;c++){var vl=lums[c].sort(function(u,v){return u-v;});corte.push(vl.length?vl[Math.floor(vl.length*0.6)]:0);}
+    var pr2=new Float64Array(K*4);for(q=0;q<n;q++){var lq4=lab[q];if(lq4===255)continue;if(0.299*R[q]+0.587*G[q]+0.114*B[q]<corte[lq4])continue;pr2[lq4*4]+=R[q];pr2[lq4*4+1]+=G[q];pr2[lq4*4+2]+=B[q];pr2[lq4*4+3]++;}
+    for(c=0;c<K;c++)if(pr2[c*4+3])paleta[c]=[Math.round(pr2[c*4]/pr2[c*4+3]),Math.round(pr2[c*4+1]/pr2[c*4+3]),Math.round(pr2[c*4+2]/pr2[c*4+3])];
+  }
+  if(o.pb){ /* tons de cinza claros, como retícula leve: o tom mais claro vira branco */
+    var usados=new Uint8Array(K);for(q=0;q<n;q++)if(lab[q]!==255)usados[lab[q]]=1;
+    var cz=[],mx=1;for(c=0;c<K;c++){var lu0=0.299*paleta[c][0]+0.587*paleta[c][1]+0.114*paleta[c][2],g1=255-(255-lu0)*0.8;cz.push(g1);if(usados[c]&&g1>mx)mx=g1;}
+    for(c=0;c<K;c++){var g2=Math.max(0,Math.min(255,Math.round(cz[c]*255/mx)));paleta[c]=[g2,g2,g2];}
+  }
   /* 5. polígonos: contorno de cada pedaço (vizinhança de Moore), simplificado */
   var DX=[1,1,0,-1,-1,-1,0,1],DY=[0,1,1,1,0,-1,-1,-1];
   function contornar(ci,inicio){
@@ -10833,9 +10920,10 @@ function processarFormas(src,w,h,o){
   var formas=new Uint8ClampedArray(N*4);
   for(q=0;q<N;q++){var lq2=Lf[q];if(lq2===255)continue;var pc=paleta[lq2];formas[q*4]=pc[0];formas[q*4+1]=pc[1];formas[q*4+2]=pc[2];formas[q*4+3]=255;}
   prog(0.95);
-  /* 7. contorno: borda entre formas diferentes, uma linha só */
+  /* 7. contorno: as bordas que dá para ver na foto (etapa 108); o.contornoDasFormas usa a divisa entre as formas (o jeito antigo) */
   var linhas=null;
-  if(o.contorno){var borda=new Uint8Array(N),cl=o.corLinha||[74,143,224],esp=Math.max(0,Math.round(Math.max(w,h)/1400));
+  if(o.contorno&&!o.contornoDasFormas){prog(0.96);linhas=processarContornoFino(src,w,h,{detalhe:o.detalhe,limpeza:o.limpezaContorno,cor:o.corLinha});}
+  else if(o.contorno){var borda=new Uint8Array(N),cl=o.corLinha||[74,143,224],esp=Math.max(0,Math.round(Math.max(w,h)/1400));
     for(y=0;y<h;y++)for(x=0;x<w;x++){q=y*w+x;var lv=Lf[q];
       if(x<w-1&&Lf[q+1]!==lv&&!(lv===255&&Lf[q+1]===255)){borda[q]=1;borda[q+1]=1;}
       if(y<h-1&&Lf[q+w]!==lv&&!(lv===255&&Lf[q+w]===255)){borda[q]=1;borda[q+w]=1;}}
@@ -10847,8 +10935,9 @@ function processarFormas(src,w,h,o){
 var FORMAS_TRAB_URL=null;
 function urlTrabalhadorFormas(){
   if(FORMAS_TRAB_URL)return FORMAS_TRAB_URL;
-  var codigo='"use strict";\n'+processarFormas.toString()+
+  var codigo='"use strict";\n'+processarContornoFino.toString()+'\n'+processarFormas.toString()+
     '\nself.onmessage=function(ev){var m=ev.data;try{var o=m.o;o.aoProgresso=function(v){self.postMessage({tipo:"progresso",v:v});};'+
+    'if(m.fn==="contorno"){var l=processarContornoFino(new Uint8ClampedArray(m.dados),m.w,m.h,o);self.postMessage({tipo:"pronto",formas:null,linhas:l.buffer},[l.buffer]);return;}'+
     'var r=processarFormas(new Uint8ClampedArray(m.dados),m.w,m.h,o);var tr=[r.formas.buffer];if(r.linhas)tr.push(r.linhas.buffer);'+
     'self.postMessage({tipo:"pronto",formas:r.formas.buffer,linhas:r.linhas?r.linhas.buffer:null},tr);}'+
     'catch(e){self.postMessage({tipo:"erro",msg:String(e&&e.message||e)});}};';
@@ -10856,44 +10945,47 @@ function urlTrabalhadorFormas(){
   return FORMAS_TRAB_URL;
 }
 /* devolve {promessa, cancelar}; o resultado é {formas, linhas} (RGBA) */
-function formasEmSegundoPlano(dados,w,h,o,aoProgresso){
-  var opc={limpeza:o.limpeza,cores:o.cores,cinza:!!o.cinza,retos:!!o.retos,contorno:!!o.contorno,corLinha:o.corLinha},fim=false,resolver,rejeitar,trab=null,recebeu=false;
+function formasEmSegundoPlano(dados,w,h,o,aoProgresso,fn){
+  var opc=fn==="contorno"?{detalhe:o.detalhe,limpeza:o.limpeza,cor:o.cor}:{limpeza:o.limpeza,cores:o.cores,cinza:!!o.cinza,retos:!!o.retos,contorno:!!o.contorno,corLinha:o.corLinha,semSombra:!!o.semSombra,pb:!!o.pb,detalhe:o.detalhe,limpezaContorno:o.limpezaContorno,contornoDasFormas:!!o.contornoDasFormas},fim=false,resolver,rejeitar,trab=null,recebeu=false;
   var promessa=new Promise(function(res,rej){resolver=res;rejeitar=rej;});
-  function aqui(){setTimeout(function(){if(fim)return;try{var r=processarFormas(dados,w,h,opc);fim=true;resolver(r);}catch(e){fim=true;rejeitar(e);}},30);}
+  function aqui(){setTimeout(function(){if(fim)return;try{var r=fn==="contorno"?{formas:null,linhas:processarContornoFino(dados,w,h,opc)}:processarFormas(dados,w,h,opc);fim=true;resolver(r);}catch(e){fim=true;rejeitar(e);}},30);}
   try{trab=new Worker(urlTrabalhadorFormas());}catch(e){trab=null;}
   if(!trab)aqui();
   else{
     trab.onmessage=function(ev){var m=ev.data;recebeu=true;if(fim)return;
       if(m.tipo==="progresso"){if(aoProgresso)aoProgresso(m.v);return;}
       fim=true;trab.terminate();
-      if(m.tipo==="pronto")resolver({formas:new Uint8ClampedArray(m.formas),linhas:m.linhas?new Uint8ClampedArray(m.linhas):null});else rejeitar(new Error(m.msg||"erro no cálculo"));};
+      if(m.tipo==="pronto")resolver({formas:m.formas?new Uint8ClampedArray(m.formas):null,linhas:m.linhas?new Uint8ClampedArray(m.linhas):null});else rejeitar(new Error(m.msg||"erro no cálculo"));};
     trab.onerror=function(ev){if(fim)return;if(ev&&ev.preventDefault)ev.preventDefault();try{trab.terminate();}catch(e){}
       if(!recebeu){trab=null;aqui();}else{fim=true;rejeitar(new Error(ev&&ev.message||"erro no cálculo"));}};
     var copia=new Uint8ClampedArray(dados);
-    trab.postMessage({dados:copia.buffer,w:w,h:h,o:opc},[copia.buffer]);
+    trab.postMessage({dados:copia.buffer,w:w,h:h,o:opc,fn:fn||"formas"},[copia.buffer]);
   }
   return {promessa:promessa,cancelar:function(){if(fim)return;fim=true;if(trab)try{trab.terminate();}catch(e){}var e=new Error("cancelado");e.cancelado=true;rejeitar(e);}};
 }
-var SIMPL_FORMAS={limpeza:3,cores:6,tons:"cores",retos:true,contorno:true,_prev:null,_prevJob:null,_job:null,_t:0};
+/* etapa 108: contorno fino em segundo plano; devolve {promessa (RGBA), cancelar} */
+function contornoFinoEmSegundoPlano(dados,w,h,o,aoProgresso){
+  var j=formasEmSegundoPlano(dados,w,h,o,aoProgresso,"contorno");
+  return {promessa:j.promessa.then(function(r){return r.linhas;}),cancelar:j.cancelar};
+}
+var SIMPL_FORMAS={limpeza:4,cores:8,contorno:true,_prev:null,_prevJob:null,_job:null,_t:0};
 var NOMES_LIMPEZA=["","Pouco","Médio","Limpo","Mais limpo","Bem limpo"];
-function formasOpcoes(){return {limpeza:SIMPL_FORMAS.limpeza,cores:SIMPL_FORMAS.cores,cinza:SIMPL_FORMAS.tons==="cinza",retos:SIMPL_FORMAS.retos,contorno:SIMPL_FORMAS.contorno,corLinha:hexRgb(SEPARAR_CONTORNO.cor)};}
+function formasOpcoes(){return {limpeza:SIMPL_FORMAS.limpeza,cores:SIMPL_FORMAS.cores,semSombra:true,pb:true,retos:true,contorno:SIMPL_FORMAS.contorno,corLinha:hexRgb(SEPARAR_CONTORNO.cor),detalhe:TRACO_IMG.detalhe,limpezaContorno:TRACO_IMG.limpeza};}
 function abrirFormasImagem(){
   if(!S)return;commitFlut();var L=camadaImagemAlvo();
   if(!L){aviso("Primeiro coloque uma imagem no desenho (ela fica numa camada \"Imagem\") e depois use esta opção.");return;}
   var cx0=caixaVisivel(L.cx,S.dim.w,S.dim.h);if(!cx0){aviso("A camada de imagem está vazia.");return;}
   var o=SIMPL_FORMAS,box=E.tracoImgConteudo;
   box.setAttribute("data-modo","formas");E.tracoImgJanela.setAttribute("aria-label","Simplificar em formas");
-  box.innerHTML='<div class="ed-pg-cab"><div><h2>Simplificar em formas</h2><p>Camada: '+esc(L.nome||"Imagem")+' · a imagem vira formas chapadas, numa camada nova acima dela.</p></div><button type="button" class="bt mini ed-pg-fechar" data-ed="formas-fechar">Fechar</button></div>'+
+  box.innerHTML='<div class="ed-pg-cab"><div><h2>Simplificar em formas</h2><p>Camada: '+esc(L.nome||"Imagem")+' · tira a luz e a sombra: cada parte vira um cinza claro chapado, numa camada nova acima dela.</p></div><button type="button" class="bt mini ed-pg-fechar" data-ed="formas-fechar">Fechar</button></div>'+
     '<div class="ed-traco-img-corpo"><canvas class="ed-traco-img-previa" data-r="formasPrevia" aria-label="Prévia das formas"></canvas><div class="ed-traco-img-ctl">'+
       '<label>Limpeza <input type="range" data-fo="limpeza" min="1" max="5" step="1" value="'+o.limpeza+'"><output data-fo-v="limpeza">'+NOMES_LIMPEZA[o.limpeza]+'</output></label>'+
-      '<label>Cores <input type="range" data-fo="cores" min="3" max="12" step="1" value="'+o.cores+'"><output data-fo-v="cores">'+o.cores+'</output></label>'+
-      '<label>Tons <select data-fo="tons"><option value="cores"'+(o.tons==="cores"?' selected':'')+'>Cores da imagem</option><option value="cinza"'+(o.tons==="cinza"?' selected':'')+'>Tons de cinza (luz e sombra)</option></select></label>'+
-      '<label class="ed-chk"><input type="checkbox" data-fo="retos"'+(o.retos?' checked':'')+'> Ângulos retos</label>'+
-      '<label class="ed-chk"><input type="checkbox" data-fo="contorno"'+(o.contorno?' checked':'')+'> Também separar o contorno das formas (guia azul e camada “Meu traço”)</label>'+
-      '<p class="ed-folha-nota">Funciona melhor com prédios, objetos e pessoas em primeiro plano. Fotos muito cheias de detalhes ficam abstratas: suba a limpeza.</p>'+
+      '<label>Tons <input type="range" data-fo="cores" min="3" max="12" step="1" value="'+o.cores+'"><output data-fo-v="cores">'+o.cores+'</output></label>'+
+      '<label class="ed-chk"><input type="checkbox" data-fo="contorno"'+(o.contorno?' checked':'')+'> Também separar o contorno (guia azul e camada “Meu traço”)</label>'+
+      '<p class="ed-folha-nota">O contorno segue as bordas que dá para ver na foto e usa o mesmo Detalhe e Limpeza do Traço de mangá (agora: detalhe '+TRACO_IMG.detalhe+', limpeza '+TRACO_IMG.limpeza+'). Mais tons separam mais as partes; mais limpeza deixa as manchas maiores.</p>'+
     '</div></div><div class="ed-traco-img-prog oculto" data-r="formasProg" role="progressbar" aria-label="Andamento das formas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ed-traco-img-prog-barra"><span></span></span><span class="ed-traco-img-prog-txt">Calculando… 0%</span></div>'+
     '<div class="ed-traco-img-acoes"><button type="button" class="bt" data-ed="formas-fechar">Cancelar</button><button type="button" class="bt forte" data-ed="formas-aplicar">Criar camada de formas</button></div>';
-  var k=Math.min(1,520/Math.max(cx0.w,cx0.h)),pw=Math.max(1,Math.round(cx0.w*k)),ph=Math.max(1,Math.round(cx0.h*k)),pc=novoCanvas(pw,ph),px=pc.getContext("2d");
+  var k=Math.min(1,800/Math.max(cx0.w,cx0.h)),pw=Math.max(1,Math.round(cx0.w*k)),ph=Math.max(1,Math.round(cx0.h*k)),pc=novoCanvas(pw,ph),px=pc.getContext("2d");
   px.drawImage(L.cv,cx0.x,cx0.y,cx0.w,cx0.h,0,0,pw,ph);
   SIMPL_FORMAS._prev={k:k,w:pw,h:ph,caixa:cx0,dados:px.getImageData(0,0,pw,ph),camada:L.id};
   var cv=box.querySelector('[data-r="formasPrevia"]');cv.width=pw;cv.height=ph;
@@ -10909,7 +11001,7 @@ function abrirFormasImagem(){
 function desenharPreviaFormas(){
   var pv=SIMPL_FORMAS._prev,box=E.tracoImgConteudo,cv=box&&box.querySelector('[data-r="formasPrevia"]');if(!pv||!cv)return;
   if(SIMPL_FORMAS._prevJob)SIMPL_FORMAS._prevJob.cancelar();
-  var o=formasOpcoes();o.contorno=true;
+  var o=formasOpcoes();o.contorno=true;o.contornoDasFormas=false;
   var job=formasEmSegundoPlano(pv.dados.data,pv.w,pv.h,o);SIMPL_FORMAS._prevJob=job;cv.classList.add("ed-formas-calculando");
   job.promessa.then(function(r){if(SIMPL_FORMAS._prevJob!==job||SIMPL_FORMAS._prev!==pv)return;SIMPL_FORMAS._prevJob=null;cv.classList.remove("ed-formas-calculando");
     var x=cv.getContext("2d"),img=x.createImageData(pv.w,pv.h);img.data.set(r.formas);x.clearRect(0,0,pv.w,pv.h);x.putImageData(img,0,0);
@@ -10940,7 +11032,7 @@ function aplicarFormas(b){
       var itens=[{t:"estrutura",antes:antes,depois:estadoEstrutura()}];
       empurrar({t:"grupo",itens:itens});
       listaCamadas();pedir(true);agendarSalvar();fecharFormas();var fT=novas.length>1?irParaMeuTraco():null;
-      aviso("Formas criadas na camada \"Formas\", acima da imagem"+(fT?", com o contorno em azul em \"Contorno (guia)\" e a camada \"Meu traço\" já escolhida, com a ferramenta \""+nomeFerr(fT)+"\", para você desenhar por cima":"")+". Ctrl+Z desfaz.");
+      aviso("Formas sem sombra criadas na camada \"Formas\", acima da imagem"+(fT?", com o contorno em azul em \"Contorno (guia)\" e a camada \"Meu traço\" já escolhida, com a ferramenta \""+nomeFerr(fT)+"\", para você desenhar por cima":"")+". Ctrl+Z desfaz.");
     }catch(e){console.error("formas da imagem:",e);aviso("Não foi possível simplificar esta imagem.");}
   },function(e){terminar();if(e&&e.cancelado){aviso("Cálculo das formas cancelado. Ajuste e tente de novo, ou feche a janela.");return;}console.error("formas da imagem:",e);aviso("Não foi possível simplificar esta imagem.");});
 }
@@ -10953,7 +11045,7 @@ function separarContornoImagem(){
   var cb=caixaVisivel(L.cx,S.dim.w,S.dim.h);if(!cb){aviso("A camada de imagem está vazia.");return;}
   var dados=L.cx.getImageData(cb.x,cb.y,cb.w,cb.h),idL=L.id,sessao=S;
   aviso("Separando o contorno da imagem…");
-  var job=tracoEmSegundoPlano(dados.data,cb.w,cb.h,{estilo:"contorno",detalhe:TRACO_IMG.detalhe,espessura:1,limpeza:TRACO_IMG.limpeza,escala:1,ladoReal:Math.max(cb.w,cb.h)},hexRgb(SEPARAR_CONTORNO.cor));
+  var job=contornoFinoEmSegundoPlano(dados.data,cb.w,cb.h,{detalhe:TRACO_IMG.detalhe,limpeza:TRACO_IMG.limpeza,cor:hexRgb(SEPARAR_CONTORNO.cor)}); /* etapa 108: contorno fino, pelas bordas reais da foto */
   SEPARAR_CONTORNO.job=job;
   job.promessa.then(function(out){
     SEPARAR_CONTORNO.job=null;
