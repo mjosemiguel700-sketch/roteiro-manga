@@ -4706,6 +4706,15 @@ var M3DGL=(function(){
   var C=M3DCORPO,NO=C.OSSOS.length,gl=null,cv=null,prog=null,progId=null,progSom=null,progChao=null,falhou=false,cache={},ordemCache=[],bufChao=null;
   /* etapa 116: corpos já montados num Worker (preaquecer), esperando o primeiro uso; e os que estão sendo montados */
   var prontos={},montando={},urlFabrica=null;
+  /* etapa 120: solta o 3D (contexto WebGL, corpos montados e Workers); tudo volta sozinho no próximo uso */
+  function mq_aliviar(){
+    Object.keys(montando).forEach(function(k){try{montando[k].terminate();}catch(e){}});montando={};prontos={};
+    if(gl){try{Object.keys(cache).forEach(function(k){var v=cache[k];if(v&&v.b)Object.keys(v.b).forEach(function(b){gl.deleteBuffer(v.b[b]);});});}catch(e){}
+      var g0=gl;gl=null;prog=progId=progSom=progChao=null;bufChao=null;
+      try{var ext=g0.getExtension("WEBGL_lose_context");if(ext)ext.loseContext();}catch(e){}}
+    cache={};ordemCache=[];cv=null;falhou=false;
+    return true;
+  }
   function mq_preaquecer(s){
     try{var ch=mq_chaveCorpo(s);if(cache[ch]||prontos[ch]||montando[ch]||typeof Worker==="undefined")return false;
       /* o Worker usa o mesmo texto do corpo (var M3DCORPO=…), tirado do próprio script da página */
@@ -4772,6 +4781,8 @@ var M3DGL=(function(){
   function mq_buf(dados,alvo){var b=gl.createBuffer();gl.bindBuffer(alvo||gl.ARRAY_BUFFER,b);gl.bufferData(alvo||gl.ARRAY_BUFFER,dados,gl.STATIC_DRAW);return b;}
   function mq_modelo(s){
     var ch=mq_chaveCorpo(s);if(cache[ch])return cache[ch];
+    if(!gl)mq_iniciar(); /* etapa 120: depois de aliviar, o 3D volta sozinho */
+    try{localStorage.setItem("mesa.ed.usou3d","1");}catch(e){} /* etapa 120: o preaquecimento só acontece para quem usa o 3D */
     var c=prontos[ch];if(c)delete prontos[ch];else c=C.corpo(s.corpo==="mulher"?"mulher":"homem",s.proporcoes,{tipo:s.tipo,quanto:s.quanto});var amostra=[];
     if(montando[ch]){try{montando[ch].terminate();}catch(e){}delete montando[ch];}
     for(var i=0;i<c.pos.length/3;i+=29)amostra.push(i);
@@ -4896,7 +4907,7 @@ var M3DGL=(function(){
     var px=new Uint8Array(4);gl.readPixels(Math.round(x),Math.round(H-1-y),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);var i=px[0]-1;
     return px[3]>0&&i>=0&&i<NO?C.PARTE[C.OSSOS[i]]:null;
   }
-  return{disponivel:mq_iniciar,desenhar:mq_desenhar,desenharParte:mq_desenharParte,pegar:mq_pegar,cena:mq_cena,chaveCorpo:mq_chaveCorpo,aplicar:mq_aplicar,preaquecer:mq_preaquecer,prontoPara:function(s){var ch=mq_chaveCorpo(s);return !!(cache[ch]||prontos[ch]);}};
+  return{disponivel:mq_iniciar,desenhar:mq_desenhar,desenharParte:mq_desenharParte,pegar:mq_pegar,cena:mq_cena,chaveCorpo:mq_chaveCorpo,aplicar:mq_aplicar,preaquecer:mq_preaquecer,prontoPara:function(s){var ch=mq_chaveCorpo(s);return !!(cache[ch]||prontos[ch]);},aliviar:mq_aliviar};
 })();
 var POSES_MANEQUIM={neutro:{nome:"Neutro",bracos:0,pernas:0,tronco:0},acao:{nome:"Ação",bracos:-.55,pernas:.35,tronco:-.12},corrida:{nome:"Corrida",bracos:.7,pernas:-.65,tronco:.18},perfil:{nome:"Perfil",bracos:.18,pernas:.1,tronco:.25}};
 function salvarEstudo(){ try{ localStorage.setItem("mesa.ed.guia",JSON.stringify(CFG.guia)); localStorage.setItem("mesa.ed.manequim",JSON.stringify(CFG.manequim)); }catch(e){} }
@@ -6053,7 +6064,8 @@ function conferirReaberturaPreferencias(){
 /* etapa 116: depois que o editor abre e fica parado um pouco, monta num Worker o corpo da próxima parte do corpo
    (o mesmo do manequim padrão), para o primeiro "✋ Parte" não travar a tela por uns segundos */
 function agendarPreaquecerParte(){
-  setTimeout(function(){try{if(!S||!pc3d()||typeof M3DGL==="undefined"||!M3DGL.preaquecer)return;M3DGL.preaquecer(pcEstadoM3D(pcPadrao(PC_ULTIMA.tipo,PC_ULTIMA.lado)));}catch(e){}},1500);
+  var usou=false;try{usou=localStorage.getItem("mesa.ed.usou3d")==="1";}catch(e){}if(!usou)return; /* etapa 120 */
+  setTimeout(function(){try{if(!S||document.hidden||!pc3d()||typeof M3DGL==="undefined"||!M3DGL.preaquecer)return;M3DGL.preaquecer(pcEstadoM3D(pcPadrao(PC_ULTIMA.tipo,PC_ULTIMA.lado)));}catch(e){}},1500);
 }
 function abrir(opts){
   if(!conferirReaberturaPreferencias())return;
@@ -7696,17 +7708,26 @@ function retomarHistorico(s,rec){
   s.camadas.forEach(function(L){L.sujo=false;});
   return true;
 }
+/* etapa 120: teto do histórico conforme a memória do aparelho (antes, 350 MB para todos).
+   navigator.deviceMemory diz a memória aproximada (no máximo 8); sem a informação, vale o teto maior. */
+var LIMITE_HIST_BYTES=(function(){var g=+(typeof navigator!=="undefined"&&navigator.deviceMemory)||0;return g&&g<=2?60e6:g&&g<=4?100e6:200e6;})();
 function bytesDe(e){
   if(e.t==="px") return e.antes.width*e.antes.height*8;
   if(e.t==="grupo") return e.itens.reduce(function(a,i){ return a+bytesDe(i); },0);
+  if(e.t==="estrutura"){ /* camadas que a ação tirou continuam vivas só por causa do histórico */
+    var a=(e.antes&&e.antes.lista)||[],d=(e.depois&&e.depois.lista)||[],n=0;
+    a.forEach(function(L){ if(d.indexOf(L)<0&&L&&L.cv) n+=L.cv.width*L.cv.height*4; });
+    return n;
+  }
   return 0;
 }
 function empurrar(ent){
   S.hist.push(ent); S.refaz.length=0; S.tocou=true;
   S.bytes+=bytesDe(ent);
-  while(S.hist.length>150||S.bytes>350e6){
+  while(S.hist.length>150||(S.bytes>LIMITE_HIST_BYTES&&S.hist.length>1)){
     S.bytes-=bytesDe(S.hist.shift());
   }
+  if(S.bytes<0)S.bytes=0;
   atualizarBotoesHist(); agendarSalvar();
 }
 function aplicar(e,lado){
@@ -10552,6 +10573,31 @@ function novaCamada(nome,pixels){
   empurrar({t:"estrutura",antes:antes,depois:estadoEstrutura()});
   listaCamadas(); pedir(true);
 }
+/* etapa 119: "Preparar camadas de mangá" (o botão existia, mas nunca teve ação).
+   Padrão, de baixo para cima: Cenário, Rascunho (40%), Arte-final, Retícula / sombra (Multiplicar) e Efeitos.
+   Não mexe nas camadas que já existem: cria só as que faltam (pelo nome), o Cenário embaixo de tudo e as outras
+   por cima, na ordem; escolhe o Rascunho. Um só Ctrl+Z desfaz. */
+var CAMADAS_MANGA=[["Cenário",100,"normal"],["Rascunho",40,"normal"],["Arte-final",100,"normal"],["Retícula / sombra",100,"multiplicar"],["Efeitos",100,"normal"]];
+function prepararCamadasManga(){
+  if(!S)return;commitFlut();
+  function chave(t){return String(t||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");}
+  function achar(nome){var k=chave(nome);for(var i=0;i<S.camadas.length;i++)if(chave(S.camadas[i].nome)===k)return S.camadas[i];return null;}
+  var antes=estadoEstrutura(),criadas=[],ultima=null,rascunho=null;
+  CAMADAS_MANGA.forEach(function(d,i){
+    var L=achar(d[0]);
+    if(!L){L=criarCamada(d[0]);L.op=d[1];L.modo=d[2];
+      if(i===0)S.camadas.unshift(L);
+      else if(ultima&&i>1)S.camadas.splice(S.camadas.indexOf(ultima)+1,0,L);
+      else S.camadas.push(L);
+      criadas.push(L);}
+    ultima=L;if(i===1)rascunho=L;
+  });
+  if(!criadas.length){if(rascunho&&S.ativa!==rascunho.id){S.ativa=rascunho.id;listaCamadas();pedir(true);}aviso("As camadas de mangá já estavam prontas: Cenário, Rascunho, Arte-final, Retícula / sombra e Efeitos.");return;}
+  S.ativa=rascunho.id;
+  empurrar({t:"estrutura",antes:antes,depois:estadoEstrutura()});
+  listaCamadas();pedir(true);agendarSalvar();
+  aviso("Camadas de mangá prontas: "+criadas.map(function(L){return L.nome;}).join(", ")+". O Rascunho já está escolhido, com 40% de opacidade. Ctrl+Z desfaz.");
+}
 function duplicarCamada(){
   var A=camadaAtiva(); if(!A) return;
   novaCamada(A.nome+" cópia",A.cv);
@@ -11720,6 +11766,7 @@ case "img-desenho-lapis": transformarFotoDesenho("lapis"); break;
     case "cortar": alternarCorte(); break;
     case "lat": E.lat.classList.toggle("aberta"); break;
     case "c-nova": novaCamada(); break;
+    case "camadas-preparar": prepararCamadasManga(); break;
     case "m3d-posar-fim": alternarM3dPosar(false); break;
     case "m3d-posar-janela": alternarM3dPosar(false); abrirManequim3D(); break;
     case "c-parte": inserirParteCorpo(); break;
@@ -12024,9 +12071,19 @@ function ligarEventos(){
   }
   window.addEventListener("beforeunload",aoSairDaPagina);
   document.addEventListener("visibilitychange",aoMudarVisibilidadeDesenho);
+  document.addEventListener("visibilitychange",aliviarAoSair);
   document.addEventListener("fullscreenchange",function(){ if($ed&&$ed.classList.contains("modo-foco")&&!document.fullscreenElement) alternarModoFoco(false,false); });
 }
 
+/* etapa 120: quando o site fica 20 s escondido (outro programa na frente, aba trocada), solta o 3D
+   para sobrar memória para os outros programas; o 3D volta sozinho quando for usado de novo */
+var ALIVIAR_TIMER=null,ALIVIAR_ESPERA=20000;
+function aliviarAoSair(){
+  clearTimeout(ALIVIAR_TIMER);ALIVIAR_TIMER=null;
+  if(document.visibilityState!=="hidden")return;
+  ALIVIAR_TIMER=setTimeout(function(){ALIVIAR_TIMER=null;if(document.visibilityState!=="hidden")return;
+    try{if(typeof M3DGL!=="undefined"&&M3DGL.aliviar)M3DGL.aliviar();}catch(e){}},ALIVIAR_ESPERA);
+}
 /* ---------- teclado ---------- */
 function onKey(e){
   if(S&&S.carregando){e.preventDefault();e.stopImmediatePropagation();return;}
