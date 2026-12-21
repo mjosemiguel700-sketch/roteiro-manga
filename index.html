@@ -820,6 +820,8 @@ body.ed-aberto{overflow:hidden}
 .ed.preencher-tela [data-ed="preencher"]{background:var(--e-at,#dbe8ff);border-color:currentColor}
 .ed.modo-livre .ed-cmd [data-ed="voltar"]{white-space:nowrap}
 .ed-cmd [data-ed="voltar-pagina"]{white-space:nowrap}
+.ed-cam-ajustes{display:grid;gap:4px;margin:6px 0;padding:6px 0 0;border-top:1px solid var(--e-bd,#d6d9de)}
+.ed-cam-ajustes .ed-lin{margin:0}
 
 @media (max-width:820px){
   .ed-menus{overflow-x:auto;overflow-y:visible}
@@ -5931,8 +5933,6 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
         '<button type="button" class="bt mini" data-ed="zoom+" aria-label="Aumentar zoom">+</button>'+
         '<button type="button" class="bt mini" data-ed="ajustar">Ajustar</button></div>')+
     pn("cprop",'Propriedade da camada',
-      '<label class="ed-lin">Opacidade <input type="range" data-r="cOp" min="0" max="100"><output data-r="cOpV"></output></label>'+
-      '<label class="ed-lin">Modo <select data-r="cModo">'+MODOS_CAMADA.map(function(m){ return '<option value="'+m[0]+'">'+m[1]+'</option>'; }).join("")+'</select></label>'+ 
       '<button type="button" class="bt mini" data-ed="txt-voltar" data-r="txtVoltar" hidden title="Apaga esta camada e devolve o texto editável (os retoques feitos na camada se perdem)">Voltar ao texto original</button>'+
       '<button type="button" class="bt mini" data-ed="img-editar" title="Cortar, girar, ajustar luz e cor ou aplicar filtros nesta imagem">Editar imagem</button>'+
       '<button type="button" class="bt mini" data-ed="img-remover" title="Retirar somente a imagem e conservar o desenho sobre ela">Retirar imagem · manter desenho</button>'+
@@ -5946,7 +5946,12 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
         '<button type="button" class="bt mini" data-ed="img-original">Restaurar original</button>'+
       '</div></details>')+
     pn("cam",'Camadas',
+      /* etapa 127: opacidade e modo da camada selecionada ficam junto da lista (antes só na janelinha Propriedade da camada) */
       '<div class="ed-camadas" data-r="camadas"></div>'+
+      '<div class="ed-cam-ajustes" role="group" aria-label="Camada selecionada">'+
+        '<label class="ed-lin">Opacidade <input type="range" data-r="cOp" min="0" max="100" aria-label="Opacidade da camada selecionada"><output data-r="cOpV"></output></label>'+
+        '<label class="ed-lin">Modo <select data-r="cModo" aria-label="Modo de mistura da camada selecionada">'+MODOS_CAMADA.map(function(m){ return '<option value="'+m[0]+'">'+m[1]+'</option>'; }).join("")+'</select></label>'+
+      '</div>'+
       '<div class="ed-acoes-cam">'+
         '<button type="button" class="bt mini" data-ed="c-nova">+ Nova</button>'+
         '<button type="button" class="bt mini" data-ed="c-dup">Duplicar</button>'+
@@ -9305,8 +9310,11 @@ function opcoesPaineisEditor(paineis){
     var nome=p.nome||("Painel "+(i+1));
     return '<option value="'+esc(p.id)+'">'+esc(nome)+'</option>';
   }).join("");
-}function renderJanelaPagina(){
+}var MODO_JANELA_REABRIR=null; /* etapa 126: modo da janela da página a recuperar quando o editor reabre a página */
+function renderJanelaPagina(){
   if(!S||!E.paginaConteudo) return;
+  if(MODO_JANELA_REABRIR&&!S.paginaModalModo&&S.modoPagina){ S.paginaModalModo=MODO_JANELA_REABRIR; if(E.paginaJanela)E.paginaJanela.classList.toggle("edicao",MODO_JANELA_REABRIR==="editar"); }
+  MODO_JANELA_REABRIR=null;
   var pags=(S.opts&&typeof S.opts.obterPaginas==="function"?S.opts.obterPaginas():(S.opts&&S.opts.paginas)||[]), ativa=0, i;
   for(i=0;i<pags.length;i++) if(pags[i].ativa){ ativa=i; break; }
   var modo=S.paginaModalModo||"conjuntos", paineis=paineisDaPaginaNoEditor(), h;
@@ -9317,6 +9325,7 @@ function opcoesPaineisEditor(paineis){
         '<label>Editar painel <select data-ed-painel aria-label="Painel a editar"'+(paineis.length?"":" disabled")+'>'+opcoesPaineisEditor(paineis)+'</select></label>'+
         '<div class="ed-pg-botoes">'+
           '<button type="button" class="bt" data-ed="painel-editar"'+(paineis.length?"":" disabled")+'>Editar painel</button>'+
+          '<button type="button" class="bt risco" data-ed="painel-apagar-escolhido"'+(paineis.length>1?"":" disabled title=\"A página precisa ter pelo menos um painel\"")+'>Apagar painel</button>'+
           '<button type="button" class="bt" data-ed="pagina-adicionar">＋ Painéis</button>'+
           '<button type="button" class="bt" data-ed="pagina-nova">＋ Página</button>'+
           '<button type="button" class="bt" data-ed="pagina-duplicar">Duplicar página</button>'+
@@ -11759,6 +11768,8 @@ function executarEdicaoPagina(tipo,valor,b){
     estruturaConfirmada=!!res.confirmada;
     if(res.recarregar||res.atualizarUI){atualizarPaginaNoEditor(res,b,limpar,limparPainel);return true;}
     s.trocandoPagina=true;if(b)b.textContent="Abrindo…";
+    /* etapa 126: a janela da página reabre no mesmo modo (Editar página continua em Editar página) */
+    MODO_JANELA_REABRIR=E.paginaJanela&&!E.paginaJanela.classList.contains("oculto")?s.paginaModalModo||null:null;
     return sair(function(){
       if(res.removida&&limpar)limpar(res.removida);
       if(res.painelRemovido&&limparPainel)limparPainel(res.painelRemovido);
@@ -11767,7 +11778,15 @@ function executarEdicaoPagina(tipo,valor,b){
   }).catch(function(){if(estruturaConfirmada&&s.opts.aoFalharEstrutura)s.opts.aoFalharEstrutura();else if(S===s)aviso("Não foi possível concluir a operação da página. O editor continua aberto.");return false;}).finally(function(){
     s.editandoPagina=false;if(S===s)s.trocandoPagina=false;if(b){b.disabled=botaoDesabilitado;b.textContent=textoBotao;}
   });
-}function confirmarAcaoPagina(b,texto,tipo,valor){
+}/* etapa 126: apagar o painel escolhido em "Editar página" (dois toques, como no Roteiro) */
+function apagarPainelEscolhido(b){
+  var sel=E.paginaConteudo&&E.paginaConteudo.querySelector("[data-ed-painel]"),lista=paineisDaPaginaNoEditor(),i=-1;
+  lista.forEach(function(p,k){ if(sel&&String(p.id)===String(sel.value)) i=k; });
+  if(i<0){ aviso("Escolha o painel que quer apagar."); return; }
+  if(lista.length<2){ aviso("A página precisa ter pelo menos um painel."); return; }
+  confirmarAcaoPagina(b,"Confirmar apagar Painel "+(i+1),"painel-apagar",{indice:i});
+}
+function confirmarAcaoPagina(b,texto,tipo,valor){
   if(!b) return;
   if(b.getAttribute("data-armado")==="1"){
     b.removeAttribute("data-armado");if(b.__mesaTextoConfirmacao!=null){b.textContent=b.__mesaTextoConfirmacao;delete b.__mesaTextoConfirmacao;}executarEdicaoPagina(tipo,valor,b);return;
@@ -11841,6 +11860,7 @@ function acao(n,b){
     case "painel-editar":
       var seletorPainel=E.paginaConteudo&&E.paginaConteudo.querySelector("[data-ed-painel]");
       abrirPainelNoEditor(seletorPainel&&seletorPainel.value); break;
+    case "painel-apagar-escolhido": apagarPainelEscolhido(b); break;
     case "pagina-adicionar": escolherQuantidadeNoEditor("painel",b); break;
     case "pagina-nova": escolherQuantidadeNoEditor("nova",b); break;
     case "pagina-duplicar": executarEdicaoPagina("duplicar",null,b); break;
