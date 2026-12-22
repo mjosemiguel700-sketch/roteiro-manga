@@ -6330,8 +6330,7 @@ function abrir(opts){
        Pedido só depois de ler o desenho: a página usa o desenho aberto, que precisa estar pronto. */
     if(s.chave==="quadro"&&typeof s.opts.contextoQuadro==="function")carregarContextoQuadro(s);
     ajustar(); listaPaginasEditor(); listaCamadas(); pedir(true); atualizarBal(); atualizarBotoesHist();
-    if(s.opts.iniciarPaineis)requestAnimationFrame(function(){if(S===s)abrirPaineisNaPagina();});
-    if(s.salvarAoAbrir){s.salvarAoAbrir=false;agendarSalvar();}
+     if(s.salvarAoAbrir){s.salvarAoAbrir=false;agendarSalvar();}
     var dc=s.opts.capa&&s.opts.capa.dim;
     if(dc&&(dc.w!==s.dim.w||dc.h!==s.dim.h)&&redimensionarFolhaLivre(dc.w,dc.h,Math.round((dc.w-s.dim.w)/2),Math.round((dc.h-s.dim.h)/2),s.opts.capa.papel))aviso("Medidas da capa aplicadas: a folha mudou de tamanho e o desenho ficou centralizado.");
   }
@@ -6962,7 +6961,11 @@ function quadro(){
   if(s.sujoOver){ s.sujoOver=false; renderOver(); }
   if(seguirTraco&&!s.raf)s.raf=requestAnimationFrame(quadro);
 }
-function viewPaineis(s){return {x:s.tx,y:s.ty,z:s.z,rot:s.rot||0,w:s.dim.w,h:s.dim.h};}
+function viewPaineis(s){
+  var p=E.palco.getBoundingClientRect(),h=E.palco.parentElement.parentElement.getBoundingClientRect();
+  return {x:s.tx,y:s.ty,z:s.z,rot:s.rot||0,w:s.dim.w,h:s.dim.h,
+    left:p.left-h.left,top:p.top-h.top,width:p.width,height:p.height};
+}
 function abrirPaineisNaPagina(){
   if(!S||!S.modoPagina||S.carregando||S.fechando||S.editandoPagina||S.paineisAtivos||!S.opts.paginaPainel||!window.MesaPaineisLivres)return;
   var s=S;
@@ -6970,7 +6973,7 @@ function abrirPaineisNaPagina(){
   tentarSalvarDesenho().then(function(ok){
     if(!ok||S!==s||s.sujo||s.paineisAtivos)return;
     var ponte={
-      host:E.palco,
+      host:E.palco.parentElement.parentElement,palco:E.palco,
       view:function(){return viewPaineis(s);},
       fechar:function(){s.paineisAtivos=false;if($ed)$ed.classList.remove("editando-paineis");if(S===s){pedir(true);$ed.focus();}},
       pan:function(dx,dy){if(S!==s)return;s.tx+=dx;s.ty+=dy;s.ajustado=false;limitarNavegacao();pedir(true);},
@@ -16625,8 +16628,7 @@ function desenhar(){
       '<select class="ir-pagina-select" data-ir-pagina aria-label="Ir para uma página">'+doc.paginas.map(function(_pagina,i){return '<option value="'+i+'"'+(i===ip?' selected':'')+'>Página '+(i+1)+' · '+(paginaSemBorda(_pagina)?'sem borda':((_pagina.paineis||[]).length)+(((_pagina.paineis||[]).length)===1?' painel':' painéis'))+'</option>';}).join("")+'</select>'+
       '<button class="bt mini" data-acao="abrir-leitura" title="Ler o capítulo sem ferramentas">Ler capítulo</button>'+
       '<button class="bt mini forte" data-acao="abrir-editor-capitulo" title="Abrir a página composta no editor completo">Abrir no editor</button>'+
-      (np?'<button type="button" class="bt mini" data-paineis-livres>Editar painéis no editor</button>':'')+
-      (paginaSemBorda(pg)?'<span class="info-sem-borda">Página sem borda</span>':
+       (paginaSemBorda(pg)?'<span class="info-sem-borda">Página sem borda</span>':
       '<button class="bt mini forte" data-acao="add-painel" data-pg="'+esc(pg.id)+'" aria-label="Adicionar painel" title="Adicionar painel">+</button>'+
       '<span class="info" aria-hidden="true"></span>'+
       '<select class="sel-layout" data-layout-pag="'+esc(pg.id)+'" aria-label="Layout da página">'+opcoesLayoutPag(pg,np)+'</select>')+
@@ -17207,7 +17209,7 @@ function abrirEditorDesenho(pid){
 /* Página composta: os painéis ficam unidos na base; a arte criada aqui é uma sobreposição independente. */
 function idArtePagina(pg){ return "pagina-inteira-"+pg.id; }
 function painelInteiroDaPagina(pg){ return {id:idArtePagina(pg),tamanho:"pagina",borda:0,sobreposto:true,temDesenho:pg.temArtePagina===true}; }
-function abrirEditorCapitulo(indice,iniciarPaineis){
+function abrirEditorCapitulo(indice){
   if(!doc||!window.EditorDesenho) return;
   if(window.EditorDesenho.conferirReaberturaPreferencias&&window.EditorDesenho.conferirReaberturaPreferencias()!==true)return false;
   var ip=typeof indice==="number"?indice:pgAtual;
@@ -17236,8 +17238,7 @@ function abrirEditorCapitulo(indice,iniciarPaineis){
       fundoPagina:base,
       modoPagina:true,
       paginaPainel:pg,
-      iniciarPaineis:!!iniciarPaineis,
-      paginas:doc.paginas.map(function(p,i){ return {nome:"Página "+(i+1),ativa:i===ip,nPaineis:(p.paineis||[]).length}; }),
+       paginas:doc.paginas.map(function(p,i){ return {nome:"Página "+(i+1),ativa:i===ip,nPaineis:(p.paineis||[]).length}; }),
       layoutAtual:layoutAtual,
       layouts:layoutsEditor,
       obterPaginas:function(){
@@ -18699,8 +18700,7 @@ window.MesaPainelAcesso={
     var cv=novoCanvas(700,980),x=cv.getContext("2d");
     tracos.forEach(function(t){vDesenharTraco(x,t,700,980,700/PAG_REF);});return cv;
   },
-  abrirPaginaPaineis:function(){abrirEditorCapitulo(pgAtual,true);}
-};
+ };
 })();
 </script>
 
@@ -18756,42 +18756,85 @@ if ("serviceWorker" in navigator) {
 .ed.editando-paineis .ed-menus,
 .ed.editando-paineis .ed-cmd,
 .ed.editando-paineis .ed-acesso-tableta {display:none!important}
-.ed.editando-paineis .ed-corpo {display:flex!important;min-height:0;flex:1}
-.ed.editando-paineis .ed-centro {display:flex;flex:1;min-width:0;min-height:0}
+.ed.editando-paineis .ed-corpo {
+  --pl-largura:clamp(290px,27vw,370px);
+  position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) var(--pl-largura);
+  grid-template-rows:minmax(0,1fr);min-height:0;flex:1
+}
+.ed.editando-paineis .ed-centro {grid-column:1;grid-row:1;display:flex!important;flex-direction:column;min-width:0;min-height:0}
 .ed.editando-paineis .ed-palco {flex:1;min-width:0;min-height:0}
 .ed.editando-paineis .ed-palco > canvas {visibility:hidden;pointer-events:none}
-.pl-dialogo {position:absolute;inset:0;z-index:40;overflow:hidden;color:var(--tinta,#171717);font:inherit}
-.pl-dialogo[hidden],.pl-dialogo [hidden] {display:none!important}
-.pl-corpo {display:contents}
-.pl-palco {position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none}
-.pl-svg {position:absolute;display:block;overflow:visible;transform-origin:center center;touch-action:none;user-select:none}
+.pl-barra,.pl-dialogo {font-family:var(--gotico);color:var(--e-tx)}
+.pl-barra[hidden],.pl-dialogo[hidden],.pl-dialogo [hidden] {display:none!important}
+.pl-barra {
+  display:flex;align-items:center;gap:6px;flex:none;min-width:0;overflow:auto;white-space:nowrap;
+  padding:7px 10px;background:var(--e-bg);border-bottom:1px solid var(--e-bd)
+}
+.pl-barra-titulo {font-weight:600;color:var(--e-fr);margin-left:3px}
+.pl-separador {height:24px;width:1px;background:var(--e-bd);flex:none;margin:0 3px}
+.pl-zoom {display:flex;gap:4px;align-items:center;margin-left:auto}
+.pl-dialogo {position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.pl-palco {position:absolute;overflow:hidden;touch-action:none;user-select:none;pointer-events:auto}
+.pl-svg {position:absolute;display:block;overflow:visible;transform-origin:center center;touch-action:none;user-select:none;font-family:var(--gotico)}
 .pl-svg [data-id],.pl-svg [data-h] {cursor:grab}
 .pl-svg [data-h="girar"] {cursor:crosshair}
-.pl-cab,.pl-painel,.pl-rodape {position:absolute;box-sizing:border-box;background:var(--papel,#fffdf8);border:1px solid var(--calha,#b7b7b7);border-radius:10px;box-shadow:0 3px 14px #0003}
-.pl-cab {top:8px;left:8px;right:8px;display:flex;align-items:center;gap:6px;padding:6px 8px;overflow:auto;white-space:nowrap}
-.pl-cab strong {margin-right:auto;font-size:15px}
-.pl-painel {top:61px;right:8px;bottom:76px;width:min(270px,calc(100% - 16px));padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px}
-.pl-recolhido .pl-painel {display:none}
-.pl-painel label {display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}
-.pl-painel input,.pl-painel select {width:100%;box-sizing:border-box}
-.pl-medidas summary {cursor:pointer;font-weight:600;font-size:14px}
+.pl-lateral {
+  position:absolute;top:8px;right:8px;bottom:8px;width:calc(var(--pl-largura) - 16px);
+  display:flex;flex-direction:column;min-height:0;pointer-events:auto;
+  background:var(--e-in);border:1px solid var(--e-bd);border-radius:var(--raio);
+  box-shadow:0 3px 12px var(--sombra);overflow:hidden
+}
+.pl-cab {padding:13px 14px 11px;border-bottom:1px solid var(--e-bd);flex:none;position:relative}
+.pl-cab strong {font-family:var(--mincho);font-size:19px;font-weight:700;line-height:1.25;display:block}
+.pl-cab p {margin:4px 0 0;color:var(--e-fr);font-size:13px}
+.pl-painel {padding:12px 14px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:9px;flex:1;min-height:0}
+.pl-secao-titulo {font-size:11px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--e-fr);margin:3px 0 0}
+.pl-secao-titulo.pl-divisao {border-top:1px solid var(--e-bd);padding-top:11px;margin-top:3px}
+.pl-painel label {display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px}
+.pl-painel input,.pl-painel select {box-sizing:border-box;min-width:0;accent-color:var(--destaque)}
+.pl-painel select,.pl-painel input[type="number"] {background:var(--e-in);color:var(--e-tx);border:1px solid var(--e-bd);border-radius:7px;min-height:34px;padding:5px 8px}
+.pl-painel select {width:100%}
+.pl-selecao {position:relative}
+.pl-selecao select {padding-left:39px}
+.pl-selecao span {position:absolute;left:8px;top:50%;transform:translateY(-50%);width:23px;height:23px;display:grid;place-items:center;border-radius:5px;background:var(--destaque);color:var(--e-in);font-weight:700;font-size:12px;pointer-events:none}
+.pl-grupo {display:flex;flex-wrap:wrap;gap:6px}
+.pl-ferramentas {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pl-ferramentas [data-pl="navegar"] {grid-column:1/-1}
+.pl-barra button,.pl-dialogo button {
+  font:inherit;color:var(--e-tx);background:var(--e-in);border:1px solid var(--e-bd);
+  border-radius:7px;padding:6px 9px;cursor:pointer;min-height:34px;line-height:1.3
+}
+.pl-barra button,.pl-ferramentas button,.pl-grupo button {display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pl-ferramentas button {justify-content:flex-start;min-width:0;text-align:left}
+.pl-icone {width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pl-barra button:hover,.pl-dialogo button:hover {border-color:var(--e-fr)}
+.pl-barra button[aria-pressed="true"],.pl-dialogo button[aria-pressed="true"] {background:var(--destaque-claro);color:var(--e-tx);border-color:var(--destaque);font-weight:700}
+.pl-dialogo .pl-aplicar {background:var(--destaque);color:var(--e-in);border-color:var(--destaque);font-weight:700}
+.pl-dialogo button:disabled {opacity:.45;cursor:default}
+.pl-barra :focus-visible,.pl-dialogo :focus-visible {outline:2px solid var(--destaque);outline-offset:2px}
+.pl-dica,.pl-ajuda,.pl-aviso {font-size:12px;line-height:1.4;margin:0;color:var(--e-fr)}
+.pl-linha {display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:8px!important;font-weight:500!important}
+.pl-linha input[type="number"] {width:74px}
+.pl-linha input[type="range"] {flex:1;width:0;min-width:40px}
+.pl-linha output {min-width:20px;text-align:right;font-variant-numeric:tabular-nums}
+.pl-angulo-valor {display:none}
+.pl-medidas summary,.pl-mais summary {cursor:pointer;font-weight:600;font-size:13px}
 .pl-medidas > div {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .pl-medidas label {font-size:12px}
-.pl-grupo {display:flex;flex-wrap:wrap;gap:6px}
-.pl-rodape {bottom:8px;left:8px;right:8px;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;padding:6px 8px}
-.pl-dialogo button,.pl-dialogo select,.pl-dialogo input[type="number"] {font:inherit;color:inherit;border:1px solid #8888;background:transparent;border-radius:7px}
-.pl-dialogo button {padding:6px 9px;cursor:pointer;min-height:34px}
-.pl-dialogo button[aria-pressed="true"],.pl-dialogo .pl-aplicar {background:#2457be;color:white;border-color:#2457be}
-.pl-dialogo button:disabled {opacity:.45;cursor:default}
-.pl-dialogo :focus-visible {outline:2px solid #3973e5;outline-offset:2px}
-.pl-dica,.pl-aviso {font-size:13px;line-height:1.4;margin:0;opacity:.85}
-.pl-aviso {flex:1;min-width:110px}
+.pl-mais > div {margin-top:8px}
+.pl-rodape {border-top:1px solid var(--e-bd);padding:10px 14px;display:flex;flex-direction:column;gap:7px;flex:none}
+.pl-acoes-fim {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pl-mobile {display:none!important}
+@media (max-width:760px) {
+  .ed.editando-paineis .ed-corpo {grid-template-columns:minmax(0,1fr)!important}
+  .pl-mobile {display:inline-flex!important}
+  .pl-lateral {top:var(--pl-stage-top,64px);width:min(330px,calc(100% - 16px))}
+  .pl-recolhido .pl-lateral {display:none}
+  .pl-barra-titulo {display:none}
+  .pl-barra {padding:6px;gap:4px}
+}
 @media (max-width:760px),(pointer:coarse) {
-  .pl-dialogo button {min-height:42px}
-  .pl-cab {gap:5px}
-  .pl-cab strong {font-size:13px}
-  .pl-painel {top:62px;bottom:auto;max-height:42%;width:min(260px,72%)}
-  .pl-aviso {flex-basis:100%}
+  .pl-barra button,.pl-dialogo button,.pl-painel select,.pl-painel input[type="number"] {min-height:42px}
 }
 </style>
 <script>
@@ -18899,42 +18942,72 @@ if ("serviceWorker" in navigator) {
     });
   }
   function iniciar(){
-    var dlg=null,pg=null,ponte=null,lista=[],sel=null,modo="mover",vert=-1,arr=null,passado=[],futuro=[],base="",urls=[],versao=0,overlay=null,sobreAntigo=null,raf=0,imagens={},ultimaEscala=0,aplicando=false,fundoPendente=false,toques={},pinça=null;
+    var dlg=null,barra=null,pg=null,ponte=null,lista=[],sel=null,modo="mover",vert=-1,arr=null,passado=[],futuro=[],base="",urls=[],versao=0,overlay=null,sobreAntigo=null,raf=0,imagens={},ultimaEscala=0,aplicando=false,fundoPendente=false,toques={},pinça=null;
     function atual(){return lista.find(function(i){return i.id===sel;})||null;}
     function criarDialogo(){
       if(dlg)return;
+      function icone(nome){
+        var caminhos={
+          mover:"M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3",
+          vertices:"M5 6l13-2 2 13-13 3zM3 4h4v4H3zM16 2h4v4h-4zM18 15h4v4h-4zM5 18h4v4H5z",
+          girar:"M5 14a8 8 0 1 1 3 6M12 5h5l-1-4",
+          cortar:"M3 4h18v16H3zM14 4l-4 16",
+          navegar:"M7 13V7h2l1 5V4h2l1 7V3h2l1 8 1-5 2 1 1 7-2 5-3 2h-5l-5-5-1-3 2-1 3 3",
+          layers:"M3 8l9-5 9 5-9 5zM3 13l9 5 9-5M3 17l9 5 9-5",
+          paineis:"M3 3h18v18H3zM3 10h18M11 10v11"
+        };
+        return '<svg class="pl-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+caminhos[nome]+'"></path></svg>';
+      }
+      function ferramenta(k,t){return '<button type="button" data-pl="'+k+'">'+icone(k)+'<span>'+t+'</span></button>';}
+      barra=document.createElement("div");barra.className="pl-barra";barra.hidden=true;barra.setAttribute("role","toolbar");barra.setAttribute("aria-label","Edição da página");
+      barra.innerHTML='<button type="button" data-pl="desenharPagina" title="Voltar ao desenho da página">Desenhar</button>'+
+        '<button type="button" data-pl="modoPaineis" aria-pressed="true">'+icone("paineis")+'Painéis</button>'+
+        '<span class="pl-separador"></span><span class="pl-barra-titulo">Editar página</span>'+
+        '<div class="pl-zoom"><button type="button" data-pl="opcoes" class="pl-mobile" aria-expanded="true">Opções</button>'+
+        '<button type="button" data-pl="menos" aria-label="Diminuir zoom">−</button><button type="button" data-pl="mais" aria-label="Aumentar zoom">+</button>'+
+        '<button type="button" data-pl="ajustar">Ajustar vista</button></div>';
+      ponte.palco.parentNode.insertBefore(barra,ponte.palco);
+      barra.addEventListener("click",acao);
       dlg=document.createElement("section");dlg.className="pl-dialogo";dlg.hidden=true;dlg.setAttribute("aria-label","Editar painéis da página");
-      dlg.innerHTML='<div class="pl-cab"><strong>Painéis da página</strong><button type="button" data-pl="desenharPagina">Desenhar página</button><button type="button" data-pl="opcoes" aria-expanded="true">Opções</button><button type="button" data-pl="menos" aria-label="Diminuir zoom">−</button><button type="button" data-pl="mais" aria-label="Aumentar zoom">+</button><button type="button" data-pl="ajustar">Ajustar vista</button></div>'+
-        '<div class="pl-corpo"><div class="pl-palco"><svg class="pl-svg" viewBox="0 0 1000 1400" preserveAspectRatio="none" aria-label="Página para editar"></svg></div>'+
-        '<div class="pl-painel"><label>Ferramenta</label><div class="pl-grupo">'+
-        '<button type="button" data-pl="mover">Mover e tamanho</button><button type="button" data-pl="vertices">Vértices</button>'+
-        '<button type="button" data-pl="girar">Girar</button><button type="button" data-pl="cortar">Dividir</button><button type="button" data-pl="navegar">Navegar</button></div>'+
-        '<div class="pl-grupo" data-pl-cortes hidden><button type="button" data-pl="corteH">Horizontal</button>'+
-        '<button type="button" data-pl="corteV">Vertical</button><button type="button" data-pl="corteD">Diagonal</button></div>'+
-        '<label>Painel<select data-pl-selecao></select></label><p class="pl-dica" role="status"></p><label>Desenho ao redimensionar<select data-pl-campo="ajuste">'+
-        '<option value="escalar">Escalar</option><option value="recortar">Recortar</option><option value="preservar">Preservar</option></select></label>'+
-        '<p class="pl-dica" data-pl-explica></p>'+
-        '<label>Recuo da borda <output data-pl-valor></output><input type="range" min="0" max="20" step="1" data-pl-campo="recuo"></label>'+
-        '<label>Ângulo <output data-pl-angulo></output><input type="number" min="-180" max="180" step="1" data-pl-campo="angulo"></label>'+
-        '<details class="pl-medidas"><summary>Posição e tamanho em %</summary><div>'+
-        '<label>Esquerda<input type="number" min="0" max="100" step=".5" data-pl-medida="x"></label>'+
-        '<label>Topo<input type="number" min="0" max="100" step=".5" data-pl-medida="y"></label>'+
-        '<label>Largura<input type="number" min="4" max="100" step=".5" data-pl-medida="w"></label>'+
-        '<label>Altura<input type="number" min="4" max="100" step=".5" data-pl-medida="h"></label></div></details>'+
-        '<div class="pl-grupo"><button type="button" data-pl="frente">Trazer à frente</button><button type="button" data-pl="tras">Enviar para trás</button>'+
-        '<button type="button" data-pl="anterior">Leitura anterior</button><button type="button" data-pl="seguinte">Leitura seguinte</button>'+
-        '<button type="button" data-pl="retangulo">Forma retangular</button><button type="button" data-pl="pagina">Ocupar página</button><button type="button" data-pl="removerVertice">Remover vértice</button></div>'+
-        '<div class="pl-grupo"><button type="button" data-pl="desfazer">↶ Desfazer</button><button type="button" data-pl="refazer">↷ Refazer</button></div></div></div>'+
-        '<div class="pl-rodape"><span class="pl-aviso" role="status">Aplique as mudanças para atualizar a página.</span><button type="button" data-pl="cancelar">Cancelar ajustes</button><button type="button" data-pl="desenhar">Desenhar painel</button><button type="button" class="pl-aplicar" data-pl="aplicar">Aplicar</button></div>';
+      dlg.innerHTML='<div class="pl-palco"><svg class="pl-svg" viewBox="0 0 1000 1400" preserveAspectRatio="none" aria-label="Página para editar"></svg></div>'+
+        '<aside class="pl-lateral" aria-label="Controles de painéis">'+
+          '<div class="pl-cab"><strong>Controles de painéis</strong><p>Ajuste o painel diretamente na página.</p>'+
+            '<button type="button" data-pl="opcoes" class="pl-mobile" aria-expanded="true">Recolher</button></div>'+
+          '<div class="pl-painel">'+
+            '<div class="pl-secao-titulo">Painel ativo</div><div class="pl-selecao"><span data-pl-numero aria-hidden="true">1</span><select data-pl-selecao aria-label="Painel ativo"></select></div>'+
+            '<div class="pl-secao-titulo">Ferramentas</div><div class="pl-ferramentas">'+
+              ferramenta("mover","Mover e tamanho")+ferramenta("vertices","Vértices")+ferramenta("girar","Girar")+ferramenta("cortar","Dividir")+ferramenta("navegar","Navegar")+
+            '</div><div class="pl-grupo" data-pl-cortes hidden><button type="button" data-pl="corteH">Horizontal</button>'+
+              '<button type="button" data-pl="corteV">Vertical</button><button type="button" data-pl="corteD">Diagonal</button></div>'+
+            '<p class="pl-dica" role="status"></p>'+
+            '<div class="pl-secao-titulo pl-divisao">Ajustes do painel</div>'+
+            '<label class="pl-linha">Ângulo <input type="number" min="-180" max="180" step="1" data-pl-campo="angulo" aria-label="Ângulo em graus"><output class="pl-angulo-valor" data-pl-angulo></output></label>'+
+            '<label class="pl-linha">Recuo da borda <input type="range" min="0" max="20" step="1" data-pl-campo="recuo"><output data-pl-valor></output></label>'+
+            '<div class="pl-secao-titulo">Desenho ao redimensionar</div><label><select data-pl-campo="ajuste" aria-label="Desenho ao redimensionar">'+
+              '<option value="escalar">Escalar</option><option value="recortar">Recortar</option><option value="preservar">Preservar desenho</option></select></label>'+
+            '<p class="pl-ajuda" data-pl-explica></p>'+
+            '<div class="pl-secao-titulo">Ordem de camadas</div><div class="pl-grupo">'+
+              '<button type="button" data-pl="frente">'+icone("layers")+'À frente</button><button type="button" data-pl="tras">'+icone("layers")+'Para trás</button></div>'+
+            '<details class="pl-medidas"><summary>Posição e tamanho em %</summary><div>'+
+              '<label>Esquerda<input type="number" min="0" max="100" step=".5" data-pl-medida="x"></label>'+
+              '<label>Topo<input type="number" min="0" max="100" step=".5" data-pl-medida="y"></label>'+
+              '<label>Largura<input type="number" min="4" max="100" step=".5" data-pl-medida="w"></label>'+
+              '<label>Altura<input type="number" min="4" max="100" step=".5" data-pl-medida="h"></label></div></details>'+
+            '<details class="pl-mais"><summary>Mais ações</summary><div class="pl-grupo">'+
+              '<button type="button" data-pl="anterior">Leitura anterior</button><button type="button" data-pl="seguinte">Leitura seguinte</button>'+
+              '<button type="button" data-pl="retangulo">Forma retangular</button><button type="button" data-pl="pagina">Ocupar página</button>'+
+              '<button type="button" data-pl="removerVertice">Remover vértice</button><button type="button" data-pl="desenhar">Desenhar painel</button></div></details>'+
+            '<div class="pl-grupo"><button type="button" data-pl="desfazer">↶ Desfazer</button><button type="button" data-pl="refazer">↷ Refazer</button></div>'+
+          '</div>'+
+          '<div class="pl-rodape"><div class="pl-acoes-fim"><button type="button" data-pl="cancelar">Cancelar</button>'+
+            '<button type="button" class="pl-aplicar" data-pl="aplicar">Aplicar</button></div>'+
+            '<span class="pl-aviso" role="status">Aplique as mudanças para atualizar a página.</span></div>'+
+        '</aside>';
       ponte.host.appendChild(dlg);
-      dlg.addEventListener("click",acao);
-      dlg.addEventListener("input",entrada);
-      dlg.addEventListener("change",fimEntrada);
+      dlg.addEventListener("click",acao);dlg.addEventListener("input",entrada);dlg.addEventListener("change",fimEntrada);
       var palco=dlg.querySelector(".pl-palco"),svg=dlg.querySelector(".pl-svg");
-      palco.addEventListener("pointerdown",inicio);
-      palco.addEventListener("pointermove",mover);
-      palco.addEventListener("pointerup",terminar);
-      palco.addEventListener("pointercancel",cancelarArrasto);
+      palco.addEventListener("pointerdown",inicio);palco.addEventListener("pointermove",mover);
+      palco.addEventListener("pointerup",terminar);palco.addEventListener("pointercancel",cancelarArrasto);
       palco.addEventListener("lostpointercapture",function(){if(arr)cancelarArrasto();});
       palco.addEventListener("wheel",function(e){if(ponte)ponte.wheel(e);},{passive:false});
       svg.addEventListener("dblclick",inserirVertice);
@@ -18959,8 +19032,9 @@ if ("serviceWorker" in navigator) {
       sel=lista[0].id;modo="mover";vert=-1;passado=[];futuro=[];base=assinatura(lista);overlay=null;fundoPendente=false;aplicando=false;
       var recolhido=matchMedia("(max-width:760px)").matches;
       dlg.classList.toggle("pl-recolhido",recolhido);
-      dlg.querySelector('[data-pl="opcoes"]').setAttribute("aria-expanded",String(!recolhido));
-      dlg.hidden=false;sincronizar(ponte.view());render();
+      barra.querySelector('[data-pl="opcoes"]').setAttribute("aria-expanded",String(!recolhido));
+      barra.querySelector('[data-pl="opcoes"]').textContent=recolhido?"Opções":"Fechar opções";
+      dlg.hidden=false;barra.hidden=false;sincronizar(ponte.view());render();
       avisoLocal("Aplique as mudanças para atualizar a página.");
       var v=++versao;
       function guardar(cv,receber){
@@ -18985,6 +19059,9 @@ if ("serviceWorker" in navigator) {
     function sincronizar(v){
       if(!pg||!dlg||dlg.hidden||!v)return;
       var s=svg(),w=v.w*v.z,h=v.h*v.z,escala=w+":"+h;
+      var palco=dlg.querySelector(".pl-palco");
+      palco.style.left=v.left+"px";palco.style.top=v.top+"px";palco.style.width=v.width+"px";palco.style.height=v.height+"px";
+      dlg.style.setProperty("--pl-stage-top",v.top+"px");
       s.style.left=v.x+"px";s.style.top=v.y+"px";
       s.style.width=w+"px";s.style.height=h+"px";
       s.style.transform="rotate("+v.rot+"rad)";
@@ -18992,7 +19069,7 @@ if ("serviceWorker" in navigator) {
     }
     function fecharEditor(){
       if(!pg)return;
-      var p=ponte;dlg.hidden=true;limpar();ponte=null;if(p)p.fechar();
+      var p=ponte;dlg.hidden=true;barra.hidden=true;limpar();ponte=null;if(p)p.fechar();
     }
     function registrar(antes){
       if(assinatura(antes)===assinatura(lista))return;
@@ -19019,7 +19096,7 @@ if ("serviceWorker" in navigator) {
       var g=elemento("g",{"data-h":t},s);
       if(indice!=null)g.setAttribute("data-v",indice);
       elemento("circle",{cx:p[0],cy:p[1],r:r*1.55,fill:"transparent"},g);
-      elemento("circle",{cx:p[0],cy:p[1],r:r,fill:t==="girar"?"#edb847":"#fff",stroke:"#2457be","stroke-width":2/escala},g);
+      elemento("circle",{cx:p[0],cy:p[1],r:r,fill:t==="girar"?"#edb847":"#fff",stroke:"var(--destaque, #3557D6)","stroke-width":2/escala},g);
     }
     function render(){
       if(!pg||!dlg||dlg.hidden)return;
@@ -19040,7 +19117,7 @@ if ("serviceWorker" in navigator) {
           elemento("image",{href:imagem.url,x:d.x,y:d.y,width:d.w,height:d.h,preserveAspectRatio:"none"},dentro);
         }
         elemento("polygon",{points:pontosTexto(poly),fill:"transparent",stroke:"#202020","stroke-width":Math.max(1,raiz.MesaPainelAcesso.borda(pg)*W/460),"pointer-events":"all"},g);
-        var tx=elemento("text",{x:f.x+12,y:f.y+35,fill:"#2457be","font-size":29,"font-weight":"bold","pointer-events":"none"},g);
+        var tx=elemento("text",{x:f.x+12,y:f.y+35,fill:"var(--destaque, #3557D6)","font-size":29,"font-weight":"bold","pointer-events":"none"},g);
         tx.textContent=String(lista.indexOf(it)+1);
       });
       if(sobreAntigo)elemento("image",{href:sobreAntigo.url,x:0,y:0,width:W,height:H,"pointer-events":"none"},s);
@@ -19049,7 +19126,7 @@ if ("serviceWorker" in navigator) {
       if(it){
         var c=[it.x+it.w/2,it.y+it.h/2],g=elemento("g",{transform:"rotate("+it.a+" "+c[0]+" "+c[1]+")"},s);
         var matriz=s.getScreenCTM(),escala=matriz?Math.hypot(matriz.a,matriz.b):1;
-        elemento("polygon",{points:pontosTexto(poligono(it)),fill:"none",stroke:"#2457be","stroke-width":2/escala,"stroke-dasharray":(5/escala)+" "+(3/escala),"pointer-events":"none"},g);
+        elemento("polygon",{points:pontosTexto(poligono(it)),fill:"none",stroke:"var(--destaque, #3557D6)","stroke-width":2/escala,"stroke-dasharray":(5/escala)+" "+(3/escala),"pointer-events":"none"},g);
         if(modo==="mover"){
           var pos=[[0,0],[.5,0],[1,0],[1,.5],[1,1],[.5,1],[0,1],[0,.5]];
           pos.forEach(function(p){handle(g,[it.x+p[0]*it.w,it.y+p[1]*it.h],"tam"+p[0]+","+p[1]);});
@@ -19057,7 +19134,7 @@ if ("serviceWorker" in navigator) {
           poligono(it).forEach(function(p,i){handle(g,p,"vertice",i);});
         }else if(modo==="girar"){
           var d=30/escala,top=[c[0],it.y-d];
-          elemento("line",{x1:c[0],y1:it.y,x2:top[0],y2:top[1],stroke:"#2457be","stroke-width":2/escala},g);
+          elemento("line",{x1:c[0],y1:it.y,x2:top[0],y2:top[1],stroke:"var(--destaque, #3557D6)","stroke-width":2/escala},g);
           handle(g,top,"girar");
         }
       }
@@ -19075,7 +19152,7 @@ if ("serviceWorker" in navigator) {
           escolha.dataset.ids=ids;
         }
         Array.prototype.forEach.call(escolha.options,function(op,j){op.textContent="Painel "+(j+1);});
-        escolha.value=sel;
+        escolha.value=sel;dlg.querySelector("[data-pl-numero]").textContent=lista.indexOf(it)+1;
         dlg.querySelector('[data-pl-campo="ajuste"]').value=it.modo;
         dlg.querySelector('[data-pl-campo="recuo"]').value=it.r;
         var ang=dlg.querySelector('[data-pl-campo="angulo"]');if(document.activeElement!==ang)ang.value=Math.round(it.a);
@@ -19236,8 +19313,12 @@ if ("serviceWorker" in navigator) {
       if(k==="aplicar"){aplicar(false);return;}
       if(k==="desenharPagina"){aplicar(true);return;}
       if(k==="desenhar"&&it){aplicar(true,it.id);return;}
+      if(k==="modoPaineis")return;
       if(k==="opcoes"){
-        var recolhido=dlg.classList.toggle("pl-recolhido");b.setAttribute("aria-expanded",String(!recolhido));return;
+        var recolhido=dlg.classList.toggle("pl-recolhido");
+        barra.querySelector('[data-pl="opcoes"]').setAttribute("aria-expanded",String(!recolhido));
+        barra.querySelector('[data-pl="opcoes"]').textContent=recolhido?"Opções":"Fechar opções";
+        return;
       }
       if(k==="mais"||k==="menos"){ponte.zoom(k==="mais"?1.25:0.8);return;}
       if(k==="ajustar"){ponte.ajustar();return;}
@@ -19296,8 +19377,7 @@ if ("serviceWorker" in navigator) {
       if(voltar){var p=ponte;fecharEditor();if(abrirId)p.abrirPainel(abrirId);return;}
       avisoLocal(mudou?"Composição dos painéis aplicada.":"A página está atualizada.");render();
     }
-    document.addEventListener("click",function(ev){var b=ev.target.closest("[data-paineis-livres]");if(b){ev.preventDefault();raiz.MesaPainelAcesso.abrirPaginaPaineis();}});
-    window.addEventListener("resize",function(){if(dlg&&!dlg.hidden&&ponte){sincronizar(ponte.view());render();}});
+     window.addEventListener("resize",function(){if(dlg&&!dlg.hidden&&ponte){sincronizar(ponte.view());render();}});
     api.abrirEditor=abrir;
     api.sincronizar=sincronizar;
     api.sairEditor=function(){
