@@ -1,6 +1,6 @@
 // O cache pertence à instalação deste escopo, não à origem inteira.
 const CACHE_PREFIX = "mesa-de-roteiro-local:" + self.registration.scope + ":";
-const CACHE = CACHE_PREFIX + "v143-paineis-integrados";
+const CACHE = CACHE_PREFIX + "v144-paineis-na-pagina";
 const APP_SHELL = [
   "./",
   "./index.html",
