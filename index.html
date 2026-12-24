@@ -568,6 +568,34 @@ body.ed-aberto{overflow:hidden}
 .ed.modo-pagina .ed-sobre-aviso{display:inline-flex}
 .ed.com-quadro .ed-cmd label:has([data-r="tam"]){display:none} /* etapa 121: o tamanho vem do quadro */
 .ed.modo-pagina .ed-cmd [data-ed="ant"],.ed.modo-pagina .ed-cmd [data-ed="prox"],.ed.modo-pagina .ed-cmd [data-ed="cortar"],.ed.modo-pagina .ed-cmd label:has([data-r="tam"]),.ed.modo-pagina .ed-cmd label:has([data-r="forma"]),.ed.modo-pagina .ed-cmd label:has([data-r="borda"]){display:none}
+/* etapa 131: janelinhas mais altas que a tela voltam a rolar (a regra geral das paletas escondia o fim) */
+.ed:not(.ed-mobile-ui) .ed-janelas>.pn{overflow:hidden auto}
+/* etapa 131: bloco das camadas de mangá, em destaque no topo do painel Camadas */
+.ed-manga{margin:0 0 10px;padding:9px;border:1.5px solid var(--e-acb);border-radius:10px;background:var(--e-ac)}
+.ed-manga-cab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 7px;font-size:13px}
+.ed-manga-cab small{font-size:11.5px;color:var(--e-fr)}
+.ed-manga>p{margin:0 2px 8px;font-size:12px;line-height:1.4;color:var(--e-fr)}
+.ed-manga>.bt{width:100%;justify-content:center}
+.ed.ed .ed-manga>.bt.forte{min-height:38px;background:#3557d6;border-color:#3557d6;color:#fff}
+.ed-manga-lista{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.ed-manga .ed-cam{min-height:42px;padding:3px 4px 3px 8px;border:1px solid var(--e-bd);border-radius:7px;background:var(--e-in)}
+.ed-manga .ed-cam.ativa{border-color:var(--e-acb);background:var(--e-in);box-shadow:inset 3px 0 0 var(--e-acb)}
+.ed-mg-txt{flex:1;min-width:0;display:grid;gap:1px}
+.ed-manga .ed-cam-nome{font-weight:600}
+.ed-mg-ferr-atual{display:flex;align-items:center;gap:4px;min-width:0;font-size:11.5px;font-weight:400;color:var(--e-fr)}
+.ed-mg-ferr-atual span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-mg-ferr-atual svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ed-mg-ferrs{display:flex;flex-wrap:wrap;gap:5px;padding:4px 2px 6px}
+.ed-mg-ferr{min-height:30px;padding:3px 10px;border:1px solid var(--e-bd);border-radius:16px;background:var(--e-in);color:var(--e-tx);font:inherit;font-size:12px;cursor:pointer}
+.ed-mg-ferr[aria-pressed=true]{background:#3557d6;border-color:#3557d6;color:#fff;font-weight:600}
+.ed-mg-ferr.escolher{border-style:dashed;color:var(--e-fr)}
+.ed-manga-lista+.bt{margin-top:7px}
+.ed-conj-janela .ed-ferr-grade{display:block;columns:210px;column-gap:8px}.ed-conj-janela .ed-ferr-grupo{break-inside:avoid;margin-bottom:8px}
+.ed-cam-titulo{margin:0 2px 5px;font-size:12px;font-weight:600;color:var(--e-fr)}
+.ed-cam-vazio{padding:7px 8px;font-size:12px;color:var(--e-fr)}
+.ed-mobile-ui .ed-manga .ed-cam{min-height:50px}
+.ed-mobile-ui .ed-mg-ferr{min-height:42px;padding:4px 14px;font-size:13px}
+.ed-mobile-ui .ed-manga-cab{font-size:14.5px}.ed-mobile-ui .ed-manga>p,.ed-mobile-ui .ed-mg-ferr-atual{font-size:12.5px}
 .ed-cam-base{display:flex;align-items:center;min-height:24px;padding:3px 6px;border-top:1px solid var(--e-bd);color:var(--e-fr);font-size:11px;font-style:italic}
 /* Gerenciador de páginas: mantém a edição no estúdio, com conjuntos em miniatura. */
 .ed-pg-janela{position:absolute;inset:0;z-index:120;display:grid;place-items:center;padding:18px;background:rgba(25,25,25,.42);overflow:auto}
@@ -6036,6 +6064,9 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
       '</div></details>')+
     pn("cam",'Camadas',
       /* etapa 127: opacidade e modo da camada selecionada ficam junto da lista (antes só na janelinha Propriedade da camada) */
+      /* etapa 131: as camadas de mangá ficam num bloco próprio; as outras, na lista de baixo */
+      '<section class="ed-manga" data-r="mangaBloco" aria-label="Camadas de mangá"></section>'+
+      '<div class="ed-cam-titulo" data-r="camOutras" hidden>Outras camadas</div>'+
       '<div class="ed-camadas" data-r="camadas"></div>'+
       '<div class="ed-cam-ajustes" role="group" aria-label="Camada selecionada">'+
         '<label class="ed-lin">Opacidade <input type="range" data-r="cOp" min="0" max="100" aria-label="Opacidade da camada selecionada"><output data-r="cOpV"></output></label>'+
@@ -6051,7 +6082,6 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
         '<button type="button" class="bt mini risco" data-ed="c-apaga">Apagar</button>'+
       '</div>'+
       '<details class="ed-cam-mais"><summary>Mais</summary><div class="ed-acoes-cam">'+
-        '<button type="button" class="bt mini" data-ed="camadas-preparar">Preparar camadas de mangá</button>'+
         '<button type="button" class="bt mini" data-ed="c-parte-ajustar">Ajustar parte do corpo na folha</button>'+
       '</div></details>');
 
@@ -6397,6 +6427,7 @@ function abrir(opts){
     /* etapa 122: o quadro é desenhado dentro da página; os outros quadros aparecem clarinhos em volta.
        Pedido só depois de ler o desenho: a página usa o desenho aberto, que precisa estar pronto. */
     if(s.chave==="quadro"&&typeof s.opts.contextoQuadro==="function")carregarContextoQuadro(s);
+    usarFerrDaCamada(camadaAtiva()); /* etapa 131: reabrir numa camada de mangá já traz a ferramenta dela */
     ajustar(); listaPaginasEditor(); listaCamadas(); pedir(true); atualizarBal(); atualizarBotoesHist();
     if(s.opts.iniciarPaineis)requestAnimationFrame(function(){if(S===s)abrirPaineisNaPagina();});
      if(s.salvarAoAbrir){s.salvarAoAbrir=false;agendarSalvar();}
@@ -7531,7 +7562,8 @@ function movDown(w,e){
   var a={p0:{x:w.x,y:w.y},p1:{x:w.x,y:w.y}};S.movArr=a;
   S.opArr={pid:e.pointerId,move:function(w2){a.p1={x:w2.x,y:w2.y};},up:function(){S.movArr=null;
     var d=Math.hypot(a.p1.x-a.p0.x,a.p1.y-a.p0.y);if(d*S.z<6){aviso(MOV.tipo==="paralelas"?"Arraste na direção do movimento.":"Arraste do centro até a borda da área livre.");return;}
-    var cv=gerarLinhasMov(S.dim.w,S.dim.h,MOV,a.p0,a.p1,CFG.cor,Math.random);novaCamada("Linhas de movimento",cv);agendarSalvar();aviso("Linhas criadas numa camada nova. Ctrl+Z desfaz.");}};
+    if(mangaImpedida("efeitos"))return;
+    var cv=gerarLinhasMov(S.dim.w,S.dim.h,MOV,a.p0,a.p1,CFG.cor,Math.random);if(entrarNaCamadaManga("efeitos",cv)){pedir(true);aviso("Linhas criadas na camada Efeitos. Ctrl+Z desfaz.");return;}novaCamada("Linhas de movimento",cv);agendarSalvar();aviso("Linhas criadas numa camada nova. Ctrl+Z desfaz.");}};
 }
 /* Formas das linhas (função de geração separada do desenho, para teste). */
 function linhasMovimento(W,H,o,p0,p1,rnd){
@@ -9278,6 +9310,7 @@ function nomeFerr(n){
 }
 function atualizarFerr(){
   var n=S.ferr, B=PINCEIS[n], F=!!FORMAS[n];
+  atualizarBlocoManga();
   $ed.classList.toggle("sem-roda",n==="selecionar"||n==="balao"||n==="mao"||!!(B&&(B.borracha||B.tipo==="esfumar")));
   $ed.classList.toggle("sem-tamanho",!B&&!F);
   qa("[data-ferr]").forEach(function(b){ b.classList.toggle("forte",b.getAttribute("data-ferr")===n); });
@@ -9597,7 +9630,10 @@ function acaoDown(w,e){
     up:function(){S.acaoArr=null;var comp=0;for(var i=1;i<pts.length;i++)comp+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
       if(comp*S.z<12){aviso(ACAO_TIPOS[f]==="estilhacos"?"Arraste de onde sai o impacto até onde a poeira chega.":"Arraste no sentido do movimento.");pedir(false);return;}
       var path=reamostrar(f==="estilhacos"?[pts[0],pts[pts.length-1]]:pts,3),cv=novoCanvas(S.dim.w,S.dim.h),c=cv.getContext("2d");c.fillStyle=CFG.cor;
-      desenharAcao(c,f,path,ACAO,DECO_MANGA.semente(1+Math.floor(Math.random()*99999)));novaCamada(nomeFerr(f),cv);agendarSalvar();aviso(nomeFerr(f)+" criado numa camada nova. Ctrl+Z desfaz.");}};
+      desenharAcao(c,f,path,ACAO,DECO_MANGA.semente(1+Math.floor(Math.random()*99999)));
+      if(mangaImpedida("efeitos")){pedir(false);return;}
+      if(entrarNaCamadaManga("efeitos",cv)){pedir(true);aviso(nomeFerr(f)+" criado na camada Efeitos. Ctrl+Z desfaz.");return;}
+      novaCamada(nomeFerr(f),cv);agendarSalvar();aviso(nomeFerr(f)+" criado numa camada nova. Ctrl+Z desfaz.");}};
 }
 function desenharAcaoOver(c){
   var a=S.acaoArr;if(!a||a.pts.length<2)return;var z=S.z;c.save();c.strokeStyle="rgba(26,115,232,.95)";c.lineWidth=1.5;c.setLineDash([6,4]);c.beginPath();
@@ -9616,11 +9652,11 @@ function aplicarFundo(reg,naFolha){iniciarDecoEdit(naFolha?null:reg);}
 var DECO_PADRAO={listras:1,xadrez:1,ondas:1,arame:1,correntes:1,granulado:1,rachaduras:1};
 function oDecoracao(cfg,cor){return {escala:cfg.escala,densidade:cfg.densidade/100,esp:cfg.espessura/100,cru:cfg.acabamento/100,angulo:cfg.angDeco,centro:cfg.centro/100,estilo:cfg.estilo,cor:/^#[0-9a-fA-F]{6}$/.test(cor||"")?cor:"#000000"};}
 function iniciarDecoEdit(reg){
-  if(!S||S.carregando||S.vivo)return;if(S.decoEdit)confirmarDeco();commitFlut();fecharEdicaoBal();
+  if(!S||S.carregando||S.vivo)return;if(S.decoEdit)confirmarDeco();if(mangaImpedida("efeitos"))return;commitFlut();fecharEdicaoBal();
   var W=S.dim.w,H=S.dim.h,bx=reg?Math.max(0,Math.floor(reg.x)):0,by=reg?Math.max(0,Math.floor(reg.y)):0,bw=Math.min(W-bx,Math.ceil(reg?reg.w+1:W)),bh=Math.min(H-by,Math.ceil(reg?reg.h+1:H));
   if(bw<2||bh<2)return;
   var cfg=RETICULA.normalizar(RETICULA_CFG),antes=estadoEstrutura(),L=criarCamada("Decoração: "+RET_NOMES[cfg.deco]);L.tipo="reticula";
-  var ativaAntes=S.ativa,idx=S.camadas.indexOf(camadaAtiva());S.camadas.splice(idx+1,0,L);S.ativa=L.id;
+  var ativaAntes=S.ativa,idx=S.camadas.indexOf(camadaManga("efeitos")||camadaAtiva());S.camadas.splice(idx+1,0,L);S.ativa=L.id;
   var d={L:L,reg:reg?JSON.parse(JSON.stringify(reg)):null,bx:bx,by:by,bw:bw,bh:bh,cfg:cfg,seed:cfg.semente,antes:antes,ativaAntes:ativaAntes,g:{dx:0,dy:0,k:1,rot:0},sel:-1,liq:false,F:null,orig:novoCanvas(bw,bh)};
   d.els=DECO_MANGA.gerar(cfg.deco,bw,bh,oDecoracao(cfg,CFG.cor),d.seed);
   S.decoEdit=d;renderDecoEdit();listaCamadas();atualizarBarraDeco();
@@ -9706,6 +9742,12 @@ function atualizarBarraDeco(){
 }
 function confirmarDeco(){
   var d=S&&S.decoEdit;if(!d)return;S.opArr=null;S.decoEdit=null;if(d.liq)mostrarLiqProps(false);
+  /* etapa 131: a decoração em ajuste usa uma camada de apoio; ao aplicar, entra em Efeitos */
+  var ef=camadaManga("efeitos");
+  if(ef&&ef!==d.L&&ef.vis!==false&&!ef.bloqueada){
+    S.camadas=S.camadas.filter(function(x){return x!==d.L;});S.ativa=porId(d.ativaAntes)?d.ativaAntes:ef.id;
+    entrarNaCamadaManga("efeitos",d.L.cv);S.tocou=true;listaCamadas();atualizarBarraDeco();pedir(true);agendarSalvar();aviso("Decoração aplicada na camada Efeitos. Ctrl+Z desfaz.");return;
+  }
   empurrar({t:"estrutura",antes:d.antes,depois:estadoEstrutura()});S.tocou=true;listaCamadas();atualizarBarraDeco();pedir(true);agendarSalvar();aviso("Decoração aplicada em camada própria. Ctrl+Z desfaz.");
 }
 function cancelarDeco(){
@@ -9779,7 +9821,7 @@ function campoReticula(r,t){
   if(!/^reticula/.test(r||""))return false;
   var chave={reticulaTipo:"tipo",reticulaTamanho:"tamanho",reticulaEspaco:"espaco",reticulaAngulo:"angulo",reticulaIntensidade:"intensidade"}[r];
   if(chave){RETICULA_CFG[chave]=chave==="tipo"?t.value:+t.value;RETICULA_CFG=RETICULA.normalizar(RETICULA_CFG);try{localStorage.setItem("mesa.ed.reticula.v1",JSON.stringify(RETICULA_CFG));}catch(e){}atualizarReticula();}
-  if(r==="reticulaArea")E.reticulaStatus.textContent=t.value==="folha"?"A retícula será aplicada à folha inteira, em uma nova camada.":"A retícula será recortada pela seleção atual, incluindo o laço livre.";
+  if(r==="reticulaArea")E.reticulaStatus.textContent=t.value==="folha"?"A retícula será aplicada à folha inteira"+(camadaManga("reticula / sombra")?", na camada Retícula / sombra.":", em uma nova camada."):"A retícula será recortada pela seleção atual, incluindo o laço livre.";
   return true;
 }
 function aplicarReticula(regLaco,comoDeco,naFolha){
@@ -9787,7 +9829,14 @@ function aplicarReticula(regLaco,comoDeco,naFolha){
   var folhaToda=regLaco==="folha";if(folhaToda)regLaco=null; /* etapa 118: um toque com a ferramenta, sem seleção, usa a folha inteira */
   var areaSel=E.reticulaArea||{value:"selecao"},stat=comoDeco?{}:(E.reticulaStatus||{}),reg=folhaToda?null:(regLaco||(comoDeco?(naFolha?null:retSel()):(areaSel.value==="folha"?null:retSel())));
   if(!comoDeco&&!regLaco&&!folhaToda&&areaSel.value!=="folha"&&(!reg||reg.w<1||reg.h<1)){stat.textContent="Nenhuma seleção. Contorne a área na folha com a ferramenta de retícula ou escolha Folha inteira.";aviso("Contorne a área na folha ou escolha Folha inteira.");return;}
+  var destino=comoDeco?"efeitos":"reticula / sombra";if(mangaImpedida(destino))return;
   if(reg)reg=JSON.parse(JSON.stringify(reg));commitFlut();fecharEdicaoBal();
+  if(camadaManga(destino)){
+    var tmp=novoCanvas(S.dim.w,S.dim.h);
+    try{RETICULA.pintar(tmp,RETICULA_CFG,reg,!!comoDeco,comoDeco?CFG.cor:null);}catch(e){stat.textContent="Não foi possível criar "+(comoDeco?"a decoração":"a retícula")+". Tente uma área menor.";return;}
+    var M=entrarNaCamadaManga(destino,tmp,reg);if(!regLaco)S.sel=reg;pedir(true);
+    stat.textContent=(comoDeco?"Decoração aplicada":"Retícula aplicada")+" na camada "+M.nome+".";aviso(stat.textContent+" Ctrl+Z desfaz.");return;
+  }
   var deco=!!comoDeco,antes=estadoEstrutura(),L=criarCamada((deco?"Decoração: ":"Retícula: ")+RET_NOMES[deco?RETICULA_CFG.deco:RETICULA_CFG.tipo]);
   try{RETICULA.pintar(L.cv,RETICULA_CFG,reg,deco,deco?CFG.cor:null);}catch(e){stat.textContent="Não foi possível criar "+(deco?"a decoração":"a retícula")+". Tente uma área menor.";return;}
   L.tipo="reticula";var indice=S.camadas.indexOf(camadaAtiva());S.camadas.splice(indice+1,0,L);S.ativa=L.id;if(!regLaco)S.sel=reg;S.tocou=true;
@@ -10832,13 +10881,15 @@ function listaPaginasEditor(){
 /* camadas */
 function listaCamadas(){
   if(!S) return;
-  var h="", i;
+  var h="", i, doBloco=idsCamadasManga(), temBloco=doBloco.length>0;
   for(i=S.camadas.length-1;i>=0;i--){
     var L=S.camadas[i];
+    if(doBloco.indexOf(L.id)>-1) continue;
     h+='<div class="ed-cam'+(L.id===S.ativa?" ativa":"")+'" data-id="'+esc(L.id)+'">'+
        '<input type="checkbox" data-cam="vis"'+(L.vis?" checked":"")+' aria-label="Mostrar camada">'+
        '<span class="ed-cam-nome">'+esc(L.nome)+'</span>'+(ehCamadaImagem(L)?'<button type="button" class="ed-cam-trava ed-cam-editavel" data-ed="img-tornar-editavel" data-cam-id="'+esc(L.id)+'" title="Editar: vira camada de desenho e as ferramentas agem direto nela" aria-label="Tornar editável a camada '+esc(L.nome)+'">✎</button>':'')+'<button type="button" class="ed-cam-trava'+(L.bloqueada?" ativa":"")+'" data-cam="trava" title="'+(L.bloqueada?"Desbloquear camada":"Bloquear camada")+'" aria-label="'+(L.bloqueada?"Desbloquear camada":"Bloquear camada")+'">'+(L.bloqueada?"🔒":"🔓")+'</button></div>';
   }
+  if(!h) h='<div class="ed-cam-vazio">Nenhuma outra camada.</div>';
   if(S.modoPagina) h+='<div class="ed-cam-base">🔒 Base da página e dos painéis</div>';
   var pastas=pastasDoEditor();
   if(pastas){
@@ -10850,6 +10901,8 @@ function listaCamadas(){
     h=ph;
   }
   E.camadas.innerHTML=h;
+  if(E.camOutras) E.camOutras.hidden=!temBloco;
+  renderBlocoManga(pastas);
   var A=camadaAtiva();
   if(A){ E.cOp.value=A.op; E.cOpV.textContent=A.op+"%"; E.cModo.value=A.modo; }
   if(E.txtVoltar){var tv=!!(A&&A.textoOriginal);E.txtVoltar.hidden=!tv;if(!tv||E.txtVoltar._id!==(A&&A.id)){E.txtVoltar._conf=0;E.txtVoltar.textContent="Voltar ao texto original";E.txtVoltar.classList.remove("risco");}E.txtVoltar._id=A&&A.id;}
@@ -10870,11 +10923,30 @@ function novaCamada(nome,pixels){
 }
 /* ---------- etapa 130: cada camada de mangá traz a ferramenta dela ----------
    Reconhece a camada pelo nome. Escolher a camada põe a ferramenta usada nela por último (ou a padrão).
+   Etapa 131: cada camada tem um conjunto de ferramentas escolhido por você; só as do conjunto são lembradas.
    A troca vem antes de S.ativa mudar: uma figura ainda em ajuste termina na camada em que começou.
    Borrachas, misturar, seleção, mão, conta-gotas e balão não são guardados. No Modo Pintura só troca se a
    ferramenta for de pintar. */
 var FERR_CAMADA_PADRAO={cenario:"pincel",rascunho:"lapis","arte-final":"caneta","reticula / sombra":"retPontos",efeitos:"rastroMov"};
 var FERR_CAMADA={};
+var FERR_CONJ_PADRAO={
+  efeitos:["rastroMov","borraoVel","estilhacos","fundoFlash","borracha"],
+  "reticula / sombra":["retPontos","retLinhas","retHachura","retDegrade","borracha"],
+  "arte-final":["caneta","penMaru","penBrush","nanquim","borracha"],
+  rascunho:["lapis","lapis2b","lapiseira05","borrachaMacia"],
+  cenario:["pincel","guache","aerografo","caneta005","borracha"]
+};
+var FERR_CONJ={},FERR_CONJ_MAX=12;
+try{var cjG=JSON.parse(localStorage.getItem("mesa.ed.ferrconjunto.v1")||"null");if(cjG&&typeof cjG==="object")Object.keys(FERR_CONJ_PADRAO).forEach(function(k){var l=limparConjunto(cjG[k]);if(l.length)FERR_CONJ[k]=l;});}catch(e){}
+function ferrDeConjunto(f){return typeof f==="string"&&GRUPOS.some(function(g){return g.ferrs.indexOf(f)>-1&&g.id!=="mao"&&g.id!=="balao";});}
+function limparConjunto(l){return Array.isArray(l)?l.filter(function(f,i){return ferrDeConjunto(f)&&l.indexOf(f)===i;}).slice(0,FERR_CONJ_MAX):[];}
+function conjuntoDaCamada(t){return FERR_CONJ[t]||FERR_CONJ_PADRAO[t]||[];}
+function guardarConjunto(t,lista){
+  var l=limparConjunto(lista);if(!FERR_CONJ_PADRAO[t]||!l.length)return false;
+  if(l.join()===FERR_CONJ_PADRAO[t].join())delete FERR_CONJ[t];else FERR_CONJ[t]=l;
+  try{localStorage.setItem("mesa.ed.ferrconjunto.v1",JSON.stringify(FERR_CONJ));}catch(e){}
+  return true;
+}
 try{var fcG=JSON.parse(localStorage.getItem("mesa.ed.ferrcamada.v1")||"null");if(fcG&&typeof fcG==="object")Object.keys(FERR_CAMADA_PADRAO).forEach(function(k){if(ferrGuardavel(fcG[k]))FERR_CAMADA[k]=fcG[k];});}catch(e){}
 function chaveCamada(t){return String(t||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");}
 function ferrGuardavel(f){return typeof f==="string"&&GRUPOS.some(function(g){return g.ferrs.indexOf(f)>-1&&["sel","mao","gota","balao","borr","mistura"].indexOf(g.id)<0;});}
@@ -10886,7 +10958,10 @@ function tipoCamadaParaLembrar(L){
   if(/^Decoração: |^Fundo · /.test(n)||Object.keys(ACAO_TIPOS).some(function(f){return nomeFerr(f)===n;}))return "efeitos";
   return null;
 }
-function ferrDaCamada(L){var t=tipoCamadaManga(L);return t?FERR_CAMADA[t]||FERR_CAMADA_PADRAO[t]:null;}
+function ferrDaCamada(L){
+  var t=tipoCamadaManga(L);if(!t)return null;var l=conjuntoDaCamada(t);
+  return l.indexOf(FERR_CAMADA[t])>-1?FERR_CAMADA[t]:l.filter(ferrGuardavel)[0]||l[0];
+}
 function usarFerrDaCamada(L){
   var f=ferrDaCamada(L);if(!S||!f||(PINTURA.on&&!ferrDePintura(f)))return null;
   if(S.ferr!==f){if(E.buscaFerr)E.buscaFerr.value="";trocarFerr(f);}
@@ -10894,8 +10969,102 @@ function usarFerrDaCamada(L){
 }
 function lembrarFerrDaCamada(){
   if(!S||!ferrGuardavel(S.ferr))return;var t=tipoCamadaParaLembrar(camadaAtiva());
-  if(!t||FERR_CAMADA[t]===S.ferr)return;
+  if(!t||FERR_CAMADA[t]===S.ferr||conjuntoDaCamada(t).indexOf(S.ferr)<0)return;
   FERR_CAMADA[t]=S.ferr;try{localStorage.setItem("mesa.ed.ferrcamada.v1",JSON.stringify(FERR_CAMADA));}catch(e){}
+}
+/* ---------- etapa 131: bloco "Camadas de mangá" ---------- */
+/* a camada de mangá de cada tipo na folha aberta (se houver duas com o mesmo nome, vale a de cima) */
+function camadaManga(t){if(!S)return null;for(var i=S.camadas.length-1;i>=0;i--)if(tipoCamadaManga(S.camadas[i])===t&&!ehCamadaImagem(S.camadas[i]))return S.camadas[i];return null;}
+function idsCamadasManga(){return Object.keys(FERR_CAMADA_PADRAO).map(camadaManga).filter(Boolean).map(function(L){return L.id;});}
+function htmlFerrAtual(f){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[grupoDe(f).id]||"")+'</svg><span>'+esc(nomeFerr(f))+'</span>';}
+function htmlConjunto(t){
+  return '<div class="ed-mg-ferrs" role="group" aria-label="Ferramentas da camada">'+conjuntoDaCamada(t).map(function(f){return '<button type="button" class="ed-mg-ferr" data-mg-ferr="'+f+'" aria-pressed="'+(S.ferr===f)+'">'+esc(nomeFerr(f))+'</button>';}).join("")+
+    '<button type="button" class="ed-mg-ferr escolher" data-mg-escolher="'+esc(t)+'">Escolher ferramentas…</button></div>';
+}
+function renderBlocoManga(pastas){
+  if(!S||!E.mangaBloco)return;
+  var ids=idsCamadasManga(),faltam=CAMADAS_MANGA.length-ids.length,lugar=(pastas||[]).filter(function(p){return p.atual;})[0];
+  var h='<div class="ed-manga-cab"><strong>Camadas de mangá</strong>'+(lugar?'<small>'+esc(lugar.nome)+'</small>':'')+'</div>';
+  if(!ids.length)h+='<p>Cenário, Rascunho, Arte-final, Retícula / sombra e Efeitos, cada uma com as ferramentas que você escolher.</p><button type="button" class="bt forte" data-ed="camadas-preparar">Preparar camadas de mangá</button>';
+  else{
+    h+='<div class="ed-manga-lista">'+S.camadas.slice().reverse().filter(function(L){return ids.indexOf(L.id)>-1;}).map(function(L){
+      var at=L.id===S.ativa,rot=L.bloqueada?"Desbloquear":"Bloquear";
+      return '<div class="ed-cam ed-mg-cam'+(at?" ativa":"")+'" data-id="'+esc(L.id)+'"><input type="checkbox" data-cam="vis"'+(L.vis?" checked":"")+' aria-label="Mostrar a camada '+esc(L.nome)+'">'+
+        '<span class="ed-mg-txt"><span class="ed-cam-nome">'+esc(L.nome)+'</span><span class="ed-mg-ferr-atual">'+htmlFerrAtual(at?S.ferr:ferrDaCamada(L))+'</span></span>'+
+        '<button type="button" class="ed-cam-trava'+(L.bloqueada?" ativa":"")+'" data-cam="trava" title="'+rot+' camada" aria-label="'+rot+' a camada '+esc(L.nome)+'">'+(L.bloqueada?"🔒":"🔓")+'</button></div>'+(at?htmlConjunto(tipoCamadaManga(L)):"");
+    }).join("")+'</div>';
+    if(faltam)h+='<button type="button" class="bt mini" data-ed="camadas-preparar">'+(faltam===1?"Criar a camada que falta":"Criar as "+faltam+" camadas que faltam")+'</button>';
+  }
+  E.mangaBloco.innerHTML=h;
+}
+/* ao trocar de ferramenta, só acerta o que está marcado (sem refazer o bloco) */
+function atualizarBlocoManga(){
+  if(!S||!E.mangaBloco)return;
+  Array.prototype.forEach.call(E.mangaBloco.querySelectorAll("[data-mg-ferr]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-mg-ferr")===S.ferr));});
+  var el=E.mangaBloco.querySelector(".ed-cam.ativa .ed-mg-ferr-atual");if(el)el.innerHTML=htmlFerrAtual(S.ferr);
+}
+function alternarTravaCamada(id){
+  var L=S&&porId(id);if(!L)return;
+  if(L.parteCorpo){aviso("Esta camada é uma parte do corpo: ajuste pelas alças na folha.");return;}
+  commitFlut();mudarProp(L,{bloqueada:!L.bloqueada});aviso("Camada "+L.nome+(L.bloqueada?" bloqueada.":" desbloqueada."));
+}
+function nomeCamadaManga(t){return CAMADAS_MANGA.map(function(d){return d[0];}).filter(function(n){return chaveCamada(n)===t;})[0]||"camada";}
+function abrirEscolhaConjunto(t){
+  if(!S||!$ed||!FERR_CONJ_PADRAO[t]||$ed.querySelector(".ed-conj-janela"))return;fecharMenus();
+  var movel=ED_MOVEL.ativo;if(movel)fecharPainelMovel(false);
+  var nome=nomeCamadaManga(t),ordem=conjuntoDaCamada(t).slice();
+  var janela=document.createElement("div");janela.className="ed-ref-janela ed-ferr-janela ed-conj-janela";janela.setAttribute("role","dialog");janela.setAttribute("aria-modal","true");janela.setAttribute("aria-label","Ferramentas da camada "+nome);
+  var caixa=document.createElement("div");caixa.className="ed-ref-dialog ed-ferr-dialog";
+  caixa.innerHTML='<div class="ed-ref-cab"><div><h2>Ferramentas da camada '+esc(nome)+'</h2><p>Marque até '+FERR_CONJ_MAX+'. Elas aparecem ao tocar na camada, na ordem em que você marcar.</p></div><button type="button" class="bt mini" data-cj="fechar">Cancelar</button></div>'+
+    '<div class="ed-ferr-acoes"><button type="button" class="bt mini forte" data-cj="guardar">Guardar</button><button type="button" class="bt mini" data-cj="padrao">Voltar ao conjunto inicial</button><button type="button" class="bt mini" data-cj="limpar">Desmarcar tudo</button><span class="ed-ref-contagem" data-cj-cont aria-live="polite"></span></div>'+
+    '<div class="ed-ferr-grade">'+GRUPOS.filter(function(g){return g.id!=="mao"&&g.id!=="balao";}).map(function(g){
+      return '<section class="ed-ferr-grupo"><details'+(g.ferrs.some(function(f){return ordem.indexOf(f)>-1;})?' open':'')+'><summary><strong>'+esc(g.nome)+'</strong> <small data-cj-n="'+g.id+'"></small></summary><div class="ed-ferr-lista">'+
+        g.ferrs.map(function(f){return '<label><input type="checkbox" data-cj-f="'+f+'" data-cj-g="'+g.id+'">'+esc(nomeFerr(f))+'</label>';}).join("")+'</div></details></section>';}).join("")+'</div>';
+  janela.appendChild(caixa);$ed.appendChild(janela);
+  function campos(g){return Array.prototype.slice.call(caixa.querySelectorAll(g?'[data-cj-g="'+g+'"]':"[data-cj-f]"));}
+  function mostrar(){
+    campos().forEach(function(i){i.checked=ordem.indexOf(i.getAttribute("data-cj-f"))>-1;});
+    caixa.querySelector("[data-cj-cont]").textContent=ordem.length?ordem.length+(ordem.length===1?" ferramenta":" ferramentas"):"Nenhuma ferramenta marcada";
+    Array.prototype.forEach.call(caixa.querySelectorAll("[data-cj-n]"),function(el){var l=campos(el.getAttribute("data-cj-n")),m=l.filter(function(i){return i.checked;}).length;el.textContent=m?"· "+m+" de "+l.length:"";});
+  }
+  function fechar(){janela.remove();document.removeEventListener("keydown",tecla,true);if(movel&&ED_MOVEL.ativo)abrirPainelMovel("camadas");}
+  function tecla(e){if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();fechar();}}
+  document.addEventListener("keydown",tecla,true);
+  janela.addEventListener("click",function(e){
+    if(e.target===janela||e.target.closest('[data-cj="fechar"]')){fechar();return;}
+    if(e.target.closest('[data-cj="limpar"]')){ordem=[];mostrar();return;}
+    if(e.target.closest('[data-cj="padrao"]')){ordem=FERR_CONJ_PADRAO[t].slice();mostrar();return;}
+    if(e.target.closest('[data-cj="guardar"]')){
+      if(!guardarConjunto(t,ordem)){aviso("Marque pelo menos uma ferramenta.");return;}
+      var A=camadaAtiva();if(S&&tipoCamadaManga(A)===t&&conjuntoDaCamada(t).indexOf(S.ferr)<0)usarFerrDaCamada(A);
+      listaCamadas();fechar();aviso("Ferramentas da camada "+nome+" guardadas.");
+    }
+  });
+  janela.addEventListener("change",function(e){
+    var f=e.target.getAttribute("data-cj-f");if(!f)return;
+    ordem=ordem.filter(function(x){return x!==f;});
+    if(e.target.checked){if(ordem.length>=FERR_CONJ_MAX)aviso("São até "+FERR_CONJ_MAX+" ferramentas por camada. Desmarque uma para trocar.");else ordem.push(f);}
+    mostrar();
+  });
+  mostrar();var primeiro=caixa.querySelector("input:checked")||campos()[0];if(primeiro)primeiro.focus();
+}
+/* retículas, efeitos e decorações entram na própria camada de mangá, sem criar outra na lista.
+   Sem a camada de mangá na folha, devolve null e tudo segue como antes (camada nova). */
+function mangaImpedida(t){
+  var L=camadaManga(t);if(!L)return false;
+  if(L.vis===false){aviso("A camada "+L.nome+" está escondida. Mostre-a para aplicar.");return true;}
+  if(L.bloqueada){aviso("A camada "+L.nome+" está bloqueada. Desbloqueie para aplicar.");return true;}
+  return false;
+}
+function entrarNaCamadaManga(t,cv,reg){
+  var L=camadaManga(t);if(!L)return null;var W=S.dim.w,H=S.dim.h,b;
+  if(reg){var x=Math.max(0,Math.floor(reg.x)-1),y=Math.max(0,Math.floor(reg.y)-1);b={x:x,y:y,w:Math.min(W,Math.ceil(reg.x+reg.w)+1)-x,h:Math.min(H,Math.ceil(reg.y+reg.h)+1)-y};}
+  else b=caixaPixels(cv);
+  if(!b||b.w<1||b.h<1)return L;
+  var antes=recortar(L.cv,b.x,b.y,b.w,b.h),c=L.cx;
+  c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation="source-over";c.drawImage(cv,b.x,b.y,b.w,b.h,b.x,b.y,b.w,b.h);c.restore();
+  L.sujo=true;empurrar({t:"px",layer:L.id,x:b.x,y:b.y,antes:antes,depois:recortar(L.cv,b.x,b.y,b.w,b.h)});
+  return L;
 }
 /* etapa 119: "Preparar camadas de mangá" (o botão existia, mas nunca teve ação).
    Padrão, de baixo para cima: Cenário, Rascunho (40%), Arte-final, Retícula / sombra (Multiplicar) e Efeitos.
@@ -10906,6 +11075,8 @@ function prepararCamadasManga(){
   if(!S)return;commitFlut();confirmarFigura();if(S.decoEdit)confirmarDeco();
   function achar(nome){var k=chaveCamada(nome);for(var i=0;i<S.camadas.length;i++)if(chaveCamada(S.camadas[i].nome)===k)return S.camadas[i];return null;}
   var antes=estadoEstrutura(),criadas=[],ultima=null,rascunho=null;
+  /* etapa 131: a "Camada 1" que nunca recebeu desenho sai; com qualquer traço, ela fica */
+  var vazias=S.camadas.filter(function(L){return /^Camada \d+$/.test(L.nome||"")&&!L.tipo&&!L.bloqueada&&!L.textoOriginal&&!caixaPixels(L.cv);});
   CAMADAS_MANGA.forEach(function(d,i){
     var L=achar(d[0]);
     if(!L){L=criarCamada(d[0]);L.op=d[1];L.modo=d[2];
@@ -10915,12 +11086,13 @@ function prepararCamadasManga(){
       criadas.push(L);}
     ultima=L;if(i===1)rascunho=L;
   });
-  var pronta=usarFerrDaCamada(rascunho),dica=pronta?" e a ferramenta "+nomeFerr(pronta)+". Ao trocar de camada, a ferramenta dela vem junto":"";
-  if(!criadas.length){if(rascunho&&S.ativa!==rascunho.id){S.ativa=rascunho.id;listaCamadas();pedir(true);}aviso("As camadas de mangá já estavam prontas: Cenário, Rascunho, Arte-final, Retícula / sombra e Efeitos.");return;}
+  if(vazias.length)S.camadas=S.camadas.filter(function(L){return vazias.indexOf(L)<0;});
+  var pronta=usarFerrDaCamada(rascunho),dica=pronta?", com a ferramenta "+nomeFerr(pronta):"";
+  if(!criadas.length&&!vazias.length){if(rascunho&&S.ativa!==rascunho.id){S.ativa=rascunho.id;listaCamadas();pedir(true);}aviso("As camadas de mangá já estavam prontas: Cenário, Rascunho, Arte-final, Retícula / sombra e Efeitos.");return;}
   S.ativa=rascunho.id;
   empurrar({t:"estrutura",antes:antes,depois:estadoEstrutura()});
   listaCamadas();pedir(true);agendarSalvar();
-  aviso("Camadas de mangá prontas: "+criadas.map(function(L){return L.nome;}).join(", ")+". O Rascunho já está escolhido, com 40% de opacidade"+dica+". Ctrl+Z desfaz.");
+  aviso("Camadas de mangá prontas. O Rascunho está escolhido"+dica+". Ctrl+Z desfaz.");
 }
 function duplicarCamada(){
   var A=camadaAtiva(); if(!A) return;
@@ -12222,6 +12394,13 @@ function ligarEventos(){
     if(bf){ balDeFala(+bf.getAttribute("data-bfala")); bf.blur(); return; }
     var c=ev.target.closest("[data-cor]");
     if(c){ definirCor(c.getAttribute("data-cor")); c.blur(); return; }
+    /* etapa 131: o cadeado das camadas aparecia, mas não tinha ação */
+    var trava=ev.target.closest('[data-cam="trava"]');
+    if(trava){ alternarTravaCamada(trava.closest(".ed-cam").getAttribute("data-id")); return; }
+    var mgF=ev.target.closest("[data-mg-ferr]");
+    if(mgF){ if(E.buscaFerr) E.buscaFerr.value=""; trocarFerr(mgF.getAttribute("data-mg-ferr")); return; }
+    var mgE=ev.target.closest("[data-mg-escolher]");
+    if(mgE){ abrirEscolhaConjunto(mgE.getAttribute("data-mg-escolher")); return; }
     var pasta=ev.target.closest("[data-ed-pasta]");
     if(pasta){ abrirPastaCamadas(pasta.getAttribute("data-ed-pasta")); return; }
     var cam=ev.target.closest(".ed-cam");
@@ -12250,6 +12429,7 @@ function ligarEventos(){
   });
   $ed.addEventListener("dblclick",function(ev){
     var cam=ev.target.closest(".ed-cam"); if(!cam||!S) return;
+    if(cam.classList.contains("ed-mg-cam")){ aviso("As camadas de mangá têm nome fixo, para guardar as ferramentas delas."); return; }
     var L=porId(cam.getAttribute("data-id")); if(!L) return;
     var n=window.prompt("Nome da camada:",L.nome);
     if(n&&n.trim()) mudarProp(L,{nome:n.trim().slice(0,40)});
