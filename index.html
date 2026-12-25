@@ -545,6 +545,16 @@ body.ed-aberto{overflow:hidden}
 .ed-paginas-ed{display:none;align-items:center;gap:3px;min-width:0;max-width:360px;overflow-x:auto;padding:1px 2px;scrollbar-width:thin}
 .ed.modo-pagina .ed-paginas-ed{display:flex}
 .ed-pagina-indice{appearance:none;border:0;background:transparent;color:var(--e-fr);font:600 12px var(--gotico);cursor:pointer;padding:3px 5px;max-width:150px}
+/* etapa 132: setas de trocar de página em volta da lista */
+.ed-pagina-troca{display:inline-flex;align-items:center;gap:2px}
+.ed.ed.ed .ed-pagina-troca select.ed-pagina-indice{padding-right:22px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-position:right 12px center,right 7px center;background-size:5px 5px;background-repeat:no-repeat}
+.ed-pagina-seta{display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--e-bd);border-radius:50%;background:var(--e-in);color:var(--e-tx);font:600 17px/1 var(--gotico);cursor:pointer}
+.ed-pagina-seta:hover:not(:disabled){background:var(--e-ac);border-color:var(--e-acb)}
+.ed-pagina-seta:focus-visible{outline:2px solid var(--e-acb);outline-offset:2px}
+.ed-pagina-seta:disabled{opacity:.38;cursor:default}
+.ed-mobile-paginas{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;margin:4px 0 12px}
+.ed-mobile-paginas .ed-pagina-seta{width:48px;height:48px;font-size:22px}
+.ed-mobile-paginas select{width:100%;min-height:48px}
 .ed-pagina-indice:focus-visible,.ed-pagina-menu button:focus-visible{outline:2px solid var(--e-acb);outline-offset:2px}
 .ed-pagina-menu{position:fixed;z-index:10020;min-width:160px;padding:5px;background:var(--e-in);border:1px solid var(--e-bd);border-radius:10px;box-shadow:0 4px 16px var(--sombra);font-family:var(--gotico)}
 .ed-pagina-menu[hidden]{display:none!important}
@@ -5554,7 +5564,8 @@ function abrirPainelMovel(id){
     if(S.opts.folhas&&S.opts.folhas.lista){var fm=S.opts.folhas;E.mobileBody.insertAdjacentHTML('beforeend','<p class="ed-dica">Folha '+(fm.indice+1)+' de '+fm.lista.length+'</p><div class="ed-mobile-more"><button type="button" class="ed-mobile-choice" data-mobile-native="folha-ant"'+(fm.indice<=0?' disabled':'')+'>Folha anterior</button><button type="button" class="ed-mobile-choice" data-mobile-native="folha-prox"'+(fm.indice>=fm.lista.length-1?' disabled':'')+'>Próxima folha</button><button type="button" class="ed-mobile-choice" data-mobile-native="folha-nova">Nova folha</button><button type="button" class="ed-mobile-choice" data-mobile-native="folhas-opcoes">Folhas (opções)</button></div>');}
     if(S.modoPagina){
    var pags=typeof S.opts.obterPaginas==="function"?S.opts.obterPaginas():S.opts.paginas||[];
-   E.mobileBody.insertAdjacentHTML('beforeend','<label class="ed-rot">Página <select data-ed-indice aria-label="Ir para uma página">'+pags.map(function(p,i){return '<option value="'+i+'"'+(p.ativa?' selected':'')+'>Página '+(i+1)+' de '+pags.length+'</option>';}).join("")+'</select></label><div class="ed-mobile-more"><button type="button" class="ed-mobile-choice" data-mobile-native="paineis-integrados">Painéis</button><button type="button" class="ed-mobile-choice" data-mobile-native="pagina-menu">Página ▾</button></div>');
+   var pAt=0;pags.forEach(function(p,i){if(p.ativa)pAt=i;});
+   E.mobileBody.insertAdjacentHTML('beforeend','<div class="ed-mobile-paginas"><button type="button" class="ed-pagina-seta" data-mobile-native="pagina-ant" aria-label="Página anterior"'+(pAt<=0?' disabled':'')+'>‹</button><select data-ed-indice aria-label="Ir para uma página">'+pags.map(function(p,i){return '<option value="'+i+'"'+(p.ativa?' selected':'')+'>Página '+(i+1)+' de '+pags.length+'</option>';}).join("")+'</select><button type="button" class="ed-pagina-seta" data-mobile-native="pagina-prox" aria-label="Próxima página"'+(pAt>=pags.length-1?' disabled':'')+'>›</button></div><div class="ed-mobile-more"><button type="button" class="ed-mobile-choice" data-mobile-native="paineis-integrados">Painéis</button><button type="button" class="ed-mobile-choice" data-mobile-native="pagina-menu">Página ▾</button></div>');
  }
   }
   if(id==='mais'){var maisGrade=E.mobileBody.querySelector('.ed-mobile-more');if(maisGrade)maisGrade.insertAdjacentHTML('afterbegin','<button type="button" class="ed-mobile-choice'+(PINTURA.on?' ativo':'')+'" data-mobile-native="pintura" aria-pressed="'+PINTURA.on+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICO.pincel+'</svg><span>'+(PINTURA.on?'Sair da Pintura':'Modo Pintura')+'</span></button>');}
@@ -6098,7 +6109,9 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
       '<button type="button" class="bt mini" data-ed="folhas-opcoes" title="Duplicar, mudar de posição, apagar e baixar as folhas">Folhas</button>'+
     '</span>'+
     '<span class="ed-pagina-acoes" data-r="paginaAcoes" aria-label="Controles de página">'+
+      '<span class="ed-pagina-troca"><button type="button" class="ed-pagina-seta" data-ed="pagina-ant" data-r="paginaAnt" title="Página anterior (Alt + Page Up)" aria-label="Página anterior">‹</button>'+
       '<select class="ed-pagina-indice" data-r="paginaIndice" data-ed-indice aria-label="Ir para uma página" title="Escolher página"></select>'+
+      '<button type="button" class="ed-pagina-seta" data-ed="pagina-prox" data-r="paginaProx" title="Próxima página (Alt + Page Down)" aria-label="Próxima página">›</button></span>'+
       '<button type="button" class="ed-pagina-acao" data-ed="paineis-integrados" title="Manipular painéis nesta página">Painéis</button>'+
       '<button type="button" class="ed-pagina-acao" data-ed="pagina-menu" aria-expanded="false" aria-controls="ed-menu-pagina" title="Ações da página">Página ▾</button>'+
     '</span>'+    '<span class="ed-sobre-aviso" data-r="sobreAviso">Sobreposição ativa</span>'+
@@ -10876,6 +10889,8 @@ function listaPaginasEditor(){
     return '<option value="'+i+'"'+(p.ativa?' selected':'')+'>Página '+String(i+1).padStart(2,"0")+' de '+total+'</option>';
   }).join("");
   E.paginaIndice.value=String(ativa);fecharMenuPagina();
+  if(E.paginaAnt)E.paginaAnt.disabled=ativa<=0;
+  if(E.paginaProx)E.paginaProx.disabled=ativa>=pags.length-1;
   if(E.paginaJanela&&!E.paginaJanela.classList.contains("oculto"))renderJanelaPagina();
 }
 /* camadas */
@@ -18932,6 +18947,12 @@ window.MesaPainelAcesso={
   pagina:function(){return doc&&doc.paginas[pgAtual];},
   contem:function(pg){return !!(doc&&doc.paginas.indexOf(pg)>=0);},
   celulas:celulasPagina,retangulo:retanguloQuadro,calha:calhaPagina,borda:bordaPagina,
+  /* etapa 132: painéis prontos (n = quadros da página; acima de 6 entra a grade do tamanho certo) */
+  modelos:function(n){
+    var ids=Object.keys(LAYOUTS_PAG);if(n>6)ids.push("GR"+n);
+    return ids.map(function(k){var cx=[];rectsArvore(arvoreDoLayout(k),7,5,86,90,cx);return {id:k,n:cx.length,nome:LAYOUTS_PAG[k]?LAYOUTS_PAG[k].nome:n+" · grade",caixas:cx.map(function(c){return {x:c.x*10,y:c.y*14,w:c.w*10,h:c.h*14};})};})
+      .sort(function(a,b){return a.n-b.n;});
+  },
   novo:novoPainel,idArte:idArtePagina,painelInteiro:painelInteiroDaPagina,
   marcar:marcarSujo,desenhar:desenhar,aviso:aviso,abrirDesenho:abrirEditorDesenho,
   legadoPainel:function(pg,i){
@@ -19015,7 +19036,11 @@ if ("serviceWorker" in navigator) {
   display:flex;align-items:center;gap:6px;flex:none;min-width:0;overflow:auto;white-space:nowrap;
   padding:7px 10px;background:var(--e-bg);border-bottom:1px solid var(--e-bd)
 }
-.pl-barra-titulo {font-weight:600;color:var(--e-fr);margin-left:3px}
+/* etapa 132: painéis prontos */
+.pl-prontos {display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px}
+.pl-prontos button {display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px 4px;min-height:0;font-size:12px}
+.pl-prontos svg {display:block;width:36px;height:50px;fill:var(--e-in);stroke:currentColor;stroke-width:3}
+.pl-prontos button[aria-pressed="true"] svg {stroke:var(--destaque)}
 .pl-separador {height:24px;width:1px;background:var(--e-bd);flex:none;margin:0 3px}
 .pl-zoom {display:flex;gap:4px;align-items:center;margin-left:auto}
 .pl-dialogo {position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
@@ -19077,7 +19102,6 @@ if ("serviceWorker" in navigator) {
   .pl-mobile {display:inline-flex!important}
   .pl-lateral {top:var(--pl-stage-top,64px);width:min(330px,calc(100% - 16px))}
   .pl-recolhido .pl-lateral {display:none}
-  .pl-barra-titulo {display:none}
   .pl-barra {padding:6px;gap:4px}
 }
 @media (max-width:760px),(pointer:coarse) {
@@ -19222,6 +19246,12 @@ if ("serviceWorker" in navigator) {
   function assinatura(lista){
     return JSON.stringify(lista.map(function(i){return [i.id,i.x,i.y,i.w,i.h,i.a,i.z,i.r,i.forma,i.modo,i.ativo,i.ref];}));
   }
+  /* etapa 132: a página está igual ao modelo? */
+  function igualModelo(lista,caixas){
+    return lista.length===caixas.length&&lista.every(function(i,k){
+      var c=caixas[k];return !i.a&&!i.r&&JSON.stringify(i.forma)===JSON.stringify(RET)&&["x","y","w","h"].every(function(e){return Math.abs(i[e]-c[e])<1;});
+    });
+  }
   function assinaturaTudo(lista){return assinatura(lista)+JSON.stringify(lista.cfg||null);}
   function previa(pg,pn){
     var cs=raiz.MesaPainelAcesso.celulas(pg,(pg.paineis||[]).length),i=pg.paineis.indexOf(pn);
@@ -19265,7 +19295,6 @@ if ("serviceWorker" in navigator) {
       barra=document.createElement("div");barra.className="pl-barra";barra.hidden=true;barra.setAttribute("role","toolbar");barra.setAttribute("aria-label","Edição da página");
       barra.innerHTML='<button type="button" data-pl="desenharPagina" title="Voltar ao desenho da página">Desenhar</button>'+
         '<button type="button" data-pl="modoPaineis" aria-pressed="true">'+icone("paineis")+'Painéis</button>'+
-        '<span class="pl-separador"></span><span class="pl-barra-titulo">Editar página</span>'+
         '<div class="pl-zoom"><button type="button" data-pl="opcoes" class="pl-mobile" aria-expanded="true">Opções</button>'+
         '<button type="button" data-pl="menos" aria-label="Diminuir zoom">−</button><button type="button" data-pl="mais" aria-label="Aumentar zoom">+</button>'+
         '<button type="button" data-pl="ajustar">Ajustar vista</button></div>';
@@ -19280,6 +19309,9 @@ if ("serviceWorker" in navigator) {
             '<div class="pl-secao-titulo">Painel ativo</div><div class="pl-selecao"><span data-pl-numero aria-hidden="true">1</span><select data-pl-selecao aria-label="Painel ativo"></select></div>'+
             '<div class="pl-grupo pl-acoes-painel"><button type="button" data-pl="adicionarPainel">＋ Adicionar</button>'+
               '<button type="button" data-pl="desenhar">Editar desenho</button><button type="button" data-pl="apagarPainel">Apagar</button></div>'+
+            '<div class="pl-secao-titulo pl-divisao" id="pl-prontos-titulo">Painéis prontos</div>'+
+            '<div class="pl-prontos" data-pl-prontos role="group" aria-labelledby="pl-prontos-titulo"></div>'+
+            '<p class="pl-ajuda" data-pl-prontos-ajuda></p>'+
             '<div class="pl-secao-titulo pl-divisao">Página inteira</div>'+
             '<label class="pl-linha">Espaço entre quadros <input type="range" min="0" max="30" step="1" data-pl-pagina="calha"><output data-pl-pagina-v="calha"></output></label>'+
             '<label class="pl-linha">Espessura da borda <input type="range" min="0.5" max="6" step="0.5" data-pl-pagina="borda"><output data-pl-pagina-v="borda"></output></label>'+
@@ -19457,6 +19489,7 @@ if ("serviceWorker" in navigator) {
         if(k==="refazer")b.disabled=!futuro.length;
         if(k==="removerVertice")b.disabled=!it||modo!=="vertices"||vert<0||it.forma.length<=6;
       });
+      renderProntos();
       dlg.querySelectorAll("[data-pl-pagina]").forEach(function(e){e.value=lista.cfg[e.dataset.plPagina];});
       dlg.querySelectorAll("[data-pl-pagina-v]").forEach(function(e){e.textContent=String(lista.cfg[e.dataset.plPaginaV]).replace(".",",");});
       var escolha=dlg.querySelector("[data-pl-selecao]");escolha.disabled=!it;
@@ -19581,6 +19614,48 @@ if ("serviceWorker" in navigator) {
       avisoLocal(d?"Painel dividido. O desenho ficou no lugar, na parte maior; nada dele foi apagado.":"Painel dividido em dois.");
       return true;
     }
+    /* etapa 132: aplica um painel pronto. Os quadros seguem a ordem de leitura, os que faltam nascem vazios e
+       nenhum é apagado. O desenho fica inteiro e sem deformar ("Preservar desenho"). Só grava em Aplicar. */
+    function gravado(i){return pg.paineis.indexOf(i.painel)>=0;}
+    function minimoQuadros(){return lista.filter(gravado).length;}
+    function aplicarModelo(id){
+      var m=raiz.MesaPainelAcesso.modelos(minimoQuadros()).filter(function(x){return x.id===id;})[0],novos;
+      if(!m||m.n<minimoQuadros())return;
+      mudar(function(){
+        /* quadros que ainda não foram gravados podem sair para caber num modelo menor */
+        for(var j=lista.length-1;j>=0&&lista.length>m.n;j--)if(!gravado(lista[j]))lista.splice(j,1);
+        m.caixas.forEach(function(c,k){
+          var it=lista[k];
+          if(!it){
+            var novo=raiz.MesaPainelAcesso.novo();
+            it={id:novo.id,painel:novo,modo:"escalar",ativo:false,ref:{w:0,h:0},img:null};lista.push(it);
+          }
+          var tem=it.painel.temDesenho||imagens[it.id]||it.img;
+          it.x=c.x;it.y=c.y;it.w=c.w;it.h=c.h;it.a=0;it.r=0;it.z=k+1;it.forma=RET.slice();
+          if(tem){it.ativo=true;it.modo="preservar";}
+          else{var f=quadroLocal(it);it.modo="escalar";it.ref={w:f.w,h:f.h};}
+        });
+        lista.cfg.modelo=m.id;if(!atual())sel=lista[0].id;modo="mover";vert=-1;
+      });
+      novos=lista.length-minimoQuadros();
+      avisoLocal("Modelo de "+m.n+(m.n===1?" quadro":" quadros")+(novos?", com "+novos+(novos===1?" novo":" novos"):"")+". Toque em Aplicar para gravar ou em Cancelar para desistir.");
+    }
+    var prontosDe=null;
+    function renderProntos(){
+      var host=dlg.querySelector("[data-pl-prontos]"),n=minimoQuadros(),chave=n>6?n:0,ms=raiz.MesaPainelAcesso.modelos(n);
+      if(prontosDe!==chave){
+        prontosDe=chave;
+        host.innerHTML=ms.map(function(m){
+          return '<button type="button" data-pl="modelo" data-pl-modelo="'+m.id+'"><svg viewBox="50 50 900 1300" aria-hidden="true" focusable="false">'+m.caixas.map(function(c){return '<rect x="'+(c.x+12)+'" y="'+(c.y+12)+'" width="'+(c.w-24)+'" height="'+(c.h-24)+'" vector-effect="non-scaling-stroke" style="stroke-width:1.5"></rect>';}).join("")+'</svg><span>'+m.n+'</span></button>';
+        }).join("");
+      }
+      ms.forEach(function(m){
+        var b=host.querySelector('[data-pl-modelo="'+m.id+'"]'),menos=m.n<n;if(!b)return;
+        b.disabled=menos;b.setAttribute("aria-pressed",String(igualModelo(lista,m.caixas)));
+        b.title=menos?"Este modelo tem menos quadros do que a página":m.nome;b.setAttribute("aria-label","Modelo "+m.nome);
+      });
+      dlg.querySelector("[data-pl-prontos-ajuda]").textContent=n>1?"Modelos com menos de "+n+" quadros ficam desligados, para nenhum desenho ser apagado.":"O número diz quantos quadros o modelo tem.";
+    }
     /* etapa 128: numa página já montada à mão, o painel novo entra num lugar livre ou divide o maior painel */
     function adicionarAqui(){
       var livre=lugarLivre(lista.map(function(i){return {x:i.x,y:i.y,w:i.w,h:i.h,a:i.a};}));
@@ -19685,6 +19760,7 @@ if ("serviceWorker" in navigator) {
         estruturar("painel-apagar",{indice:lista.indexOf(it)});return;
       }
       if(k==="modoPaineis")return;
+      if(k==="modelo"){aplicarModelo(b.getAttribute("data-pl-modelo"));return;}
       if(k==="opcoes"){
         var recolhido=dlg.classList.toggle("pl-recolhido");
         barra.querySelector('[data-pl="opcoes"]').setAttribute("aria-expanded",String(!recolhido));
@@ -19701,6 +19777,7 @@ if ("serviceWorker" in navigator) {
         function mundo(v){return girar([f.x+v[0]*f.w,f.y+v[1]*f.h],c,it.a);}
         mudar(function(){dividir({p0:mundo(p),fim:mundo(q)});});return;
       }
+      if(k==="desfazer"||k==="refazer")avisoLocal("Aplique as mudanças para atualizar a página.");
       if(k==="desfazer"&&passado.length){futuro.push(copiaLista(lista));lista=passado.pop();}
       else if(k==="refazer"&&futuro.length){passado.push(copiaLista(lista));lista=futuro.pop();}
       else if(it)mudar(function(){
@@ -19741,6 +19818,8 @@ if ("serviceWorker" in navigator) {
           if(i.ativo){p.ajusteConteudo=i.modo;p.quadroReferencia=Object.assign({},i.ref);p.usarDimArquivo=true;}
         });
         pg.paineis=lista.map(function(i){return i.painel;});pg.composicaoLivre=mapa;pg.paineisLivres=true;
+        if(lista.length)delete pg.semBorda;
+        if(lista.cfg.modelo)pg.layoutPag=lista.cfg.modelo;
       }
       if(mudou){raiz.MesaPainelAcesso.marcar();base=assinaturaTudo(lista);baseLista=assinatura(lista);passado=[];futuro=[];fundoPendente=true;}
       if(fundoPendente){
@@ -19769,7 +19848,7 @@ if ("serviceWorker" in navigator) {
     };
   }
   var api={destinoImagem:destinoImagem,paginaParaFolha:paginaParaFolha,folhaParaPagina:folhaParaPagina,contemQuadro:contemQuadro,previa:previa,recorteNaFolha:recorteNaFolha,lugarLivre:lugarLivre};
-  if(typeof module!=="undefined"&&module.exports){module.exports=Object.assign(api,{girar:girar,area:area,cortarPoligono:cortarPoligono,formaSimples:formaSimples,ajustarPagina:ajustarPagina,dividirForma:dividirForma});}
+  if(typeof module!=="undefined"&&module.exports){module.exports=Object.assign(api,{girar:girar,area:area,cortarPoligono:cortarPoligono,formaSimples:formaSimples,ajustarPagina:ajustarPagina,dividirForma:dividirForma,igualModelo:igualModelo});}
   if(typeof document!=="undefined"){raiz.MesaPaineisLivres=api;iniciar();}
 })(typeof window!=="undefined"?window:globalThis);
 </script>
