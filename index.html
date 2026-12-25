@@ -237,7 +237,7 @@ body.nota-lightbox-aberta{overflow:hidden}
 #estado.estado-repetido{display:none}
 /* etapa 62: em telas de toque, botões e listas do roteiro com pelo menos 40 px; a barra de cada painel continua compacta */
 @media (pointer:coarse){
-  .lateral button,.lateral select,.barra .bt,.cabeca-pagina .bt,.cabeca-pagina .bt-texto,.cabeca-pagina select,.cap-controles select,.notas-tela .bt,.lateral .opcoes-quadro .chip{min-height:40px}
+  .lateral button,.lateral select,.barra .bt,.cabeca-pagina .bt,.cabeca-pagina .bt-texto,.cabeca-pagina select,.cap-controles select,.notas-tela .bt,.lateral .textos-antigos button{min-height:40px}
   .lateral .bt-texto,.cabeca-pagina .bt-texto{display:inline-flex;align-items:center;padding:0 8px}
   .barra .bt-tema,.cabeca-pagina [data-acao="pagina-anterior"],.cabeca-pagina [data-acao="pagina-proxima"],.cabeca-pagina [data-acao="add-painel"]{min-width:40px}
   .lateral details>summary{min-height:40px;display:flex;align-items:center}
@@ -288,20 +288,6 @@ textarea.nota{min-height:36px;color:var(--anil);font-size:13.5px;font-style:ital
   border-left:3px solid var(--tinta);padding:6px 10px;margin-bottom:12px;
   background:var(--papel-2);
 }
-.opcoes-quadro{border:1px solid var(--calha);margin:12px 0;padding:8px 10px}
-.opcoes-quadro legend{padding:0 4px;font-size:12px;font-weight:700;color:var(--fraco)}
-.opcoes-quadro p{margin:0 0 7px;font-size:12px;color:var(--fraco)}
-.opcoes-quadro .chip{min-height:32px}
-
-/* ---------- chips de personagens ---------- */
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{
-  border:1px solid var(--tinta);background:var(--papel);color:var(--tinta);
-  border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;
-}
-.chip.ativo{background:var(--tinta);color:var(--papel);font-weight:700}
-
-/* ---------- escolhas de composição do painel ---------- */
 .campos-painel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .campos-painel .campo{margin:0}
 .campos-painel select{
@@ -310,6 +296,31 @@ textarea.nota{min-height:36px;color:var(--anil);font-size:13.5px;font-style:ital
 }
 .campos-painel select:focus{outline:none;border-color:var(--tinta)}
 
+/* ---------- etapa 133: descrição da página no topo das informações ---------- */
+.cap-texto{display:block;margin:2px 0 12px}
+.cap-texto strong{display:block;margin-bottom:4px;font:700 12.5px var(--gotico);color:var(--fraco)}
+.cap-texto textarea{display:block;box-sizing:border-box;width:100%;min-height:38px;height:38px;max-height:120px;resize:none;overflow:auto;padding:8px 10px;border:1px solid var(--calha);border-radius:6px;background:var(--papel);color:var(--tinta);font:inherit;font-size:13.5px;line-height:1.5}
+.cap-texto textarea:focus{outline:none;border-color:var(--destaque,var(--tinta))}
+.pag-descricao{display:block;margin:0 0 14px;font-size:12px;color:var(--fraco)}
+.pag-descricao strong{display:block;margin-bottom:5px;font:700 13px var(--gotico);color:var(--tinta)}
+.pag-descricao textarea{display:block;box-sizing:border-box;width:100%;min-height:112px;resize:vertical;padding:9px 10px;border:1px solid var(--calha);border-radius:6px;background:var(--papel);color:var(--tinta);font:inherit;font-size:13.5px;line-height:1.5}
+.pag-descricao textarea:focus{outline:none;border-color:var(--destaque,var(--tinta))}
+.info-lat .campos-painel{margin-bottom:14px}
+.falas-painel{padding:10px 0 4px!important;border-top:1px solid var(--calha)!important;margin-top:10px!important}
+.falas-painel>strong{display:block;margin-bottom:8px;font:700 12px var(--gotico);color:var(--fraco)}
+.falas-painel .falas{display:grid;gap:8px}
+.falas-painel .fala{margin:0;padding:8px;border:1px solid var(--calha);border-radius:7px;background:var(--papel)}
+.falas-painel .fala .quem{flex:1 1 0!important;min-width:0}
+.falas-painel .fala .tipo-balao{flex:0 0 94px!important}
+.falas-painel .fala .rm{min-width:0;width:30px;padding-left:0;padding-right:0}
+.falas-painel .fala .quem input::placeholder{font-weight:400;font-size:12.5px}
+.falas-painel .fala .diz{order:2;flex:1 1 100%;min-width:0}
+.falas-painel.info-lat .fala input,.falas-painel.info-lat .fala textarea{background:var(--papel)}
+.falas-painel.info-lat .fala .quem input{font-size:13.5px;padding-left:8px;padding-right:4px}
+.textos-antigos>button+.campo{margin-top:12px}
+.textos-antigos{margin-top:14px;border-top:1px solid var(--calha);padding-top:9px}
+.textos-antigos summary{cursor:pointer;font-weight:600;font-size:12.5px;color:var(--fraco)}
+.textos-antigos p{margin:7px 0;font-size:12px;color:var(--fraco)}
 /* ---------- falas ---------- */
 .fala{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px;flex-wrap:wrap}
 .fala .quem{flex:0 0 26%;min-width:96px}
@@ -2106,13 +2117,14 @@ body.folheando{overflow:hidden}
         <div class="grupo-titulo" style="margin-top:6px"><span id="tituloInfo">Informações da página</span></div>
         <div id="infoPainel"></div>
       </div>
-      <details id="blocoPersonagens" class="oculto lateral-personagens">
+      <details id="blocoPersonagens" class="oculto lateral-personagens" open>
         <summary>Personagens da obra</summary>
         <form id="formPersonagem" autocomplete="off" style="display:flex;gap:6px;margin:0 8px 8px">
           <input type="text" id="campoPersonagem" placeholder="Nome do personagem" maxlength="60" style="width:0;flex:1;background:var(--papel);border:1px solid var(--calha);border-radius:3px;padding:5px 7px">
           <button type="submit" class="bt mini forte">+</button>
         </form>
         <div id="listaPersonagens"></div>
+        <div id="falasPainel"></div>
       </details>
     </div>
   </aside>
@@ -12887,13 +12899,6 @@ var ROTULO_BALAO = {
 /* tamanhos de painel (definidos no editor de desenho) */
 var TAMANHOS=window.EditorDesenho.TAMANHOS, ORDEM_TAM=window.EditorDesenho.ORDEM;
 var bdLer=window.EditorDesenho.bdLer, bdGravar=window.EditorDesenho.bdGravar, bdApagar=window.EditorDesenho.bdApagar, bdListar=window.EditorDesenho.bdListar;
-function nomeTamanho(ch){ return TAMANHOS[ch]?TAMANHOS[ch].nome:""; }
-function opcoesTamanho(valor){
-  return '<option value=""'+(valor?"":" selected")+'>Escolha o tamanho</option>'+
-    ORDEM_TAM.map(function(k){
-      return '<option value="'+k+'"'+(valor===k?" selected":"")+'>'+esc(TAMANHOS[k].nome+" ("+TAMANHOS[k].razao+")")+'</option>';
-    }).join("");
-}
 
 /* ========== estado ========== */
 var db=null, dbLocal=null, baixador=null, base="roteiros/local", baseLocal="roteiros/local", contaNuvemPronta=false;
@@ -15005,7 +15010,7 @@ function validarBackupParaImportacao(pacote,validarReferenciaV4){
     lista(p.forma,c+".forma",numero);
   }
   function pagina(pg,c){
-    campos(pg,["layoutPag"],c,texto);
+    campos(pg,["layoutPag","descricao"],c,texto);
     if(pg.temArtePagina!=null&&typeof pg.temArtePagina!=="boolean")falha(c+".temArtePagina","deve ser verdadeiro ou falso");
     if(pg.temArtePagina===true)identificador(pg.id,c+".id");
     registros(pg.paineis,c+".paineis",painel,false);visual(pg.visual,c+".visual");
@@ -15021,7 +15026,7 @@ function validarBackupParaImportacao(pacote,validarReferenciaV4){
       if(d.abertura.temDesenho!=null&&typeof d.abertura.temDesenho!=="boolean")falha(c+".abertura.temDesenho","deve ser verdadeiro ou falso");
     }
     if(grupo==="capitulos"){
-      campos(d,["status"],c,texto);campos(d,["numero","progresso","nPaineis","nPaginas"],c,numero);
+      campos(d,["status","descricao"],c,texto);campos(d,["numero","progresso","nPaineis","nPaginas"],c,numero);
       registros(d.paginas,c+".paginas",pagina,false);
       if(d.paginasSeparadas&&(!Array.isArray(d.paginas)||!d.paginas.length))falha(c+".paginas","as páginas externas não estão incluídas no arquivo");
     }
@@ -15400,12 +15405,12 @@ function validarDocumentoLocal(v){
     objeto(pn);textos(pn,["enquadramento","tipoPainel","enq","distancia","plano","angulo","tamanho","acao","sfx","nota","miniatura"]);
     lista(pn.personagens,nome);lista(pn.falas,function(f){objeto(f);textos(f,["quem","tipo","texto"]);});
   }
-  objeto(v);textos(v,["titulo","texto","tipo","status"]);lista(v.personagens,nome);
+  objeto(v);textos(v,["titulo","texto","tipo","status","descricao"]);lista(v.personagens,nome);
   lista(v.arcos,function(a){objeto(a);textos(a,["id","titulo","resumo"]);lista(a.caps,nome);});
   if(v.abertura!=null){objeto(v.abertura);textos(v.abertura,["formato"]);}
   if(v.tags!=null&&typeof v.tags!=="string")lista(v.tags,nome);
   lista(v.imagens,function(im){objeto(im);textos(im,["nome","tipo"]);});
-  lista(v.paginas,function(pg){objeto(pg);textos(pg,["layoutPag"]);lista(pg.paineis,painel);});
+  lista(v.paginas,function(pg){objeto(pg);textos(pg,["layoutPag","descricao"]);lista(pg.paineis,painel);});
   return dadosProfundos(v);
 }
 function consultarCacheTextos(){
@@ -16042,7 +16047,7 @@ function desenharNotas(){
   if(MARCA_NOTA.notaId&&MARCA_NOTA.notaId!==notaAtual)reiniciarMarcaNota();
   tela.classList.remove("modo-pag"); tela.classList.add("modo-notas");
   el("blocoPaginas").classList.add("oculto");
-  el("blocoInfo").classList.add("oculto");
+  esconderInfo();
   el("tituloCap").disabled=true;atualizarCabecalhoTela();
   el("tituloCap").value="Notas";
   el("btExportar").disabled=true;
@@ -16229,7 +16234,7 @@ function desenharArcosObra(forcar){
   var chave=[obraAtual,arcos.map(function(a){return a.id+":"+a.caps.join(",");}).join("|"),meus.map(function(c){return c.id+":"+c.numero+":"+c.progresso;}).join(",")].join("·");
   if(!forcar&&tela.getAttribute("data-arcos-chave")===chave&&tela.querySelector(".arcos-tela"))return true;
   tela.classList.remove("modo-pag","modo-notas");el("tituloCap").disabled=true;el("btExportar").disabled=true;el("tituloCap").value="";atualizarCabecalhoTela();
-  el("blocoPaginas").classList.add("oculto");el("blocoInfo").classList.add("oculto");
+  el("blocoPaginas").classList.add("oculto");esconderInfo();
   function linhaCap(c){
     return '<li><button type="button" class="bt-texto arco-cap-abrir" data-arco-abrir-cap="'+esc(c.id)+'">'+esc((c.numero?("#"+c.numero+" "):"")+(c.titulo||"Sem título"))+'</button><span class="arco-cap-info">'+seloCapitulo(c.status)+' '+progressoCapitulo(c.progresso)+'%</span>'+htmlSeletorArco(arcos,c.id,"Arco de "+(c.titulo||"capítulo"))+'</li>';
   }
@@ -16289,7 +16294,7 @@ function desenharPersonagensObra(forcar){
   if(!forcar&&tela.getAttribute("data-pers-chave")===chave&&tela.querySelector(".personagens-tela"))return true;
   montarFichasPersonagem();
   tela.classList.remove("modo-pag","modo-notas");el("tituloCap").disabled=true;el("btExportar").disabled=true;el("tituloCap").value="";atualizarCabecalhoTela();
-  el("blocoPaginas").classList.add("oculto");el("blocoInfo").classList.add("oculto");
+  el("blocoPaginas").classList.add("oculto");esconderInfo();
   var titulo=esc(o.titulo||"Sem título"),voltar='<button type="button" class="bt" data-pers="voltar">'+(doc?"← Voltar ao capítulo":"← Voltar à obra")+'</button>';
   var ficha=FICHAS.atualPagina?fichasLer().filter(function(f){return f.id===FICHAS.atualPagina&&!f.arquivada;})[0]:null;
   if(FICHAS.atualPagina&&!ficha)FICHAS.atualPagina=null;
@@ -16659,29 +16664,6 @@ function novaPagina(qtd){
   for(i=0;i<n;i++) paineis.push(novoPainel());
   return {id:id("pg"),paineis:paineis,layoutPag:layoutAutomatico(n)};
 }
-/* atalhos de composição disponíveis diretamente nas informações do painel */
-var FORMAS_RAPIDAS_PAINEL={
-  ret:null,
-  diagonal:[0.16,0,1,0,0.84,1,0,1],
-  trapezio:[0.18,0,0.82,0,1,1,0,1],
-  estilha:[0.13,0,0.88,0,1,0.24,0.83,1,0.13,1,0,0.76]
-};
-function mesmaFormaRapida(a,b){
-  if(!a&&!b) return true;
-  if(!a||!b||a.length!==b.length) return false;
-  for(var i=0;i<a.length;i++) if(Math.abs(a[i]-b[i])>0.0001) return false;
-  return true;
-}
-function formaRapidaAtual(pn){
-  var f=formaPainel(pn), ks=Object.keys(FORMAS_RAPIDAS_PAINEL);
-  for(var i=0;i<ks.length;i++) if(mesmaFormaRapida(f,FORMAS_RAPIDAS_PAINEL[ks[i]])) return ks[i];
-  return "custom";
-}
-function aplicarFormaRapida(pn,chave){
-  var f=FORMAS_RAPIDAS_PAINEL[chave];
-  if(f) pn.forma=f.slice(); else delete pn.forma;
-}
-
 /* Constrói a frase-resumo de um painel a partir das escolhas feitas nele. */
 function fraseResumoPainel(pn){
   var pessoas=(pn.personagens||[]).filter(Boolean);
@@ -16690,7 +16672,6 @@ function fraseResumoPainel(pn){
   if(pn.angulo) descricao.push(pn.angulo.toLowerCase());
   if(pn.distancia) descricao.push(pn.distancia.toLowerCase());
   if(pn.enquadramento) descricao.push(pn.enquadramento.toLowerCase());
-  if(pn.tamanho&&TAMANHOS[pn.tamanho]) descricao.push("painel "+nomeTamanho(pn.tamanho).toLowerCase());
 
   var partes=[];
   if(pessoas.length) partes.push(pessoas.join(" e "));
@@ -16707,7 +16688,7 @@ function fraseResumoPainel(pn){
   var s=abertura;
   if(falantes.length) s=(s?(/[.!?…]$/.test(s)?s+" ":s+". "):"")+falantes.join("; ");
   if(pn.sfx && pn.sfx.trim()) s=(s?s+" ":"")+"["+pn.sfx.trim()+"]";
-  return s || "Painel em branco — escolha um enquadramento ou escreva a cena.";
+  return s || "Painel em branco — escolha um enquadramento ou escreva uma fala.";
 }
 
 /* Converte o antigo campo único de enquadramento, sem perder roteiros já salvos. */
@@ -16860,7 +16841,7 @@ function desenhar(){
   if(modoLeitura){ modoLeitura=false; document.body.classList.remove("em-leitura"); }
   if(modoNotas){ desenharNotas(); return; }
   tela.classList.remove("modo-pag","modo-notas");
-  el("blocoPaginas").classList.add("oculto"); el("blocoInfo").classList.add("oculto");
+  el("blocoPaginas").classList.add("oculto"); esconderInfo();
   el("tituloCap").disabled=!doc;
   el("btExportar").disabled=!doc;
   el("tituloCap").value=doc?(doc.titulo||""):"";
@@ -16941,7 +16922,7 @@ function desenhar(){
   if(pgAtual<0) pgAtual=0;
   var ip=pgAtual, pg=doc.paginas[ip], np=(pg.paineis||[]).length, status=statusCapitulo(doc.status), progresso=progressoCapitulo(doc.progresso);
   var html='<div class="folha pag"><section class="pagina" data-pg="'+esc(pg.id)+'">'+
-    htmlCabecaCapitulo(status,progresso)+htmlFaixaPaginas(ip)+
+    htmlCabecaCapitulo(status,progresso)+htmlDescricaoCapitulo()+htmlFaixaPaginas(ip)+
     '<div class="cabeca-pagina">'+
       '<h2>Painéis</h2>'+
       '<span class="troca-pagina" aria-label="Trocar página"><button type="button" class="bt mini" data-acao="pagina-anterior" title="Página anterior (Alt + Page Up)"'+(ip===0?" disabled":"")+'>‹</button><span class="rotulo">Página '+(ip+1)+'/'+doc.paginas.length+'</span><button type="button" class="bt mini" data-acao="pagina-proxima" title="Próxima página (Alt + Page Down)"'+(ip===doc.paginas.length-1?" disabled":"")+'>›</button></span>'+
@@ -16974,10 +16955,20 @@ function desenhar(){
   if(paginaSemBorda(pg))carregarPaginaSemBorda(pg);
   desenharPaginasLat();
   mostrarInfo();
+  ajustarAlturaDescricao();
   ajustarQuadros();
 }
 
 /* etapa 98: título do capítulo, etapas em sequência e faixa de miniaturas das páginas */
+/* etapa 133: descrição do capítulo, embaixo do título; o campo cresce com o texto e a página se ajusta */
+function htmlDescricaoCapitulo(){
+  return '<label class="cap-texto"><strong>Descrição do capítulo</strong><textarea rows="1" data-cap-texto="descricao" placeholder="Conte o que acontece neste capítulo.">'+esc(doc.descricao||"")+'</textarea></label>';
+}
+function ajustarAlturaDescricao(){
+  var t=tela.querySelector('[data-cap-texto="descricao"]'); if(!t) return;
+  var antes=t.style.height; t.style.height="38px"; t.style.height=Math.max(38,Math.min(120,t.scrollHeight+2))+"px";
+  if(t.style.height!==antes) ajustarQuadros();
+}
 function htmlCabecaCapitulo(status,progresso){
   var chaves=Object.keys(STATUS_CAP),atual=chaves.indexOf(status),cap=caps.filter(function(c){return c.id===capAtual;})[0]||{};
   return '<div class="cap-cab"><div class="cap-cab-nome"><small>Capítulo '+esc(String(cap.numero||doc.numero||1))+'</small><strong>'+esc((doc.titulo||"").trim()||"Sem título")+'</strong></div>'+
@@ -17112,9 +17103,19 @@ function htmlPainel(pn,i,ip,np){
     '</div></article>';
 }
 
+/* etapa 133: cena e nota por painel saíram do roteiro. O que já estava escrito continua guardado e só aparece
+   nos painéis que têm; o painel flutuante antigo também pode voltar ao normal por aqui. */
+function htmlAntigosPainel(pn){
+  var cena=(pn.acao||"").trim(),nota=(pn.nota||"").trim();if(!cena&&!nota&&!pn.sobreposto)return "";
+  return '<details class="textos-antigos"><summary>Guardado antes neste painel</summary>'+
+    (cena?'<div class="campo"><label>Descrição da cena</label><textarea class="acao" data-campo="acao">'+esc(pn.acao)+'</textarea></div>'+
+      '<button type="button" class="bt mini" data-acao="cena-para-pagina">Passar para a descrição da página</button>':'')+
+    (nota?'<div class="campo"><label>Nota</label><textarea class="nota" data-campo="nota">'+esc(pn.nota)+'</textarea></div>':'')+
+    (pn.sobreposto?'<p>Este painel flutua por cima dos outros.</p><button type="button" class="bt mini" data-acao="toggle-sobreposto">Voltar ao normal</button>':'')+
+  '</details>';
+}
 function htmlInfo(pn,i,ip){
   var obraChars=(obraObjAtual()&&obraObjAtual().personagens)||[];
-  var semBorda=typeof pn.borda==="number"&&pn.borda<=0, formaAtual=formaRapidaAtual(pn);
   var h='<div class="painel info-lat" data-pn="'+esc(pn.id)+'" data-pg-idx="'+ip+'">'+
     '<div class="info-painel">'+
       '<div class="frase-resumo" data-frase>'+esc(fraseResumoPainel(pn))+'</div>'+
@@ -17135,37 +17136,16 @@ function htmlInfo(pn,i,ip){
           '<select data-campo="angulo" aria-label="Ângulo do painel '+(i+1)+'">'+
             opcoesSelect(ANGULOS_CAMERA,pn.angulo,"Escolha o ângulo")+
           '</select></div>'+
-        '<div class="campo"><label>Tamanho do painel</label>'+
-          '<select data-campo="tamanho" aria-label="Tamanho do painel '+(i+1)+'">'+
-            opcoesTamanho(pn.tamanho)+
-          '</select></div>'+
       '</div>'+
-      '<fieldset class="opcoes-quadro"><legend>Quadro e diagramação</legend>'+
-        '<p>Arraste <b>mover</b> (ou <b>✥</b>, nos painéis estreitos) no próprio painel para reposicioná-lo. Use formas irregulares, deixe-o flutuar sobre os demais ou desenhe por cima em “Layout visual da página”.</p>'+
-        '<div class="chips">'+
-          '<button type="button" class="chip'+(semBorda?" ativo":"")+'" data-acao="toggle-borda" aria-pressed="'+(semBorda?"true":"false")+'">'+(semBorda?"Adicionar borda":"Sem borda")+'</button>'+
-          '<button type="button" class="chip'+(pn.sobreposto?" ativo":"")+'" data-acao="toggle-sobreposto" aria-pressed="'+(pn.sobreposto?"true":"false")+'">'+(pn.sobreposto?"Painel flutuante":"Flutuar por cima")+'</button>'+
-          '<button type="button" class="chip'+(formaAtual==="ret"?" ativo":"")+'" data-acao="forma-painel" data-forma="ret">Retangular</button>'+
-          '<button type="button" class="chip'+(formaAtual==="diagonal"?" ativo":"")+'" data-acao="forma-painel" data-forma="diagonal">Diagonal</button>'+
-          '<button type="button" class="chip'+(formaAtual==="trapezio"?" ativo":"")+'" data-acao="forma-painel" data-forma="trapezio">Trapézio</button>'+
-          '<button type="button" class="chip'+(formaAtual==="estilha"?" ativo":"")+'" data-acao="forma-painel" data-forma="estilha">Irregular</button>'+
-        '</div>'+ 
-      '</fieldset>'+
       '<div class="campo"><label>Personagens em cena</label><div class="chips" data-chips>'+
         (obraChars.length ? obraChars.map(function(nome){
           var ativo=(pn.personagens||[]).indexOf(nome)>-1;
           return '<button type="button" class="chip'+(ativo?" ativo":"")+'" data-acao="toggle-personagem" data-nome="'+esc(nome)+'">'+esc(nome)+'</button>';
         }).join("") : '<span style="color:var(--fraco);font-size:12.5px">Cadastre personagens na barra lateral para marcá-los aqui.</span>')+
       '</div></div>'+
-      '<div class="campo"><label>Descrição da cena</label>'+
-        '<textarea class="acao" data-campo="acao" placeholder="Descreva o que deve aparecer no desenho.">'+esc(pn.acao)+'</textarea></div>'+
-      '<div class="campo"><label>Fala</label><div class="falas">';
-  (pn.falas||[]).forEach(function(f,j){ h+=htmlFala(f,j); });
-  h+='</div><button class="bt-texto" data-acao="add-fala">+ fala</button></div>'+
       '<div class="campo"><label>Onomatopeia</label>'+
         '<textarea class="sfx" data-campo="sfx" placeholder="DOOM, ZAAA, tum-tum…">'+esc(pn.sfx)+'</textarea></div>'+
-      '<div class="campo"><label>Nota</label>'+
-        '<textarea class="nota" data-campo="nota" placeholder="Anotações para o desenho: referências, luz, composição…">'+esc(pn.nota)+'</textarea></div>'+
+      htmlAntigosPainel(pn)+
     '</div></div>';
   return h;
 }
@@ -17223,13 +17203,6 @@ function listaDuplicaveis(limite){
 }
 
 /* atualiza só a linha de resumo de um painel, sem redesenhar tudo (evita perder o foco ao digitar) */
-/* ao trocar o tamanho, o quadro de prévia acompanha a nova proporção na hora */
-function atualizarTamanhoPainel(pn){
-  var art=painelNoDOM(tela,pn.id), tm=TAMANHOS[pn.tamanho]||TAMANHOS.horizontal;
-  if(art) art.style.setProperty("--r",tm.w/tm.h);
-  ajustarQuadros();
-  if(pn.temDesenho){ soltarPrevia(pn.id); carregarPrevias(); }
-}
 function atualizarFraseResumo(loc){
   if(!loc) return;
   var art=painelNoDOM(el("infoPainel"),loc.painel.id);
@@ -18262,13 +18235,10 @@ function aoClicarTela(ev){
     pos.z=maior+1;
     marcarSujo(); desenhar(); return;
   }
-  if(acao==="toggle-borda"){
-    if(typeof loc.painel.borda==="number"&&loc.painel.borda<=0) delete loc.painel.borda;
-    else loc.painel.borda=0;
-    marcarSujo(); desenhar(); return;
-  }else if(acao==="forma-painel"){
-    aplicarFormaRapida(loc.painel,b.getAttribute("data-forma"));
-    marcarSujo(); desenhar(); return;
+  if(acao==="cena-para-pagina"){
+    var cena=(loc.painel.acao||"").trim(); if(!cena) return;
+    var pgC=loc.pagina; pgC.descricao=((pgC.descricao||"").trim()?pgC.descricao.replace(/\s+$/,"")+"\n\n":"")+cena; loc.painel.acao="";
+    marcarSujo(); desenhar(); aviso("Texto passado para a descrição da página."); return;
   }
   if(acao==="subir" && loc.ipn>0){
     lst.splice(loc.ipn-1,0,lst.splice(loc.ipn,1)[0]); marcarSujo(); desenhar();
@@ -18292,7 +18262,7 @@ function aoClicarTela(ev){
     loc.painel.falas=loc.painel.falas||[];
     loc.painel.falas.push({quem:"",tipo:"fala",texto:""});
     marcarSujo(); desenhar();
-    var art=painelNoDOM(el("infoPainel"),loc.painel.id);
+    var art=painelNoDOM(el("falasPainel"),loc.painel.id);
     var ta=art&&art.querySelectorAll('.fala textarea');
     if(ta&&ta.length) ta[ta.length-1].focus();
   }else if(acao==="del-fala"){
@@ -18435,12 +18405,20 @@ document.addEventListener("paste",function(ev){
 
 function aoEditar(ev){
   var t=ev.target; if(!doc) return;
+  if(t.getAttribute("data-cap-texto")==="descricao"){
+    if((doc.descricao||"")!==t.value){ if(t.value)doc.descricao=t.value; else delete doc.descricao; marcarSujo(); ajustarAlturaDescricao(); }
+    return;
+  }
+  if(t.getAttribute("data-pag-campo")==="descricao"){
+    var pgD=doc.paginas[parseInt(t.getAttribute("data-pg-idx"),10)];
+    if(pgD&&(pgD.descricao||"")!==t.value){ if(t.value)pgD.descricao=t.value; else delete pgD.descricao; marcarSujo(); }
+    return;
+  }
   var loc=acharPainel(t); if(!loc) return;
 
   var campo=t.getAttribute("data-campo");
   if(campo){
     loc.painel[campo]=t.value;
-    if(campo==="tamanho") atualizarTamanhoPainel(loc.painel);
     marcarSujo();
     atualizarFraseResumo(loc);
     return;
@@ -18505,19 +18483,25 @@ function desenharPaginasLat(){
       '<span class="rotulo">Página '+(k+1)+'</span><span class="contagem">'+(pg.paineis||[]).length+'</span></button>';
   }).join("");
 }
+function htmlFalasPainel(pn,i,ip){
+  return '<section class="painel info-lat falas-painel" data-pn="'+esc(pn.id)+'" data-pg-idx="'+ip+'" aria-label="Falas do painel '+(i+1)+'"><strong>Falas · Página '+(ip+1)+', painel '+(i+1)+'</strong><div class="falas">'+
+    (pn.falas||[]).map(htmlFala).join("")+'</div><button type="button" class="bt-texto" data-acao="add-fala">+ fala</button></section>';
+}
+function esconderInfo(){ el("blocoInfo").classList.add("oculto"); el("falasPainel").innerHTML=""; }
 function mostrarInfo(abrirDetalhes){
   var bloco=el("blocoInfo"), host=el("infoPainel");
-  if(!doc){ bloco.classList.add("oculto"); host.innerHTML=""; return; }
+  if(!doc){ esconderInfo(); host.innerHTML=""; return; }
   var pg=doc.paginas[pgAtual], lst=(pg&&pg.paineis)||[];
   var pn=selPainel?acharPainelPorId(selPainel):null, i=lst.indexOf(pn);
   if(i<0){ pn=lst[0]||null; i=pn?0:-1; selPainel=pn?pn.id:null; }
   bloco.classList.remove("oculto");
   var aberto=!!abrirDetalhes||!!host.querySelector('.pagina-painel-detalhes[open]'),layout=pg&&LAYOUTS_PAG[pg.layoutPag];
   el("tituloInfo").textContent="Página "+(pgAtual+1)+" · Informações";
-  host.innerHTML='<div class="pagina-info-resumo"><strong>Página '+(pgAtual+1)+' de '+doc.paginas.length+'</strong>'+(paginaSemBorda(pg)?'Página sem borda · sem quadros':lst.length+(lst.length===1?' painel':' painéis')+' · '+esc(layout?layout.nome:'Diagramação automática'))+'</div>'+(pn?
+  host.innerHTML='<label class="pag-descricao"><strong>Descrição da página</strong><textarea data-pag-campo="descricao" data-pg-idx="'+pgAtual+'" placeholder="Conte o que acontece nesta página.">'+esc(pg.descricao||"")+'</textarea></label><div class="pagina-info-resumo"><strong>Página '+(pgAtual+1)+' de '+doc.paginas.length+'</strong>'+(paginaSemBorda(pg)?'Página sem borda · sem quadros':lst.length+(lst.length===1?' painel':' painéis')+' · '+esc(layout?layout.nome:'Diagramação automática'))+'</div>'+(pn?
     '<label class="pagina-painel-escolha">Painel selecionado<select data-pagina-info-painel aria-label="Escolher painel nas informações da página">'+lst.map(function(p,k){return '<option value="'+esc(p.id)+'"'+(p.id===pn.id?' selected':'')+'>Painel '+(k+1)+'</option>';}).join('')+'</select></label><details class="pagina-painel-detalhes"'+(aberto?' open':'')+'><summary>Painel '+(i+1)+' · detalhes e roteiro</summary>'+htmlInfo(pn,i,pgAtual)+'</details>'
     :paginaSemBorda(pg)?'<p class="vazio-lateral">Página sem borda: o desenho ocupa a página inteira, sem quadros e sem margem. Toque na página para desenhar.</p>'
     :'<p class="vazio-lateral">Esta página está vazia. Adicione um painel para preencher o roteiro.</p>');
+  el("falasPainel").innerHTML=pn?htmlFalasPainel(pn,i,pgAtual):"";
   Array.prototype.forEach.call(tela.querySelectorAll(".quadro"),function(a){
     a.classList.toggle("sel",a.getAttribute("data-pn")===selPainel);
   });
@@ -18581,6 +18565,7 @@ el("novaPag").addEventListener("click",function(ev){
   },{paginaEspecial:true});
 });
 el("infoPainel").addEventListener("click",aoClicarTela);
+["click","input","change"].forEach(function(t){ el("falasPainel").addEventListener(t,t==="click"?aoClicarTela:aoEditar); });
 el("infoPainel").addEventListener("input",aoEditar);
 el("infoPainel").addEventListener("change",aoEditar);
 el("infoPainel").addEventListener("change",function(ev){
@@ -18612,7 +18597,6 @@ function fichaPainel(pn){
   if(pn.distancia) itens.push("Distância: "+pn.distancia);
   if(pn.plano) itens.push("Plano: "+pn.plano);
   if(pn.angulo) itens.push("Ângulo: "+pn.angulo);
-  if(pn.tamanho&&TAMANHOS[pn.tamanho]) itens.push("Tamanho: "+nomeTamanho(pn.tamanho));
   if(!itens.length && pn.enq) itens.push(pn.enq);
   return itens.join(" · ");
 }
@@ -18622,9 +18606,11 @@ function paraTexto(){
   L.push(nomeObra().toUpperCase());
   L.push("Capítulo "+(doc.numero||1)+(doc.titulo?" — "+doc.titulo:""));
   L.push("");
+  if((doc.descricao||"").trim()){ L.push("DESCRIÇÃO DO CAPÍTULO"); L.push(doc.descricao.trim()); L.push(""); }
   doc.paginas.forEach(function(pg,ip){
     var np=(pg.paineis||[]).length;
     L.push("=== PÁGINA "+(ip+1)+" ("+np+(np===1?" painel":" painéis")+") ===");
+    if((pg.descricao||"").trim()) L.push(pg.descricao.trim());
     if(pg.visual&&LAYOUTS_VISUAIS[pg.visual.ativo]) L.push("Layout visual: "+LAYOUTS_VISUAIS[pg.visual.ativo].nome);
     L.push("");
     (pg.paineis||[]).forEach(function(pn,i){
