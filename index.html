@@ -603,9 +603,17 @@ body.ed-aberto{overflow:hidden}
 .ed-corf-cores{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:14px 0}
 .ed-corf-cores button{height:44px;border:1px solid rgba(0,0,0,.25);border-radius:10px;cursor:pointer}
 .ed-corf-cores button[aria-pressed=true]{outline:3px solid #3557d6;outline-offset:2px}
+.ed-corf-cores button[aria-pressed=true]::after{content:"✓";color:#fff;font-size:18px;font-weight:700;text-shadow:0 0 3px #000,0 0 2px #000,0 0 1px #000}
+.ed .ed-traco-previa.fundo-escuro,.ed .ed-reticula-campos canvas.fundo-escuro{background:#3b4252}
+.ed-corf-lista{padding:12px 0 14px;border-top:1px solid var(--e-bd)}.ed-corf-lista strong{display:block;margin-bottom:8px;font-size:13px}
+.ed-corf-lista [data-cf-lista]{display:flex;flex-wrap:wrap;gap:8px}
+.ed-corf-item{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border:1px solid var(--e-bd);border-radius:16px;background:var(--e-in);color:var(--e-tx);font:inherit;font-size:13px}
+.ed-corf-item button{width:28px;height:30px;margin-right:-10px;padding:0;border:0;background:none;color:var(--e-fr);font:inherit;font-size:16px;cursor:pointer}
+.ed-corf-item.mais{border-style:dashed;color:var(--e-fr);cursor:pointer}
+.ed.ed-mobile-ui .ed-corf-item{min-height:44px;border-radius:22px}.ed.ed-mobile-ui .ed-corf-item button{width:42px;height:42px}
 .ed-corf-linha,.ed-corf-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:14px}
 .ed-corf-linha label{display:flex;align-items:center;gap:8px}.ed-corf-linha input[type=color]{width:52px;height:40px;padding:2px;border:1px solid var(--e-bd);border-radius:8px;background:var(--e-in);cursor:pointer}
-.ed-corf-linha .bt{display:inline-flex;align-items:center;gap:7px}.ed-corf-hex{font-size:12.5px;color:var(--e-fr)}
+.ed-corf-linha .bt{display:inline-flex;align-items:center;gap:7px}
 .ed-mg-ferr.escolher{border-style:dashed;color:var(--e-fr)}
 .ed-manga-lista+.bt{margin-top:7px}
 .ed-conj-janela .ed-ferr-grade{display:block;columns:210px;column-gap:8px}.ed-conj-janela .ed-ferr-grupo{break-inside:avoid;margin-bottom:8px}
@@ -5193,11 +5201,13 @@ function amostraPincel(cv,id,ajuste){
   c.globalAlpha=aj.op/100; c.drawImage(am,0,0); c.globalAlpha=1;
 }
 var previaPendente=0;
+function corClara(c){var m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c||"");return !!m&&(parseInt(m[1],16)*.299+parseInt(m[2],16)*.587+parseInt(m[3],16)*.114)>215;}
 function atualizarPreviaPincel(){
   if(previaPendente) cancelAnimationFrame(previaPendente);
   previaPendente=requestAnimationFrame(function(){
     previaPendente=0; if(!S||!E.previaTraco) return;
     E.previaTraco.classList.toggle("oculto",!PINCEIS[S.ferr]);
+    E.previaTraco.classList.toggle("fundo-escuro",corClara(CFG.cor)&&!!PINCEIS[S.ferr]&&!PINCEIS[S.ferr].borracha&&PINCEIS[S.ferr].tipo!=="esfumar");
     if(PINCEIS[S.ferr]) amostraPincel(E.previaTraco,S.ferr,CFG.ajust[S.ferr]);
   });
 }
@@ -9677,7 +9687,7 @@ function atualizarReticula(){
   var vis={tom:true,ang:cfg.tipo!=="granulado"};
   Array.prototype.forEach.call($ed.querySelectorAll('[data-retg]'),function(n){n.classList.toggle("oculto",!vis[n.getAttribute("data-retg")]);});
   montarGaleriaReticula();
-  RETICULA.pintar(E.reticulaPrevia,cfg,null);
+  previaReticula();
 }
 /* galeria com miniaturas: Favoritos e Tons (etapa 46) */
 var RET_MINI={};
@@ -9935,21 +9945,30 @@ function campoReticula(r,t){
   if(r==="reticulaArea")E.reticulaStatus.textContent=t.value==="folha"?"A retícula será aplicada à folha inteira"+(camadaDeEntrada("reticula / sombra")?", na camada "+camadaDeEntrada("reticula / sombra").nome+".":", em uma nova camada."):"A retícula será recortada pela seleção atual, incluindo o laço livre.";
   return true;
 }
+/* etapa 136: cor da retícula — só a cor própria escolhida na camada; fora disso, preta como sempre */
+function corReticula(){return S&&RET_FERR[S.ferr]&&COR_PROPRIA&&String(CFG.cor).toLowerCase()===COR_PROPRIA?COR_PROPRIA:null;}
+function tingirReticula(cv,cor){if(!cor)return;var x=cv.getContext("2d");x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation="source-in";x.fillStyle=cor;x.fillRect(0,0,cv.width,cv.height);x.restore();}
+function previaReticula(){
+  if(!E.reticulaPrevia)return;var cor=corReticula();RETICULA.pintar(E.reticulaPrevia,RETICULA_CFG,null);tingirReticula(E.reticulaPrevia,cor);
+  E.reticulaPrevia.classList.toggle("fundo-escuro",corClara(cor));
+}
+/* no modo Multiplicar uma cor clara some; por isso ela entra em Efeitos, que fica por cima */
+function destinoReticula(cor){var L=camadaDeEntrada("reticula / sombra");return cor&&corClara(cor)&&L&&L.modo==="multiplicar"&&camadaManga("efeitos")?"efeitos":"reticula / sombra";}
 function aplicarReticula(regLaco,comoDeco,naFolha){
   if(!S||S.carregando||S.vivo)return;
   var folhaToda=regLaco==="folha";if(folhaToda)regLaco=null; /* etapa 118: um toque com a ferramenta, sem seleção, usa a folha inteira */
   var areaSel=E.reticulaArea||{value:"selecao"},stat=comoDeco?{}:(E.reticulaStatus||{}),reg=folhaToda?null:(regLaco||(comoDeco?(naFolha?null:retSel()):(areaSel.value==="folha"?null:retSel())));
   if(!comoDeco&&!regLaco&&!folhaToda&&areaSel.value!=="folha"&&(!reg||reg.w<1||reg.h<1)){stat.textContent="Nenhuma seleção. Contorne a área na folha com a ferramenta de retícula ou escolha Folha inteira.";aviso("Contorne a área na folha ou escolha Folha inteira.");return;}
-  var destino=comoDeco?"efeitos":"reticula / sombra";if(mangaImpedida(destino))return;
+  var corR=comoDeco?null:corReticula(),destino=comoDeco?"efeitos":destinoReticula(corR);if(mangaImpedida(destino))return;
   if(reg)reg=JSON.parse(JSON.stringify(reg));commitFlut();fecharEdicaoBal();
   if(camadaDeEntrada(destino)){
     var tmp=novoCanvas(S.dim.w,S.dim.h);
-    try{RETICULA.pintar(tmp,RETICULA_CFG,reg,!!comoDeco,comoDeco?CFG.cor:null);}catch(e){stat.textContent="Não foi possível criar "+(comoDeco?"a decoração":"a retícula")+". Tente uma área menor.";return;}
+    try{RETICULA.pintar(tmp,RETICULA_CFG,reg,!!comoDeco,comoDeco?CFG.cor:null);tingirReticula(tmp,corR);}catch(e){stat.textContent="Não foi possível criar "+(comoDeco?"a decoração":"a retícula")+". Tente uma área menor.";return;}
     var M=entrarNaCamadaManga(destino,tmp,reg);if(!regLaco)S.sel=reg;pedir(true);
     stat.textContent=(comoDeco?"Decoração aplicada":"Retícula aplicada")+" na camada "+M.nome+".";aviso(stat.textContent+" Ctrl+Z desfaz.");return;
   }
   var deco=!!comoDeco,antes=estadoEstrutura(),L=criarCamada((deco?"Decoração: ":"Retícula: ")+RET_NOMES[deco?RETICULA_CFG.deco:RETICULA_CFG.tipo]);
-  try{RETICULA.pintar(L.cv,RETICULA_CFG,reg,deco,deco?CFG.cor:null);}catch(e){stat.textContent="Não foi possível criar "+(deco?"a decoração":"a retícula")+". Tente uma área menor.";return;}
+  try{RETICULA.pintar(L.cv,RETICULA_CFG,reg,deco,deco?CFG.cor:null);tingirReticula(L.cv,corR);}catch(e){stat.textContent="Não foi possível criar "+(deco?"a decoração":"a retícula")+". Tente uma área menor.";return;}
   L.tipo="reticula";var indice=S.camadas.indexOf(camadaAtiva());S.camadas.splice(indice+1,0,L);S.ativa=L.id;if(!regLaco)S.sel=reg;S.tocou=true;
   empurrar({t:"estrutura",antes:antes,depois:estadoEstrutura()});listaCamadas();pedir(true);
   stat.textContent=(deco?"Decoração aplicada ":"Retícula aplicada ")+(!reg?"à folha inteira":regLaco?"na área marcada":"à seleção")+" em camada própria. O desenho foi preservado.";aviso((deco?"Decoração":"Retícula")+" criada em nova camada.");
@@ -11051,9 +11070,14 @@ var FERR_CONJ={},FERR_CONJ_MAX=12;
 try{var cjG=JSON.parse(localStorage.getItem("mesa.ed.ferrconjunto.v1")||"null");if(cjG&&typeof cjG==="object")Object.keys(FERR_CAMADA_PADRAO).forEach(function(k){var l=limparConjunto(cjG[k]);if(l.length)FERR_CONJ[k]=l;});}catch(e){}
 function ferrDeConjunto(f){return typeof f==="string"&&GRUPOS.some(function(g){return g.ferrs.indexOf(f)>-1&&g.id!=="mao"&&g.id!=="balao";});}
 /* etapa 135: cada item da camada é a ferramenta ("lapis") ou a ferramenta com cor própria ("lapis@#3557d6"); a mesma
-   ferramenta pode aparecer mais de uma vez, com cores diferentes. Quem não pinta com a cor (borracha, retícula…) não tem bolinha. */
+   ferramenta pode aparecer mais de uma vez, com cores diferentes. Quem não pinta (borracha, esfumar, selecionar…) não tem bolinha. */
 function partesItem(x){var m=/^([^@]+)(?:@(#[0-9a-f]{6}))?$/.exec(typeof x==="string"?x:"");return {f:m?m[1]:"",cor:m&&m[2]||null};}
-function ferrTemCor(f){return ferrGuardavel(f)&&!GRUPOS.some(function(g){return g.id==="reticula"&&g.ferrs.indexOf(f)>-1;});}
+/* etapa 136: cada cor marcada na janela vira uma caneta na camada (Nanquim preto, Nanquim branco…) */
+var CORES_FERR=[["#000000","preto"],["#ffffff","branco"],["#6b7280","cinza"],["#8fb8f0","azul-claro"],["#2f6fe0","azul"],["#3a9d4f","verde"],["#f2c230","amarelo"],["#f08a24","laranja"],["#e0483e","vermelho"],["#e879b0","rosa"],["#8a4fd0","roxo"],["#8b5a34","marrom"]];
+function nomeCorFerr(c){var a=CORES_FERR.filter(function(x){return x[0]===c;})[0];return a?a[1]:String(c||"").toUpperCase();}
+function ferrTemCor(f){return ferrGuardavel(f);}
+function ehFerrReticula(f){return GRUPOS.some(function(g){return g.id==="reticula"&&g.ferrs.indexOf(f)>-1;});} /* sem cor própria, a retícula é preta (não segue a roda) */
+function nomeComCor(f,cor){var r=ehFerrReticula(f),c=cor?nomeCorFerr(cor):r?"preto":"da roda";return nomeFerr(f)+(r?" ("+c+")":" "+c);}
 function limparConjunto(l){return Array.isArray(l)?l.filter(function(x,i){var p=partesItem(x);return ferrDeConjunto(p.f)&&(!p.cor||ferrTemCor(p.f))&&l.indexOf(x)===i;}).slice(0,FERR_CONJ_MAX):[];}
 function itemEmUso(t){
   var l=conjuntoDaCamada(t).filter(function(x){return partesItem(x).f===S.ferr;}),c=l.length&&typeof CFG!=="undefined"?String(CFG.cor||"").toLowerCase():"";
@@ -11079,12 +11103,17 @@ function tirarFerrDaCamada(t,x){
   var usava=itemEmUso(t)===x;if(!guardarConjunto(t,conjuntoDaCamada(t).filter(function(y){return y!==x;})))return;
   if(usava)corDaFerramenta(null);listaCamadas();aviso(nomeFerr(partesItem(x).f)+" saiu da camada "+nomeCamadaManga(t)+".");
 }
-/* troca (ou acrescenta) a cor de um item, sem mudar a ordem */
-function corNoItem(t,x,cor,outra){
-  var novo=partesItem(x).f+(cor?"@"+cor.toLowerCase():""),l=conjuntoDaCamada(t),i=l.indexOf(x);if(i<0)return null;
-  if(novo!==x&&l.indexOf(novo)>-1){aviso("Essa ferramenta já está na camada com essa cor.");return null;}
-  if(outra&&l.length>=FERR_CONJ_MAX){aviso("São até "+FERR_CONJ_MAX+" ferramentas por camada. Tire uma para acrescentar.");return null;}
-  l=l.slice();l.splice(outra?i+1:i,outra?0:1,novo);guardarConjunto(t,l);if(!outra&&FERR_CAMADA[t]===x)FERR_CAMADA[t]=novo;return novo;
+/* as cores de uma ferramenta na camada, na ordem; null = segue a roda de cores */
+function coresDaFerr(t,f){return conjuntoDaCamada(t).map(partesItem).filter(function(p){return p.f===f;}).map(function(p){return p.cor;});}
+/* guarda um item por cor, juntos, no lugar onde a ferramenta estava; sem cor nenhuma, ela volta a seguir a roda */
+function guardarCoresFerr(t,f,cores){
+  var l=conjuntoDaCamada(t),i=l.map(function(x){return partesItem(x).f;}).indexOf(f);if(i<0)return null;
+  var novos=(cores.length?cores:[null]).map(function(c){return f+(c?"@"+c.toLowerCase():"");}).filter(function(x,k,a){return a.indexOf(x)===k;});
+  var resto=l.filter(function(x){return partesItem(x).f!==f;});
+  if(resto.length+novos.length>FERR_CONJ_MAX)return null;
+  guardarConjunto(t,resto.slice(0,i).concat(novos,resto.slice(i)));
+  if(FERR_CAMADA[t]&&partesItem(FERR_CAMADA[t]).f===f&&novos.indexOf(FERR_CAMADA[t])<0)FERR_CAMADA[t]=novos[0];
+  return novos;
 }
 try{var fcG=JSON.parse(localStorage.getItem("mesa.ed.ferrcamada.v1")||"null");if(fcG&&typeof fcG==="object")Object.keys(FERR_CAMADA_PADRAO).forEach(function(k){if(ferrGuardavel(partesItem(fcG[k]).f))FERR_CAMADA[k]=fcG[k];});}catch(e){}
 function chaveCamada(t){return String(t||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");}
@@ -11117,9 +11146,9 @@ function idsCamadasManga(){return Object.keys(FERR_CAMADA_PADRAO).map(camadaMang
 function htmlFerrAtual(x){var p=partesItem(x),f=p.f;return !f?'<span>Sem ferramentas</span>':(p.cor?'<i class="ed-mg-bola" style="background:'+p.cor+'"></i>':'')+'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[grupoDe(f).id]||"")+'</svg><span>'+esc(nomeFerr(f))+'</span>';}
 function htmlConjunto(t){
   var l=conjuntoDaCamada(t),uso=itemEmUso(t),de=' data-mg-de="'+esc(t)+'"';
-  return '<div class="ed-mg-ferrs" role="group" aria-label="Ferramentas da camada">'+l.map(function(x){var p=partesItem(x),n=esc(nomeFerr(p.f)),c=ferrTemCor(p.f);
+  return '<div class="ed-mg-ferrs" role="group" aria-label="Ferramentas da camada">'+l.map(function(x){var p=partesItem(x),varias=coresDaFerr(t,p.f).length>1,n=esc(varias?nomeComCor(p.f,p.cor):nomeFerr(p.f)),c=ferrTemCor(p.f);
       return '<span class="ed-mg-chip'+(c?' com-cor':'')+'">'+
-        (c?'<button type="button" class="ed-mg-cor" data-mg-cor="'+x+'"'+de+' title="'+(p.cor?'Mudar a cor desta ferramenta':'Dar uma cor própria a esta ferramenta')+'" aria-label="'+(p.cor?'Mudar a cor de '+n+' ('+p.cor+')':'Dar uma cor própria a '+n)+'"><i class="ed-mg-bola'+(p.cor?'':' vazia')+'"'+(p.cor?' style="background:'+p.cor+'"':'')+'></i></button>':'')+
+        (c?'<button type="button" class="ed-mg-cor" data-mg-cor="'+x+'"'+de+' title="'+'Escolher as cores desta ferramenta'+'" aria-label="'+'Escolher as cores de '+esc(nomeFerr(p.f))+(p.cor?' (agora '+nomeCorFerr(p.cor)+')':'')+'"><i class="ed-mg-bola'+(p.cor?'':' vazia')+'"'+(p.cor?' style="background:'+p.cor+'"':'')+'></i></button>':'')+
         '<button type="button" class="ed-mg-ferr" data-mg-ferr="'+x+'" aria-pressed="'+(uso===x)+'">'+n+'</button><button type="button" class="ed-mg-tirar" data-mg-tirar="'+x+'"'+de+' title="Tirar desta camada" aria-label="Tirar '+n+' desta camada">×</button></span>';}).join("")+
     '<button type="button" class="ed-mg-ferr escolher" data-mg-escolher="'+esc(t)+'">'+(l.length?'+ Ferramenta':'+ Escolher ferramentas')+'</button></div>';
 }
@@ -11144,7 +11173,7 @@ function renderBlocoManga(pastas){
 }
 /* ao trocar de ferramenta, só acerta o que está marcado (sem refazer o bloco) */
 function atualizarBlocoManga(){
-  if(!S||!E.mangaBloco)return;var tA=tipoCamadaManga(camadaAtiva()),uso=tA&&itemEmUso(tA);
+  if(!S||!E.mangaBloco)return;if(E.reticulaPrevia&&RET_FERR[S.ferr])previaReticula();var tA=tipoCamadaManga(camadaAtiva()),uso=tA&&itemEmUso(tA);
   Array.prototype.forEach.call(E.mangaBloco.querySelectorAll("[data-mg-ferr]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-mg-ferr")===uso));});
   var el=E.mangaBloco.querySelector(".ed-cam.ativa .ed-mg-ferr-atual");if(el&&tA)el.innerHTML=htmlFerrAtual(ferrMostrada(camadaAtiva()));
 }
@@ -11160,7 +11189,7 @@ function abrirEscolhaConjunto(t){
   var nome=nomeCamadaManga(t),ordem=conjuntoDaCamada(t).slice(),tem=function(f){return ordem.some(function(x){return partesItem(x).f===f;});};
   var janela=document.createElement("div");janela.className="ed-ref-janela ed-ferr-janela ed-conj-janela";janela.setAttribute("role","dialog");janela.setAttribute("aria-modal","true");janela.setAttribute("aria-label","Ferramentas da camada "+nome);
   var caixa=document.createElement("div");caixa.className="ed-ref-dialog ed-ferr-dialog";
-  caixa.innerHTML='<div class="ed-ref-cab"><div><h2>Ferramentas da camada '+esc(nome)+'</h2><p>Marque até '+FERR_CONJ_MAX+'. Elas aparecem ao tocar na camada, na ordem em que você marcar. Depois, a bolinha ao lado do nome dá uma cor própria a cada uma.</p></div><button type="button" class="bt mini" data-cj="fechar">Cancelar</button></div>'+
+  caixa.innerHTML='<div class="ed-ref-cab"><div><h2>Ferramentas da camada '+esc(nome)+'</h2><p>Marque até '+FERR_CONJ_MAX+'. Elas aparecem ao tocar na camada, na ordem em que você marcar. Depois, a bolinha ao lado do nome escolhe as cores: cada cor vira uma caneta.</p></div><button type="button" class="bt mini" data-cj="fechar">Cancelar</button></div>'+
     '<div class="ed-ferr-acoes"><button type="button" class="bt mini forte" data-cj="guardar">Guardar</button><button type="button" class="bt mini" data-cj="limpar">Desmarcar tudo</button><span class="ed-ref-contagem" data-cj-cont aria-live="polite"></span></div>'+
     '<div class="ed-ferr-grade">'+GRUPOS.filter(function(g){return g.id!=="mao"&&g.id!=="balao";}).map(function(g){
       return '<section class="ed-ferr-grupo"><details'+(g.ferrs.some(function(f){return tem(f);})?' open':'')+'><summary><strong>'+esc(g.nome)+'</strong> <small data-cj-n="'+g.id+'"></small></summary><div class="ed-ferr-lista">'+
@@ -11192,36 +11221,46 @@ function abrirEscolhaConjunto(t){
   });
   mostrar();var primeiro=caixa.querySelector("input:checked")||campos()[0];if(primeiro)primeiro.focus();
 }
-/* etapa 135: cor própria de uma ferramenta na camada */
-var CORES_FERR=["#000000","#6b7280","#8fb8f0","#2f6fe0","#1fa3a3","#3a9d4f","#f2c230","#f08a24","#e0483e","#e879b0","#8a4fd0","#8b5a34"];
+/* etapas 135 e 136: as cores de uma ferramenta na camada. Cada cor marcada fica como uma ferramenta separada */
 function abrirCorFerramenta(t,x){
   if(!S||!$ed||conjuntoDaCamada(t).indexOf(x)<0||$ed.querySelector(".ed-conj-janela"))return;fecharMenus();
   var movel=ED_MOVEL.ativo;if(movel)fecharPainelMovel(false);
-  var p=partesItem(x),nome=nomeFerr(p.f),cor=p.cor||(/^#[0-9a-f]{6}$/i.test(CFG.cor)?CFG.cor.toLowerCase():"#000000"),atual=/^#[0-9a-f]{6}$/i.test(CFG.cor)?CFG.cor.toLowerCase():null;
-  var janela=document.createElement("div");janela.className="ed-ref-janela ed-ferr-janela ed-conj-janela ed-corf-janela";janela.setAttribute("role","dialog");janela.setAttribute("aria-modal","true");janela.setAttribute("aria-label","Cor de "+nome);
-  janela.innerHTML='<div class="ed-ref-dialog ed-ferr-dialog"><div class="ed-ref-cab"><div><h2>Cor de '+esc(nome)+'</h2><p>Na camada '+esc(nomeCamadaManga(t))+', esta ferramenta sempre abre com a cor escolhida.</p></div><button type="button" class="bt mini" data-cf="fechar">Cancelar</button></div>'+
-    '<div class="ed-corf-cores" role="group" aria-label="Cores prontas">'+CORES_FERR.map(function(c){return '<button type="button" data-cf-cor="'+c+'" style="background:'+c+'" aria-label="Cor '+c+'"></button>';}).join("")+'</div>'+
-    '<div class="ed-corf-linha"><label>Outra cor <input type="color" data-cf-livre aria-label="Escolher outra cor"></label><span class="ed-corf-hex" data-cf-hex aria-live="polite"></span>'+(atual?'<button type="button" class="bt mini" data-cf-cor="'+atual+'"><i class="ed-mg-bola" style="background:'+atual+'"></i> A cor que estou usando</button>':'')+'</div>'+
-    '<div class="ed-corf-acoes"><button type="button" class="bt forte" data-cf="guardar">Guardar cor</button><button type="button" class="bt" data-cf="outra" title="Mantém esta e acrescenta a mesma ferramenta com a cor escolhida">+ Repetir com esta cor</button>'+(p.cor?'<button type="button" class="bt" data-cf="sem">Sem cor própria</button>':'')+'</div></div>';
+  var f=partesItem(x).f,nome=nomeFerr(f),camada=nomeCamadaManga(t),cores=coresDaFerr(t,f),ret=ehFerrReticula(f),
+    vaga=FERR_CONJ_MAX-(conjuntoDaCamada(t).length-cores.length),atual=/^#[0-9a-f]{6}$/i.test(CFG.cor)?CFG.cor.toLowerCase():"#000000",nova=null;
+  var janela=document.createElement("div");janela.className="ed-ref-janela ed-ferr-janela ed-conj-janela ed-corf-janela";janela.setAttribute("role","dialog");janela.setAttribute("aria-modal","true");janela.setAttribute("aria-label","Cores de "+nome);
+  janela.innerHTML='<div class="ed-ref-dialog ed-ferr-dialog"><div class="ed-ref-cab"><div><h2>Cores de '+esc(nome)+'</h2><p>Marque uma ou mais cores. Cada cor vira uma ferramenta separada na camada '+esc(camada)+'.'+(ret?' Retícula de cor clara entra na camada Efeitos, para aparecer por cima do preto.':'')+'</p></div><button type="button" class="bt mini" data-cf="fechar">Cancelar</button></div>'+
+    '<div class="ed-corf-cores" role="group" aria-label="Cores prontas">'+CORES_FERR.map(function(c){return '<button type="button" data-cf-cor="'+c[0]+'" style="background:'+c[0]+'" title="'+c[1]+'" aria-label="'+c[1]+'"></button>';}).join("")+'</div>'+
+    '<div class="ed-corf-linha"><label>Outra cor <input type="color" value="'+atual+'" data-cf-livre aria-label="Escolher outra cor"></label><button type="button" class="bt mini" data-cf="por">+ Pôr esta cor</button></div>'+
+    '<div class="ed-corf-lista"><strong>Na camada '+esc(camada)+'</strong><div data-cf-lista aria-live="polite"></div></div>'+
+    '<div class="ed-corf-acoes"><button type="button" class="bt forte" data-cf="guardar">Guardar</button></div></div>';
   $ed.appendChild(janela);
   function mostrar(){
-    Array.prototype.forEach.call(janela.querySelectorAll(".ed-corf-cores [data-cf-cor]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-cf-cor")===cor));});
-    janela.querySelector("[data-cf-livre]").value=cor;janela.querySelector("[data-cf-hex]").textContent=cor.toUpperCase();
+    Array.prototype.forEach.call(janela.querySelectorAll("[data-cf-cor]"),function(b){b.setAttribute("aria-pressed",String(cores.indexOf(b.getAttribute("data-cf-cor"))>-1));});
+    janela.querySelector("[data-cf-lista]").innerHTML=(cores.length?cores:[null]).map(function(c){var n=esc(c||ret?nomeComCor(f,c):nome+" (cor da roda)");
+      return '<span class="ed-corf-item"><i class="ed-mg-bola'+(c?'" style="background:'+c+'"':' vazia"')+'></i>'+n+(c?'<button type="button" data-cf-tirar="'+c+'" aria-label="Tirar '+n+'">×</button>':cores.length>1?'<button type="button" data-cf-tirar="" aria-label="Tirar '+n+'">×</button>':'')+'</span>';}).join("")+
+      (!ret&&cores.length&&cores.indexOf(null)<0?'<button type="button" class="ed-corf-item mais" data-cf="roda" title="Mais uma, sem cor fixa: usa a cor escolhida na roda">+ Uma com a cor da roda</button>':'');
   }
+  function por(c){
+    if(cores.indexOf(c)>-1)return;
+    if(c&&cores.length===1&&cores[0]===null)cores=[]; /* a primeira cor escolhida toma o lugar da ferramenta sem cor */
+    if(cores.length>=vaga){aviso("São até "+FERR_CONJ_MAX+" ferramentas por camada. Tire uma para acrescentar.");return;}
+    cores.push(c);nova=c;
+  }
+  function tirar(c){cores=cores.filter(function(y){return y!==c;});if(nova===c)nova=null;}
   function fechar(){janela.remove();document.removeEventListener("keydown",tecla,true);if(movel&&ED_MOVEL.ativo)abrirPainelMovel("camadas");}
   function tecla(e){if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();fechar();}}
-  function aplicar(c,outra){
-    var novo=corNoItem(t,x,c,outra);if(!novo)return;
-    if(tipoCamadaManga(camadaAtiva())===t)usarItemCamada(novo);
-    listaCamadas();fechar();aviso(c?nome+" com a cor "+c.toUpperCase()+" na camada "+nomeCamadaManga(t)+".":nome+" voltou a usar a cor do momento.");
-  }
   document.addEventListener("keydown",tecla,true);
   janela.addEventListener("click",function(e){
     if(e.target===janela||e.target.closest('[data-cf="fechar"]')){fechar();return;}
-    var c=e.target.closest("[data-cf-cor]");if(c){cor=c.getAttribute("data-cf-cor");mostrar();return;}
-    if(e.target.closest('[data-cf="guardar"]'))aplicar(cor,false);else if(e.target.closest('[data-cf="outra"]'))aplicar(cor,true);else if(e.target.closest('[data-cf="sem"]'))aplicar(null,false);
+    var b=e.target.closest("[data-cf-cor]");if(b){var c=b.getAttribute("data-cf-cor");if(cores.indexOf(c)>-1)tirar(c);else por(c);mostrar();return;}
+    var r=e.target.closest("[data-cf-tirar]");if(r){tirar(r.getAttribute("data-cf-tirar")||null);mostrar();janela.querySelector('[data-cf="guardar"]').focus();return;}
+    if(e.target.closest('[data-cf="por"]')){por(janela.querySelector("[data-cf-livre]").value.toLowerCase());mostrar();return;}
+    if(e.target.closest('[data-cf="roda"]')){por(null);mostrar();janela.querySelector('[data-cf="guardar"]').focus();return;}
+    if(!e.target.closest('[data-cf="guardar"]'))return;
+    var usava=itemEmUso(t),l=guardarCoresFerr(t,f,cores);if(!l){fechar();return;}
+    if(tipoCamadaManga(camadaAtiva())===t){var alvo=nova?f+"@"+nova:l.indexOf(usava)>-1?usava:l[0];usarItemCamada(alvo);}
+    listaCamadas();fechar();aviso(l.length>1?nome+": "+l.length+" cores na camada "+camada+".":cores[0]?nomeComCor(f,cores[0])+" na camada "+camada+".":nome+(ret?" volta a ser preta.":" segue a cor da roda."));
   });
-  janela.addEventListener("input",function(e){if(e.target.hasAttribute("data-cf-livre")&&/^#[0-9a-f]{6}$/i.test(e.target.value)){cor=e.target.value.toLowerCase();mostrar();}});
   mostrar();(janela.querySelector('.ed-corf-cores [aria-pressed="true"]')||janela.querySelector("[data-cf-cor]")).focus();
 }
 /* retículas, efeitos e decorações entram na própria camada de mangá, sem criar outra na lista.
