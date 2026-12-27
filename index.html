@@ -573,6 +573,9 @@ body.ed-aberto{overflow:hidden}
 .ed-manga{margin:0 0 10px;padding:9px;border:1.5px solid var(--e-acb);border-radius:10px;background:var(--e-ac)}
 .ed-manga-cab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 7px;font-size:13px}
 .ed-manga-cab small{font-size:11.5px;color:var(--e-fr)}
+.ed-mg-obra{display:flex;align-items:center;gap:9px;margin:0 0 8px;padding:7px 10px;border:1px solid var(--e-bd);border-radius:10px;background:var(--e-in);font-size:13px;font-weight:600;cursor:pointer}
+.ed-mg-obra input{flex:none;width:16px;height:16px;margin:0}.ed-mg-obra small{display:block;margin-top:1px;font-size:11.5px;font-weight:400;color:var(--e-fr)}
+.ed-mobile-ui .ed-mg-obra{min-height:48px;font-size:14px}.ed-mobile-ui .ed-mg-obra input{width:20px;height:20px}.ed-mobile-ui .ed-mg-obra small{font-size:12.5px}
 .ed-manga>p{margin:0 2px 8px;font-size:12px;line-height:1.4;color:var(--e-fr)}
 .ed-manga>.bt{width:100%;justify-content:center}
 .ed.ed .ed-manga>.bt.forte{min-height:38px;background:#3557d6;border-color:#3557d6;color:#fff}
@@ -6520,6 +6523,7 @@ function abrir(opts){
       if(painel.temDesenho)throw erroLeituraImagem("O desenho referenciado não foi encontrado. Nenhuma tela em branco será salva por cima dele.","desenho_ausente");
       var di=(opts.modoLivre||opts.dimLivre)&&painel.dimInicial;
       if(di&&folhaArmazenadaValida(di.w,di.h)){dim={w:di.w,h:di.h};s.dim=dim;s.tmp=novoCanvas(dim.w,dim.h);s.live=novoCanvas(dim.w,dim.h);if(typeof di.papel==="string")s.papel=di.papel;s.salvarAoAbrir=true;}
+      if(obraUsaCamadas(s)){porCamadasDaObra(s);return pronto();}
       var L=criarCamada("Camada 1"); s.camadas=[L]; s.ativa=L.id; return pronto();
     }
     if(!rec||!Array.isArray(rec.camadas)||!rec.camadas.length)throw erroLeituraImagem("O desenho armazenado está incompleto.","registro_imagem");
@@ -6557,6 +6561,7 @@ function abrir(opts){
       s.camadas=camadas;s.baloes=baloes;s.tocou=true;
       var ok=s.camadas.some(function(L){ return L.id===rec.ativa; });
       s.ativa=ok?rec.ativa:s.camadas[s.camadas.length-1].id;
+      if(obraUsaCamadas(s)&&folhaEmBranco(s))porCamadasDaObra(s); /* guardada vazia: ainda é uma folha em branco */
       pronto();
     });
   }).catch(function(){falhaAbrirDesenho(s);});
@@ -11217,6 +11222,7 @@ function renderBlocoManga(pastas){
   if(!S||!E.mangaBloco)return;
   var ids=idsCamadasManga(),faltam=CAMADAS_MANGA.length-ids.length,lugar=(pastas||[]).filter(function(p){return p.atual;})[0];
   var h='<div class="ed-manga-cab"><strong>Camadas de mangá</strong>'+(lugar?'<small>'+esc(lugar.nome)+'</small>':'')+'</div>';
+  if(S.opts&&S.opts.camadasObra)h+='<label class="ed-mg-obra"><input type="checkbox" data-mg-obra'+(obraUsaCamadas(S)?' checked':'')+'><span>Usar na obra toda<small>Toda página em branco abre com estas camadas</small></span></label>';
   if(!ids.length)h+='<p>Cenário, Rascunho, Arte-final, Retícula / sombra e Efeitos, sem mais nenhuma. As ferramentas de cada uma é você quem coloca.</p><button type="button" class="bt forte" data-ed="camadas-preparar">Preparar camadas de mangá</button>';
   else{
     h+='<div class="ed-manga-lista">'+S.camadas.slice().reverse().filter(function(L){return ids.indexOf(L.id)>-1;}).map(function(L){
@@ -11358,6 +11364,24 @@ function entrarNaCamadaManga(t,cv,reg){
    "Retícula: …") saem da lista e o que havia nelas passa para a camada de mangá certa. Imagens, manequins, textos,
    camadas travadas ou escondidas e as que têm nome seu ficam. Um só Ctrl+Z desfaz tudo. */
 var CAMADAS_MANGA=[["Cenário",100,"normal"],["Rascunho",40,"normal"],["Arte-final",100,"normal"],["Retícula / sombra",100,"multiplicar"],["Efeitos",100,"normal"]];
+/* etapa 139: "Usar na obra toda". A chave fica guardada na obra (camadasManga) e vale para painéis, páginas e aberturas em branco.
+   Folha com qualquer desenho não muda sozinha. As ferramentas de cada camada já são as mesmas em todas as folhas. */
+function obraUsaCamadas(s){var c=s&&s.opts&&s.opts.camadasObra;return !!(c&&c.ligada());}
+function folhaEmBranco(s){return s.camadas.length>0&&s.camadas.every(function(L){return /^Camada \d+$/.test(L.nome)&&!L.tipo&&!L.bloqueada&&!L.manequim3d&&!L.parteCorpo&&!L.textoOriginal&&!caixaPixels(L.cv);});}
+function porCamadasDaObra(s){
+  s.camadas=CAMADAS_MANGA.map(function(d){var L=criarCamada(d[0]);L.op=d[1];L.modo=d[2];return L;});
+  s.ativa=s.camadas[1].id; /* Rascunho */
+}
+function mudarCamadasDaObra(liga){
+  var s=S,c=s&&s.opts.camadasObra;if(!c)return;
+  return Promise.resolve(c.mudar(liga)).then(function(ok){
+    if(S!==s)return;
+    if(ok===false){listaCamadas();return;}
+    if(liga&&!idsCamadasManga().length&&folhaEmBranco(s))prepararCamadasManga();
+    listaCamadas();
+    aviso(!liga?"Desligado. As páginas novas voltam a abrir com uma camada só; o que já foi feito não muda.":"Ligado na obra toda: as páginas em branco já abrem com as camadas de mangá."+(idsCamadasManga().length?"":" Esta já tem desenho: para organizá-la, use Preparar camadas de mangá."));
+  });
+}
 /* onde entram imagens e manequins quando há camadas de mangá: embaixo do Rascunho (ou da primeira acima do Cenário) */
 function lugarSobManga(){
   var r=camadaManga("rascunho");if(r)return r;var ids=idsCamadasManga(),l=S.camadas.filter(function(L){return ids.indexOf(L.id)>-1;});
@@ -12753,6 +12777,7 @@ function ligarEventos(){
   });
   $ed.addEventListener("keydown",function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains("ed-procurar"))teclaProcurar(ev,t);});
   $ed.addEventListener("mousedown",function(ev){if(ev.target.closest&&ev.target.closest("[data-proc-i]"))ev.preventDefault();});
+  $ed.addEventListener("change",function(ev){if(ev.target&&ev.target.hasAttribute&&ev.target.hasAttribute("data-mg-obra"))mudarCamadasDaObra(ev.target.checked);});
   $ed.addEventListener("click",function(){if(E.mangaBloco&&E.mangaBloco.querySelector('[data-mg-ferr^="a:"]'))setTimeout(atualizarBlocoManga,0);});
   $ed.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-proc-i]");if(!b)return;ev.stopPropagation();executarProcurar(b.closest(".ed-procurar-caixa").querySelector(".ed-procurar"),+b.getAttribute("data-proc-i"));});
   $ed.addEventListener("focusout",function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains("ed-procurar")&&!t.closest(".movel"))setTimeout(function(){if(document.activeElement!==t){var l=listaProcurar(t);if(l)l.classList.add("oculto");}},180);});
@@ -17720,6 +17745,18 @@ function pastasDaPagina(pg,atualId){
   return l;
 }
 var ABRIU_DA_PAGINA=false; /* etapa 124: o painel foi aberto pelo editor da página */
+/* etapa 139: as camadas de mangá valem para a obra toda; guardado na própria obra, como o nome e os arcos */
+function camadasDaObra(){
+  var obraId=doc&&doc.obraId;
+  function achar(){return obras.filter(function(o){return o.id===obraId;})[0]||null;}
+  if(!achar())return null;
+  return {ligada:function(){var o=achar();return !!o&&o.camadasManga===true;},mudar:async function(liga){
+    var o=achar();if(!o||!db)return false;var anterior=o.camadasManga;o.camadasManga=!!liga;
+    try{await colObras().doc(o.id).update({camadasManga:!!liga});}
+    catch(e){try{await dbLocal.collection(baseLocal+"/obras").doc(o.id).set(o);}catch(localErr){o.camadasManga=anterior===true;aviso("Não foi possível guardar essa escolha neste aparelho.");return false;}}
+    return true;
+  }};
+}
 function abrirEditorDesenho(pid){
   var daPagina=ABRIU_DA_PAGINA; ABRIU_DA_PAGINA=false;
   if(!doc||!window.EditorDesenho) return;
@@ -17732,6 +17769,7 @@ function abrirEditorDesenho(pid){
   var razaoQ=razaoQuadroPainel(doc.paginas[x.ip],x.pn);
   if(razaoQ&&!x.pn.usarDimArquivo){x.pn.usarDimArquivo=true;marcarSujo();} /* etapa 121: a página e a leitura usam as medidas guardadas do desenho */
   window.EditorDesenho.abrir({
+    camadasObra:camadasDaObra(),
     painel:x.pn,
     razaoQuadro:razaoQ,
     contextoQuadro:razaoQ?function(){ return contextoQuadroPagina(doc.paginas[x.ip],x.pn); }:null,
@@ -17774,6 +17812,7 @@ function abrirEditorCapitulo(indice,iniciarPaineis){
   compPagina(pg,1143,true).then(function(base){
     if(doc!==capituloDaSessao||!doc.paginas||doc.paginas[ip]!==pg||idArtePagina(pg)!==chaveArteDaSessao) return;
     window.EditorDesenho.abrir({
+      camadasObra:camadasDaObra(),
       painel:painelInteiroDaPagina(pg),
       titulo:"Capítulo "+(doc.numero||1)+" · Página "+(ip+1)+" · sobreposição",
       arquivo:(nomeObra()+" cap "+(doc.numero||1)+" pagina "+(ip+1)).replace(/[^\wÀ-ÿ \-]/g,"").trim(),
@@ -17868,6 +17907,7 @@ function abrirEditorAbertura(){
   var cap=doc, dupla=doc.abertura.formato==="dupla";
   alternarLateral(false);selPainel=null;
   window.EditorDesenho.abrir({
+    camadasObra:camadasDaObra(),
     painel:painelAbertura(doc),
     dimLivre:true,
     titulo:"Capítulo "+(doc.numero||1)+" · Abertura"+(dupla?" (página dupla)":""),
