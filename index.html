@@ -585,6 +585,10 @@ body.ed-aberto{overflow:hidden}
 .ed-mg-ferr-atual span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ed-mg-ferr-atual svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ed-mg-ferrs{display:flex;flex-wrap:wrap;gap:5px;padding:4px 2px 6px}
+.ed.ed-mobile-ui .ed-conj-janela .ed-ferr-acoes .bt,.ed.ed-mobile-ui .ed-bolsa-janela .ed-ferr-acoes .bt{min-height:44px;border-radius:12px}
+.ed-esc-busca{width:100%;height:36px;margin:0 0 10px;padding:0 12px;border:1px solid var(--e-bd);border-radius:10px;background:var(--e-in);color:var(--e-tx);font:inherit;font-size:13.5px;box-sizing:border-box}
+.ed.ed-mobile-ui .ed-esc-busca{height:44px;font-size:16px}
+.ed-ferr-grupo.oculto,.ed-ferr-lista label.oculto{display:none!important}
 .ed-mg-rolo{display:flex;flex-wrap:wrap;gap:5px;width:100%;max-height:250px;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:2px}
 .ed-mobile-ui .ed-mg-rolo{max-height:300px;overscroll-behavior:auto}
 .ed-mg-ferr{min-height:30px;padding:3px 10px;border:1px solid var(--e-bd);border-radius:16px;background:var(--e-in);color:var(--e-tx);font:inherit;font-size:12px;cursor:pointer}
@@ -5257,7 +5261,48 @@ function ferramentaOculta(chave){return (INTERFACE_EDITOR.ocultas||[]).indexOf(c
 var FAV_VISTA=false;
 function favoritas(){return Array.isArray(INTERFACE_EDITOR.bolsaItens)?INTERFACE_EDITOR.bolsaItens:[];}
 function eFavorita(k){return favoritas().indexOf(k)>-1;}
-function nomeFavorita(k){var id=String(k).slice(2);if(String(k).charAt(0)==="f")return nomeFerr(id);var a=ACOES_LATERAIS_ESCOLHA.filter(function(x){return x[0]===id;})[0];return a?a[1]:id;}
+/* etapa 138: lista única dos botões que podem ser escolhidos (barra, janelas, seleção, zoom, textos e imagem) */
+function acoesEscolha(){
+  return ACOES_LATERAIS_ESCOLHA.map(function(a){return {id:a[0],nome:a[1],g:["texto","sfx","jan-mat"].indexOf(a[0])>-1?"textos":a[0].indexOf("jan-")===0?"janelas":"barra",sel:a[2]};})
+    .concat(ACOES_MAIS.map(function(a){return {id:a[0],nome:a[1],g:a[2],sel:'[data-ed="'+(a[3]||a[0])+'"]'};}));
+}
+function acaoEscolhaDe(id){return acoesEscolha().filter(function(a){return a.id===id;})[0]||null;}
+function elAcao(a){return a&&$ed?$ed.querySelector(".ed-tools "+a.sel)||$ed.querySelector(a.sel):null;}
+function acaoLigada(id){
+  if(!S)return false;if(id==="texto")return !!S.txtModo;if(id==="sfx")return !!S.sfxModo;
+  var b=elAcao(acaoEscolhaDe(id));return !!b&&b.getAttribute("aria-pressed")==="true";
+}
+/* no celular, as janelinhas abrem o painel de baixo; desfazer, zoom e modos de traço não fecham o painel aberto */
+function executarAcaoEscolha(id){
+  var a=acaoEscolhaDe(id);if(!a||!S)return;
+  if(ED_MOVEL.ativo){
+    var pm={"jan-cam":"camadas","jan-cprop":"camadas","jan-nav":"navegador","jan-guias":"guias","jan-recortes":"recortes","jan-mat":"baloes"}[id];
+    if(pm){abrirPainelMovel(pm);return;}
+    if(a.g!=="vista"&&!/^traco-/.test(id))fecharPainelMovel(false);
+  }
+  var b=elAcao(a);if(b)b.click();
+}
+/* as opções das janelas de escolher, na mesma ordem em todas; no desenho livre saem as que só existem nas obras */
+function gruposEscolha(){
+  var livre=!!(S&&S.opts&&S.opts.modoLivre),ac=acoesEscolha();
+  return GRUPOS.filter(function(g){return g.id!=="balao";}).map(function(g){return {id:g.id,nome:g.nome,itens:g.ferrs.map(function(f){return ["f:"+f,nomeFerr(f)];})};})
+    .concat(GRUPOS_ACOES.map(function(g){return {id:g[0]==="imagem"||g[0]==="selecao"||g[0]==="barra"?"a-"+g[0]:g[0],nome:g[1],itens:(g[0]==="textos"&&!livre?[["f:balao",nomeFerr("balao")]]:[]).concat(ac.filter(function(a){return a.g===g[0]&&!(livre&&(a.id==="ficha"||a.id==="jan-mat"));}).map(function(a){return ["a:"+a.id,a.nome];}))};}));
+}
+/* campo de procurar das janelas de escolher: mostra só o que combina e abre os grupos */
+function filtrarEscolha(caixa,q){
+  var p=normalizarBusca(q).split(/\s+/).filter(Boolean),achou=0;
+  Array.prototype.forEach.call(caixa.querySelectorAll(".ed-ferr-grupo"),function(g){
+    var d=g.querySelector("details"),t=normalizarBusca(g.querySelector("strong").textContent),n=0;
+    if(p.length&&d._antes==null)d._antes=d.open;
+    Array.prototype.forEach.call(g.querySelectorAll("label"),function(l){var b=normalizarBusca(l.textContent)+" "+t,ok=p.every(function(w){return b.indexOf(w)>-1;});l.classList.toggle("oculto",!ok);if(ok)n++;});
+    g.classList.toggle("oculto",!n);achou+=n;
+    if(p.length)d.open=!!n;else if(d._antes!=null){d.open=d._antes;d._antes=null;}
+  });
+  var v=caixa.querySelector("[data-esc-vazio]");if(v)v.classList.toggle("oculto",!!achou);
+}
+var HTML_BUSCA_ESCOLHA='<input type="search" class="ed-esc-busca" data-esc-busca placeholder="Procurar ferramenta…" aria-label="Procurar ferramenta" autocomplete="off" spellcheck="false">',
+  HTML_VAZIO_ESCOLHA='<p class="ed-dica oculto" data-esc-vazio>Nada encontrado. Tente outra palavra, como “lápis” ou “zoom”.</p>';
+function nomeFavorita(k){var id=String(k).slice(2);if(String(k).charAt(0)==="f")return nomeFerr(id);var a=acaoEscolhaDe(id);return a?a.nome:id;}
 function alternarFavorita(k){
   if(!/^[fa]:[\w-]{1,60}$/.test(k))return;var l=favoritas().slice(),i=l.indexOf(k);if(i>-1)l.splice(i,1);else l.push(k);
   INTERFACE_EDITOR.bolsaItens=l.slice(0,300);guardarInterfaceEditor();atualizarBolsaUI();filtrarFerramentas();
@@ -5267,7 +5312,7 @@ function alternarFavorita(k){
 function usarFavorita(k){
   var id=String(k).slice(2);
   if(String(k).charAt(0)==="f"){if(!grupoDe(id))return;if(E.buscaFerr)E.buscaFerr.value="";trocarFerr(id);return;}
-  var a=ACOES_LATERAIS_ESCOLHA.filter(function(x){return x[0]===id;})[0];if(a){var b=$ed.querySelector(".ed-tools "+a[2]);if(b)b.click();}
+  executarAcaoEscolha(id);
 }
 function mostrarFavoritas(){
   if(!$ed)return;if(ED_MOVEL.ativo){abrirPainelMovel("favoritas");return;}
@@ -5278,10 +5323,12 @@ function mostrarFavoritas(){
 /* ---------- etapa 88: aba ★ na borda da folha ----------
    Mostra tudo que tem ★ (pincéis, borrachas e botões como a Régua) com ícone e nome.
    A lingueta ★ abre e recolhe a aba; a escolha fica guardada. */
+var ICO_ACOES={selecao:'<rect x="4" y="4" width="16" height="16" stroke-dasharray="3 2.4"/>',janelas:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16"/>',textos:'<path d="M5 5h14v10H11l-4 4v-4H5z"/><path d="M12 7.5v5M9.5 10h5"/>',imagem:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="m4 16 5-5 4 4 3-3 4 4"/>',
+  desfazer:'<path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2"/>',refazer:'<path d="m15 7 5 5-5 5M20 12H10a5 5 0 0 0 0 10h2"/>',vista:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',"zoom-mais":'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4M11 8.5v5M8.5 11h5"/>',"zoom-menos":'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4M8.5 11h5"/>',"m-apagar":'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',"s-fh":'<path d="M12 4v16M9 8l-5 8h5zM15 8l5 8h-5z"/>',"s-fv":'<path d="M4 12h16M8 9l8-5v5zM8 15l8 5v-5z"/>',"s-gira":'<path d="M19 12a7 7 0 1 1-2-5M17 3v4h-4"/>'};
 function iconeFavorita(k){
   var id=String(k).slice(2),svg="";
   if(String(k).charAt(0)==="f"){var g=grupoDe(id);if(g&&ICO[g.id])svg=ICO[g.id];}
-  else{var a=ACOES_LATERAIS_ESCOLHA.filter(function(x){return x[0]===id;})[0],el=a&&$ed&&$ed.querySelector(".ed-tools "+a[2]+" svg");if(el)svg=el.innerHTML;}
+  else{var a=acaoEscolhaDe(id),el=a&&$ed&&$ed.querySelector(".ed-tools "+a.sel+" svg");svg=el?el.innerHTML:a?ICO_ACOES[id]||ICO_ACOES[a.g]||"":"";}
   return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(svg||'<path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>')+'</svg>';
 }
 function renderAbaFavoritas(){
@@ -5358,7 +5405,13 @@ function ferrVisivel(f){return !ferramentaOculta("f:"+f);}
 /* ferramenta que o botão do grupo escolhe: a última usada, se estiver à mostra; senão a primeira à mostra */
 function ferrDoGrupo(g){var v=g.ferrs.filter(ferrVisivel);if(!v.length)v=g.ferrs.filter(function(f){return !ferramentaOculta("f:"+f);});if(!v.length)v=g.ferrs;return v.indexOf(CFG.ultimo[g.id])>-1?CFG.ultimo[g.id]:v[0];}
 var HTML_OPCOES_CONVERSAO="";
-var ACOES_LATERAIS_ESCOLHA=[["sel-laco","Laço: seleção livre",'[data-ed="sel-laco"]'],["traco-preditivo","Traço preditivo",'[data-ed="traco-preditivo"]'],["traco-estavel","Traço estável",'[data-ed="traco-estavel"]'],["mov-linhas","Linhas de movimento",'[data-ed="mov-linhas"]'],["regua","Régua de 30 cm",'[data-ed="regua"]'],["manequim","Manequim 3D",'[data-ed="manequim"]'],["parte","Parte do corpo",'[data-ed="c-parte"]'],["converter","Converter imagem",'[data-ed="img-converter-abrir"]'],["ficha","Personagens",'[data-ficha-personagem]'],["texto","Texto",'[data-ed="txt-abrir"]'],["sfx","Onomatopeia",'[data-ed="sfx-abrir"]']];
+var ACOES_LATERAIS_ESCOLHA=[["sel-laco","Laço: seleção livre",'[data-ed="sel-laco"]'],["traco-preditivo","Traço preditivo",'[data-ed="traco-preditivo"]'],["traco-estavel","Traço estável",'[data-ed="traco-estavel"]'],["mov-linhas","Linhas de movimento",'[data-ed="mov-linhas"]'],["regua","Régua de 30 cm",'[data-ed="regua"]'],["manequim","Manequim 3D",'[data-ed="manequim"]'],["parte","Parte do corpo",'[data-ed="c-parte"]'],["converter","Converter imagem",'[data-ed="img-converter-abrir"]'],["ficha","Personagens",'[data-ficha-personagem]'],["texto","Texto",'[data-ed="txt-abrir"]'],["sfx","Onomatopeia",'[data-ed="sfx-abrir"]'],["jan-cam","Janela Camadas",'[data-ed="jan-cam"]'],["jan-cprop","Janela Propriedade da camada",'[data-ed="jan-cprop"]'],["jan-nav","Janela Navegador",'[data-ed="jan-nav"]'],["jan-guias","Janela Guias de construção",'[data-ed="jan-guias"]'],["jan-recortes","Janela Recortes",'[data-ed="jan-recortes"]'],["jan-mat","Janela Material do balão",'[data-ed="jan-mat"]']];
+/* etapa 138: o que não fica na barra da esquerda, mas também pode ser posto nas camadas e nas favoritas: [id, nome, grupo, data-ed se for outro] */
+var ACOES_MAIS=[["referencias","Referências","janelas"],["pintura","Modo Pintura","janelas"],
+  ["sel-retangulo","Seleção retangular","selecao"],["sel-elipse","Seleção elíptica","selecao"],["m-sel-tudo","Selecionar tudo","selecao"],["m-sel-nada","Tirar a seleção","selecao"],["sel-copiar","Copiar a área","selecao"],["sel-cortar","Recortar a área","selecao"],["m-colar","Colar","selecao"],["sel-duplicar","Duplicar a área","selecao"],["sel-guardar","Guardar em Recortes","selecao"],["m-apagar","Apagar a seleção","selecao"],["s-fh","Espelhar na horizontal","selecao"],["s-fv","Espelhar na vertical","selecao"],["s-gira","Girar 90°","selecao"],
+  ["desfazer","Desfazer","vista"],["refazer","Refazer","vista"],["zoom-mais","Aumentar o zoom","vista","zoom+"],["zoom-menos","Diminuir o zoom","vista","zoom-"],["ajustar","Ajustar à tela","vista"],["zoom100","Tamanho real (100%)","vista"],["foco","Tela cheia","vista"],
+  ["img-traco-manga","Transformar imagem em traço de mangá","imagem"],["img-separar-contorno","Separar o contorno da imagem","imagem"],["img-formas","Simplificar a imagem em formas","imagem"],["img-ajustar-folha","Ajustar a imagem à folha","imagem"]];
+var GRUPOS_ACOES=[["textos","Balões e textos"],["barra","Botões da barra"],["janelas","Janelas"],["selecao","Seleção"],["vista","Desfazer e zoom"],["imagem","Imagem"]];
 function aplicarFerramentasVisiveis(){
   var regras=[];
   (INTERFACE_EDITOR.ocultas||[]).forEach(function(k){
@@ -5422,14 +5475,13 @@ function atualizarBolsaUI(){
   qa('[data-r="grupoFerr"] option').forEach(function(o){var g=null,i;for(i=0;i<GRUPOS.length;i++)if(GRUPOS[i].id===o.value)g=GRUPOS[i];var esconder=o.value==="balao"&&livre;o.hidden=esconder;o.disabled=esconder;});
 }
 function htmlMontarBolsa(primeira,marcados){
-  var tem=function(k){return marcados.indexOf(k)>-1;},abertos=["sel","gota","lapis","lapiseira","caneta","mistura","borr"];
+  var tem=function(k){return marcados.indexOf(k)>-1;},abertos=["sel","mao","gota","lapis","lapiseira","caneta","mistura","borr","a-barra"];
   return '<div class="ed-ref-cab"><div><h2>★ Favoritas</h2><p>Marque suas ferramentas e botões favoritos. Eles aparecem em <strong>★ Favoritas</strong>, no topo da Biblioteca de ferramentas (no celular, no botão ★ Favoritas da barra de baixo). Nada some da barra.</p></div><button type="button" class="bt mini" data-bm="fechar">Cancelar</button></div>'+
     '<div class="ed-ferr-acoes"><button type="button" class="bt mini forte" data-bm="guardar">Guardar favoritas</button><button type="button" class="bt mini" data-bm="limpar">Desmarcar tudo</button><span class="ed-ref-contagem" data-bm-cont></span></div>'+
-    '<div class="ed-ferr-grade">'+GRUPOS.filter(function(g){return !g.oculto;}).map(function(g){
+    HTML_BUSCA_ESCOLHA+'<div class="ed-ferr-grade">'+gruposEscolha().map(function(g){
       return '<section class="ed-ferr-grupo"><details'+(abertos.indexOf(g.id)>-1?' open':'')+'><summary><strong>'+esc(g.nome)+'</strong> <small data-bm-n="'+g.id+'"></small></summary><div class="ed-ferr-lista">'+
-        g.ferrs.map(function(f){return '<label><input type="checkbox" data-bm-k="f:'+f+'" data-bm-g="'+g.id+'"'+(tem("f:"+f)?' checked':'')+'>'+esc(nomeFerr(f))+'</label>';}).join("")+'</div></details></section>';
-    }).join("")+
-    '<section class="ed-ferr-grupo"><details open><summary><strong>Botões da barra</strong> <small data-bm-n="acoes"></small></summary><div class="ed-ferr-lista">'+ACOES_LATERAIS_ESCOLHA.map(function(a){return '<label><input type="checkbox" data-bm-k="a:'+a[0]+'" data-bm-g="acoes"'+(tem("a:"+a[0])?' checked':'')+'>'+esc(a[1])+'</label>';}).join("")+'</div></details></section></div>';
+        g.itens.map(function(x){return '<label><input type="checkbox" data-bm-k="'+x[0]+'" data-bm-g="'+g.id+'"'+(tem(x[0])?' checked':'')+'>'+esc(x[1])+'</label>';}).join("")+'</div></details></section>';
+    }).join("")+'</div>'+HTML_VAZIO_ESCOLHA;
 }
 function abrirMontarBolsa(primeira){
   if(!$ed||$ed.querySelector(".ed-bolsa-janela"))return;fecharMenus();
@@ -5438,7 +5490,7 @@ function abrirMontarBolsa(primeira){
   function marcadas(){return Array.prototype.filter.call(caixa.querySelectorAll("[data-bm-k]"),function(i){return i.checked;}).map(function(i){return i.getAttribute("data-bm-k");});}
   function contar(){
     var n=marcadas().length,c=caixa.querySelector("[data-bm-cont]");if(c)c.textContent=n?n+(n===1?" favorita":" favoritas"):"Nenhuma favorita marcada";
-    Array.prototype.forEach.call(caixa.querySelectorAll("[data-bm-n]"),function(el){var g=el.getAttribute("data-bm-n"),todos=caixa.querySelectorAll('[data-bm-g="'+g+'"]'),m=Array.prototype.filter.call(todos,function(i){return i.checked;}).length;el.textContent=m?"· "+m+" de "+todos.length:"";});
+    Array.prototype.forEach.call(caixa.querySelectorAll("[data-bm-n]"),function(el){var g=el.getAttribute("data-bm-n"),todos=caixa.querySelectorAll('[data-bm-g="'+g+'"]'),m=Array.prototype.filter.call(todos,function(i){return i.checked;}).length;el.textContent=m?"· "+m+" de "+todos.length:"· "+todos.length;});
   }
   function fechar(){janela.remove();document.removeEventListener("keydown",tecla,true);atualizarBolsaUI();}
   function tecla(e){if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();fechar();}}
@@ -5452,7 +5504,7 @@ function abrirMontarBolsa(primeira){
       aviso(lista.length?"Favoritas guardadas: "+lista.length+(lista.length===1?" item.":" itens."):"Nenhuma favorita marcada.");
     }
   });
-  janela.addEventListener("change",contar);
+  janela.addEventListener("change",contar);janela.addEventListener("input",function(e){if(e.target.hasAttribute("data-esc-busca"))filtrarEscolha(caixa,e.target.value);});
   contar();var primeiro=caixa.querySelector("[data-bm-k]");if(primeiro)primeiro.focus();
 }
 /* na primeira vez (bolsa ligada e ainda sem itens), a lista aparece quando a folha termina de carregar */
@@ -11072,7 +11124,10 @@ var FERR_CAMADA_PADRAO={cenario:1,rascunho:1,"arte-final":1,"reticula / sombra":
 var FERR_CAMADA={};
 var FERR_CONJ={}; /* etapa 137: sem limite de ferramentas por camada */
 try{var cjG=JSON.parse(localStorage.getItem("mesa.ed.ferrconjunto.v1")||"null");if(cjG&&typeof cjG==="object")Object.keys(FERR_CAMADA_PADRAO).forEach(function(k){var l=limparConjunto(cjG[k]);if(l.length)FERR_CONJ[k]=l;});}catch(e){}
-function ferrDeConjunto(f){return typeof f==="string"&&GRUPOS.some(function(g){return g.ferrs.indexOf(f)>-1&&g.id!=="mao"&&g.id!=="balao";});}
+/* etapa 138: entram todas as ferramentas (Mão e Balão também) e os botões, guardados como "a:regua" */
+function ehAcaoItem(f){return typeof f==="string"&&f.indexOf("a:")===0;}
+function ferrDeConjunto(f){return ehAcaoItem(f)?!!acaoEscolhaDe(f.slice(2)):typeof f==="string"&&GRUPOS.some(function(g){return g.ferrs.indexOf(f)>-1;});}
+function nomeItemFerr(f){return ehAcaoItem(f)?nomeFavorita(f):nomeFerr(f);}
 /* etapa 135: cada item da camada é a ferramenta ("lapis") ou a ferramenta com cor própria ("lapis@#3557d6"); a mesma
    ferramenta pode aparecer mais de uma vez, com cores diferentes. Quem não pinta (borracha, esfumar, selecionar…) não tem bolinha. */
 function partesItem(x){var m=/^([^@]+)(?:@(#[0-9a-f]{6}))?$/.exec(typeof x==="string"?x:"");return {f:m?m[1]:"",cor:m&&m[2]||null};}
@@ -11084,6 +11139,7 @@ function ehFerrReticula(f){return GRUPOS.some(function(g){return g.id==="reticul
 function nomeComCor(f,cor){var r=ehFerrReticula(f),c=cor?nomeCorFerr(cor):r?"preto":"da roda";return nomeFerr(f)+(r?" ("+c+")":" "+c);}
 function limparConjunto(l){return Array.isArray(l)?l.filter(function(x,i){var p=partesItem(x);return ferrDeConjunto(p.f)&&(!p.cor||ferrTemCor(p.f))&&l.indexOf(x)===i;}):[];}
 function itemEmUso(t){
+  if(S.ferr==="balao"&&(S.txtModo||S.sfxModo))return null;
   var l=conjuntoDaCamada(t).filter(function(x){return partesItem(x).f===S.ferr;}),c=l.length&&typeof CFG!=="undefined"?String(CFG.cor||"").toLowerCase():"";
   return l.filter(function(x){return partesItem(x).cor===c;})[0]||l.filter(function(x){return !partesItem(x).cor;})[0]||null;
 }
@@ -11095,7 +11151,7 @@ function corDaFerramenta(cor){
   COR_PROPRIA=cor||null;if(!nova||nova.toLowerCase()===atual)return;
   if(S&&S.vivo&&S.vivo.edit)confirmarFigura();if(S&&S.decoEdit)confirmarDeco();definirCor(nova);
 }
-function usarItemCamada(x){var p=partesItem(x);if(S.ferr!==p.f){if(E.buscaFerr)E.buscaFerr.value="";trocarFerr(p.f);}corDaFerramenta(p.cor);atualizarBlocoManga();}
+function usarItemCamada(x){var p=partesItem(x);if(ehAcaoItem(p.f)){executarAcaoEscolha(p.f.slice(2));atualizarBlocoManga();return;}if(S.ferr!==p.f){if(E.buscaFerr)E.buscaFerr.value="";trocarFerr(p.f);}corDaFerramenta(p.cor);atualizarBlocoManga();}
 function conjuntoDaCamada(t){return FERR_CONJ[t]||[];}
 function guardarConjunto(t,lista){
   var l=limparConjunto(lista);if(!FERR_CAMADA_PADRAO[t])return false;
@@ -11105,7 +11161,7 @@ function guardarConjunto(t,lista){
 }
 function tirarFerrDaCamada(t,x){
   var usava=itemEmUso(t)===x;if(!guardarConjunto(t,conjuntoDaCamada(t).filter(function(y){return y!==x;})))return;
-  if(usava)corDaFerramenta(null);listaCamadas();aviso(nomeFerr(partesItem(x).f)+" saiu da camada "+nomeCamadaManga(t)+".");
+  if(usava)corDaFerramenta(null);listaCamadas();aviso(nomeItemFerr(partesItem(x).f)+" saiu da camada "+nomeCamadaManga(t)+".");
 }
 /* as cores de uma ferramenta na camada, na ordem; null = segue a roda de cores */
 function coresDaFerr(t,f){return conjuntoDaCamada(t).map(partesItem).filter(function(p){return p.f===f;}).map(function(p){return p.cor;});}
@@ -11131,7 +11187,7 @@ function tipoCamadaParaLembrar(L){
 }
 function ferrDaCamada(L){
   var t=tipoCamadaManga(L);if(!t)return null;var l=conjuntoDaCamada(t);
-  return l.indexOf(FERR_CAMADA[t])>-1?FERR_CAMADA[t]:l.filter(function(x){return ferrGuardavel(partesItem(x).f);})[0]||l[0]||null;
+  return l.indexOf(FERR_CAMADA[t])>-1?FERR_CAMADA[t]:l.filter(function(x){return ferrGuardavel(partesItem(x).f);})[0]||l.filter(function(x){return !ehAcaoItem(x)&&["mao","balao"].indexOf(x)<0;})[0]||null; /* botões, Mão e Balão não disparam sozinhos */
 }
 function usarFerrDaCamada(L){
   if(!S)return null;var x=ferrDaCamada(L);if(!x||(PINTURA.on&&!ferrDePintura(partesItem(x).f))){corDaFerramenta(null);return null;}
@@ -11146,17 +11202,17 @@ function lembrarFerrDaCamada(){
 /* a camada de mangá de cada tipo na folha aberta (se houver duas com o mesmo nome, vale a de cima) */
 function camadaManga(t){if(!S)return null;for(var i=S.camadas.length-1;i>=0;i--)if(tipoCamadaManga(S.camadas[i])===t&&!ehCamadaImagem(S.camadas[i]))return S.camadas[i];return null;}
 function idsCamadasManga(){return Object.keys(FERR_CAMADA_PADRAO).map(camadaManga).filter(Boolean).map(function(L){return L.id;});}
-function htmlFerrAtual(x){var p=partesItem(x),f=p.f;return !f?'<span>Sem ferramentas</span>':(p.cor?'<i class="ed-mg-bola" style="background:'+p.cor+'"></i>':'')+'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[grupoDe(f).id]||"")+'</svg><span>'+esc(nomeFerr(f))+'</span>';}
+function htmlFerrAtual(x){var p=partesItem(x),f=p.f;if(ehAcaoItem(f))return iconeFavorita(f)+'<span>'+esc(nomeItemFerr(f))+'</span>';return !f?'<span>Sem ferramentas</span>':(p.cor?'<i class="ed-mg-bola" style="background:'+p.cor+'"></i>':'')+'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[grupoDe(f).id]||"")+'</svg><span>'+esc(nomeFerr(f))+'</span>';}
 function htmlConjunto(t){
   var l=conjuntoDaCamada(t),uso=itemEmUso(t),de=' data-mg-de="'+esc(t)+'"',longa=l.length>12; /* etapa 137: lista comprida rola sozinha, sem empurrar as outras camadas */
-  return '<div class="ed-mg-ferrs" role="group" aria-label="Ferramentas da camada">'+(longa?'<div class="ed-mg-rolo" tabindex="0" data-mg-rolo="'+esc(t)+'">':'')+l.map(function(x){var p=partesItem(x),varias=coresDaFerr(t,p.f).length>1,n=esc(varias?nomeComCor(p.f,p.cor):nomeFerr(p.f)),c=ferrTemCor(p.f);
+  return '<div class="ed-mg-ferrs" role="group" aria-label="Ferramentas da camada">'+(longa?'<div class="ed-mg-rolo" tabindex="0" data-mg-rolo="'+esc(t)+'">':'')+l.map(function(x){var p=partesItem(x),varias=coresDaFerr(t,p.f).length>1,n=esc(varias?nomeComCor(p.f,p.cor):nomeItemFerr(p.f)),c=ferrTemCor(p.f),lig=ehAcaoItem(p.f)?acaoLigada(p.f.slice(2)):uso===x;
       return '<span class="ed-mg-chip'+(c?' com-cor':'')+'">'+
         (c?'<button type="button" class="ed-mg-cor" data-mg-cor="'+x+'"'+de+' title="'+'Escolher as cores desta ferramenta'+'" aria-label="'+'Escolher as cores de '+esc(nomeFerr(p.f))+(p.cor?' (agora '+nomeCorFerr(p.cor)+')':'')+'"><i class="ed-mg-bola'+(p.cor?'':' vazia')+'"'+(p.cor?' style="background:'+p.cor+'"':'')+'></i></button>':'')+
-        '<button type="button" class="ed-mg-ferr" data-mg-ferr="'+x+'" aria-pressed="'+(uso===x)+'">'+n+'</button><button type="button" class="ed-mg-tirar" data-mg-tirar="'+x+'"'+de+' title="Tirar desta camada" aria-label="Tirar '+n+' desta camada">×</button></span>';}).join("")+(longa?'</div>':'')+
+        '<button type="button" class="ed-mg-ferr" data-mg-ferr="'+x+'" aria-pressed="'+lig+'">'+n+'</button><button type="button" class="ed-mg-tirar" data-mg-tirar="'+x+'"'+de+' title="Tirar desta camada" aria-label="Tirar '+n+' desta camada">×</button></span>';}).join("")+(longa?'</div>':'')+
     '<button type="button" class="ed-mg-ferr escolher" data-mg-escolher="'+esc(t)+'">'+(l.length?'+ Ferramenta':'+ Escolher ferramentas')+'</button></div>';
 }
 /* a linha de baixo do cartão: a ferramenta em uso, se for da camada; senão, a que ela vai abrir */
-function ferrMostrada(L){return L.id===S.ativa&&itemEmUso(tipoCamadaManga(L))||ferrDaCamada(L);}
+function ferrMostrada(L){var t=tipoCamadaManga(L);return L.id===S.ativa&&itemEmUso(t)||ferrDaCamada(L)||conjuntoDaCamada(t)[0]||null;}
 function renderBlocoManga(pastas){
   if(!S||!E.mangaBloco)return;
   var ids=idsCamadasManga(),faltam=CAMADAS_MANGA.length-ids.length,lugar=(pastas||[]).filter(function(p){return p.atual;})[0];
@@ -11185,7 +11241,7 @@ function mostrarFerrEmUso(){
 /* ao trocar de ferramenta, só acerta o que está marcado (sem refazer o bloco) */
 function atualizarBlocoManga(){
   if(!S||!E.mangaBloco)return;if(E.reticulaPrevia&&RET_FERR[S.ferr])previaReticula();var tA=tipoCamadaManga(camadaAtiva()),uso=tA&&itemEmUso(tA);
-  Array.prototype.forEach.call(E.mangaBloco.querySelectorAll("[data-mg-ferr]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-mg-ferr")===uso));});
+  Array.prototype.forEach.call(E.mangaBloco.querySelectorAll("[data-mg-ferr]"),function(b){var k=b.getAttribute("data-mg-ferr");b.setAttribute("aria-pressed",String(ehAcaoItem(k)?acaoLigada(k.slice(2)):k===uso));});
   var el=E.mangaBloco.querySelector(".ed-cam.ativa .ed-mg-ferr-atual");if(el&&tA)el.innerHTML=htmlFerrAtual(ferrMostrada(camadaAtiva()));
 }
 function alternarTravaCamada(id){
@@ -11202,15 +11258,16 @@ function abrirEscolhaConjunto(t){
   var caixa=document.createElement("div");caixa.className="ed-ref-dialog ed-ferr-dialog";
   caixa.innerHTML='<div class="ed-ref-cab"><div><h2>Ferramentas da camada '+esc(nome)+'</h2><p>Marque quantas quiser. Elas aparecem ao tocar na camada, na ordem em que você marcar. Depois, a bolinha ao lado do nome escolhe as cores: cada cor vira uma caneta.</p></div><button type="button" class="bt mini" data-cj="fechar">Cancelar</button></div>'+
     '<div class="ed-ferr-acoes"><button type="button" class="bt mini forte" data-cj="guardar">Guardar</button><button type="button" class="bt mini" data-cj="limpar">Desmarcar tudo</button><span class="ed-ref-contagem" data-cj-cont aria-live="polite"></span></div>'+
-    '<div class="ed-ferr-grade">'+GRUPOS.filter(function(g){return g.id!=="mao"&&g.id!=="balao";}).map(function(g){
-      return '<section class="ed-ferr-grupo"><details'+(g.ferrs.some(function(f){return tem(f);})?' open':'')+'><summary><strong>'+esc(g.nome)+'</strong> <small data-cj-n="'+g.id+'"></small></summary><div class="ed-ferr-lista">'+
-        g.ferrs.map(function(f){return '<label><input type="checkbox" data-cj-f="'+f+'" data-cj-g="'+g.id+'">'+esc(nomeFerr(f))+'</label>';}).join("")+'</div></details></section>';}).join("")+'</div>';
+    HTML_BUSCA_ESCOLHA+'<div class="ed-ferr-grade">'+gruposEscolha().map(function(g){
+      var it=g.itens.filter(function(x){return x[0]!=="a:jan-cam";}).map(function(x){return [x[0].charAt(0)==="f"?x[0].slice(2):x[0],x[1]];}); /* a janela Camadas já é esta */
+      return '<section class="ed-ferr-grupo"><details'+(it.some(function(x){return tem(x[0]);})?' open':'')+'><summary><strong>'+esc(g.nome)+'</strong> <small data-cj-n="'+g.id+'"></small></summary><div class="ed-ferr-lista">'+
+        it.map(function(x){return '<label><input type="checkbox" data-cj-f="'+x[0]+'" data-cj-g="'+g.id+'">'+esc(x[1])+'</label>';}).join("")+'</div></details></section>';}).join("")+'</div>'+HTML_VAZIO_ESCOLHA;
   janela.appendChild(caixa);$ed.appendChild(janela);
   function campos(g){return Array.prototype.slice.call(caixa.querySelectorAll(g?'[data-cj-g="'+g+'"]':"[data-cj-f]"));}
   function mostrar(){
     campos().forEach(function(i){i.checked=tem(i.getAttribute("data-cj-f"));});
     caixa.querySelector("[data-cj-cont]").textContent=ordem.length?ordem.length+(ordem.length===1?" ferramenta":" ferramentas"):"Nenhuma ferramenta marcada";
-    Array.prototype.forEach.call(caixa.querySelectorAll("[data-cj-n]"),function(el){var l=campos(el.getAttribute("data-cj-n")),m=l.filter(function(i){return i.checked;}).length;el.textContent=m?"· "+m+" de "+l.length:"";});
+    Array.prototype.forEach.call(caixa.querySelectorAll("[data-cj-n]"),function(el){var l=campos(el.getAttribute("data-cj-n")),m=l.filter(function(i){return i.checked;}).length;el.textContent=m?"· "+m+" de "+l.length:"· "+l.length;});
   }
   function fechar(){janela.remove();document.removeEventListener("keydown",tecla,true);if(movel&&ED_MOVEL.ativo)abrirPainelMovel("camadas");}
   function tecla(e){if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();fechar();}}
@@ -11224,13 +11281,14 @@ function abrirEscolhaConjunto(t){
       listaCamadas();fechar();aviso(ordem.length?"Ferramentas da camada "+nome+" guardadas.":"A camada "+nome+" ficou sem ferramentas.");
     }
   });
+  janela.addEventListener("input",function(e){if(e.target.hasAttribute("data-esc-busca"))filtrarEscolha(caixa,e.target.value);});
   janela.addEventListener("change",function(e){
     var f=e.target.getAttribute("data-cj-f");if(!f)return;
     ordem=ordem.filter(function(x){return partesItem(x).f!==f;});
     if(e.target.checked)ordem.push(f);
     mostrar();
   });
-  mostrar();var primeiro=caixa.querySelector("input:checked")||campos()[0];if(primeiro)primeiro.focus();
+  mostrar();var primeiro=caixa.querySelector("input:checked")||caixa.querySelector("summary");if(primeiro)primeiro.focus();
 }
 /* etapas 135 e 136: as cores de uma ferramenta na camada. Cada cor marcada fica como uma ferramenta separada */
 function abrirCorFerramenta(t,x){
@@ -12695,6 +12753,7 @@ function ligarEventos(){
   });
   $ed.addEventListener("keydown",function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains("ed-procurar"))teclaProcurar(ev,t);});
   $ed.addEventListener("mousedown",function(ev){if(ev.target.closest&&ev.target.closest("[data-proc-i]"))ev.preventDefault();});
+  $ed.addEventListener("click",function(){if(E.mangaBloco&&E.mangaBloco.querySelector('[data-mg-ferr^="a:"]'))setTimeout(atualizarBlocoManga,0);});
   $ed.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-proc-i]");if(!b)return;ev.stopPropagation();executarProcurar(b.closest(".ed-procurar-caixa").querySelector(".ed-procurar"),+b.getAttribute("data-proc-i"));});
   $ed.addEventListener("focusout",function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains("ed-procurar")&&!t.closest(".movel"))setTimeout(function(){if(document.activeElement!==t){var l=listaProcurar(t);if(l)l.classList.add("oculto");}},180);});
   $ed.addEventListener("focusin",function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains("ed-procurar")&&t.value.trim())renderProcurar(t);});
