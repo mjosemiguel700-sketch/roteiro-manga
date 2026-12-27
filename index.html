@@ -5174,7 +5174,32 @@ var M3DGL=(function(){
   return{disponivel:mq_iniciar,desenhar:mq_desenhar,desenharParte:mq_desenharParte,pegar:mq_pegar,cena:mq_cena,chaveCorpo:mq_chaveCorpo,aplicar:mq_aplicar,preaquecer:mq_preaquecer,prontoPara:function(s){var ch=mq_chaveCorpo(s);return !!(cache[ch]||prontos[ch]);},aliviar:mq_aliviar};
 })();
 var POSES_MANEQUIM={neutro:{nome:"Neutro",bracos:0,pernas:0,tronco:0},acao:{nome:"Ação",bracos:-.55,pernas:.35,tronco:-.12},corrida:{nome:"Corrida",bracos:.7,pernas:-.65,tronco:.18},perfil:{nome:"Perfil",bracos:.18,pernas:.1,tronco:.25}};
-function salvarEstudo(){ try{ localStorage.setItem("mesa.ed.guia",JSON.stringify(CFG.guia)); localStorage.setItem("mesa.ed.manequim",JSON.stringify(CFG.manequim)); }catch(e){} }
+/* etapa 140: cada folha (página, painel, abertura, desenho livre) tem a própria grade e o próprio ponto de fuga.
+   CFG.guia é a guia da folha aberta; "mesa.ed.guias.v1" guarda uma por folha, e "mesa.ed.guia" os últimos ajustes usados,
+   que servem de ponto de partida (desligados) para uma folha nova. */
+var GUIAS_MAX=500;
+function lerGuiasFolhas(){try{var m=JSON.parse(localStorage.getItem("mesa.ed.guias.v1")||"null");return m&&typeof m==="object"&&!Array.isArray(m)?m:null;}catch(e){return null;}}
+function limparGuia(g){
+  var r={};if(!g||typeof g!=="object")return r;
+  ["grade","persp","edit"].forEach(function(k){r[k]=g[k]===true;});if(["1","2","3"].indexOf(String(g.tipo))>-1)r.tipo=String(g.tipo);
+  ["op","h","v1","v2","v3","v3y","passo","div"].forEach(function(k){if(typeof g[k]==="number"&&isFinite(g[k]))r[k]=g[k];});return r;
+}
+function guardarGuiaDaFolha(id){
+  if(!id)return;var m=lerGuiasFolhas()||{},g=limparGuia(CFG.guia);
+  if(!Object.prototype.hasOwnProperty.call(m,id)&&!g.grade&&!g.persp)return; /* folha que nunca teve guia não ocupa espaço */
+  g.em=Date.now();m[id]=g;var ids=Object.keys(m);
+  if(ids.length>GUIAS_MAX)ids.sort(function(a,b){var x=m[a]||{},y=m[b]||{};return (!!(x.grade||x.persp)-!!(y.grade||y.persp))||((x.em||0)-(y.em||0));}).slice(0,ids.length-GUIAS_MAX).forEach(function(k){if(k!==id)delete m[k];});
+  try{localStorage.setItem("mesa.ed.guias.v1",JSON.stringify(m));}catch(e){}
+}
+function carregarGuiaDaFolha(id){
+  var m=lerGuiasFolhas();
+  if(!m){ /* primeira vez: a guia única de antes fica na primeira folha aberta */
+    try{localStorage.setItem("mesa.ed.guias.v1","{}");}catch(e){}guardarGuiaDaFolha(id);return;
+  }
+  if(Object.prototype.hasOwnProperty.call(m,id))Object.assign(CFG.guia,limparGuia(m[id]));
+  else CFG.guia.grade=CFG.guia.persp=CFG.guia.edit=false;
+}
+function salvarEstudo(){ if(S&&S.painel)guardarGuiaDaFolha(S.painel.id); try{ localStorage.setItem("mesa.ed.guia",JSON.stringify(CFG.guia)); localStorage.setItem("mesa.ed.manequim",JSON.stringify(CFG.manequim)); }catch(e){} }
 try{ var guiaGuardada=JSON.parse(localStorage.getItem("mesa.ed.guia")||"null"), manequimGuardado=JSON.parse(localStorage.getItem("mesa.ed.manequim")||"null"); if(guiaGuardada) Object.assign(CFG.guia,guiaGuardada); if(manequimGuardado) Object.assign(CFG.manequim,manequimGuardado); }catch(e){}
 function atalhoDe(f){ for(var i=0;i<FERRS.length;i++) if(FERRS[i]&&FERRS[i][0]===f) return FERRS[i][2]; return ""; }
 function grupoDe(f){ for(var i=0;i<GRUPOS.length;i++) if(GRUPOS[i].ferrs.indexOf(f)>-1) return GRUPOS[i]; return GRUPOS[0]; }
@@ -6500,6 +6525,7 @@ function abrir(opts){
   });
   E.carregando.classList.remove("oculto");
   E.titulo.textContent=opts.titulo||"Painel";
+  carregarGuiaDaFolha(painel.id);
   E.tam.value=chave;
   if(E.tomDesenho) E.tomDesenho.value=CFG.tomDesenho;
   if(E.imgFerr) E.imgFerr.value=CFG.imgFerr;
