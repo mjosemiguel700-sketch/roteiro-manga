@@ -145,6 +145,30 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* etapa 81: barra de posar o manequim na folha */
 .ed .ed-m3d-posar{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 16px);padding:6px 8px;border:1px solid #9fb9e8;border-radius:8px;background:rgba(232,240,254,.97);color:#13305e;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .ed .ed-m3d-posar[hidden]{display:none}
+.ed .ed-persp{position:absolute;left:10px;bottom:10px;z-index:9;display:flex;gap:6px}
+.ed .ed-persp[hidden]{display:none}
+.ed .ed-persp .bt{white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.18)}
+.ed-mobile-ui .ed-persp .bt{min-height:36px}
+.ed .ed-guia-onde{display:flex;align-items:center;gap:6px;font-size:12.5px}.ed .ed-guia-onde[hidden]{display:none}.ed .ed-guia-onde select{flex:1 1 auto;min-width:0}
+.ed .ed-persp-abrir{display:none}.ed .ed-persp.encolhida>*{display:none}.ed .ed-persp.encolhida>.ed-persp-abrir{display:inline-flex;align-items:center}
+.ed:not(.ed-mobile-ui) .ed-persp>.bt{padding-left:9px;padding-right:9px}.ed:not(.ed-mobile-ui) .ed-persp{gap:5px;max-width:300px}
+.ed .ed-persp .ed-guia-onde{flex:1 0 100%;box-sizing:border-box;margin:0;padding:3px 4px 3px 10px;border-radius:8px;border:1px solid var(--e-bd);background:rgba(255,255,255,.96);color:#1b2432}
+.ed .ed-persp{flex-wrap:wrap;max-width:min(290px,calc(100% - 20px))}
+.ed .ed-cena{flex:1 0 100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--e-bd);border-radius:8px;background:rgba(255,255,255,.96);color:#1b2432;font-size:12.5px;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.ed .ed-cena[hidden]{display:none}
+.ed .ed-cena p{margin:3px 0 7px}
+.ed .ed-cena-cab{display:flex;align-items:center;gap:7px}.ed .ed-cena-cab small{color:#5b6472}
+.ed .ed-cena-cab .ed-cena-min{margin-left:auto}.ed .ed-cena-cab button{min-width:30px;min-height:30px;border:0;background:none;color:inherit;font-size:18px;cursor:pointer}
+.ed .ed-cena .p-c,.ed .ed-cena .p-v1{color:#1f5dc0}.ed .ed-cena .p-v2{color:#b62d62}.ed .ed-cena .p-v3{color:#167a4c}
+.ed .ed-cenas{margin:8px 0;padding-top:8px;border-top:1px solid var(--e-bd);font-size:12px}
+.ed .ed-cenas .ed-dica{margin:3px 0 7px}
+.ed .ed-cenas-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+.ed .ed-cena-it{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border:1px solid var(--e-bd);border-radius:7px;background:#fff;color:#1b2432;font:inherit;font-size:11px;line-height:1.2;text-align:center;cursor:pointer}
+.ed .ed-cena-it svg{display:block;width:100%;height:auto;border-radius:4px;background:#fff}
+.ed .ed-cena-it small{color:#5b6472;font-size:10px;margin-top:auto}
+.ed .ed-cena-it[aria-pressed="true"]{border-color:#2a6fdb;box-shadow:0 0 0 2px #2a6fdb}
+.ed-mobile-ui .ed-cenas-grade{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.ed-mobile-ui .ed-cena-it{font-size:13px}.ed-mobile-ui .ed-cena-it small{font-size:11.5px}
+.ed [data-ed="persp-prender"][aria-pressed="true"],.ed [data-ed="guias-editar"][aria-pressed="true"]{background:var(--e-at,#dbe8ff);border-color:currentColor;font-weight:700}
 /* etapa 82: barra da parte do corpo */
 .ed .ed-pc-barra{position:absolute;bottom:10px;left:0;right:0;margin:0 auto;width:fit-content;z-index:30;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 16px);padding:6px 8px;border:1px solid #9fb9e8;border-radius:8px;background:rgba(232,240,254,.97);color:#13305e;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .ed .ed-pc-barra[hidden],.ed .ed-pc-barra label[hidden]{display:none}
@@ -3502,7 +3526,7 @@ var ATALHOS_ED=[
   {cat:"Trocar dentro do grupo",t:"Shift+U",n:"Figuras e sólidos 3D",g:"forma"},
   {cat:"Janelas e guias",t:"Ctrl+K",n:"Procurar ferramenta, janela ou ação"},{cat:"Janelas e guias",t:"Shift+K",n:"Retículas",x:function(){abrirReticulas();}},
   {cat:"Janelas e guias",t:"Shift+L",n:"Laço de retícula",x:function(){alternarLacoReticula();}},{cat:"Janelas e guias",t:"Shift+M",n:"Linhas de movimento",a:"mov-linhas"},
-  {cat:"Janelas e guias",t:"Shift+H",n:"Régua de 30 cm",a:"regua"},{cat:"Janelas e guias",t:"Shift+C",n:"Guias de construção",a:"guias-abrir"},
+  {cat:"Janelas e guias",t:"Shift+H",n:"Régua de 30 cm",a:"regua"},{cat:"Janelas e guias",t:"Shift+C",n:"Guias de construção",a:"guias-abrir"},{cat:"Janelas e guias",t:"Shift+V",n:"Traço preso na perspectiva (liga/desliga)",a:"persp-prender"},
   {cat:"Janelas e guias",t:"Shift+I",n:"Referências (imagens das notas)",a:"referencias"},
   {cat:"Janelas e guias",t:"Shift+J",n:"Manequim 3D",x:function(){if(E.m3dJanela.classList.contains("oculto"))abrirManequim3D();else fecharManequim3D();}},
   {cat:"Janelas e guias",t:"Shift+F",n:"Personagens (ficha ao lado do desenho)",x:function(){var b=$ed&&$ed.querySelector("[data-ficha-personagem]");if(b&&b.offsetParent!==null)b.click();else aviso("Personagens ficam nas obras.");}},
@@ -3544,7 +3568,7 @@ var HTML_ATALHOS_DETALHADOS=IDS_ATALHOS_DETALHADOS.map(function(id,i){
 }).join("");
 
 var AMOSTRAS=["#000000","#ffffff","#555555","#aaaaaa","#d63a3a","#e8892b","#f2d13b","#3fa34d","#2a6fdb","#7a45c9","#e46ab0","#7a4a2b"];
-var CFG={ferr:"caneta",cor:"#000000",tomDesenho:"#1d1d1d",imgFerr:"lapis",pressao:true,respostaRapida:true,tol:24,tolerancia:61,preModo:"solido",ref:true,preencher:false,formaTraco:"solido",formaRot:0,linhaAngulo:15,sim:"",simN:6,balTipo:"fala",ajust:{},perfilTraco:"livre",curvaPressao:"normal",favoritos:[],guia:{grade:false,persp:false,tipo:"1",op:35,h:.42,v1:.18,v2:.82,v3:.5,v3y:.08,passo:96,div:12,edit:false},manequim:{pose:"neutro",angulo:0,escala:1,opacidade:.55}};
+var CFG={ferr:"caneta",cor:"#000000",tomDesenho:"#1d1d1d",imgFerr:"lapis",pressao:true,respostaRapida:true,tol:24,tolerancia:61,preModo:"solido",ref:true,preencher:false,formaTraco:"solido",formaRot:0,linhaAngulo:15,sim:"",simN:6,balTipo:"fala",ajust:{},perfilTraco:"livre",curvaPressao:"normal",favoritos:[],guia:{grade:false,persp:false,tipo:"1",op:35,h:.42,c:.5,v1:-.32,v2:1.32,v3:.5,v3y:-.3,passo:96,div:12,edit:false,prende:true,nv:2,cena:"",exemplo:true},manequim:{pose:"neutro",angulo:0,escala:1,opacidade:.55}};
 try{
   CFG.respostaRapida=localStorage.getItem("mesa.ed.respostaRapida")!=="false";
   CFG.preditivo=localStorage.getItem("mesa.ed.preditivo")==="true";CFG.formaAngulo=localStorage.getItem("mesa.ed.formaAngulo")!=="false";CFG.estavel=localStorage.getItem("mesa.ed.estavel")==="true";
@@ -5182,7 +5206,18 @@ function lerGuiasFolhas(){try{var m=JSON.parse(localStorage.getItem("mesa.ed.gui
 function limparGuia(g){
   var r={};if(!g||typeof g!=="object")return r;
   ["grade","persp","edit"].forEach(function(k){r[k]=g[k]===true;});if(["1","2","3"].indexOf(String(g.tipo))>-1)r.tipo=String(g.tipo);
-  ["op","h","v1","v2","v3","v3y","passo","div"].forEach(function(k){if(typeof g[k]==="number"&&isFinite(g[k]))r[k]=g[k];});return r;
+  ["op","h","c","v1","v2","v3","v3y","passo","div","nv"].forEach(function(k){if(typeof g[k]==="number"&&isFinite(g[k]))r[k]=g[k];});r.prende=g.prende!==false;r.exemplo=g.exemplo!==false;r.cena=typeof g.cena==="string"&&/^[a-z]{1,12}$/.test(g.cena)?g.cena:"";return modernizarGuia(r);
+}
+/* etapa 141: o ponto da perspectiva de 1 ponto (c) deixou de ser o mesmo da de 2 pontos (v1), e os pontos podem ficar fora da folha.
+   Numa guia antiga, o que nunca foi movido vai para o lugar novo; o que foi movido à mão fica onde estava. */
+function modernizarGuia(g){
+  if(g.nv===2)return g;
+  if(g.v1!=null||g.v2!=null){
+    var um=g.tipo==="1"||g.tipo==null,mexeu=g.v1!=null&&g.v1!==.18;g.c=um&&mexeu?g.v1:.5;
+    if(um||!mexeu&&(g.v2==null||g.v2===.82)){g.v1=-.32;g.v2=1.32;}
+  }
+  if((g.v3==null||g.v3===.5)&&(g.v3y==null||g.v3y===.08)){g.v3=.5;g.v3y=-.3;}
+  g.nv=2;return g;
 }
 function guardarGuiaDaFolha(id){
   if(!id)return;var m=lerGuiasFolhas()||{},g=limparGuia(CFG.guia);
@@ -5196,11 +5231,16 @@ function carregarGuiaDaFolha(id){
   if(!m){ /* primeira vez: a guia única de antes fica na primeira folha aberta */
     try{localStorage.setItem("mesa.ed.guias.v1","{}");}catch(e){}guardarGuiaDaFolha(id);return;
   }
-  if(Object.prototype.hasOwnProperty.call(m,id))Object.assign(CFG.guia,limparGuia(m[id]));
-  else CFG.guia.grade=CFG.guia.persp=CFG.guia.edit=false;
+  var dona=Object.prototype.hasOwnProperty.call(m,id)?id:Object.keys(m).filter(function(k){return k.slice(-String(id).length-1)==="#"+id&&m[k]&&m[k].persp===true;})[0]; /* painel aberto sozinho começa com a guia que ele tem na página */
+  if(dona)Object.assign(CFG.guia,limparGuia(m[dona]));
+  else{CFG.guia.grade=CFG.guia.persp=false;CFG.guia.cena="";}
+  CFG.guia.edit=false; /* a folha sempre abre com os pontos parados, para não arrastar um sem querer */
 }
-function salvarEstudo(){ if(S&&S.painel)guardarGuiaDaFolha(S.painel.id); try{ localStorage.setItem("mesa.ed.guia",JSON.stringify(CFG.guia)); localStorage.setItem("mesa.ed.manequim",JSON.stringify(CFG.manequim)); }catch(e){} }
-try{ var guiaGuardada=JSON.parse(localStorage.getItem("mesa.ed.guia")||"null"), manequimGuardado=JSON.parse(localStorage.getItem("mesa.ed.manequim")||"null"); if(guiaGuardada) Object.assign(CFG.guia,guiaGuardada); if(manequimGuardado) Object.assign(CFG.manequim,manequimGuardado); }catch(e){}
+/* a guia de um painel dentro da página fica em "página#painel" */
+function chaveGuia(area){return S.painel.id+(area?"#"+area.id:"");}
+function lerGuiaDe(chave){var m=lerGuiasFolhas()||{};return Object.prototype.hasOwnProperty.call(m,chave)?limparGuia(m[chave]):null;}
+function salvarEstudo(){ if(S&&S.painel)guardarGuiaDaFolha(chaveGuia(S.guiaArea)); try{ localStorage.setItem("mesa.ed.guia",JSON.stringify(CFG.guia)); localStorage.setItem("mesa.ed.manequim",JSON.stringify(CFG.manequim)); }catch(e){} }
+try{ var guiaGuardada=JSON.parse(localStorage.getItem("mesa.ed.guia")||"null"), manequimGuardado=JSON.parse(localStorage.getItem("mesa.ed.manequim")||"null"); if(guiaGuardada) Object.assign(CFG.guia,limparGuia(guiaGuardada)); if(manequimGuardado) Object.assign(CFG.manequim,manequimGuardado); }catch(e){}
 function atalhoDe(f){ for(var i=0;i<FERRS.length;i++) if(FERRS[i]&&FERRS[i][0]===f) return FERRS[i][2]; return ""; }
 function grupoDe(f){ for(var i=0;i<GRUPOS.length;i++) if(GRUPOS[i].ferrs.indexOf(f)>-1) return GRUPOS[i]; return GRUPOS[0]; }
 function filtrarFerramentas(){
@@ -5435,7 +5475,7 @@ function ferrDoGrupo(g){var v=g.ferrs.filter(ferrVisivel);if(!v.length)v=g.ferrs
 var HTML_OPCOES_CONVERSAO="";
 var ACOES_LATERAIS_ESCOLHA=[["sel-laco","Laço: seleção livre",'[data-ed="sel-laco"]'],["traco-preditivo","Traço preditivo",'[data-ed="traco-preditivo"]'],["traco-estavel","Traço estável",'[data-ed="traco-estavel"]'],["mov-linhas","Linhas de movimento",'[data-ed="mov-linhas"]'],["regua","Régua de 30 cm",'[data-ed="regua"]'],["manequim","Manequim 3D",'[data-ed="manequim"]'],["parte","Parte do corpo",'[data-ed="c-parte"]'],["converter","Converter imagem",'[data-ed="img-converter-abrir"]'],["ficha","Personagens",'[data-ficha-personagem]'],["texto","Texto",'[data-ed="txt-abrir"]'],["sfx","Onomatopeia",'[data-ed="sfx-abrir"]'],["jan-cam","Janela Camadas",'[data-ed="jan-cam"]'],["jan-cprop","Janela Propriedade da camada",'[data-ed="jan-cprop"]'],["jan-nav","Janela Navegador",'[data-ed="jan-nav"]'],["jan-guias","Janela Guias de construção",'[data-ed="jan-guias"]'],["jan-recortes","Janela Recortes",'[data-ed="jan-recortes"]'],["jan-mat","Janela Material do balão",'[data-ed="jan-mat"]']];
 /* etapa 138: o que não fica na barra da esquerda, mas também pode ser posto nas camadas e nas favoritas: [id, nome, grupo, data-ed se for outro] */
-var ACOES_MAIS=[["referencias","Referências","janelas"],["pintura","Modo Pintura","janelas"],
+var ACOES_MAIS=[["persp-prender","Traço preso na perspectiva","barra"],["guias-editar","Mover pontos de fuga","barra"],["cenarios","Cenários para construir","barra"],["guia-tocar","Guia em um painel","barra"],["referencias","Referências","janelas"],["pintura","Modo Pintura","janelas"],
   ["sel-retangulo","Seleção retangular","selecao"],["sel-elipse","Seleção elíptica","selecao"],["m-sel-tudo","Selecionar tudo","selecao"],["m-sel-nada","Tirar a seleção","selecao"],["sel-copiar","Copiar a área","selecao"],["sel-cortar","Recortar a área","selecao"],["m-colar","Colar","selecao"],["sel-duplicar","Duplicar a área","selecao"],["sel-guardar","Guardar em Recortes","selecao"],["m-apagar","Apagar a seleção","selecao"],["s-fh","Espelhar na horizontal","selecao"],["s-fv","Espelhar na vertical","selecao"],["s-gira","Girar 90°","selecao"],
   ["desfazer","Desfazer","vista"],["refazer","Refazer","vista"],["zoom-mais","Aumentar o zoom","vista","zoom+"],["zoom-menos","Diminuir o zoom","vista","zoom-"],["ajustar","Ajustar à tela","vista"],["zoom100","Tamanho real (100%)","vista"],["foco","Tela cheia","vista"],
   ["img-traco-manga","Transformar imagem em traço de mangá","imagem"],["img-separar-contorno","Separar o contorno da imagem","imagem"],["img-formas","Simplificar a imagem em formas","imagem"],["img-ajustar-folha","Ajustar a imagem à folha","imagem"]];
@@ -6170,12 +6210,15 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
     pn("guias",'Guias de construção',
       '<label class="ed-lin ed-chk"><input type="checkbox" data-r="guiaGrade"> Grade</label>'+
       '<label class="ed-lin ed-chk"><input type="checkbox" data-r="guiaPersp"> Perspectiva com pontos de fuga</label>'+
-      '<label class="ed-lin">Pontos <select data-r="guiaTipo"><option value="1">1 ponto</option><option value="2">2 pontos</option><option value="3">3 pontos</select></label>'+
+      '<label class="ed-lin ed-chk"><input type="checkbox" data-r="guiaPrende"> Traço preso na perspectiva</label>'+
+      '<label class="ed-lin ed-guia-onde" hidden>Onde <select data-r="guiaOnde"></select><button type="button" class="bt mini" data-ed="guia-tocar">Tocar no painel</button></label>'+
+      htmlCenas()+
+      '<label class="ed-lin">Pontos <select data-r="guiaTipo"><option value="1">1 ponto</option><option value="2">2 pontos</option><option value="3">3 pontos</option></select></label>'+
       '<label class="ed-lin">Opacidade <input type="range" data-r="guiaOp" min="10" max="80"><output data-r="guiaOpV"></output></label>'+ 
       '<label class="ed-lin">Espaçamento da grade <input type="range" data-r="guiaPasso" min="24" max="240" step="4"><output data-r="guiaPassoV"></output></label>'+ 
-      '<label class="ed-lin">Divisões da perspectiva <input type="range" data-r="guiaDiv" min="4" max="24" step="1"><output data-r="guiaDivV"></output></label>'+ 
-      '<div class="ed-acoes-cam"><button type="button" class="bt mini" data-ed="guias-editar">Mover pontos</button><button type="button" class="bt mini" data-ed="guias-reset">Resetar</button></div>'+
-      '<p class="ed-dica">Ative “Mover pontos” e arraste os pontos azuis diretamente sobre a folha. O terceiro ponto da perspectiva de 3 pontos também pode ser reposicionado.</p>')+
+      '<label class="ed-lin">Linhas da perspectiva <input type="range" data-r="guiaDiv" min="4" max="24" step="1"><output data-r="guiaDivV"></output></label>'+ 
+      '<div class="ed-acoes-cam"><button type="button" class="bt mini" data-ed="guias-editar" aria-pressed="false">Mover pontos</button><button type="button" class="bt mini" data-ed="guias-reset">Resetar</button></div>'+
+      '<p class="ed-dica">Com “Mover pontos” ligado, arraste os pontos para os lados e a linha do horizonte para cima ou para baixo. O 3º ponto é solto. Se um ponto estiver fora da tela, puxe a seta colorida na beirada.</p>')+
     pn("mat",'Material <span class="pn-sub">[Balão]</span>',
       '<div class="ed-cat">Balão ▸ <b>Tipos</b></div>'+
       '<p class="ed-dica" data-r="balDica" style="margin:0 0 6px"></p>'+
@@ -6423,7 +6466,7 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
       '<div class="ed-abas"><div class="ed-aba"><span class="ed-titulo" data-r="titulo"></span>'+
         '<button type="button" class="ed-aba-x" data-ed="voltar" aria-label="Fechar e voltar ao roteiro" title="Fechar e voltar ao roteiro">×</button></div></div>'+
       '<div class="ed-palco" data-r="palco"><canvas data-r="view"></canvas><canvas data-r="over"></canvas>'+htmlBarraParteCorpo()+'<div class="ed-fav-aba" data-r="favAba" data-aberta="1"></div><div class="ed-m3d-posar" data-r="m3dPosarBarra" role="toolbar" aria-label="Posar o manequim na folha" hidden><span class="ed-m3d-posar-txt"><strong>Posar o manequim:</strong> arraste uma parte para dobrar · puxe a mão ou o pé · arraste o quadril para mover</span><span class="ed-m3d-posar-curto">Posar: arraste as partes</span><button type="button" class="bt mini" data-ed="m3d-posar-janela">Janela 3D…</button><button type="button" class="bt mini forte" data-ed="m3d-posar-fim">✓ Pronto</button></div>'+
-        '<div class="ed-carregando" data-r="carregando">Abrindo o desenho…</div></div>'+
+        '<div class="ed-persp" data-r="perspBarra" role="toolbar" aria-label="Perspectiva" hidden><button type="button" class="bt mini ed-persp-abrir" data-ed="persp-abrir" data-r="perspAbrir">Perspectiva ▴</button><div class="ed-cena" data-r="cenaCaixa" role="note" hidden></div><label class="ed-lin ed-guia-onde" hidden>Onde <select data-r="guiaOnde2"></select><button type="button" class="bt mini" data-ed="guia-tocar">Tocar no painel</button></label><button type="button" class="bt mini" data-ed="persp-prender" aria-pressed="false" title="O risco segue os pontos de fuga">Traço preso</button><button type="button" class="bt mini" data-ed="guias-editar" aria-pressed="false" title="Arrastar os pontos de fuga e o horizonte">Mover pontos</button><button type="button" class="bt mini" data-ed="cenarios" title="Rua, quarto, prédio… com os pontos já no lugar">Cenários</button><button type="button" class="bt mini" data-ed="guia-tirar" title="Tirar a guia daqui">Tirar</button></div><div class="ed-carregando" data-r="carregando">Abrindo o desenho…</div></div>'+
       '<div class="ed-status"><span class="ed-zoom" data-r="zoom">100%</span><span class="ed-dim" data-r="dimTxt"></span>'+
         '<span id="coord" data-r="coord"></span><span class="ed-esp"></span><span class="estado" data-r="estado" role="status"></span><button type="button" class="bt mini oculto" data-ed="salvar" data-r="tentarSalvar">Tentar salvar</button></div>'+
     '</div>'+
@@ -7274,7 +7317,7 @@ function abrirPaineisNaPagina(){
         var rev=(s.revisaoPagina||0)+1;s.revisaoPagina=rev;
         return Promise.resolve().then(function(){return s.opts.refazerFundoPagina();}).then(function(base){
           if(S!==s||s.revisaoPagina!==rev||!base)return false;
-          s.fundo=base;pedir(true);return true;
+          s.fundo=base;if(S===s&&S.guiasIni){salvarEstudo();mostrarAjustesGuia();}pedir(true);return true;
         }).catch(function(){return false;});
       },
       abrirPainel:function(id){if(S===s)abrirPainelNoEditor(id);},
@@ -8408,6 +8451,7 @@ function seguir(vv,k){
   vv.ult={x:nx,y:ny,p:np};
 }
 function addPonto(vv,x,y,p,tempo){
+  if(vv.persp){if(!vv.persp.dir){if(!decidirPersp(vv,x,y,p,tempo))return;}else reverPersp(vv,x,y);if(vv.persp.pts)vv.persp.pts.push({x:x,y:y,p:p,t:tempo});var pf=projetarPersp(vv.persp.dir,x,y);x=pf.x;y=pf.y;}
   if(vv.regua){var pr=projetarRegua(vv.regua,x,y);x=pr.x;y=pr.y;}
   var anterior=vv.alvo,dt=typeof tempo==="number"&&isFinite(tempo)&&typeof vv.tempoEntrada==="number"?tempo-vv.tempoEntrada:1000/120;
   if(typeof tempo==="number"&&isFinite(tempo))vv.tempoEntrada=tempo;
@@ -8444,12 +8488,13 @@ function iniciarTraco(e,w){
     bb:{x0:1e9,y0:1e9,x1:-1e9,y1:-1e9},id:e.pointerId};
   if(B.tipo==="esfumar"){ vv.fb=novoCanvas(S.dim.w,S.dim.h); vv.fb.getContext("2d").drawImage(L.cv,0,0); }
   vv.regua=reguaParaTraco(w,vv.tam);
+  if(!vv.regua)vv.persp=perspParaTraco(S.ferr,B,w);
   var semPressao=e.pointerType!=="pen"||!CFG.pressao;
   vv.fixa=!!vv.aj.fixa&&!!B.pres&&B.tipo!=="esfumar";
   vv.porVeloc=!vv.fixa&&!!vv.aj.veloc&&B.pres==="tam"&&semPressao;
   if(B.pres==="tam"&&!vv.fixa&&B.tipo!=="esfumar"){var baseAf=Math.max(6,vv.tam*8);vv.traco={d:0,lx:null,ly:null,marcas:[],afIni:(vv.aj.afIni||0)/100*baseAf,afFim:(vv.aj.afFim||0)/100*baseAf};}
-  if(CFG.preditivo===true&&!vv.regua&&B.tipo!=="esfumar")vv.pts=[];
-  if(CFG.estavel===true&&!vv.regua&&B.tipo!=="esfumar"&&(+CFG.estavelDist||0)>0)vv.estavel={x:w.x,y:w.y,px:w.x,py:w.y,R:(+CFG.estavelDist)*1.2};
+  if(CFG.preditivo===true&&!vv.regua&&!vv.persp&&B.tipo!=="esfumar")vv.pts=[];
+  if(CFG.estavel===true&&!vv.regua&&!vv.persp&&B.tipo!=="esfumar"&&(+CFG.estavelDist||0)>0)vv.estavel={x:w.x,y:w.y,px:w.x,py:w.y,R:(+CFG.estavelDist)*1.2};
   vv.cx.clearRect(0,0,S.dim.w,S.dim.h);
   S.vivo=vv;
   addPonto(vv,w.x,w.y,pressao(e),e.timeStamp);
@@ -8479,6 +8524,7 @@ function finalizarTraco(){
     }
     redesenharForma(vv); bb=clipBB(bbForma(vv));
   }else{
+    if(vv.persp)fecharPersp(vv);
     var g=0, k=Math.max(kEstab(vv),0.3);
     while(g++<60&&Math.hypot(vv.alvo.x-vv.ult.x,vv.alvo.y-vv.ult.y)>0.3) seguir(vv,k);
     segmento(vv,vv.ult.x,vv.ult.y,vv.ult.p,vv.alvo.x,vv.alvo.y,vv.alvo.p);
@@ -8584,34 +8630,319 @@ function bbForma(vv){
 }
 
 /* guias desenhadas por cima do palco */
-function guiaPontos(){var g=CFG.guia||{},tipo=String(g.tipo||"1"),h=clamp(+g.h||.42,.05,.95),a=[];if(tipo==="1")a.push({id:"v1",x:clamp(+g.v1||.5,.02,.98),y:h});else{a.push({id:"v1",x:clamp(+g.v1||.18,.02,.98),y:h},{id:"v2",x:clamp(+g.v2||.82,.02,.98),y:h});if(tipo==="3")a.push({id:"v3",x:clamp(+g.v3||.5,.02,.98),y:clamp(+g.v3y||.08,.02,.98)});}return a;}
-function desenharGuiasConstrucao(c){
-  var g=CFG.guia||{};if(!g.grade&&!g.persp)return;
-  var x0=S.tx,y0=S.ty,W=S.dim.w*S.z,H=S.dim.h*S.z,h=clamp(+g.h||.42,.05,.92),hy=y0+H*h,tipo=String(g.tipo||"1");
-  c.save();c.beginPath();c.rect(x0,y0,W,H);c.clip();c.globalAlpha=clamp((+g.op||35)/100,.08,.8);c.lineWidth=Math.max(.7,1/S.z);c.strokeStyle="#2a6fdb";c.setLineDash([5,5]);
-  if(g.grade&&!g.persp){
-    var passo=Math.max(18,Math.round((+g.passo||96)*S.z));
-    for(var gx=x0-(x0%passo);gx<x0+W;gx+=passo){c.beginPath();c.moveTo(gx,y0);c.lineTo(gx,y0+H);c.stroke();}
-    for(var gy=y0-(y0%passo);gy<y0+H;gy+=passo){c.beginPath();c.moveTo(x0,gy);c.lineTo(x0+W,gy);c.stroke();}
-  }
-  if(g.persp){
-    var ps=guiaPontos(),vps=ps.map(function(p){return{x:x0+p.x*W,y:hy};}),i,j,t,px,py;
-    c.setLineDash([7,5]);c.beginPath();c.moveTo(x0,hy);c.lineTo(x0+W,hy);c.stroke();
-    var div=clamp(+g.div||12,4,24);
-    if(tipo==="1"){
-      var vp=vps[0];
-      for(i=0;i<=div;i++){px=x0+W*i/div;c.beginPath();c.moveTo(vp.x,hy);c.lineTo(px,y0+H);c.stroke();}
-      for(j=1;j<div;j++){t=Math.pow(j/div,1.65);py=hy+(y0+H-hy)*t;c.beginPath();c.moveTo(x0+(vp.x-x0)*t,py);c.lineTo(vp.x+(x0+W-vp.x)*t,py);c.stroke();}
+/* etapa 141: linhas em toda a folha, uma cor por ponto, pontos fora da folha, horizonte separado e grade presa à folha */
+var GUIA_CORES={c:"#2a6fdb",v1:"#2a6fdb",v2:"#d2447a",v3:"#1f9a63"},PERSP_IMA=8,PERSP_REVER=360;
+function guiaPontos(){
+  var g=CFG.guia||{},tipo=String(g.tipo||"1"),n=function(v,p,a,b){return clamp(typeof v==="number"&&isFinite(v)?v:p,a,b);},h=n(g.h,.42,-1,2);
+  if(tipo==="1")return [{id:"c",x:n(g.c,.5,-3,4),y:h}];
+  var a=[{id:"v1",x:n(g.v1,-.32,-3,4),y:h},{id:"v2",x:n(g.v2,1.32,-3,4),y:h}];
+  if(tipo==="3")a.push({id:"v3",x:n(g.v3,.5,-3,4),y:n(g.v3y,-.3,-3,4)});return a;
+}
+/* ---------- etapa 141: cenários para construir ----------
+   Cada cenário põe os pontos no lugar e mostra um exemplo, calculado com os pontos da folha: mover um ponto muda o exemplo junto.
+   A cor de cada linha é a do ponto para onde ela vai (cinza = reta, sem ponto). O exemplo é só guia: não entra no desenho.
+   Medidas de 0 a 1 na folha, por isso servem para página em pé e painel deitado. */
+var CENAS_PERSP=[
+  {id:"rua",nome:"Rua de frente",tipo:"1",g:{h:.5,c:.5},txt:"Tudo que vai para o fundo (calçada, telhados, janelas) aponta para o ponto <b class=\"p-c\">azul</b>. O que está de frente para você fica reto, em pé ou deitado."},
+  {id:"quarto",nome:"Quarto",tipo:"1",g:{h:.45,c:.5},txt:"A parede do fundo é um retângulo reto. Chão, teto e paredes dos lados correm para o ponto <b class=\"p-c\">azul</b>."},
+  {id:"corredor",nome:"Corredor",tipo:"1",g:{h:.45,c:.5},txt:"Portas e batentes ficam menores e mais juntos perto do ponto <b class=\"p-c\">azul</b>. É isso que dá a sensação de fundo."},
+  {id:"esquina",nome:"Prédio de esquina",tipo:"2",g:{h:.6,v1:-.32,v2:1.32},txt:"A quina fica perto de você. O lado esquerdo corre para o ponto <b class=\"p-v1\">azul</b> e o direito para o <b class=\"p-v2\">rosa</b>. As linhas em pé continuam retas."},
+  {id:"casa",nome:"Casa",tipo:"2",g:{h:.6,v1:-.32,v2:1.32},txt:"Cada lado tem o seu ponto: <b class=\"p-v1\">azul</b> à esquerda e <b class=\"p-v2\">rosa</b> à direita. A ponta do telhado fica acima do meio da parede, e o alto do telhado segue o ponto rosa."},
+  {id:"canto",nome:"Canto da sala",tipo:"2",g:{h:.45,v1:-.32,v2:1.32},txt:"Por dentro é ao contrário: a parede da esquerda corre para o ponto <b class=\"p-v2\">rosa</b>, e a da direita para o <b class=\"p-v1\">azul</b>."},
+  {id:"baixo",nome:"Prédio visto de baixo",tipo:"3",g:{h:.86,v1:-.45,v2:1.45,v3:.5,v3y:-.6},txt:"O horizonte fica baixo, e as linhas em pé se fecham no ponto <b class=\"p-v3\">verde</b>, lá em cima. Os lados seguem o <b class=\"p-v1\">azul</b> e o <b class=\"p-v2\">rosa</b>. O prédio parece enorme."},
+  {id:"cima",nome:"Cidade vista de cima",tipo:"3",g:{h:.03,v1:-.45,v2:1.45,v3:.5,v3y:1.8},txt:"O horizonte fica no alto, e as linhas em pé descem para o ponto <b class=\"p-v3\">verde</b>, lá embaixo. Os lados seguem o <b class=\"p-v1\">azul</b> e o <b class=\"p-v2\">rosa</b>. Dá para ver o topo dos prédios."}
+];
+function cenaPersp(id){return CENAS_PERSP.filter(function(c){return c.id===id;})[0]||null;}
+function linhasCena(id,ps){
+  var out=[],V={},CINZA="n";ps.forEach(function(p){V[p.id]=[p.x,p.y];});
+  function l(a,b,k){if(a&&b&&[a[0],a[1],b[0],b[1]].every(isFinite))out.push({a:a,b:b,k:k||CINZA});}
+  function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}
+  function cruza(a,b,c,d){var x1=b[0]-a[0],y1=b[1]-a[1],x2=d[0]-c[0],y2=d[1]-c[1],k=x1*y2-y1*x2;if(Math.abs(k)<1e-9)return null;var t=((c[0]-a[0])*y2-(c[1]-a[1])*x2)/k;return [a[0]+x1*t,a[1]+y1*t];}
+  /* divide A–E em partes iguais "de verdade": perto do ponto de fuga os pedaços encolhem */
+  function parte(A,v,E,u){if(!v)return mix(A,E,u);var da=Math.hypot(A[0]-v[0],A[1]-v[1]),de=Math.hypot(E[0]-v[0],E[1]-v[1]);if(da<1e-6||de<1e-6)return mix(A,E,u);return mix(v,A,1/(1+(da/de-1)*u));}
+  function ret(a,b,c,d,k1,k2){l(a,b,k1);l(b,c,k2);l(c,d,k1);l(d,a,k2);}
+  if(V.c){
+    var c=V.c,f=function(x,y,s){return [c[0]+(x-c[0])*s,c[1]+(y-c[1])*s];};
+    if(id==="rua"){
+      [[.16,1.02],[.84,1.02]].forEach(function(q){l(f(q[0],q[1],1),f(q[0],q[1],.05),"c");});
+      for(var i=0;i<7;i++)l(f(.5,1.02,1/(1+i*.75)),f(.5,1.02,1/(1+i*.75+.4)),"c");
+      [[.02,-1,[[1,.6,-.2],[.57,.37,.06],[.355,.235,-.1],[.225,.12,.12]]],[.98,1,[[1,.68,.04],[.64,.42,-.3],[.4,.26,.02],[.25,.12,-.06]]]].forEach(function(L){
+        var x=L[0];l(f(x,1,1),f(x,1,.12),"c");
+        L[2].forEach(function(b,j){var y=b[2],s0=b[0],s1=b[1];l(f(x,y,s0),f(x,y,s1),"c");l(f(x,1,s1),f(x,y,s1));if(j){l(f(x,1,s0),f(x,y,s0));l(f(x,y,s0),[f(x,y,s0)[0]+L[1]*.2*s0,f(x,y,s0)[1]]);}
+          if(j<3)for(var a=1;a<4;a++){var y0=y+(1-y)*(a-.62)/4,y1=y+(1-y)*(a-.12)/4;for(var w=0;w<3;w++){var u=function(t){return 1/(1/s0+(1/s1-1/s0)*t);},sa=u((w+.2)/3),sb=u((w+.75)/3);if(j&&w%2)continue;ret(f(x,y0,sa),f(x,y0,sb),f(x,y1,sb),f(x,y1,sa),"c");}}
+        });
+      });
     }else{
-      var vl=vps[0],vr=vps[1];
-      for(i=0;i<=div;i++){px=x0+W*i/div;c.beginPath();c.moveTo(vl.x,hy);c.lineTo(px,y0+H);c.stroke();c.beginPath();c.moveTo(vr.x,hy);c.lineTo(px,y0+H);c.stroke();}
-      for(j=1;j<div;j++){t=Math.pow(j/div,1.65);py=hy+(y0+H-hy)*t;c.beginPath();c.moveTo(vl.x+(x0-vl.x)*t,py);c.lineTo(vr.x+(x0+W-vr.x)*t,py);c.stroke();}
-      if(tipo==="3"){var vm=vps[2]||{x:x0+W*.5,y:y0+H*.08};for(i=0;i<=div;i++){px=x0+W*i/div;c.beginPath();c.moveTo(vm.x,vm.y);c.lineTo(px,y0+H);c.stroke();}}
+      var fundo=id==="quarto"?.46:.2,x0=.02,x1=.98,y0=.02,y1=.98;
+      [[x0,y0],[x1,y0],[x0,y1],[x1,y1]].forEach(function(q){l(f(q[0],q[1],1.1),f(q[0],q[1],fundo),"c");});
+      ret(f(x0,y0,fundo),f(x1,y0,fundo),f(x1,y1,fundo),f(x0,y1,fundo));
+      if(id==="quarto"){
+        for(i=1;i<8;i++)l(f(x0+(x1-x0)*i/8,y1,1.05),f(x0+(x1-x0)*i/8,y1,fundo),"c");for(i=0;i<5;i++){var s=1/(1/1+(1/fundo-1)*i/5);l(f(x0,y1,s),f(x1,y1,s));}
+        ret(f(x0,.27,.82),f(x0,.27,.56),f(x0,.62,.56),f(x0,.62,.82),"c");l(f(x0,.27,1/((1/.82+1/.56)/2)),f(x0,.62,1/((1/.82+1/.56)/2)));l(f(x0,.445,.82),f(x0,.445,.56),"c");
+        l(f(x1,.3,.78),f(x1,.3,.55),"c");l(f(x1,.3,.78),f(x1,y1,.78));l(f(x1,.3,.55),f(x1,y1,.55));
+        ret(f(.32,.25,fundo),f(.68,.25,fundo),f(.68,.55,fundo),f(.32,.55,fundo));
+      }else{
+        for(i=1;i<6;i++){s=1/(1+i*.62);ret(f(x0,y0,s),f(x1,y0,s),f(x1,y1,s),f(x0,y1,s));}
+        [x0,x1].forEach(function(x){for(i=0;i<5;i++){var a=1/(1+(i+.25)*.62),b=1/(1+(i+.75)*.62);l(f(x,.32,a),f(x,.32,b),"c");l(f(x,.32,a),f(x,y1,a));l(f(x,.32,b),f(x,y1,b));}});
+        l(f(.36,y1,fundo),f(.36,.35,fundo));l(f(.36,.35,fundo),f(.64,.35,fundo));l(f(.64,.35,fundo),f(.64,y1,fundo));
+      }
     }
-    vps.forEach(function(v){c.setLineDash([]);c.beginPath();c.arc(v.x,v.y,Math.max(5,7/S.z),0,TAU);c.fillStyle=g.edit?"#1c73d1":"rgba(42,111,219,.55)";c.fill();c.strokeStyle="#fff";c.stroke();c.setLineDash([7,5]);});
+    return out;
   }
+  var L=V.v1,R=V.v2,T=V.v3||null;if(!L||!R)return out;
+  /* caixa vista pela quina: xq = quina, yt e yb = alto e base, xe e xd = onde acabam os lados */
+  function caixa(xq,yt,yb,xe,xd,tampa){
+    var B=[xq,yb],A=T?[B[0]+(T[0]-B[0])*(yt-yb)/((T[1]-yb)||1e-6),yt]:[xq,yt];
+    function ponta(v,x){var t=(x-A[0])/((v[0]-A[0])||1e-6);return mix(A,v,clamp(t,.04,.92));}
+    var AE=ponta(L,xe),AD=ponta(R,xd),desce=function(q){return T||[q[0],q[1]+1];},BE=cruza(AE,desce(AE),B,L),BD=cruza(AD,desce(AD),B,R),k=T?"v3":"n";if(!BE||!BD)return null;
+    l(A,B,k);l(AE,BE,k);l(AD,BD,k);l(A,AE,"v1");l(B,BE,"v1");l(A,AD,"v2");l(B,BD,"v2");
+    if(tampa){var F=cruza(AE,R,AD,L);l(AE,F,"v2");l(AD,F,"v1");}
+    /* ponto na parede: u = para o fundo, w = de cima para baixo */
+    function na(lado,u,w){var v=lado<0?L:R,E=lado<0?AE:AD,a=parte(A,v,E,u),m=parte(A,T,B,w);return cruza(a,desce(a),m,v);}
+    function jan(lado,u0,u1,w0,w1){var v=lado<0?"v1":"v2";ret(na(lado,u0,w0),na(lado,u1,w0),na(lado,u1,w1),na(lado,u0,w1),v,k);}
+    return {A:A,B:B,AE:AE,AD:AD,BE:BE,BD:BD,na:na,jan:jan,grade:function(and,ce,cd){for(var i=0;i<and;i++){for(var j=0;j<ce;j++)jan(-1,(j+.22)/ce,(j+.78)/ce,(i+.25)/and,(i+.75)/and);for(j=0;j<cd;j++)jan(1,(j+.22)/cd,(j+.78)/cd,(i+.25)/and,(i+.75)/and);}}};
+  }
+  var b,m,t;
+  if(id==="esquina"){b=caixa(.48,.1,.82,.14,.88);if(b)b.grade(5,3,4);m=[.48,.88];l(m,mix(m,L,.62),"v1");l(m,mix(m,R,.62),"v2");}
+  else if(id==="casa"){
+    b=caixa(.42,.44,.8,.14,.88);if(!b)return out;
+    var C=b.na(-1,.5,0),alto=(b.B[1]-b.A[1])*.62,P=[C[0],C[1]-alto],C2=cruza(C,R,b.AD,L),Q=C2&&cruza(P,R,C2,[C2[0],C2[1]+1]);
+    l(P,b.A);l(P,b.AE);if(Q){l(P,Q,"v2");l(Q,b.AD);}
+    b.jan(-1,.36,.64,.4,1);b.jan(1,.1,.32,.28,.66);b.jan(1,.42,.58,.28,1);b.jan(1,.68,.9,.28,.66);m=[.42,.9];l(m,mix(m,L,.6),"v1");l(m,mix(m,R,.6),"v2");
+  }else if(id==="canto"){
+    var q0=[.5,.2],q1=[.5,.64],para=function(v,q,x){var t=(x-v[0])/((q[0]-v[0])||1e-6);return mix(v,q,t);},xe=-.03,xd=1.03;
+    l(q0,q1);var e0=para(R,q0,xe),e1=para(R,q1,xe),d0=para(L,q0,xd),d1=para(L,q1,xd);l(q0,e0,"v2");l(q1,e1,"v2");l(q0,d0,"v1");l(q1,d1,"v1");
+    var nE=function(x,w){return mix(para(R,q0,x),para(R,q1,x),w);},nD=function(x,w){return mix(para(L,q0,x),para(L,q1,x),w);};
+    ret(nE(.12,.25),nE(.37,.25),nE(.37,.68),nE(.12,.68),"v2");l(nE(.235,.25),nE(.235,.68));ret(nD(.64,.28),nD(.82,.28),nD(.82,1),nD(.64,1),"v1");
+    for(t=1;t<6;t++){var pe=para(R,q1,.5-t*.105),pd=para(L,q1,.5+t*.105);l(pe,para(L,pe,1.05),"v1");l(pd,para(R,pd,-.05),"v2");}
+  }else if(id==="baixo"){b=caixa(.5,.12,.95,.2,.84);if(b)b.grade(7,3,3);m=[.5,1.02];l(m,mix(m,L,.6),"v1");l(m,mix(m,R,.6),"v2");}
+  else if(id==="cima"){[[.5,.5,.86,.3,.7,4],[.17,.33,.5,.03,.29,2],[.84,.35,.53,.72,.98,2],[.5,.2,.35,.37,.63,2],[.16,.77,.95,.0,.27,2],[.86,.79,.96,.75,1.0,2]].forEach(function(q){var z=caixa(q[0],q[1],q[2],q[3],q[4],true);if(z)z.grade(q[5],2,2);});}
+  return out;
+}
+var CENA_CORES={c:GUIA_CORES.c,v1:GUIA_CORES.v1,v2:GUIA_CORES.v2,v3:GUIA_CORES.v3,n:"#4a5260"};
+function desenharCena(c,x0,y0,W,H){
+  var cam={};linhasCena(CFG.guia.cena,guiaPontos()).forEach(function(q){(cam[q.k]||(cam[q.k]=[])).push(q);});
+  c.globalAlpha=.8;c.lineWidth=1.6;Object.keys(cam).forEach(function(k){c.strokeStyle=CENA_CORES[k];c.beginPath();cam[k].forEach(function(q){c.moveTo(x0+q.a[0]*W,y0+q.a[1]*H);c.lineTo(x0+q.b[0]*W,y0+q.b[1]*H);});c.stroke();});
+}
+function guiaDaCena(x){return Object.assign({},{tipo:x.tipo},x.g);}
+function miniaturaCena(x){
+  var g=x.g,ps=x.tipo==="1"?[{id:"c",x:g.c,y:g.h}]:[{id:"v1",x:g.v1,y:g.h},{id:"v2",x:g.v2,y:g.h}].concat(x.tipo==="3"?[{id:"v3",x:g.v3,y:g.v3y}]:[]),W=96,H=84,cam={},n=function(v){return v.toFixed(1);};
+  linhasCena(x.id,ps).forEach(function(q){cam[q.k]=(cam[q.k]||"")+"M"+n(q.a[0]*W)+" "+n(q.a[1]*H)+"L"+n(q.b[0]*W)+" "+n(q.b[1]*H);});
+  return '<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="M0 '+n(g.h*H)+'H'+W+'" stroke="#2a6fdb" stroke-width=".7" stroke-dasharray="3 2"/>'+Object.keys(cam).map(function(k){return '<path d="'+cam[k]+'" fill="none" stroke="'+CENA_CORES[k]+'" stroke-width=".9"/>';}).join("")+
+    ps.map(function(p){return '<circle cx="'+n(clamp(p.x*W,4,W-4))+'" cy="'+n(clamp(p.y*H,4,H-4))+'" r="3.2" fill="'+CENA_CORES[p.id]+'" stroke="#fff"/>';}).join("")+'</svg>';
+}
+function htmlCenas(){
+  return '<div class="ed-cenas" data-r="cenas"><strong>Cenários para construir</strong><p class="ed-dica">Toque em um: os pontos vão para o lugar e um exemplo aparece na folha, só como guia.</p><div class="ed-cenas-grade">'+
+    CENAS_PERSP.map(function(x){return '<button type="button" class="ed-cena-it" data-ed="cena-usar" data-cena="'+x.id+'" aria-pressed="false">'+miniaturaCena(x)+'<span>'+x.nome+'</span><small>'+(x.tipo==="1"?"1 ponto":x.tipo+" pontos")+'</small></button>';}).join("")+'</div></div>';
+}
+function usarCena(id){
+  var x=cenaPersp(id);if(!x||!S)return;Object.assign(CFG.guia,guiaDaCena(x),{persp:true,edit:false,cena:id,exemplo:true});
+  salvarEstudo();atualizarFerr();if(E.guiaPersp)E.guiaPersp.checked=true;if(E.guiaTipo)E.guiaTipo.value=x.tipo;if(ED_MOVEL.ativo)fecharPainelMovel(false);else alternarJanela("guias",false);CENA_MIN=false;encolherPersp(false);pedir(false);
+}
+var CENA_MIN=false; /* explicação recolhida: só o nome do cenário */
+function atualizarCena(){
+  var g=CFG.guia||{},x=g.persp?cenaPersp(g.cena):null;
+  qa('[data-ed="cena-usar"]').forEach(function(b){b.setAttribute("aria-pressed",String(!!x&&b.getAttribute("data-cena")===x.id));});
+  if(!E.cenaCaixa)return;E.cenaCaixa.hidden=!x;if(!x)return;
+  var h='<div class="ed-cena-cab"><strong>'+x.nome+'</strong><small>'+(x.tipo==="1"?"1 ponto":x.tipo+" pontos")+'</small><button type="button" class="ed-cena-min" data-ed="cena-min" aria-expanded="'+!CENA_MIN+'" aria-label="'+(CENA_MIN?"Mostrar":"Recolher")+' a explicação" title="'+(CENA_MIN?"Mostrar":"Recolher")+' a explicação">'+(CENA_MIN?"▴":"▾")+'</button><button type="button" data-ed="cena-fechar" aria-label="Fechar o cenário e manter os pontos" title="Fechar (os pontos ficam)">×</button></div>'+(CENA_MIN?'':'<p>'+x.txt+'</p><button type="button" class="bt mini" data-ed="cena-exemplo">'+(g.exemplo===false?"Mostrar o exemplo":"Esconder o exemplo")+'</button>');
+  if(E.cenaCaixa._h!==h){E.cenaCaixa._h=h;E.cenaCaixa.innerHTML=h;}
+}
+/* A guia vale para a página inteira ou para um painel dela (S.guiaArea). Cada painel pode ter a sua; as medidas de 0 a 1 são dentro da área.
+   GUIA_AREA só é usada enquanto comGuia() desenha ou calcula a guia de outra área. */
+var GUIA_AREA;
+function areaGuia(){return GUIA_AREA!==undefined?GUIA_AREA:(S.guiaArea||null);}
+function comGuia(g,area,fn){var a=CFG.guia,b=GUIA_AREA;CFG.guia=g;GUIA_AREA=area||null;try{return fn();}finally{CFG.guia=a;GUIA_AREA=b;}}
+function caixaGuia(){var a=areaGuia(),W=S.dim.w,H=S.dim.h;return a?{x:a.x*W,y:a.y*H,w:a.w*W,h:a.h*H}:{x:0,y:0,w:W,h:H};}
+function dentroDaArea(a,x,y){var d=false,p=a.pts;x/=S.dim.w;y/=S.dim.h;for(var i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>y)!==(p[j][1]>y)&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])d=!d;return d;}
+function quadrosDaGuia(){
+  if(!S||!S.opts||typeof S.opts.quadrosGuia!=="function")return [];
+  try{return S.opts.quadrosGuia()||[];}catch(e){return [];}
+}
+function guiaLigada(g){return !!g&&(g.persp||g.grade);}
+/* as guias das outras áreas da página, para desenhar e prender o traço em todas ao mesmo tempo */
+function atualizarGuiasOutras(){
+  if(!S||!S.painel)return;var qs=quadrosDaGuia(),at=S.guiaArea?S.guiaArea.id:null,r=[],g;S.guiaQuadros=qs;
+  if(at){S.guiaArea=qs.filter(function(q){return q.id===at;})[0]||null;if(!S.guiaArea){g=lerGuiaDe(chaveGuia(null));Object.assign(CFG.guia,g||{persp:false,grade:false,cena:""},{edit:false});at=null;}}
+  if(qs.length){if(at&&guiaLigada(g=lerGuiaDe(chaveGuia(null))))r.push({area:null,g:g});qs.forEach(function(q){if(q.id!==at&&guiaLigada(g=lerGuiaDe(chaveGuia(q))))r.push({area:q,g:g});});}
+  r.forEach(function(o){o.g.edit=false;});S.guiasOutras=r;
+}
+/* ao abrir a página: se só algum painel tem guia, a barra já começa nele */
+function iniciarAreasGuia(){
+  if(!S||S.guiasIni)return;S.guiasIni=true;S.guiaArea=null;atualizarGuiasOutras();
+  if(!guiaLigada(CFG.guia)&&S.guiasOutras.length){S.guiaArea=S.guiasOutras[0].area;Object.assign(CFG.guia,S.guiasOutras[0].g);atualizarGuiasOutras();}
+  mostrarAjustesGuia();
+}
+/* escolher um painel leva a guia para lá: da página ela muda de lugar; de outro painel, é copiada e os dois ficam com a sua */
+function mudarAreaGuia(id){
+  if(!S)return;salvarEstudo();atualizarGuiasOutras();var nova=S.guiaQuadros.filter(function(q){return q.id===id;})[0]||null,velha=S.guiaArea;
+  if((nova&&nova.id)===(velha&&velha.id)){atualizarBarraPersp();return;}
+  var atual=limparGuia(CFG.guia),g=lerGuiaDe(chaveGuia(nova));
+  if(nova&&guiaLigada(atual)&&!guiaLigada(g)){g=Object.assign({},atual);if(!velha){CFG.guia.persp=CFG.guia.grade=false;salvarEstudo();}}
+  S.guiaArea=nova;Object.assign(CFG.guia,g||Object.assign({},atual,{persp:false,grade:false,cena:""}),{edit:false});
+  salvarEstudo();mostrarAjustesGuia();S.guiaPisca=Date.now()+1100;pedir(false);setTimeout(function(){pedir(false);},1150);
+}
+function mostrarAjustesGuia(){
+  var g=CFG.guia;atualizarGuiasOutras();
+  if(E.guiaGrade)E.guiaGrade.checked=!!g.grade;if(E.guiaPersp)E.guiaPersp.checked=!!g.persp;if(E.guiaTipo)E.guiaTipo.value=g.tipo;
+  if(E.guiaOp){E.guiaOp.value=g.op;E.guiaOpV.textContent=g.op+"%";}if(E.guiaPasso){E.guiaPasso.value=g.passo||96;E.guiaPassoV.textContent=(g.passo||96)+" px";}if(E.guiaDiv){E.guiaDiv.value=g.div||12;E.guiaDivV.textContent=String(g.div||12);}
+  atualizarBarraPersp();
+}
+function atualizarAreasGuia(){
+  if(!S)return;iniciarAreasGuia();var qs=S.guiaQuadros||[],v=S.guiaArea?S.guiaArea.id:"",h='<option value="">Página inteira</option>'+qs.map(function(q){return '<option value="'+esc(String(q.id))+'">'+esc(q.nome)+'</option>';}).join("");
+  qa('[data-r="guiaOnde"],[data-r="guiaOnde2"]').forEach(function(x){if(x._h!==h){x._h=h;x.innerHTML=h;}x.value=v;});
+  qa('.ed-guia-onde').forEach(function(x){x.hidden=!qs.length;});
+}
+function comecarTocarPainel(){
+  if(!S)return;atualizarGuiasOutras();if(!S.guiaQuadros.length){aviso("Esta folha não tem painéis.");return;}
+  S.guiaTocar=!S.guiaTocar;if(S.guiaTocar&&ED_MOVEL.ativo){fecharPainelMovel(false);encolherPersp(true);}pedir(false);if(S.guiaTocar)aviso("Toque no painel que vai receber a guia. Fora dos painéis = página inteira.");
+}
+var PERSP_MIN=false;
+function encolherPersp(v){PERSP_MIN=!!v&&ED_MOVEL.ativo;atualizarBarraPersp();}
+function tocarPainelGuia(w){S.guiaTocar=false;var q=(S.guiaQuadros||[]).filter(function(a){return dentroDaArea(a,w.x,w.y);}).pop();mudarAreaGuia(q?q.id:"");if(!q)pedir(false);}
+function tirarGuia(){CFG.guia.persp=CFG.guia.grade=CFG.guia.edit=false;CFG.guia.cena="";salvarEstudo();var o=(atualizarGuiasOutras(),S.guiasOutras[0]);if(o||S.guiaArea)mudarAreaGuia(o&&o.area?o.area.id:"");else mostrarAjustesGuia();pedir(false);aviso("Guia tirada.");}
+/* onde o risco começou: a guia do painel, se ele tiver; senão, a da página */
+function guiaNoPonto(w){
+  var ls=[{area:S.guiaArea||null,g:CFG.guia}].concat(S.guiasOutras||[]).filter(function(o){return o.g.persp;});if(!w)return ls[0]||null;
+  var ord=(S.guiaQuadros||[]).map(function(q){return q.id;});
+  return ls.filter(function(o){return o.area&&dentroDaArea(o.area,w.x,w.y);}).sort(function(a,b){return ord.indexOf(b.area.id)-ord.indexOf(a.area.id);})[0]||ls.filter(function(o){return !o.area;})[0]||null;
+}
+function trilhaArea(c,a){a.pts.forEach(function(q,i){var x=S.tx+q[0]*S.dim.w*S.z,y=S.ty+q[1]*S.dim.h*S.z;if(i)c.lineTo(x,y);else c.moveTo(x,y);});c.closePath();}
+/* onde a alça aparece: no próprio ponto ou, se ele estiver fora da tela, na beirada, na direção dele */
+function guiaAlca(p){
+  var b=caixaGuia(),x=S.tx+(b.x+p.x*b.w)*S.z,y=S.ty+(b.y+p.y*b.h)*S.z,cx=S.tx+S.dim.w*S.z/2,cy=S.ty+S.dim.h*S.z/2,m=18,W=S.pw||1e9,H=S.ph||1e9;
+  var t=S.rot?rotacionarPonto(x,y,S.rot,cx,cy):{x:x,y:y},l={x:clamp(t.x,m,W-m),y:clamp(t.y,m,H-m)},fora=Math.abs(l.x-t.x)>1||Math.abs(l.y-t.y)>1;
+  if(!fora)return {x:x,y:y,fora:false};
+  var r=S.rot?rotacionarPonto(l.x,l.y,-S.rot,cx,cy):l;return {x:r.x,y:r.y,fora:true,ang:Math.atan2(y-r.y,x-r.x)};
+}
+function guiaHorizonte(){var b=caixaGuia(),x0=S.tx+b.x*S.z,x1=x0+b.w*S.z,ps=guiaPontos();ps.forEach(function(p){if(p.id==="v3")return;var x=S.tx+(b.x+p.x*b.w)*S.z;x0=Math.min(x0,x);x1=Math.max(x1,x);});return {x0:x0,x1:x1,y:S.ty+(b.y+ps[0].y*b.h)*S.z};}
+function guiaRaios(vx,vy,x0,y0,W,H,div){
+  var dentro=vx>x0&&vx<x0+W&&vy>y0&&vy<y0+H;if(dentro)return {a0:0,a1:TAU,n:div*3,folga:14};
+  var m=Math.atan2(y0+H/2-vy,x0+W/2-vx),a=0,b=0;
+  [[x0,y0],[x0+W,y0],[x0,y0+H],[x0+W,y0+H]].forEach(function(q){var d=Math.atan2(q[1]-vy,q[0]-vx)-m;while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;a=Math.min(a,d);b=Math.max(b,d);});
+  return {a0:m+a,a1:m+b,n:div+4,folga:0};
+}
+function desenharGuiasConstrucao(c){
+  S.guiaAtivaOn=guiaLigada(CFG.guia);(S.guiasOutras||[]).forEach(function(o){comGuia(o.g,o.area,function(){desenharUmaGuia(c,false);});});
+  desenharUmaGuia(c,true);
+  var vp=S.vivo&&S.vivo.persp;
+  if(vp&&vp.dir){ /* a linha que o traço está seguindo */
+    var ix=S.tx+vp.dir.ox*S.z,iy=S.ty+vp.dir.oy*S.z,lg=3*(S.dim.w+S.dim.h)*S.z;
+    c.save();c.beginPath();if(vp.area)trilhaArea(c,vp.area);else c.rect(S.tx,S.ty,S.dim.w*S.z,S.dim.h*S.z);c.clip();c.globalAlpha=.75;c.strokeStyle=vp.dir.cor;c.lineWidth=1.5;c.setLineDash([6,4]);
+    c.beginPath();c.moveTo(ix-vp.dir.dx*lg,iy-vp.dir.dy*lg);c.lineTo(ix+vp.dir.dx*lg,iy+vp.dir.dy*lg);c.stroke();c.restore();
+  }
+  if(S.guiaTocar)(S.guiaQuadros||[]).forEach(function(q){
+    c.save();c.beginPath();trilhaArea(c,q);c.globalAlpha=.14;c.fillStyle="#2a6fdb";c.fill();c.globalAlpha=1;c.strokeStyle="#2a6fdb";c.lineWidth=2;c.stroke();
+    var x=S.tx+(q.x+q.w/2)*S.dim.w*S.z,y=S.ty+(q.y+q.h/2)*S.dim.h*S.z;c.beginPath();c.arc(x,y,17,0,TAU);c.fillStyle="#2a6fdb";c.fill();c.fillStyle="#fff";c.font="700 15px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(q.nome.replace(/\D+/g,""),x,y+1);c.restore();
+  });
+  else if(S.guiaArea&&(S.guiaPisca>Date.now()||CFG.guia.edit)){c.save();c.beginPath();trilhaArea(c,S.guiaArea);c.strokeStyle="#2a6fdb";c.lineWidth=3;c.globalAlpha=.9;c.stroke();if(S.guiaPisca>Date.now()){c.globalAlpha=.12;c.fillStyle="#2a6fdb";c.fill();}c.restore();}
+}
+function desenharUmaGuia(c,ativa){
+  var g=CFG.guia||{};if(!g.grade&&!g.persp)return;
+  var area=areaGuia(),b=caixaGuia(),x0=S.tx+b.x*S.z,y0=S.ty+b.y*S.z,W=b.w*S.z,H=b.h*S.z,op=clamp((+g.op||35)/100,.08,.8),k,a,preso=!!area&&!(ativa&&g.edit);
+  c.save();c.save();c.beginPath();
+  if(area)trilhaArea(c,area);else{c.rect(x0,y0,W,H);(!ativa&&S.guiaAtivaOn?[S.guiaArea]:[]).concat((S.guiasOutras||[]).map(function(o){return o.area;})).forEach(function(q){if(q)trilhaArea(c,q);});}
+  if(area)c.clip();else c.clip("evenodd");c.lineWidth=1;
+  if(g.grade){
+    var passo=(+g.passo||96)*S.z;while(passo<10)passo*=2;
+    c.globalAlpha=g.persp?op*.6:op;c.strokeStyle=g.persp?"#7a869c":"#2a6fdb";c.beginPath();
+    for(k=1;k*passo<W;k++){c.moveTo(x0+k*passo,y0);c.lineTo(x0+k*passo,y0+H);}
+    for(k=1;k*passo<H;k++){c.moveTo(x0,y0+k*passo);c.lineTo(x0+W,y0+k*passo);}
+    c.stroke();
+  }
+  if(!g.persp){c.restore();c.restore();return;}
+  var ps=guiaPontos(),div=clamp(+g.div||12,4,24),hz=guiaHorizonte(),cena=g.exemplo!==false&&!!cenaPersp(g.cena);
+  c.globalAlpha=Math.min(.95,op*(cena?.5:1.2));
+  ps.forEach(function(p){
+    var vx=x0+p.x*W,vy=y0+p.y*H,r=guiaRaios(vx,vy,x0,y0,W,H,div),L=Math.hypot(vx-x0-W/2,vy-y0-H/2)+W+H;
+    c.strokeStyle=GUIA_CORES[p.id];c.beginPath();
+    for(k=0;k<=r.n;k++){a=r.a0+(r.a1-r.a0)*k/r.n;c.moveTo(vx+Math.cos(a)*r.folga,vy+Math.sin(a)*r.folga);c.lineTo(vx+Math.cos(a)*L,vy+Math.sin(a)*L);}
+    c.stroke();
+  });
+  if(cena)desenharCena(c,x0,y0,W,H);
+  if(!preso)c.restore();
+  /* num painel, o horizonte e os pontos só passam da borda enquanto são movidos */
+  c.globalAlpha=Math.min(1,op+.45);c.strokeStyle="#2a6fdb";c.lineWidth=g.edit?2.5:1.5;c.beginPath();c.moveTo(hz.x0,hz.y);c.lineTo(hz.x1,hz.y);c.stroke();
+  if(g.edit)[x0+W*.14,x0+W*.86].forEach(function(x){c.globalAlpha=1;c.fillStyle="#2a6fdb";c.strokeStyle="#fff";c.lineWidth=2;c.beginPath();c.rect(x-5,hz.y-10,10,20);c.fill();c.stroke();});
+  ps.forEach(function(p){
+    var q=guiaAlca(p);if(q.fora&&!g.edit)return;var r=g.edit?10:5;
+    c.globalAlpha=g.edit?1:Math.min(1,op+.45);c.fillStyle=GUIA_CORES[p.id];c.strokeStyle="#fff";c.lineWidth=2;
+    if(q.fora){c.save();c.translate(q.x,q.y);c.rotate(q.ang);c.beginPath();c.moveTo(14,0);c.lineTo(-8,-11);c.lineTo(-8,11);c.closePath();c.fill();c.stroke();c.restore();}
+    else{c.beginPath();c.arc(q.x,q.y,r,0,TAU);c.fill();c.stroke();}
+  });
+  if(preso)c.restore();
   c.restore();
-}function guiaHit(sx,sy){var g=CFG.guia||{};if(!g.edit||!g.persp)return null;var W=S.dim.w*S.z,H=S.dim.h*S.z,x0=S.tx,y0=S.ty;for(var p of guiaPontos()){var px=x0+p.x*W,py=y0+p.y*H;if(Math.hypot(sx-px,sy-py)<14)return p.id;}return null;}
+}
+function guiaHit(sx,sy,toque){
+  var g=CFG.guia||{};if(!g.edit||!g.persp)return null;var id=null,perto=toque?28:16;
+  guiaPontos().forEach(function(p){var q=guiaAlca(p),d=Math.hypot(sx-q.x,sy-q.y);if(d<perto){perto=d;id=p.id;}});if(id)return id;
+  var h=guiaHorizonte();return Math.abs(sy-h.y)<(toque?18:9)&&sx>h.x0-20&&sx<h.x1+20?"h":null;
+}
+/* os pontos do horizonte andam só para os lados; a linha sobe e desce; o 3º ponto é solto */
+function moverGuia(d,w){
+  var g=CFG.guia,b=caixaGuia(),dx=(w.x-d.x)/b.w,dy=(w.y-d.y)/b.h;
+  if(d.id==="h")g.h=clamp(d.g.h+dy,-1,2);
+  else if(d.id==="c")g.c=clamp(d.g.c+dx,-3,4);
+  else if(d.id==="v1")g.v1=clamp(d.g.v1+dx,-3,g.v2-.1);
+  else if(d.id==="v2")g.v2=clamp(d.g.v2+dx,g.v1+.1,4);
+  else if(d.id==="v3"){g.v3=clamp(d.g.v3+dx,-3,4);g.v3y=clamp(d.g.v3y+dy,-3,4);}
+}
+/* traço preso: vale para lápis, canetas e pincéis; borracha, esfumar, aerógrafo e decorações continuam livres */
+function perspParaTraco(id,B,w){
+  var o=guiaNoPonto(w),g=o&&o.g;if(!g||!g.persp||g.prende===false||!B||B.borracha)return null;
+  if(id==="aerografo"||B.familia==="aero"||["esfumar","borrachaMacia","decoracao"].indexOf(B.tipo)>-1)return null;
+  return {ini:null,ult:null,dir:null,pts:null,g:g,area:o.area};
+}
+/* escolhe a linha do risco: a de um ponto de fuga, a vertical (1 e 2 pontos) ou a horizontal (1 ponto).
+   Vence a mais parecida com o movimento; se duas quase empatam, a do ponto para onde a mão vai e a que já estava em uso. */
+function direcaoPersp(x0,y0,x,y,atual){
+  var b=caixaGuia();
+  var tipo=String(CFG.guia.tipo||"1"),mx=x-x0,my=y-y0,m=Math.hypot(mx,my)||1,op=[],junto=null;
+  guiaPontos().forEach(function(p){
+    var dx=b.x+p.x*b.w-x0,dy=b.y+p.y*b.h-y0,d=Math.hypot(dx,dy);
+    if(d<14/S.z)junto={ox:x0+dx,oy:y0+dy,dx:mx/m,dy:my/m,cor:GUIA_CORES[p.id]}; /* saindo do próprio ponto: qualquer direção serve */
+    else op.push({id:p.id,ox:x0,oy:y0,dx:dx/d,dy:dy/d,cor:GUIA_CORES[p.id]});
+  });
+  if(junto)return junto;
+  if(tipo!=="3")op.push({id:"y",ox:x0,oy:y0,dx:0,dy:1,cor:"#5b6472"});if(tipo==="1")op.push({id:"x",ox:x0,oy:y0,dx:1,dy:0,cor:"#5b6472"});
+  op.forEach(function(o){var k=(o.dx*mx+o.dy*my)/m;o.nota=Math.acos(Math.min(1,Math.abs(k)))*180/Math.PI-(k>0&&o.id.charAt(0)!=="x"&&o.id!=="y"?3:0)-(atual&&atual.id===o.id?2:0);});
+  return op.reduce(function(a,b){return b.nota<a.nota?b:a;});
+}
+/* no começo do risco, a escolha é revista: se a mão mostra que ia para outro ponto, o traço é refeito na linha certa */
+function reverPersp(vv,x,y){
+  var q=vv.persp;if(!q.pts)return;if(Math.hypot(x-q.ini.x,y-q.ini.y)*S.z>PERSP_REVER){q.pts=null;return;}
+  if(Math.hypot(x-q.ini.x,y-q.ini.y)*S.z<PERSP_IMA)return;
+  var n=comGuia(q.g,q.area,function(){return direcaoPersp(q.ini.x,q.ini.y,x,y,q.dir);});if(n.id?n.id===q.dir.id:n.dx*q.dir.dx+n.dy*q.dir.dy>.9997)return;
+  var ps=q.pts;q.dir=n;q.pts=null;reiniciarTraco(vv);ps.forEach(function(k){addPonto(vv,k.x,k.y,k.p,k.t);});q.pts=ps;
+}
+function reiniciarTraco(vv){
+  vv.cx.setTransform(1,0,0,1,0,0);vv.cx.clearRect(0,0,S.dim.w,S.dim.h);vv.bb={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};
+  vv.ult=vv.alvo=vv.pv=null;vv.falta=0;vv.dir=0;vv.tempoEntrada=undefined;if(vv.traco){vv.traco.d=0;vv.traco.lx=vv.traco.ly=null;vv.traco.marcas=[];}
+  S.sujoView=true;
+}
+function projetarPersp(d,x,y){var t=(x-d.ox)*d.dx+(y-d.oy)*d.dy;return {x:d.ox+t*d.dx,y:d.oy+t*d.dy};}
+/* espera o risco andar um pouco para saber a direção; devolve false enquanto não sabe */
+function decidirPersp(vv,x,y,p,tempo,ja){
+  var q=vv.persp;if(!q.ini){q.ini=q.ult={x:x,y:y,p:p,t:tempo};return false;}
+  q.ult={x:x,y:y,p:p,t:tempo};if(!ja&&Math.hypot(x-q.ini.x,y-q.ini.y)*S.z<PERSP_IMA)return false;
+  q.dir=comGuia(q.g,q.area,function(){return direcaoPersp(q.ini.x,q.ini.y,x,y);});addPonto(vv,q.ini.x,q.ini.y,q.ini.p,q.ini.t);q.pts=[q.ini];return true;
+}
+/* risco curto que terminou antes de decidir: um toque vira ponto; um risquinho segue a linha mais próxima */
+function fecharPersp(vv){
+  var q=vv.persp;if(!q||q.dir||!q.ini)return;var u=q.ult;
+  if(Math.hypot(u.x-q.ini.x,u.y-q.ini.y)*S.z<2){vv.persp=null;addPonto(vv,q.ini.x,q.ini.y,Math.max(q.ini.p,u.p),q.ini.t);return;}
+  decidirPersp(vv,u.x,u.y,u.p,u.t,true);addPonto(vv,u.x,u.y,u.p,u.t);
+}
+function atualizarBarraPersp(){
+  atualizarAreasGuia();atualizarCena();if(E.perspBarra){E.perspBarra.classList.toggle("encolhida",PERSP_MIN&&ED_MOVEL.ativo);if(E.perspAbrir)E.perspAbrir.textContent=(CFG.guia&&CFG.guia.edit?"Movendo os pontos":"Perspectiva")+" ▴";}
+  var g=CFG.guia||{};if(E.perspBarra)E.perspBarra.hidden=!g.persp&&!(S&&(S.guiaArea||(S.guiasOutras||[]).length));if(E.guiaPrende)E.guiaPrende.checked=g.prende!==false;
+  qa('[data-ed="persp-prender"]').forEach(function(b){b.setAttribute("aria-pressed",String(!!g.persp&&g.prende!==false));});
+  qa('[data-ed="guias-editar"]').forEach(function(b){b.setAttribute("aria-pressed",String(!!g.persp&&!!g.edit));});
+}
+function alternarPrenderPersp(v){
+  var g=CFG.guia,ligada=!!g.persp;g.prende=typeof v==="boolean"?v:!ligada||g.prende===false;if(!ligada&&g.prende){g.persp=true;if(E.guiaPersp)E.guiaPersp.checked=true;}
+  salvarEstudo();atualizarBarraPersp();pedir(false);
+  aviso(g.prende?"Traço preso: o risco segue os pontos de fuga.":"Traço livre: as linhas são só um guia.");
+}
 function guiasSim(c){
   if(!CFG.sim) return;
   var W=S.dim.w*S.z, H=S.dim.h*S.z, x0=S.tx, y0=S.ty, cx=x0+W/2, cy=y0+H/2;
@@ -9354,16 +9685,19 @@ function girarFolha(graus){ if(!S) return; S.rot=(S.rot+(graus||90)*Math.PI/180)
 function onDown(e){
   if(!S||S.carregando||S.fechando||S.editandoPagina) return;
   var p=ptoPalco(e);
-  var q=telaSemRotacao(p.x,p.y), gh=guiaHit(q.x,q.y);
-  if(gh){E.over.setPointerCapture(e.pointerId);S.guiaDrag={id:gh,pid:e.pointerId};return;}
+  var q=telaSemRotacao(p.x,p.y);
   E.over.setPointerCapture(e.pointerId);
   S.ptrs[e.pointerId]={x:p.x,y:p.y}; S.nptr=Object.keys(S.ptrs).length;
-  if(S.nptr===2){ S.toqueQuadro=null; iniciarGesto(); if(!(S.vivo&&S.vivo.edit)) cancelarTraco(); cancelarCorte(); S.selOp=null; S.balOp=null; S.reguaDrag=null; S.opArr=null; return; }
+  if(S.nptr===2){ if(S.guiaDrag){Object.assign(CFG.guia,S.guiaDrag.g);S.guiaDrag=null;} S.toqueQuadro=null; iniciarGesto(); if(!(S.vivo&&S.vivo.edit)) cancelarTraco(); cancelarCorte(); S.selOp=null; S.balOp=null; S.reguaDrag=null; S.opArr=null; return; }
   if(S.nptr>2) return;
   if(e.pointerType==="mouse"&&e.button>1) return;
   if((e.pointerType==="mouse"&&e.button===1)||S.espaco||(S.ferr==="mao"&&!S.cortando)){
     S.pan={x:p.x,y:p.y,tx:S.tx,ty:S.ty}; E.over.style.cursor="grabbing"; return;
   }
+  if(ED_MOVEL.ativo&&!PERSP_MIN&&E.perspBarra&&!E.perspBarra.hidden)encolherPersp(true);
+  if(S.guiaTocar){tocarPainelGuia(paraObra(p.x,p.y));return;}
+  var gh=guiaHit(q.x,q.y,e.pointerType==="touch");
+  if(gh){var gw=paraObra(p.x,p.y);S.guiaDrag={id:gh,pid:e.pointerId,x:gw.x,y:gw.y,g:Object.assign({},CFG.guia)};return;}
   if(S.cortando){ cortarDown(q,e); return; }
   var w=paraObra(p.x,p.y);
   if(S.ctxBruto){var qv=quadroVizinhoEm(w);if(qv){S.toqueQuadro={id:qv.id,pid:e.pointerId,x:p.x,y:p.y};return;}}
@@ -9390,7 +9724,7 @@ function onDown(e){
 function onMove(e){
   if(!S) return;
   var rc=E.palco.getBoundingClientRect(),p=ptoPalco(e,rc);
-  if(S.guiaDrag&&S.guiaDrag.pid===e.pointerId){var gw=paraObra(p.x,p.y),gg=CFG.guia;if(S.guiaDrag.id==="v3"){gg.v3=clamp(gw.x/S.dim.w,.02,.98);gg.v3y=clamp(gw.y/S.dim.h,.02,.98);}else{gg.h=clamp(gw.y/S.dim.h,.05,.95);if(S.guiaDrag.id==="v1")gg.v1=clamp(gw.x/S.dim.w,.02,.98);if(S.guiaDrag.id==="v2")gg.v2=clamp(gw.x/S.dim.w,.02,.98);}salvarEstudo();pedir(false);return;}
+  if(S.guiaDrag&&S.guiaDrag.pid===e.pointerId){moverGuia(S.guiaDrag,paraObra(p.x,p.y));pedir(false);return;}
   var q=telaSemRotacao(p.x,p.y), ow=paraObra(p.x,p.y);
   S.cursor=q;
   S.coordPendente=Math.round(ow.x)+", "+Math.round(ow.y)+" px";
@@ -9421,8 +9755,8 @@ function onMove(e){
 }
 function onUp(e){
   if(!S) return;
-  if(S.guiaDrag&&S.guiaDrag.pid===e.pointerId){S.guiaDrag=null;pedir(false);return;}
   delete S.ptrs[e.pointerId]; S.nptr=Object.keys(S.ptrs).length;
+  if(S.guiaDrag&&S.guiaDrag.pid===e.pointerId){S.guiaDrag=null;salvarEstudo();pedir(false);return;}
   if(S.toqueQuadro&&S.toqueQuadro.pid===e.pointerId){ var tq=S.toqueQuadro.id; S.toqueQuadro=null; trocarParaQuadro(tq); return; }
   if(S.reguaDrag&&S.reguaDrag.pid===e.pointerId){S.reguaDrag=null;pedir(false);return;}
   if(S.gesto){ if(S.nptr<2) S.gesto=null; return; }
@@ -9500,7 +9834,7 @@ function nomeFerr(n){
 }
 function atualizarFerr(){
   var n=S.ferr, B=PINCEIS[n], F=!!FORMAS[n];
-  atualizarBlocoManga();
+  atualizarBlocoManga();atualizarBarraPersp();
   $ed.classList.toggle("sem-roda",n==="selecionar"||n==="balao"||n==="mao"||!!(B&&(B.borracha||B.tipo==="esfumar")));
   $ed.classList.toggle("sem-tamanho",!B&&!F);
   qa("[data-ferr]").forEach(function(b){ b.classList.toggle("forte",b.getAttribute("data-ferr")===n); });
@@ -12439,7 +12773,7 @@ function atualizarPaginaNoEditor(res,b,limpar,limparPainel){
   s.revisaoPagina=revisao;
   Promise.resolve(montar()).then(function(base){
     if(S!==s||s.revisaoPagina!==revisao) return;
-    if(base) s.fundo=base;
+    if(base){s.fundo=base;if(S===s&&S.guiasIni){salvarEstudo();mostrarAjustesGuia();}}
     pedir(true);
   }).catch(function(err){
     console.error("atualizar página:",err);
@@ -12603,8 +12937,17 @@ case "pdf": exportarPDF(b); break;
 case "folha-tamanho": abrirJanelaFolha(); break;
 case "folha-fechar": fecharJanelaFolha(); break;
 case "folha-aplicar-papel": case "folha-aplicar-lados": case "folha-ocupar": confirmarAcaoFolha(n,b); break;
-    case "guias-editar": CFG.guia.edit=!CFG.guia.edit; salvarEstudo(); pedir(false); aviso(CFG.guia.edit?"Arraste os pontos azuis na folha.":"Movimentação das guias desativada."); break;
-    case "guias-reset": CFG.guia.h=.42; CFG.guia.v1=.18; CFG.guia.v2=.82; CFG.guia.v3=.5; CFG.guia.v3y=.08; CFG.guia.passo=96; CFG.guia.div=12; salvarEstudo(); atualizarFerr(); pedir(false); break;
+    case "guias-editar": CFG.guia.edit=!(CFG.guia.edit&&CFG.guia.persp); if(CFG.guia.edit&&!CFG.guia.persp){CFG.guia.persp=true;if(E.guiaPersp)E.guiaPersp.checked=true;} salvarEstudo(); atualizarBarraPersp(); pedir(false); aviso(CFG.guia.edit?"Arraste os pontos para os lados e a linha do horizonte para cima ou para baixo.":"Pontos parados no lugar."); break;
+    case "persp-prender": alternarPrenderPersp(); break;
+    case "persp-abrir": encolherPersp(false); break;
+    case "guia-tocar": comecarTocarPainel(); break;
+    case "guia-tirar": tirarGuia(); break;
+    case "cenarios": abrirGuiasConstrucao(); if(E.cenas)E.cenas.scrollIntoView({block:"nearest"}); break;
+    case "cena-usar": usarCena(b&&b.getAttribute("data-cena")); break;
+    case "cena-exemplo": CFG.guia.exemplo=CFG.guia.exemplo===false; salvarEstudo(); atualizarCena(); pedir(false); break;
+    case "cena-min": CENA_MIN=!CENA_MIN; atualizarCena(); break;
+    case "cena-fechar": CFG.guia.cena=""; salvarEstudo(); atualizarCena(); pedir(false); break;
+    case "guias-reset": Object.assign(CFG.guia,{h:CFG.guia.tipo==="3"?.62:.42,c:.5,v1:-.32,v2:1.32,v3:.5,v3y:-.3,passo:96,div:12,cena:""}); salvarEstudo(); atualizarFerr(); pedir(false); break;
     case "img-importar": if(E.imagemArquivo) E.imagemArquivo.click(); break;
     case "img-editar": editarCamadaImagem(); break;
     case "img-converter-ferr": transformarFotoDesenho("ferramenta",CFG.imgFerr); break;
@@ -12926,9 +13269,11 @@ function ligarEventos(){
     else if(r==="sim"){ CFG.sim=t.value; E.simNBox.classList.toggle("oculto",t.value!=="r"); pedir(false); }
     else if(r==="balTxt"||r==="balFs") fecharEdicaoBal();
 
-    else if(r==="guiaGrade"){CFG.guia.grade=t.checked;salvarEstudo();pedir(false);}
-    else if(r==="guiaPersp"){CFG.guia.persp=t.checked;salvarEstudo();pedir(false);}
-    else if(r==="guiaTipo"){CFG.guia.tipo=t.value;salvarEstudo();pedir(false);}
+    else if(r==="guiaGrade"){CFG.guia.grade=t.checked;salvarEstudo();atualizarBarraPersp();pedir(false);}
+    else if(r==="guiaPersp"){CFG.guia.persp=t.checked;if(!t.checked)CFG.guia.edit=false;salvarEstudo();atualizarBarraPersp();pedir(false);if(t.checked)aviso(CFG.guia.prende!==false?"Perspectiva ligada: o traço segue os pontos. Para riscar livre, desligue “Traço preso”.":"Perspectiva ligada.");}
+    else if(r==="guiaPrende"){alternarPrenderPersp(t.checked);}
+    else if(r==="guiaOnde"||r==="guiaOnde2")mudarAreaGuia(t.value);
+    else if(r==="guiaTipo"){CFG.guia.tipo=t.value;CFG.guia.cena="";salvarEstudo();atualizarCena();pedir(false);}
     else if(r==="cOp"&&S.propIni){
       var ini=S.propIni; S.propIni=null;
       var L=porId(ini.id); if(!L) return;
@@ -15532,9 +15877,9 @@ function preferenciasParaImportacao(lista){
       return (idsPinceis.indexOf(id)>=0||idsFormas.indexOf(id)>=0)&&numerosOpcionais(v[id],["tam","op","estab","fluxo","dureza","textura","dispersao","espacamento","angulo","fixa","veloc","afIni","afFim"]);
     });
     if(chave==="mesa.ed.favoritos")return Array.isArray(v)&&v.length<=6&&v.every(function(id){return typeof id==="string"&&(idsPinceis.indexOf(id)>=0||idsFormas.indexOf(id)>=0);});
-    if(chave==="mesa.ed.guia")return booleanosOpcionais(v,["grade","persp","edit"])&&enumOpcional(v,"tipo",["1","2","3"])&&
-      faixaOpcional(v,"op",10,80)&&faixaOpcional(v,"passo",24,240)&&faixaOpcional(v,"div",4,24)&&faixaOpcional(v,"h",.05,.95)&&
-      ["v1","v2","v3","v3y"].every(function(k){return faixaOpcional(v,k,.02,.98);});
+    if(chave==="mesa.ed.guia")return booleanosOpcionais(v,["grade","persp","edit","prende","exemplo"])&&(!propria(v,"cena")||(typeof v.cena==="string"&&/^[a-z]{0,12}$/.test(v.cena)))&&enumOpcional(v,"tipo",["1","2","3"])&&
+      faixaOpcional(v,"op",10,80)&&faixaOpcional(v,"passo",24,240)&&faixaOpcional(v,"div",4,24)&&faixaOpcional(v,"h",-1,2)&&faixaOpcional(v,"nv",1,99)&&
+      ["c","v1","v2","v3","v3y"].every(function(k){return faixaOpcional(v,k,-3,4);});
     if(chave==="mesa.ed.manequim")return numerosOpcionais(v,["angulo","escala","opacidade"])&&(!propria(v,"pose")||(typeof v.pose==="string"&&v.pose.trim().length>0&&v.pose.length<=160));
     if(chave==="mesa.ed.interface.v1")return booleanosOpcionais(v,["esq","dir","estudio","bolsa","favAba"])&&corOpcional(v,"entorno")&&(!propria(v,"ocultas")||(Array.isArray(v.ocultas)&&v.ocultas.length<=300&&v.ocultas.every(function(x){return typeof x==="string"&&/^[gfa]:[\w-]{1,60}$/.test(x);})))&&(!propria(v,"bolsaItens")||(Array.isArray(v.bolsaItens)&&v.bolsaItens.length<=300&&v.bolsaItens.every(function(x){return typeof x==="string"&&/^[fa]:[\w-]{1,60}$/.test(x);})));
     if(chave==="mesa.ed.paineis")return objeto(v)&&Object.keys(v).every(function(id){
@@ -17754,6 +18099,17 @@ function razaoQuadroPainel(pg,pn){
   return fw>4&&fh>4?fw/fh:0;
 }
 /* etapa 122: a página composta (com a arte da página) e a posição de cada quadro nela, para o editor do quadro */
+/* etapa 141: lugar e contorno de cada painel na página, de 0 a 1 (de baixo para cima na pilha) */
+function quadrosGuiaPagina(pg){
+  var W=1000,H=1400,lst=pg.paineis||[],cels=celulasPagina(pg,lst.length),r=[];
+  for(var i=0;i<lst.length&&i<cels.length;i++){
+    var c=cels[i],f=retanguloQuadro(pg,c,W,H),fm=formaPainel(lst[i])||[0,0,1,0,1,1,0,1],a=(+c.angulo||0)*Math.PI/180,mx=f.x+f.w/2,my=f.y+f.h/2,pts=[];if(f.w<4||f.h<4)continue;
+    for(var j=0;j<fm.length;j+=2){var x=f.x+fm[j]*f.w-mx,y=f.y+fm[j+1]*f.h-my;pts.push([(mx+x*Math.cos(a)-y*Math.sin(a))/W,(my+x*Math.sin(a)+y*Math.cos(a))/H]);}
+    var xs=pts.map(function(q){return q[0];}),ys=pts.map(function(q){return q[1];}),x0=Math.min.apply(null,xs),y0=Math.min.apply(null,ys);
+    r.push({id:lst[i].id,nome:"Painel "+(i+1),x:x0,y:y0,w:Math.max.apply(null,xs)-x0,h:Math.max.apply(null,ys)-y0,pts:pts,z:c.z||i+1});
+  }
+  return r.sort(function(p,q){return p.z-q.z;});
+}
 function contextoQuadroPagina(pg,pn){
   var W=1143,H=Math.round(W*7/5),k=W/PAG_REF,ins=calhaPagina(pg)/2*k,lst=pg.paineis||[],cels=celulasPagina(pg,lst.length),quadro=null,viz=[];
   for(var i=0;i<lst.length&&i<cels.length;i++){
@@ -17883,6 +18239,7 @@ function abrirEditorCapitulo(indice,iniciarPaineis){
           abrirEscolhaQtd(ancora,function(n){ receber({quantidade:n}); });
         }
       },
+      quadrosGuia:function(){ return quadrosGuiaPagina(pg); },
       refazerFundoPagina:function(){ return compPagina(pg,1143,true); },
       editarPagina:function(tipo,valor){
         if(!doc||doc.paginas[ip]!==pg)return false;
