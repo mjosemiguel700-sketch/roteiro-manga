@@ -45,7 +45,7 @@
   --anil:#333333;
   --fraco:#6A6F78;
   --sombra:rgba(20,25,40,.14);
-  --destaque:#3557D6;
+  --destaque:#3557D6; --sobre-destaque:#fff;
   --destaque-claro:#EBEFFC;
   --raio:12px;
   --mincho:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
@@ -59,7 +59,7 @@
   :root:not([data-theme="light"]){
     --tinta:#ECEDEF; --papel:#141517; --papel-2:#1E2023; --calha:#2E3136;
     --selo:#FFFFFF; --anil:#CFCFCF; --fraco:#9A9FA8; --sombra:rgba(0,0,0,.45);
-    --destaque:#7D97F2; --destaque-claro:#232A44;
+    --destaque:#7D97F2; --destaque-claro:#232A44; --sobre-destaque:#10131F;
   }
 }
 :root[data-theme="light"]{color-scheme:light}
@@ -67,7 +67,7 @@
   color-scheme:dark;
   --tinta:#ECEDEF; --papel:#141517; --papel-2:#1E2023; --calha:#2E3136;
   --selo:#FFFFFF; --anil:#CFCFCF; --fraco:#9A9FA8; --sombra:rgba(0,0,0,.45);
-  --destaque:#7D97F2; --destaque-claro:#232A44;
+  --destaque:#7D97F2; --destaque-claro:#232A44; --sobre-destaque:#10131F;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
@@ -150,6 +150,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ed .ed-persp .bt{white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.18)}
 .ed-mobile-ui .ed-persp .bt{min-height:36px}
 .ed .ed-guia-onde{display:flex;align-items:center;gap:6px;font-size:12.5px}.ed .ed-guia-onde[hidden]{display:none}.ed .ed-guia-onde select{flex:1 1 auto;min-width:0}
+.ed .ed-m3d-posar:not([hidden])~.ed-persp{display:none}
+.ed .ed-m3d-posar{width:min(660px,calc(100% - 16px));box-sizing:border-box}.ed.ed-mobile-ui .ed-m3d-posar{flex-wrap:wrap;justify-content:center}.ed.ed-mobile-ui .ed-m3d-posar .ed-m3d-posar-curto{flex:1 0 100%;text-align:center}
+.ed [data-ed="m3d-encaixar"][aria-pressed="true"]{background:var(--e-at,#dbe8ff);border-color:currentColor;font-weight:700}
+.ed .ed-tools-seta{position:sticky;z-index:3;flex:0 0 26px;width:40px;height:26px;display:grid;place-items:center;padding:0;border:1px solid var(--e-bd);border-radius:9px;background:var(--e-bg);color:var(--e-acb);font-size:15px;line-height:1;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.ed .ed-tools-seta[hidden]{display:none}.ed .ed-tools-seta.sobe{top:0}.ed .ed-tools-seta.desce{bottom:0}.ed .ed-tools-seta:hover{background:var(--e-ac)}
+@media (max-height:820px){.ed:not(.ed-mobile-ui) .ed-tools{gap:1px;padding-top:4px;padding-bottom:4px}.ed:not(.ed-mobile-ui) .ed-tools .ed-tb{height:34px;flex-basis:34px}.ed:not(.ed-mobile-ui) .ed-tools .ed-sep{margin:2px 0}}
 .ed .ed-persp-abrir{display:none}.ed .ed-persp.encolhida>*{display:none}.ed .ed-persp.encolhida>.ed-persp-abrir{display:inline-flex;align-items:center}
 .ed:not(.ed-mobile-ui) .ed-persp>.bt{padding-left:9px;padding-right:9px}.ed:not(.ed-mobile-ui) .ed-persp{gap:5px;max-width:300px}
 .ed .ed-persp .ed-guia-onde{flex:1 0 100%;box-sizing:border-box;margin:0;padding:3px 4px 3px 10px;border-radius:8px;border:1px solid var(--e-bd);background:rgba(255,255,255,.96);color:#1b2432}
@@ -161,6 +167,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ed .ed-cena-cab .ed-cena-min{margin-left:auto}.ed .ed-cena-cab button{min-width:30px;min-height:30px;border:0;background:none;color:inherit;font-size:18px;cursor:pointer}
 .ed .ed-cena .p-c,.ed .ed-cena .p-v1{color:#1f5dc0}.ed .ed-cena .p-v2{color:#b62d62}.ed .ed-cena .p-v3{color:#167a4c}
 .ed .ed-cenas{margin:8px 0;padding-top:8px;border-top:1px solid var(--e-bd);font-size:12px}
+.ed .ed-cena-op{display:flex;align-items:center;gap:7px;margin-top:8px}.ed .ed-cena-op input{flex:1 1 auto;min-width:0}.ed .ed-cena-opv{min-width:36px;text-align:right}.ed .ed-persp .ed-cena .ed-cena-op input[type="range"]{accent-color:#2f55d4;color-scheme:light}
+.ed-mobile-ui .ed-cena-op input{min-height:32px}
+.ed .ed-cenas .ed-lin{margin-top:8px}
 .ed .ed-cenas .ed-dica{margin:3px 0 7px}
 .ed .ed-cenas-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
 .ed .ed-cena-it{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border:1px solid var(--e-bd);border-radius:7px;background:#fff;color:#1b2432;font:inherit;font-size:11px;line-height:1.2;text-align:center;cursor:pointer}
@@ -221,7 +230,14 @@ body.nota-lightbox-aberta{overflow:hidden}
   border-radius:999px;padding:6px 13px;font-size:13px;font-weight:500;cursor:pointer;
 }
 .bt:hover{border-color:var(--fraco);background:var(--papel-2)}
-.bt.forte{background:var(--destaque);color:#fff;border-color:var(--destaque);font-weight:600}
+.aviso-desfazer{position:fixed;left:0;right:0;bottom:76px;z-index:400;width:fit-content;max-width:min(460px,92vw);margin:0 auto;display:flex;align-items:center;gap:14px;padding:9px 10px 9px 16px;border-radius:999px;background:#1C1E22;color:#fff;font-size:14px;box-shadow:0 6px 22px rgba(0,0,0,.3)}
+.aviso-desfazer.oculto{display:none}
+.aviso-desfazer button{min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:#fff;color:#1C1E22;font:inherit;font-weight:700;cursor:pointer}
+.aba-dupla{max-width:min(440px,92vw);padding:24px;border:1px solid var(--calha);border-radius:16px;background:var(--papel);color:var(--tinta);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.aba-dupla::backdrop{background:rgba(20,22,28,.6);backdrop-filter:blur(3px)}
+.aba-dupla h2{margin:0 0 8px;font-size:20px}.aba-dupla p{margin:0 0 12px;line-height:1.5}.aba-dupla-msg:empty{display:none}.aba-dupla-msg{font-weight:600}
+.aba-dupla-acoes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:6px}.aba-dupla-acoes .bt{min-height:40px}
+.bt.forte{background:var(--destaque);color:var(--sobre-destaque);border-color:var(--destaque);font-weight:600}
 .bt.forte:hover{opacity:1;filter:brightness(1.07);background:var(--destaque)}
 .bt.mini{padding:3px 10px;font-size:12px;line-height:1.5}
 .bt.risco{color:var(--selo);font-weight:700}
@@ -1001,7 +1017,7 @@ body.ed-aberto{overflow:hidden}
 .rot-cartao.sel{border-color:var(--destaque);box-shadow:inset 3px 0 0 var(--destaque)}
 .rot-cab{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .rot-cab .num{border:0;border-radius:4px;cursor:pointer}
-.rot-cartao.sel .num{background:var(--destaque);color:#fff}
+.rot-cartao.sel .num{background:var(--destaque);color:var(--sobre-destaque)}
 .rot-resumo{flex:1 1 0;min-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--fraco)}
 .rot-cab .bt-texto{padding:4px 8px;font-size:13px}
 .rot-cab [aria-expanded="true"]{color:var(--destaque);font-weight:600}
@@ -1539,7 +1555,7 @@ body.na-entrada .barra .marca-topo{display:flex}
   .nav-baixo{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--papel) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--calha);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
   .nav-baixo button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:11.5px;font-weight:500;color:var(--fraco);cursor:pointer;padding:3px 0;min-height:48px}
   .nav-baixo button[aria-current="page"]{color:var(--destaque)}
-  .nav-baixo .nav-baixo-desenhar b{width:46px;height:32px;border-radius:12px;background:var(--destaque);color:#fff;display:grid;place-items:center}
+  .nav-baixo .nav-baixo-desenhar b{width:46px;height:32px;border-radius:12px;background:var(--destaque);color:var(--sobre-destaque);display:grid;place-items:center}
   body.em-leitura .nav-baixo,body.nav-sem-baixo .nav-baixo{display:none}
   body:not(.nav-sem-baixo):not(.em-leitura) .principal{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 }
@@ -1615,7 +1631,7 @@ body.na-entrada .barra .marca-topo{display:flex}
 .eimg-bt{border-color:var(--calha);background:var(--papel);color:var(--tinta);border-radius:999px}
 .eimg-bt:hover,.eimg-chip:hover,.eimg-abas button:hover{border-color:var(--fraco);background:var(--papel-2)}
 .eimg-abas button.ativo:hover{background:var(--papel)}
-.eimg-forte,.eimg-forte:hover{background:var(--destaque);border-color:var(--destaque);color:#fff}
+.eimg-forte,.eimg-forte:hover{background:var(--destaque);border-color:var(--destaque);color:var(--sobre-destaque)}
 .eimg-faixa-nome{color:var(--tinta)}
 .eimg-faixa input{accent-color:var(--destaque)}
 .eimg-faixa output{color:var(--fraco)}
@@ -1652,7 +1668,7 @@ body.na-entrada .barra .marca-topo{display:flex}
 .etapas-cap .etapa-bola{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--calha);display:grid;place-items:center;font-size:10px;line-height:1}
 .etapas-cap .etapa.feita{color:var(--tinta)}
 .etapas-cap .etapa.feita .etapa-bola{background:#2FA36B;border-color:#2FA36B;color:#fff}
-.etapas-cap .etapa[aria-pressed="true"]{background:var(--destaque);color:#fff}
+.etapas-cap .etapa[aria-pressed="true"]{background:var(--destaque);color:var(--sobre-destaque)}
 .etapas-cap .etapa[aria-pressed="true"] .etapa-bola{background:#fff;border-color:#fff;color:var(--destaque)}
 .etapas-cap .etapa-sep{width:12px;height:1.5px;background:var(--calha)}
 @media (min-width:821px){.cap-controles label:first-child{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
@@ -1711,7 +1727,7 @@ body.na-entrada .barra .marca-topo{display:flex}
 .entrada-nova .entrada-icone{width:40px;height:40px;flex:none;border-radius:11px;border:0;background:var(--papel-2);display:grid;place-items:center;font-size:17px}
 .entrada-nova .entrada-acao:hover .entrada-icone{background:var(--papel)}
 .entrada-nova .entrada-acao-principal{background:none;color:var(--tinta);border:0}
-.entrada-nova .entrada-acao-principal .entrada-icone{background:var(--destaque);color:#fff}
+.entrada-nova .entrada-acao-principal .entrada-icone{background:var(--destaque);color:var(--sobre-destaque)}
 .entrada-nova .entrada-texto strong{font-family:var(--gotico);font-size:14.5px;font-weight:600}
 .entrada-nova .entrada-texto small{font-size:13px;color:var(--fraco)}
 .entrada-nova .entrada-seta{display:none}
@@ -2408,7 +2424,7 @@ function criarMotorImportacao(abrirBanco,obterStorage){
     return typeof v==="string"&&(
       /^mesa:roteiros\/local\/(obras|capitulos|notas)\/[^\/]+$/.test(v)||
       v==="mesa:desenhos-livres"||v==="mesa:fichas-personagem-v1"||
-      ["mesa.ed.mobile.v1","mesa.ed.poses3d.v1","mesa.ed.respostaRapida","mesa.ed.preditivo","mesa.ed.preditivoNivel","mesa.ed.formaAngulo","mesa.ed.estavel","mesa.ed.estavelDist","mesa.ed.tomDesenho","mesa.ed.imgFerr","mesa.ed.pinceis.v2","mesa.ed.perfilTraco","mesa.ed.curvaPressao","mesa.ed.favoritos","mesa.ed.guia","mesa.ed.manequim","mesa.ed.interface.v1","mesa.ed.paineis","mesa.ed.reticula.v1","mesa.ed.manequim3d.v1","mesa.ed.manequim3d.local.v1"].indexOf(v)>=0
+      ["mesa.ed.mobile.v1","mesa.ed.poses3d.v1","mesa.ed.respostaRapida","mesa.ed.preditivo","mesa.ed.preditivoNivel","mesa.ed.formaAngulo","mesa.ed.estavel","mesa.ed.estavelDist","mesa.ed.tomDesenho","mesa.ed.imgFerr","mesa.ed.pinceis.v2","mesa.ed.perfilTraco","mesa.ed.curvaPressao","mesa.ed.favoritos","mesa.ed.guia","mesa.ed.manequim","mesa.ed.interface.v1","mesa.ed.paineis","mesa.ed.reticula.v1","mesa.ed.manequim3d.v1","mesa.ed.manequim3d.local.v1","mesa.ed.guias.v1","mesa.ed.ferrconjunto.v1"].indexOf(v)>=0
     );
   }
   function lista(v,visitar){
@@ -2646,6 +2662,7 @@ function lerDocumento(path){
   try{var v=JSON.parse(bruto);if(!v||typeof v!=="object"||Array.isArray(v))throw erroLeituraTexto();return v;}catch(e){throw erroLeituraTexto();}
 }
 function gravar(k,v,restauracaoConfirmada){
+  if(window.__mesaAba)window.__mesaAba.exigir();
   if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();
   if(/^roteiros\/local\//.test(k)){if(restauracaoConfirmada)ler(k);else lerDocumento(k);}
   var fonte=fonteLocal();
@@ -2653,7 +2670,7 @@ function gravar(k,v,restauracaoConfirmada){
   catch(e){ var er=new Error("Armazenamento cheio"); er.code="quota_exceeded"; throw er; }
   try{if(/^roteiros\/local\//.test(k)&&window.agendarBackupNuvem)window.agendarBackupNuvem();}catch(e){}
 }
-function apagar(k){if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();if(/^roteiros\/local\//.test(k))lerDocumento(k);var fonte=fonteLocal();if(fonte)fonte.removeItem(P+k);else delete mem[k];try{if(/^roteiros\/local\//.test(k)&&window.agendarBackupNuvem)window.agendarBackupNuvem();}catch(e){} }
+function apagar(k){if(window.__mesaAba)window.__mesaAba.exigir();if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();if(/^roteiros\/local\//.test(k))lerDocumento(k);var fonte=fonteLocal();if(fonte)fonte.removeItem(P+k);else delete mem[k];try{if(/^roteiros\/local\//.test(k)&&window.agendarBackupNuvem)window.agendarBackupNuvem();}catch(e){} }
 function chaves(){
   var out=[],i,k;
   try{var fonte=fonteLocal();if(fonte){for(i=0;i<fonte.length;i++){k=fonte.key(i);if(typeof k!=="string")throw erroLeituraTexto();if(k.indexOf(P)===0)out.push(k.slice(P.length));}}else out=Object.keys(mem);}catch(e){throw erroLeituraTexto();}
@@ -2758,7 +2775,96 @@ var dbLocal={
   window.__mesaArmazenamento.recuperacao=criarMotorImportacao(function(){if(!window.EditorDesenho||!window.EditorDesenho.bdAbrir)throw new Error("O banco de desenhos não está disponível.");return window.EditorDesenho.bdAbrir();},fonteLocal);
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script>
+/* etapa 143: só uma aba do site trabalha por vez. Duas abas guardam cópias separadas na memória, e a última a salvar apagava
+   o que a outra tinha escrito. A aba que trabalha segura uma trava do navegador; a outra mostra um aviso e não grava nada.
+   "Usar nesta aba" pede para a outra salvar e ceder. */
+window.__mesaAba=(function(){
+  var TRAVA="mesa-aba-v1",CHAVE="mesa-aba-ativa",meuId=Date.now().toString(36)+Math.random().toString(36).slice(2,8),fase="livre",canal=null,soltar=null,dlg=null,resposta="",pedindo=false;
+  function dono(v){try{if(v===undefined)return localStorage.getItem(CHAVE);localStorage.setItem(CHAVE,v);}catch(e){}return null;}
+  function espera(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function pegar(op){return new Promise(function(res){
+    var minha=false;
+    try{navigator.locks.request(TRAVA,op,function(t){
+      if(!t){res(false);return;}
+      minha=true;fase="ativa";dono(meuId);res(true);return new Promise(function(r){soltar=r;});
+    }).catch(function(){if(minha){if(fase==="ativa")parar("cedida");}else{fase="livre";res(true);}});}catch(e){fase="livre";res(true);}
+  });}
+  /* texto da janela: outra = o site já estava aberto; cedida = você passou para outra aba */
+  function parar(motivo){fase="bloqueada";mostrar(motivo);}
+  function mostrar(motivo,msg){
+    function montar(){
+      if(!dlg){
+        dlg=document.createElement("dialog");dlg.className="aba-dupla";dlg.setAttribute("aria-labelledby","abaDuplaTitulo");
+        dlg.innerHTML='<h2 id="abaDuplaTitulo"></h2><p data-aba-texto></p><p class="aba-dupla-msg" role="status"></p><div class="aba-dupla-acoes"><button type="button" class="bt oculto" data-aba="forcar">Usar mesmo assim</button><button type="button" class="bt forte" data-aba="usar">Usar nesta aba</button></div>';
+        document.body.appendChild(dlg);
+        dlg.addEventListener("cancel",function(e){e.preventDefault();});
+        dlg.addEventListener("close",function(){if(fase==="bloqueada")setTimeout(abrirAvisoAba,0);});
+        dlg.addEventListener("click",function(e){var b=e.target.closest("[data-aba]");if(b)usar(b.getAttribute("data-aba")==="forcar");});
+      }
+      dlg.querySelector("h2").textContent=motivo==="cedida"?"Você está usando a Mesa em outra aba":"A Mesa já está aberta em outra aba";
+      dlg.querySelector("[data-aba-texto]").textContent=motivo==="cedida"?"Esta aba parou para as duas não gravarem uma por cima da outra. O que estava aqui já foi salvo.":"Só uma aba funciona por vez, para uma não apagar o que a outra escreveu. Seus trabalhos estão guardados.";
+      dizer(msg||"");abrirAvisoAba();
+    }
+    if(document.body)montar();else document.addEventListener("DOMContentLoaded",montar,{once:true});
+  }
+  function abrirAvisoAba(){if(dlg&&!dlg.open){try{dlg.showModal();}catch(e){dlg.setAttribute("open","");}}}
+  function dizer(t,forcar){if(!dlg)return;dlg.querySelector(".aba-dupla-msg").textContent=t;dlg.querySelector('[data-aba="forcar"]').classList.toggle("oculto",!forcar);}
+  function recarregar(){location.reload();}
+  async function usar(forcar){
+    if(pedindo)return;pedindo=true;resposta="";var b=dlg&&dlg.querySelector('[data-aba="usar"]');if(b)b.disabled=true;dizer("Salvando na outra aba…");
+    try{
+      if(!forcar){
+        if(canal)canal.postMessage({t:"ceder",de:meuId});
+        for(var i=0;i<60&&resposta!=="ocupada";i++){
+          if(await pegar({ifAvailable:true})){recarregar();return;}
+          if(i===24&&!resposta)break; /* a outra aba está parada pelo navegador e não responde */
+          await espera(200);
+        }
+        if(resposta==="ocupada"){dizer("A outra aba tem uma alteração que ainda não conseguiu salvar. Vá até ela e confira antes. Se usar esta mesmo assim, essa alteração se perde.",true);return;}
+      }
+      if(await pegar({steal:true}))recarregar();
+    }finally{pedindo=false;if(b)b.disabled=false;}
+  }
+  function pendente(){
+    var ed=window.EditorDesenho,rec=window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao;
+    return !!((ed&&ed.temAlteracoes&&ed.temAlteracoes())||(rec&&rec.estado.ativa)||(window.__mesaTexto&&window.__mesaTexto.pendente()));
+  }
+  async function ceder(){
+    if(fase!=="ativa")return;canal.postMessage({t:"salvando",de:meuId});
+    for(var i=0;i<15;i++){
+      try{var ed=window.EditorDesenho;if(ed&&ed.estaAberto&&ed.estaAberto())await ed.salvar();if(ed&&ed.aguardarOperacoes)await ed.aguardarOperacoes();}catch(e){}
+      try{if(window.__mesaTexto)await window.__mesaTexto.salvar();}catch(e){}
+      if(!pendente())break;await espera(200);
+    }
+    if(pendente()){canal.postMessage({t:"ocupada",de:meuId});return;}
+    parar("cedida");if(soltar){soltar();soltar=null;}
+  }
+  /* de volta a uma aba parada: se a outra já foi fechada, continua daqui */
+  async function retomar(){
+    if(fase!=="bloqueada"||pedindo||document.visibilityState!=="visible")return;pedindo=true;
+    try{for(var i=0;i<2;i++){await espera(400);var q=await navigator.locks.query();if((q.held||[]).some(function(l){return l.name===TRAVA;}))return;}
+      if(await pegar({ifAvailable:true}))recarregar();}catch(e){}finally{pedindo=false;}
+  }
+  async function iniciar(){
+    if(!navigator.locks||!navigator.locks.request||typeof BroadcastChannel!=="function")return;
+    try{canal=new BroadcastChannel(TRAVA);}catch(e){return;}
+    canal.onmessage=function(e){var m=e.data||{};if(m.de===meuId)return;if(m.t==="ceder")ceder();else if(pedindo&&(m.t==="ocupada"||m.t==="salvando"))resposta=m.t;};
+    window.addEventListener("focus",retomar);document.addEventListener("visibilitychange",retomar);
+    if(await pegar({ifAvailable:true}))return;
+    fase="bloqueada";for(var i=0;i<4;i++){await espera(150);if(await pegar({ifAvailable:true})){recarregar();return;}} /* a outra estava fechando: relê o que ela salvou */
+    mostrar("outra");
+  }
+  iniciar();
+  return{
+    bloqueada:function(){return fase==="bloqueada";},
+    /* conferida antes de cada gravação, mesmo se o aviso ainda não chegou */
+    podeGravar:function(){if(fase==="ativa"){var d=dono();if(d&&d!==meuId)parar("cedida");}return fase!=="bloqueada";},
+    exigir:function(){if(this.podeGravar())return;var e=new Error("O site está sendo usado em outra aba. Nada foi gravado aqui.");e.code="outra_aba";throw e;}
+  };
+})();
+</script>
+<script async id="sdkNuvem" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script>
 /* ==========================================================================
    Editor de imagem (etapa 49): janela única, no estilo do app Fotos do Windows,
@@ -3282,6 +3388,7 @@ function bdLer(id){
   });
 }
 function bdGravar(id,rec){
+  if(window.__mesaAba&&!window.__mesaAba.podeGravar())return Promise.resolve(false);
   try{if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();}catch(e){return Promise.resolve(false);}
   return bdAbrir().then(function(db){
   try{if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();}catch(e){return Promise.resolve(false);}
@@ -3296,6 +3403,7 @@ function bdGravar(id,rec){
   });
 }
 function bdApagar(id){
+  if(window.__mesaAba&&!window.__mesaAba.podeGravar())return Promise.resolve(false);
   try{if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();}catch(e){return Promise.resolve(false);}
   return bdAbrir().then(function(db){
   try{if(window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao)window.__mesaArmazenamento.recuperacao.impedirGravacao();}catch(e){return Promise.resolve(false);}
@@ -3568,7 +3676,7 @@ var HTML_ATALHOS_DETALHADOS=IDS_ATALHOS_DETALHADOS.map(function(id,i){
 }).join("");
 
 var AMOSTRAS=["#000000","#ffffff","#555555","#aaaaaa","#d63a3a","#e8892b","#f2d13b","#3fa34d","#2a6fdb","#7a45c9","#e46ab0","#7a4a2b"];
-var CFG={ferr:"caneta",cor:"#000000",tomDesenho:"#1d1d1d",imgFerr:"lapis",pressao:true,respostaRapida:true,tol:24,tolerancia:61,preModo:"solido",ref:true,preencher:false,formaTraco:"solido",formaRot:0,linhaAngulo:15,sim:"",simN:6,balTipo:"fala",ajust:{},perfilTraco:"livre",curvaPressao:"normal",favoritos:[],guia:{grade:false,persp:false,tipo:"1",op:35,h:.42,c:.5,v1:-.32,v2:1.32,v3:.5,v3y:-.3,passo:96,div:12,edit:false,prende:true,nv:2,cena:"",exemplo:true},manequim:{pose:"neutro",angulo:0,escala:1,opacidade:.55}};
+var CFG={ferr:"caneta",cor:"#000000",tomDesenho:"#1d1d1d",imgFerr:"lapis",pressao:true,respostaRapida:true,tol:24,tolerancia:61,preModo:"solido",ref:true,preencher:false,formaTraco:"solido",formaRot:0,linhaAngulo:15,sim:"",simN:6,balTipo:"fala",ajust:{},perfilTraco:"livre",curvaPressao:"normal",favoritos:[],guia:{grade:false,persp:false,tipo:"1",op:35,h:.42,c:.5,v1:-.32,v2:1.32,v3:.5,v3y:-.3,passo:96,div:12,edit:false,prende:true,nv:2,cena:"",exemplo:true,cenaOp:80},manequim:{pose:"neutro",angulo:0,escala:1,opacidade:.55}};
 try{
   CFG.respostaRapida=localStorage.getItem("mesa.ed.respostaRapida")!=="false";
   CFG.preditivo=localStorage.getItem("mesa.ed.preditivo")==="true";CFG.formaAngulo=localStorage.getItem("mesa.ed.formaAngulo")!=="false";CFG.estavel=localStorage.getItem("mesa.ed.estavel")==="true";
@@ -4426,10 +4534,16 @@ var M3D=(function(){
   function ponto(f,p){return add(f.o,mv(f.m,p));}
   function frame(f,p,a){return{o:ponto(f,p),m:mm(f.m,mat(a||[0,0,0]))};}
   function limitesParte(id){return limites[id]||limites[id.replace(/[ED]$/,"")]||[[-180,180],[-180,180],[-180,180]];}
-  function posicionamento(raw){raw=raw||{};return{escala:lim(raw.escala,.1,3,.82),x:lim(raw.x,0,1,.5),y:lim(raw.y,0,1,.5),rot:lim(raw.rot,-180,180,0),op:lim(raw.op,5,100,40)};}
+  function posicionamento(raw){raw=raw||{};return{escala:lim(raw.escala,.01,8,.82),x:lim(raw.x,-1,2,.5),y:lim(raw.y,-1,2,.5),rot:lim(raw.rot,-180,180,0),op:lim(raw.op,5,100,40)};}
   function padrao(){
     var joints={};partes.forEach(function(p){joints[p[0]]=[0,0,0];});joints.bracoE[2]=10;joints.bracoD[2]=-10;
     return{pose:"neutro",corpo:"homem",tipo:"padrao",quanto:100,primeira:false,fov1:90,olho1:[30,0],linhas:true,maos:{E:{pose:"relaxada",fechar:50},D:{pose:"relaxada",fechar:50}},elevar:0,joints:joints,camera:{yaw:25,pitch:10,zoom:1,perspective:1,panX:0,panY:0,panZ:0},proporcoes:{altura:1,ombros:1,quadril:1,cabeca:1,bracos:1,pernas:1,massa:1},estilo:"volume"};
+  }
+  /* etapa 142: câmera da guia de perspectiva, em larguras da folha. f = abertura, cx/cy = centro, phi = quanto olha para baixo,
+     olho = altura dos olhos de quem vê (metros), px/py = onde o manequim pisa */
+  function normalizarCena(c){
+    var L={f:[.02,40],cx:[-20,20],cy:[-20,20],phi:[-1.45,1.45],olho:[.05,400],px:[-20,20],py:[-20,20]},r={},ok=!!c&&typeof c==="object";
+    if(ok)Object.keys(L).forEach(function(k){if(typeof c[k]!=="number"||!isFinite(c[k]))ok=false;else r[k]=Math.min(L[k][1],Math.max(L[k][0],c[k]));});return ok?r:null;
   }
   function normalizar(raw){
     var s=padrao();raw=raw&&typeof raw==="object"?raw:{};
@@ -4441,7 +4555,7 @@ var M3D=(function(){
     s.proporcoes={altura:lim(pr.altura,.7,1.3,1),ombros:lim(pr.ombros,.65,1.45,1),quadril:lim(pr.quadril,.65,1.4,1),cabeca:lim(pr.cabeca,.7,1.65,1),bracos:lim(pr.bracos,.8,1.25,1),pernas:lim(pr.pernas,.8,1.25,1),massa:lim(pr.massa,.75,1.4,1)};
     if(raw.corpo==="mulher")s.corpo="mulher";if(["magro","gordo","infantil"].indexOf(raw.tipo)>=0)s.tipo=raw.tipo;s.quanto=Math.round(lim(raw.quanto,0,100,100));s.primeira=raw.primeira===true;s.fov1=Math.round(lim(raw.fov1,60,120,90));var ol1=Array.isArray(raw.olho1)?raw.olho1:[];s.olho1=[lim(ol1[0],-40,40,30),lim(ol1[1],-40,40,0)];if(raw.linhas===false)s.linhas=false;
     ["E","D"].forEach(function(l){var m=raw.maos&&raw.maos[l];if(!m||typeof m!=="object")return;if(posesMao.some(function(p){return p[0]===m.pose;}))s.maos[l].pose=m.pose;s.maos[l].fechar=lim(m.fechar,0,100,50);});
-    s.elevar=lim(raw.elevar,0,1.5,0);
+    s.elevar=lim(raw.elevar,0,1.5,0);var cn=normalizarCena(raw.cena);if(cn)s.cena=cn;
     if(["volume","contorno","esqueleto"].indexOf(raw.estilo)>-1)s.estilo=raw.estilo;
     return s;
   }
@@ -4594,6 +4708,11 @@ var M3D=(function(){
   }
   return{padrao:padrao,normalizar:normalizar,posicionamento:posicionamento,colocar:colocar,aplicarPose:aplicarPose,espelhar:espelhar,posesMao:posesMao,desenhar:desenhar,desenharPlano:desenharPlano,realista:realista,geometria:geometria,partes:partes,poses:poses,limitesParte:limitesParte,mat:mat,mm:mm};
 })();
+/* onde ficam os olhos de quem vê, com o manequim pisando em (0,0,0): segue o raio da folha até o chão */
+function m3dOlhoDaCena(c){
+  var a=(c.px-c.cx)/c.f,b=(c.cy-c.py)/c.f,sf=Math.sin(c.phi),cf=Math.cos(c.phi),y=Math.min(b*cf-sf,-.002),z=-b*sf-cf,t=c.olho/-y;
+  return{e:[-t*a,c.olho,-t*z],d:[0,-sf,-cf]};
+}
 /* ---------- manequim realista (etapa 50): corpo contínuo masculino e feminino, magro, com pele que dobra nas juntas ---------- */
 var M3DCORPO=(function(){
   function mq_L(f,a,b){return a+(b-a)*f;}
@@ -5114,20 +5233,25 @@ var M3DGL=(function(){
     if(M.maoChave[l]===ch)return;M.maoChave[l]=ch;var r=C.dobrarMao(info,pose,fe);M.pos.set(r.pos,info.ini*3);
     gl.bindBuffer(gl.ARRAY_BUFFER,M.b.aP);gl.bufferSubData(gl.ARRAY_BUFFER,info.ini*12,r.pos);gl.bindBuffer(gl.ARRAY_BUFFER,M.b.aN);gl.bufferSubData(gl.ARRAY_BUFFER,info.ini*12,r.nrm);});}
   function mq_cena(s,W,H,opts){
-    var M=mq_modelo(s);mq_atualizarMaos(M,s);var B=mq_ossos(M,s),cam=s.camera||{},yaw=(cam.yaw||0)*Math.PI/180,pitch=(cam.pitch||0)*Math.PI/180,zoom=cam.zoom||1,persp=cam.perspective==null?1:cam.perspective,asp=W/H;
+    var M=mq_modelo(s);mq_atualizarMaos(M,s);var B=mq_ossos(M,s),cam=s.camera||{},yaw=(cam.yaw||0)*Math.PI/180,pitch=(cam.pitch||0)*Math.PI/180,aj=null,cn=s.cena&&!s.primeira?m3dOlhoDaCena(s.cena):null;
+    if(cn&&!opts.exportar){yaw+=Math.atan2(cn.e[0],cn.e[2]);pitch=Math.max(-1.2,Math.min(1.2,Math.atan2(cn.e[1]-.9,Math.hypot(cn.e[0],cn.e[2]))));} /* a janela 3D mostra o manequim do mesmo lado */
+    var zoom=cam.zoom||1,persp=cam.perspective==null?1:cam.perspective,asp=W/H;
     var alt=M.D.raizY+.86,centro,vh;
     if(opts.exportar){var lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];B.pts.forEach(function(p){for(var i=0;i<3;i++){lo[i]=Math.min(lo[i],p[i]);hi[i]=Math.max(hi[i],p[i]);}});centro=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,(lo[2]+hi[2])/2];vh=Math.max(Math.hypot(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]),alt)*1.02;}
     else{centro=[cam.panX||0,alt*.5+(cam.panY||0)+Math.max(0,Math.min(1.5,+s.elevar||0))*.6,cam.panZ||0];vh=alt*1.22/zoom;}
     var fov=(8+persp*40)*Math.PI/180,dist=vh/2/Math.tan(fov/2)+.3,eye=[centro[0]+Math.sin(yaw)*Math.cos(pitch)*dist,centro[1]+Math.sin(pitch)*dist,centro[2]+Math.cos(yaw)*Math.cos(pitch)*dist];
     var V=mq_olhar(eye,centro,[0,1,0]),P=persp<.02?mq_orto(vh*asp,vh,.05,dist*3):mq_perspectiva(fov,asp,.05,dist*3),VP=mq_m4mul(P,V);
+    if(cn&&opts.exportar){ /* encaixado: mesma câmera da guia; o corpo gira com a vista */
+      var gc=Math.cos(yaw),gs=Math.sin(yaw),gira=function(v){return[v[0]*gc+v[2]*gs,v[1],-v[0]*gs+v[2]*gc];},dd=gira(cn.d),ln;eye=gira(cn.e);ln=Math.hypot(eye[0],eye[1],eye[2]);
+      V=mq_olhar(eye,[eye[0]+dd[0],eye[1]+dd[1],eye[2]+dd[2]],[0,1,0]);P=mq_perspectiva(.9,asp,Math.max(.05,ln*.02),ln*3+6);VP=mq_m4mul(P,V);}
     /* etapa 113: primeira pessoa — câmera nos olhos, olhando para onde a cabeça aponta */
     if(s.primeira){var fh=B.F.cabeca,h=M.D.cab,ol=C.mv(fh.m,[0,.104*h,.118*h]),ep=((s.olho1||[30,0])[0])*Math.PI/180,ey=((s.olho1||[30,0])[1])*Math.PI/180,dl=[Math.sin(ey)*Math.cos(ep),-Math.sin(ep),Math.cos(ey)*Math.cos(ep)],rl=[-dl[2],0,dl[0]],rn=Math.hypot(rl[0],rl[2])||1,ul=[(rl[1]*dl[2]-rl[2]*dl[1])/rn,(rl[2]*dl[0]-rl[0]*dl[2])/rn,(rl[0]*dl[1]-rl[1]*dl[0])/rn],fr=C.mv(fh.m,dl),up=C.mv(fh.m,ul);eye=[fh.o[0]+ol[0],fh.o[1]+ol[1],fh.o[2]+ol[2]];
       V=mq_olhar(eye,[eye[0]+fr[0],eye[1]+fr[1],eye[2]+fr[2]],up);P=mq_perspectiva(Math.max(60,Math.min(120,s.fov1||90))*Math.PI/180,asp,.012,40);VP=mq_m4mul(P,V);
       return{M:M,B:B,F:B.F,VP:opts.VPfixo||VP,V:V,eye:eye,primeira:true};}
     if(opts.VPfixo){VP=opts.VPfixo;}
     else if(opts.exportar){var a=[1e9,1e9],z=[-1e9,-1e9];B.pts.forEach(function(p){var r=mq_aplicar(VP,p);a[0]=Math.min(a[0],r[0]);a[1]=Math.min(a[1],r[1]);z[0]=Math.max(z[0],r[0]);z[1]=Math.max(z[1],r[1]);});
-      var k=Math.min(1.88/Math.max(z[0]-a[0],1e-3),1.88/Math.max(z[1]-a[1],1e-3)),cx=(a[0]+z[0])/2,cy=(a[1]+z[1])/2;VP=mq_m4mul(new Float32Array([k,0,0,0,0,k,0,0,0,0,1,0,-cx*k,-cy*k,0,1]),VP);}
-    return{M:M,B:B,F:B.F,VP:VP,V:V,eye:eye};
+      var k=Math.min(1.88/Math.max(z[0]-a[0],1e-3),1.88/Math.max(z[1]-a[1],1e-3)),cx=(a[0]+z[0])/2,cy=(a[1]+z[1])/2;aj={k:k,cx:cx,cy:cy,t:1/Math.tan(.45)};VP=mq_m4mul(new Float32Array([k,0,0,0,0,k,0,0,0,0,1,0,-cx*k,-cy*k,0,1]),VP);}
+    return{M:M,B:B,F:B.F,VP:VP,V:V,eye:eye,aj:aj};
   }
   function mq_ligar(P,M){["aP","aN","aJ","aW","aG"].forEach(function(k){var l=P.a[k];if(l<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,M.b[k]);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,{aP:3,aN:3,aJ:2,aW:1,aG:3}[k],gl.FLOAT,false,0,0);});gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.b.idx);}
   function mq_soltar(P){["aP","aN","aJ","aW","aG"].forEach(function(k){if(P.a[k]>=0)gl.disableVertexAttribArray(P.a[k]);});}
@@ -5206,7 +5330,7 @@ function lerGuiasFolhas(){try{var m=JSON.parse(localStorage.getItem("mesa.ed.gui
 function limparGuia(g){
   var r={};if(!g||typeof g!=="object")return r;
   ["grade","persp","edit"].forEach(function(k){r[k]=g[k]===true;});if(["1","2","3"].indexOf(String(g.tipo))>-1)r.tipo=String(g.tipo);
-  ["op","h","c","v1","v2","v3","v3y","passo","div","nv"].forEach(function(k){if(typeof g[k]==="number"&&isFinite(g[k]))r[k]=g[k];});r.prende=g.prende!==false;r.exemplo=g.exemplo!==false;r.cena=typeof g.cena==="string"&&/^[a-z]{1,12}$/.test(g.cena)?g.cena:"";return modernizarGuia(r);
+  ["op","h","c","v1","v2","v3","v3y","passo","div","nv"].forEach(function(k){if(typeof g[k]==="number"&&isFinite(g[k]))r[k]=g[k];});r.prende=g.prende!==false;r.exemplo=g.exemplo!==false;r.cenaOp=typeof g.cenaOp==="number"&&isFinite(g.cenaOp)?Math.max(10,Math.min(100,g.cenaOp)):80;r.cena=typeof g.cena==="string"&&/^[a-z]{1,12}$/.test(g.cena)?g.cena:"";return modernizarGuia(r);
 }
 /* etapa 141: o ponto da perspectiva de 1 ponto (c) deixou de ser o mesmo da de 2 pontos (v1), e os pontos podem ficar fora da folha.
    Numa guia antiga, o que nunca foi movido vai para o lugar novo; o que foi movido à mão fica onde estava. */
@@ -5335,6 +5459,18 @@ function acoesEscolha(){
     .concat(ACOES_MAIS.map(function(a){return {id:a[0],nome:a[1],g:a[2],sel:'[data-ed="'+(a[3]||a[0])+'"]'};}));
 }
 function acaoEscolhaDe(id){return acoesEscolha().filter(function(a){return a.id===id;})[0]||null;}
+/* etapa 143: em tela baixa, setas mostram que a barra continua e rolam até as outras ferramentas */
+function atualizarSetasBarra(){
+  var b=$ed&&$ed.querySelector(".ed-tools");if(!b)return;var sobe=b.querySelector(".ed-tools-seta.sobe"),desce=b.querySelector(".ed-tools-seta.desce");if(!sobe||!desce)return;
+  var rola=!ED_MOVEL.ativo&&b.clientHeight>0&&b.scrollHeight-b.clientHeight>50;
+  var jan=b.querySelector(".ed-tools-jan");desce.style.bottom=(jan&&getComputedStyle(jan).position==="sticky"?jan.offsetHeight+4:0)+"px"; /* acima do grupo que fica preso embaixo */
+  sobe.hidden=!(rola&&b.scrollTop>4);desce.hidden=!(rola&&b.scrollTop+b.clientHeight<b.scrollHeight-6);
+}
+function rolarBarra(d){var b=$ed&&$ed.querySelector(".ed-tools");if(b)b.scrollBy({top:d*Math.max(120,b.clientHeight*.6),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}
+function vigiarBarra(){
+  var b=$ed&&$ed.querySelector(".ed-tools");if(!b||b._setas)return;b._setas=true;b.addEventListener("scroll",atualizarSetasBarra,{passive:true});
+  if(typeof ResizeObserver==="function")new ResizeObserver(atualizarSetasBarra).observe(b);atualizarSetasBarra();
+}
 function elAcao(a){return a&&$ed?$ed.querySelector(".ed-tools "+a.sel)||$ed.querySelector(a.sel):null;}
 function acaoLigada(id){
   if(!S)return false;if(id==="texto")return !!S.txtModo;if(id==="sfx")return !!S.sfxModo;
@@ -6214,7 +6350,7 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
       '<label class="ed-lin ed-guia-onde" hidden>Onde <select data-r="guiaOnde"></select><button type="button" class="bt mini" data-ed="guia-tocar">Tocar no painel</button></label>'+
       htmlCenas()+
       '<label class="ed-lin">Pontos <select data-r="guiaTipo"><option value="1">1 ponto</option><option value="2">2 pontos</option><option value="3">3 pontos</option></select></label>'+
-      '<label class="ed-lin">Opacidade <input type="range" data-r="guiaOp" min="10" max="80"><output data-r="guiaOpV"></output></label>'+ 
+      '<label class="ed-lin">Opacidade das linhas <input type="range" data-r="guiaOp" min="10" max="80"><output data-r="guiaOpV"></output></label>'+ 
       '<label class="ed-lin">Espaçamento da grade <input type="range" data-r="guiaPasso" min="24" max="240" step="4"><output data-r="guiaPassoV"></output></label>'+ 
       '<label class="ed-lin">Linhas da perspectiva <input type="range" data-r="guiaDiv" min="4" max="24" step="1"><output data-r="guiaDivV"></output></label>'+ 
       '<div class="ed-acoes-cam"><button type="button" class="bt mini" data-ed="guias-editar" aria-pressed="false">Mover pontos</button><button type="button" class="bt mini" data-ed="guias-reset">Resetar</button></div>'+
@@ -6432,6 +6568,7 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
       '<div class="ed-guia-dupla"><input type="text" data-r="m3dNomePose" placeholder="Nome da sua pose" maxlength="40" aria-label="Nome para salvar pose"><button type="button" class="bt mini" data-ed="m3d-salvar">Salvar pose</button></div>'+
       '<label class="ed-lin">Minhas poses <select data-r="m3dSalvas" aria-label="Carregar pose salva"><option value="">Escolher…</option></select></label>'+
       '<details open><summary>Posicionar na folha</summary><canvas data-r="m3dFolhaCanvas" width="320" height="230" style="display:block;width:100%;height:auto;margin:6px 0;touch-action:none;cursor:move;background:#e5e7eb;border:1px solid var(--e-bd)" aria-label="Prévia da posição na folha: arraste para mover, o quadradinho muda o tamanho e o ↻ gira a base"></canvas>'+
+        '<button type="button" class="bt mini" data-ed="m3d-encaixar" aria-pressed="false" title="Usa a câmera da guia: tamanho e vista certos para o lugar onde ele pisa">Encaixar na perspectiva</button>'+
         '<button type="button" class="bt mini" data-ed="m3d-folha" aria-pressed="false" title="Mostra a base sobre a folha com alças: arraste para mover, □ muda o tamanho, ↻ gira">Ajustar na folha com o mouse</button>'+
         '<p class="ed-dica">Na miniatura ou na própria folha: arraste para mover, puxe o quadradinho □ para aumentar ou diminuir e o ↻ para girar (Shift gira de 15 em 15°).</p>'+
         '<label class="ed-lin">Tamanho na folha <input type="range" min="10" max="300" data-r="m3dEscala" aria-label="Tamanho do manequim na folha"><output data-r="m3dEscalaV"></output></label>'+
@@ -6460,12 +6597,12 @@ function acaoLateral(attr,nome,svg){var mAt=/data-ed="([^"]+)"/.exec(attr),tAt=m
     '<button type="button" class="bt mini ed-bolsa-bt" data-ed="bolsa" aria-pressed="false" title="Favoritas: suas ferramentas preferidas no topo da Biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg> Favoritas</button>'+
   '</div>'+ 
   '<div class="ed-corpo">'+
-    '<div class="ed-tools" role="toolbar" aria-label="Ferramentas">'+tools+acoesLaterais+'</div>'+
+    '<div class="ed-tools" role="toolbar" aria-label="Ferramentas"><button type="button" class="ed-tools-seta sobe" data-ed="barra-sobe" aria-label="Ver as ferramentas de cima" title="Ver as ferramentas de cima" hidden>▴</button>'+tools+acoesLaterais+'<button type="button" class="ed-tools-seta desce" data-ed="barra-desce" aria-label="Ver mais ferramentas" title="Ver mais ferramentas" hidden>▾</button></div>'+
     '<button type="button" class="bt mini ed-reabrir ed-reabrir-e" data-ed="lateral-e" aria-label="Mostrar ferramentas laterais" title="Mostrar ferramentas">›</button><button type="button" class="bt mini ed-reabrir ed-reabrir-d" data-ed="lateral-d" aria-label="Mostrar informações laterais" title="Mostrar informações">‹</button>'+
     '<div class="ed-centro">'+
       '<div class="ed-abas"><div class="ed-aba"><span class="ed-titulo" data-r="titulo"></span>'+
         '<button type="button" class="ed-aba-x" data-ed="voltar" aria-label="Fechar e voltar ao roteiro" title="Fechar e voltar ao roteiro">×</button></div></div>'+
-      '<div class="ed-palco" data-r="palco"><canvas data-r="view"></canvas><canvas data-r="over"></canvas>'+htmlBarraParteCorpo()+'<div class="ed-fav-aba" data-r="favAba" data-aberta="1"></div><div class="ed-m3d-posar" data-r="m3dPosarBarra" role="toolbar" aria-label="Posar o manequim na folha" hidden><span class="ed-m3d-posar-txt"><strong>Posar o manequim:</strong> arraste uma parte para dobrar · puxe a mão ou o pé · arraste o quadril para mover</span><span class="ed-m3d-posar-curto">Posar: arraste as partes</span><button type="button" class="bt mini" data-ed="m3d-posar-janela">Janela 3D…</button><button type="button" class="bt mini forte" data-ed="m3d-posar-fim">✓ Pronto</button></div>'+
+      '<div class="ed-palco" data-r="palco"><canvas data-r="view"></canvas><canvas data-r="over"></canvas>'+htmlBarraParteCorpo()+'<div class="ed-fav-aba" data-r="favAba" data-aberta="1"></div><div class="ed-m3d-posar" data-r="m3dPosarBarra" role="toolbar" aria-label="Posar o manequim na folha" hidden><span class="ed-m3d-posar-txt"><strong>Posar o manequim:</strong> arraste uma parte para dobrar · puxe a mão ou o pé · arraste o quadril para mover</span><span class="ed-m3d-posar-curto">Posar: arraste as partes</span><button type="button" class="bt mini" data-ed="m3d-encaixar" aria-pressed="false" title="Usa a câmera da guia: tamanho e vista certos para o lugar onde ele pisa">Encaixar na perspectiva</button><button type="button" class="bt mini" data-ed="m3d-posar-janela">Janela 3D…</button><button type="button" class="bt mini forte" data-ed="m3d-posar-fim">✓ Pronto</button></div>'+
         '<div class="ed-persp" data-r="perspBarra" role="toolbar" aria-label="Perspectiva" hidden><button type="button" class="bt mini ed-persp-abrir" data-ed="persp-abrir" data-r="perspAbrir">Perspectiva ▴</button><div class="ed-cena" data-r="cenaCaixa" role="note" hidden></div><label class="ed-lin ed-guia-onde" hidden>Onde <select data-r="guiaOnde2"></select><button type="button" class="bt mini" data-ed="guia-tocar">Tocar no painel</button></label><button type="button" class="bt mini" data-ed="persp-prender" aria-pressed="false" title="O risco segue os pontos de fuga">Traço preso</button><button type="button" class="bt mini" data-ed="guias-editar" aria-pressed="false" title="Arrastar os pontos de fuga e o horizonte">Mover pontos</button><button type="button" class="bt mini" data-ed="cenarios" title="Rua, quarto, prédio… com os pontos já no lugar">Cenários</button><button type="button" class="bt mini" data-ed="guia-tirar" title="Tirar a guia daqui">Tirar</button></div><div class="ed-carregando" data-r="carregando">Abrindo o desenho…</div></div>'+
       '<div class="ed-status"><span class="ed-zoom" data-r="zoom">100%</span><span class="ed-dim" data-r="dimTxt"></span>'+
         '<span id="coord" data-r="coord"></span><span class="ed-esp"></span><span class="estado" data-r="estado" role="status"></span><button type="button" class="bt mini oculto" data-ed="salvar" data-r="tentarSalvar">Tentar salvar</button></div>'+
@@ -8646,11 +8783,11 @@ var CENAS_PERSP=[
   {id:"rua",nome:"Rua de frente",tipo:"1",g:{h:.5,c:.5},txt:"Tudo que vai para o fundo (calçada, telhados, janelas) aponta para o ponto <b class=\"p-c\">azul</b>. O que está de frente para você fica reto, em pé ou deitado."},
   {id:"quarto",nome:"Quarto",tipo:"1",g:{h:.45,c:.5},txt:"A parede do fundo é um retângulo reto. Chão, teto e paredes dos lados correm para o ponto <b class=\"p-c\">azul</b>."},
   {id:"corredor",nome:"Corredor",tipo:"1",g:{h:.45,c:.5},txt:"Portas e batentes ficam menores e mais juntos perto do ponto <b class=\"p-c\">azul</b>. É isso que dá a sensação de fundo."},
-  {id:"esquina",nome:"Prédio de esquina",tipo:"2",g:{h:.6,v1:-.32,v2:1.32},txt:"A quina fica perto de você. O lado esquerdo corre para o ponto <b class=\"p-v1\">azul</b> e o direito para o <b class=\"p-v2\">rosa</b>. As linhas em pé continuam retas."},
-  {id:"casa",nome:"Casa",tipo:"2",g:{h:.6,v1:-.32,v2:1.32},txt:"Cada lado tem o seu ponto: <b class=\"p-v1\">azul</b> à esquerda e <b class=\"p-v2\">rosa</b> à direita. A ponta do telhado fica acima do meio da parede, e o alto do telhado segue o ponto rosa."},
-  {id:"canto",nome:"Canto da sala",tipo:"2",g:{h:.45,v1:-.32,v2:1.32},txt:"Por dentro é ao contrário: a parede da esquerda corre para o ponto <b class=\"p-v2\">rosa</b>, e a da direita para o <b class=\"p-v1\">azul</b>."},
-  {id:"baixo",nome:"Prédio visto de baixo",tipo:"3",g:{h:.86,v1:-.45,v2:1.45,v3:.5,v3y:-.6},txt:"O horizonte fica baixo, e as linhas em pé se fecham no ponto <b class=\"p-v3\">verde</b>, lá em cima. Os lados seguem o <b class=\"p-v1\">azul</b> e o <b class=\"p-v2\">rosa</b>. O prédio parece enorme."},
-  {id:"cima",nome:"Cidade vista de cima",tipo:"3",g:{h:.03,v1:-.45,v2:1.45,v3:.5,v3y:1.8},txt:"O horizonte fica no alto, e as linhas em pé descem para o ponto <b class=\"p-v3\">verde</b>, lá embaixo. Os lados seguem o <b class=\"p-v1\">azul</b> e o <b class=\"p-v2\">rosa</b>. Dá para ver o topo dos prédios."}
+  {id:"esquina",olho:4.58,nome:"Prédio de esquina",tipo:"2",g:{h:.6,v1:-.32,v2:1.32},txt:"A quina fica perto de você. O lado esquerdo corre para o ponto <b class=\"p-v1\">azul</b> e o direito para o <b class=\"p-v2\">rosa</b>. As linhas em pé continuam retas."},
+  {id:"casa",olho:1.56,nome:"Casa",tipo:"2",g:{h:.6,v1:-.32,v2:1.32},txt:"Cada lado tem o seu ponto: <b class=\"p-v1\">azul</b> à esquerda e <b class=\"p-v2\">rosa</b> à direita. A ponta do telhado fica acima do meio da parede, e o alto do telhado segue o ponto rosa."},
+  {id:"canto",olho:1.12,nome:"Canto da sala",tipo:"2",g:{h:.45,v1:-.32,v2:1.32},txt:"Por dentro é ao contrário: a parede da esquerda corre para o ponto <b class=\"p-v2\">rosa</b>, e a da direita para o <b class=\"p-v1\">azul</b>."},
+  {id:"baixo",olho:1.12,nome:"Prédio visto de baixo",tipo:"3",g:{h:.86,v1:-.45,v2:1.45,v3:.5,v3y:-.6},txt:"O horizonte fica baixo, e as linhas em pé se fecham no ponto <b class=\"p-v3\">verde</b>, lá em cima. Os lados seguem o <b class=\"p-v1\">azul</b> e o <b class=\"p-v2\">rosa</b>. O prédio parece enorme."},
+  {id:"cima",olho:20.32,nome:"Cidade vista de cima",tipo:"3",g:{h:.03,v1:-.45,v2:1.45,v3:.5,v3y:1.8},txt:"O horizonte fica no alto, e as linhas em pé descem para o ponto <b class=\"p-v3\">verde</b>, lá embaixo. Os lados seguem o <b class=\"p-v1\">azul</b> e o <b class=\"p-v2\">rosa</b>. Dá para ver o topo dos prédios."}
 ];
 function cenaPersp(id){return CENAS_PERSP.filter(function(c){return c.id===id;})[0]||null;}
 function linhasCena(id,ps){
@@ -8720,9 +8857,19 @@ function linhasCena(id,ps){
   return out;
 }
 var CENA_CORES={c:GUIA_CORES.c,v1:GUIA_CORES.v1,v2:GUIA_CORES.v2,v3:GUIA_CORES.v3,n:"#4a5260"};
+/* etapa 142: opacidade do exemplo, separada da opacidade das linhas da guia; cada página ou painel guarda a sua */
+function opacidadeCena(){var v=+(CFG.guia||{}).cenaOp;return isFinite(v)&&v?clamp(v,10,100):80;}
+function mudarOpacidadeCena(v){
+  var g=CFG.guia;g.cenaOp=clamp(Math.round(+v)||80,10,100);if(g.cena&&g.exemplo===false)g.exemplo=true; /* mexer na opacidade traz o exemplo de volta */
+  salvarEstudo();atualizarCena();pedir(false);
+}
+function mostrarOpacidadeCena(){
+  var v=opacidadeCena();qa('[data-r="cenaOp"],[data-r="cenaOp2"]').forEach(function(x){if(+x.value!==v)x.value=v;x.setAttribute("aria-valuetext",v+"%");});
+  qa('.ed-cena-opv').forEach(function(x){x.textContent=v+"%";});
+}
 function desenharCena(c,x0,y0,W,H){
   var cam={};linhasCena(CFG.guia.cena,guiaPontos()).forEach(function(q){(cam[q.k]||(cam[q.k]=[])).push(q);});
-  c.globalAlpha=.8;c.lineWidth=1.6;Object.keys(cam).forEach(function(k){c.strokeStyle=CENA_CORES[k];c.beginPath();cam[k].forEach(function(q){c.moveTo(x0+q.a[0]*W,y0+q.a[1]*H);c.lineTo(x0+q.b[0]*W,y0+q.b[1]*H);});c.stroke();});
+  c.globalAlpha=opacidadeCena()/100;c.lineWidth=1.6;Object.keys(cam).forEach(function(k){c.strokeStyle=CENA_CORES[k];c.beginPath();cam[k].forEach(function(q){c.moveTo(x0+q.a[0]*W,y0+q.a[1]*H);c.lineTo(x0+q.b[0]*W,y0+q.b[1]*H);});c.stroke();});
 }
 function guiaDaCena(x){return Object.assign({},{tipo:x.tipo},x.g);}
 function miniaturaCena(x){
@@ -8733,19 +8880,20 @@ function miniaturaCena(x){
 }
 function htmlCenas(){
   return '<div class="ed-cenas" data-r="cenas"><strong>Cenários para construir</strong><p class="ed-dica">Toque em um: os pontos vão para o lugar e um exemplo aparece na folha, só como guia.</p><div class="ed-cenas-grade">'+
-    CENAS_PERSP.map(function(x){return '<button type="button" class="ed-cena-it" data-ed="cena-usar" data-cena="'+x.id+'" aria-pressed="false">'+miniaturaCena(x)+'<span>'+x.nome+'</span><small>'+(x.tipo==="1"?"1 ponto":x.tipo+" pontos")+'</small></button>';}).join("")+'</div></div>';
+    CENAS_PERSP.map(function(x){return '<button type="button" class="ed-cena-it" data-ed="cena-usar" data-cena="'+x.id+'" aria-pressed="false">'+miniaturaCena(x)+'<span>'+x.nome+'</span><small>'+(x.tipo==="1"?"1 ponto":x.tipo+" pontos")+'</small></button>';}).join("")+'</div><label class="ed-lin">Opacidade do cenário <input type="range" data-r="cenaOp2" min="10" max="100" step="5"><output class="ed-cena-opv"></output></label></div>';
 }
 function usarCena(id){
-  var x=cenaPersp(id);if(!x||!S)return;Object.assign(CFG.guia,guiaDaCena(x),{persp:true,edit:false,cena:id,exemplo:true});
-  salvarEstudo();atualizarFerr();if(E.guiaPersp)E.guiaPersp.checked=true;if(E.guiaTipo)E.guiaTipo.value=x.tipo;if(ED_MOVEL.ativo)fecharPainelMovel(false);else alternarJanela("guias",false);CENA_MIN=false;encolherPersp(false);pedir(false);
+  var x=cenaPersp(id);if(!x||!S)return;var cam0=CFG.guia.persp?cameraDaGuia():null,olho0=olhoDaCena(CFG.guia);Object.assign(CFG.guia,guiaDaCena(x),{persp:true,edit:false,cena:id,exemplo:true});
+  salvarEstudo();atualizarFerr();if(E.guiaPersp)E.guiaPersp.checked=true;if(E.guiaTipo)E.guiaTipo.value=x.tipo;if(ED_MOVEL.ativo)fecharPainelMovel(false);else alternarJanela("guias",false);CENA_MIN=false;encolherPersp(false);if(cam0)seguirGuia(cam0,olho0);pedir(false);
 }
 var CENA_MIN=false; /* explicação recolhida: só o nome do cenário */
 function atualizarCena(){
   var g=CFG.guia||{},x=g.persp?cenaPersp(g.cena):null;
   qa('[data-ed="cena-usar"]').forEach(function(b){b.setAttribute("aria-pressed",String(!!x&&b.getAttribute("data-cena")===x.id));});
-  if(!E.cenaCaixa)return;E.cenaCaixa.hidden=!x;if(!x)return;
-  var h='<div class="ed-cena-cab"><strong>'+x.nome+'</strong><small>'+(x.tipo==="1"?"1 ponto":x.tipo+" pontos")+'</small><button type="button" class="ed-cena-min" data-ed="cena-min" aria-expanded="'+!CENA_MIN+'" aria-label="'+(CENA_MIN?"Mostrar":"Recolher")+' a explicação" title="'+(CENA_MIN?"Mostrar":"Recolher")+' a explicação">'+(CENA_MIN?"▴":"▾")+'</button><button type="button" data-ed="cena-fechar" aria-label="Fechar o cenário e manter os pontos" title="Fechar (os pontos ficam)">×</button></div>'+(CENA_MIN?'':'<p>'+x.txt+'</p><button type="button" class="bt mini" data-ed="cena-exemplo">'+(g.exemplo===false?"Mostrar o exemplo":"Esconder o exemplo")+'</button>');
+  mostrarOpacidadeCena();if(!E.cenaCaixa)return;E.cenaCaixa.hidden=!x;if(!x)return;
+  var h='<div class="ed-cena-cab"><strong>'+x.nome+'</strong><small>'+(x.tipo==="1"?"1 ponto":x.tipo+" pontos")+'</small><button type="button" class="ed-cena-min" data-ed="cena-min" aria-expanded="'+!CENA_MIN+'" aria-label="'+(CENA_MIN?"Mostrar":"Recolher")+' a explicação" title="'+(CENA_MIN?"Mostrar":"Recolher")+' a explicação">'+(CENA_MIN?"▴":"▾")+'</button><button type="button" data-ed="cena-fechar" aria-label="Fechar o cenário e manter os pontos" title="Fechar (os pontos ficam)">×</button></div>'+(CENA_MIN?'':'<p>'+x.txt+'</p><button type="button" class="bt mini" data-ed="cena-exemplo">'+(g.exemplo===false?"Mostrar o exemplo":"Esconder o exemplo")+'</button><label class="ed-cena-op">Opacidade <input type="range" data-r="cenaOp" min="10" max="100" step="5" aria-label="Opacidade do cenário"><output class="ed-cena-opv"></output></label>');
   if(E.cenaCaixa._h!==h){E.cenaCaixa._h=h;E.cenaCaixa.innerHTML=h;}
+  mostrarOpacidadeCena();
 }
 /* A guia vale para a página inteira ou para um painel dela (S.guiaArea). Cada painel pode ter a sua; as medidas de 0 a 1 são dentro da área.
    GUIA_AREA só é usada enquanto comGuia() desenha ou calcula a guia de outra área. */
@@ -9697,7 +9845,7 @@ function onDown(e){
   if(ED_MOVEL.ativo&&!PERSP_MIN&&E.perspBarra&&!E.perspBarra.hidden)encolherPersp(true);
   if(S.guiaTocar){tocarPainelGuia(paraObra(p.x,p.y));return;}
   var gh=guiaHit(q.x,q.y,e.pointerType==="touch");
-  if(gh){var gw=paraObra(p.x,p.y);S.guiaDrag={id:gh,pid:e.pointerId,x:gw.x,y:gw.y,g:Object.assign({},CFG.guia)};return;}
+  if(gh){var gw=paraObra(p.x,p.y);S.guiaDrag={cam0:cameraDaGuia(),id:gh,pid:e.pointerId,x:gw.x,y:gw.y,g:Object.assign({},CFG.guia)};return;}
   if(S.cortando){ cortarDown(q,e); return; }
   var w=paraObra(p.x,p.y);
   if(S.ctxBruto){var qv=quadroVizinhoEm(w);if(qv){S.toqueQuadro={id:qv.id,pid:e.pointerId,x:p.x,y:p.y};return;}}
@@ -9756,7 +9904,7 @@ function onMove(e){
 function onUp(e){
   if(!S) return;
   delete S.ptrs[e.pointerId]; S.nptr=Object.keys(S.ptrs).length;
-  if(S.guiaDrag&&S.guiaDrag.pid===e.pointerId){S.guiaDrag=null;salvarEstudo();pedir(false);return;}
+  if(S.guiaDrag&&S.guiaDrag.pid===e.pointerId){var camG=S.guiaDrag.cam0;S.guiaDrag=null;salvarEstudo();seguirGuia(camG);pedir(false);return;}
   if(S.toqueQuadro&&S.toqueQuadro.pid===e.pointerId){ var tq=S.toqueQuadro.id; S.toqueQuadro=null; trocarParaQuadro(tq); return; }
   if(S.reguaDrag&&S.reguaDrag.pid===e.pointerId){S.reguaDrag=null;pedir(false);return;}
   if(S.gesto){ if(S.nptr<2) S.gesto=null; return; }
@@ -9834,7 +9982,7 @@ function nomeFerr(n){
 }
 function atualizarFerr(){
   var n=S.ferr, B=PINCEIS[n], F=!!FORMAS[n];
-  atualizarBlocoManga();atualizarBarraPersp();
+  atualizarBlocoManga();atualizarBarraPersp();vigiarBarra();
   $ed.classList.toggle("sem-roda",n==="selecionar"||n==="balao"||n==="mao"||!!(B&&(B.borracha||B.tipo==="esfumar")));
   $ed.classList.toggle("sem-tamanho",!B&&!F);
   qa("[data-ferr]").forEach(function(b){ b.classList.toggle("forte",b.getAttribute("data-ferr")===n); });
@@ -10056,10 +10204,11 @@ function estadoManequim3D(){
   }
   return M3D_UI.estado;
 }
+function semCena(st){var c=Object.assign({},st);delete c.cena;return c;}
 function gravarPreferenciasManequim3D(){
   if(!M3D_UI.preferenciasPendentes)return true;
   try{
-    localStorage.setItem("mesa.ed.manequim3d.v1",JSON.stringify(estadoManequim3D()));
+    localStorage.setItem("mesa.ed.manequim3d.v1",JSON.stringify(estadoManequim3D(),function(k,v){return k==="cena"?undefined:v;}));
     localStorage.setItem("mesa.ed.manequim3d.local.v1",JSON.stringify(M3D_UI.local));
     M3D_UI.preferenciasPendentes=false;return true;
   }catch(e){return false;}
@@ -10069,6 +10218,7 @@ function prepararImportacaoPreferencias(){
   return gravarPreferenciasManequim3D();
 }
 function guardarManequim3D(){
+  if(typeof m3dRefazerEncaixe==="function")m3dRefazerEncaixe();
   M3D_UI.preferenciasPendentes=true;clearTimeout(M3D_UI.tSalvar);
   M3D_UI.tSalvar=setTimeout(function(){M3D_UI.tSalvar=null;gravarPreferenciasManequim3D();},180);
   if(typeof agendarAplicarManequim==="function")agendarAplicarManequim();
@@ -10413,7 +10563,14 @@ function m3dIniciarArrasto(w,z,mini){
   if(perto(b.gir))modo="girar";else if(b.cantos.some(perto))modo="escala";
   else{var dx=w.x-b.c.x,dy=w.y-b.c.y,co=Math.cos(-b.a),si=Math.sin(-b.a),lx=dx*co-dy*si,ly=dx*si+dy*co;if(Math.abs(lx)<=b.w/2&&Math.abs(ly)<=b.h/2||mini)modo="mover";}
   if(!modo)return null;
-  var p0=JSON.parse(JSON.stringify(M3D_UI.local)),ini={x:w.x,y:w.y},c=b.c;
+  var p0=JSON.parse(JSON.stringify(M3D_UI.local)),ini={x:w.x,y:w.y},c=b.c,n0=M3D_UI.estado&&M3D_UI.estado.cena?Object.assign({},M3D_UI.estado.cena):null,giro0=n0?M3D_UI.estado.camera.yaw:0;
+  if(n0&&m3dPoseDisponivel(M3D_UI.estado))return{modo:modo,mover:function(w2,ev){
+      var st=M3D_UI.estado,n=st.cena=Object.assign({},n0),W=S.dim.w;
+      if(modo==="mover"){n.px=n0.px+(w2.x-ini.x)/W;n.py=Math.max(n0.py+(w2.y-ini.y)/W,n0.cy-n0.f*Math.tan(n0.phi)+.012);} /* não passa do horizonte */
+      else if(modo==="escala")n.olho=clamp(n0.olho*Math.hypot(ini.x-c.x,ini.y-c.y)/Math.max(1,Math.hypot(w2.x-c.x,w2.y-c.y)),.05,400);
+      else{var g=giro0+(w2.x-ini.x)*z*.7;if(ev&&ev.shiftKey)g=Math.round(g/15)*15;st.camera.yaw=((g+180)%360+360)%360-180;}
+      m3dRefazerEncaixe();m3dAplicarLocal(false);},
+    fim:function(){m3dAplicarLocal(true);}};
   return{modo:modo,mover:function(w2,ev){var p=M3D_UI.local;
       if(modo==="mover"){p.x=clamp(p0.x+(w2.x-ini.x)/S.dim.w,0,1);p.y=clamp(p0.y+(w2.y-ini.y)/S.dim.h,0,1);}
       else if(modo==="escala"){p.escala=clamp(p0.escala*Math.hypot(w2.x-c.x,w2.y-c.y)/Math.max(1,Math.hypot(ini.x-c.x,ini.y-c.y)),.1,3);}
@@ -10424,7 +10581,7 @@ function m3dIniciarArrasto(w,z,mini){
 function m3dAplicarLocal(fim){
   M3D_UI.local=M3D.posicionamento(M3D_UI.local);var p=M3D_UI.local;
   if(E.m3dEscala)[["Escala",p.escala*100,"%"],["PosX",p.x*100,"%"],["PosY",p.y*100,"%"],["Giro",p.rot,"°"]].forEach(function(a){E["m3d"+a[0]].value=Math.round(a[1]);E["m3d"+a[0]+"V"].textContent=Math.round(a[1])+a[2];});
-  previaManequimNaFolha();if(fim)guardarManequim3D();pedir(false);
+  mostrarEncaixe();previaManequimNaFolha();if(fim)guardarManequim3D();pedir(false);
 }
 function m3dFolhaDown(w,e){
   var op=m3dIniciarArrasto(w,S.z,false);
@@ -10482,6 +10639,86 @@ function m3dPontosPose(st){
   var ch=JSON.stringify(st);if(M3D_UI.pontosPose&&M3D_UI.pontosPose.ch===ch)return M3D_UI.pontosPose.l;
   var l=[];try{var c=m3dCenaPose(st);M3D_POSE_PONTOS.forEach(function(p){var f=c.F[p[1]];if(f)l.push({parte:p[0],r:p[2],px:m3dPxDe(c.VP,f.o)});});}catch(e){l=[];}
   M3D_UI.pontosPose={ch:ch,l:l};return l;
+}
+/* ---------- etapa 142: encaixar o manequim na perspectiva ----------
+   A guia diz de onde a cena é vista. O manequim passa a ser visto dessa mesma câmera, com os pés no chão da cena:
+   mais longe fica menor, mais perto fica maior, e o horizonte corta todos na mesma altura. */
+function cameraDaGuia(){
+  var b=caixaGuia(),ps=guiaPontos(),X=function(p){return b.x+p.x*b.w;},Y=function(p){return b.y+p.y*b.h;},hy=Y(ps[0]);
+  if(ps.length===1)return{f:.95*Math.hypot(b.w,b.h),cx:X(ps[0]),cy:hy,phi:0,hy:hy};
+  var x1=X(ps[0]),x2=X(ps[1]),l=Math.max(1,x2-x1),v=ps[2],cx=clamp(v?X(v):b.x+b.w/2,x1+.15*l,x2-.15*l),q=(cx-x1)*(x2-cx);
+  if(!v||Math.abs(Y(v)-hy)<.05*b.h)return{f:Math.sqrt(q),cx:cx,cy:hy,phi:0,hy:hy};
+  var d=q/(Y(v)-hy),f=Math.sqrt(Math.max(q-d*d,Math.pow(.25*b.w,2)));return{f:f,cx:cx,cy:hy+d,phi:Math.atan(d/f),hy:hy};
+}
+function olhoDaCena(g){var x=cenaPersp(g&&g.cena);return x&&x.olho||1.55;}
+function cameraEm(cam,olho,w){var W=S.dim.w;return{f:cam.f/W,cx:cam.cx/W,cy:cam.cy/W,phi:cam.phi,olho:olho,px:w.x/W,py:w.y/W};}
+/* onde a imagem do manequim fica na folha para combinar com a câmera da cena */
+function localDaCena(est,op){
+  var c=m3dCenaPose(est),a=c.aj,n=est.cena,W=S.dim.w,H=S.dim.h;if(!a||!n)return null;
+  var asp=800/1100;return M3D.posicionamento({escala:n.f*W/(550*a.k*a.t)/Math.min(W/800,H/1100),x:n.cx+n.f*a.cx*asp/a.t,y:(n.cy-n.f*a.cy/a.t)*W/H,rot:0,op:op});
+}
+function m3dRefazerEncaixe(){
+  var st=M3D_UI.estado;if(!S||!st||!st.cena||!m3dPoseDisponivel(st)||st.primeira)return;
+  try{var l=localDaCena(M3D.normalizar(st),M3D_UI.local.op);if(l)M3D_UI.local=l;}catch(e){}
+}
+/* ponto da folha embaixo do corpo, na altura do chão */
+function m3dPisando(est,local){if(est.cena)return{x:est.cena.px*S.dim.w,y:est.cena.py*S.dim.w};var c=m3dCenaPose(est),r=c.F.raiz.o,q=m3dPxDe(c.VP,[r[0],0,r[2]]);return m3dFolhaDePx(local,q.x,q.y);}
+function noChaoDaCena(cam,b,w){ /* acima do horizonte não há chão */
+  var fundo=b.y+b.h,min=cam.hy+.03*b.h;if(w.y>min)return w.y>fundo&&fundo>min?{x:w.x,y:fundo-.03*b.h}:w;return{x:w.x,y:fundo>cam.hy+.1*b.h?cam.hy+(fundo-cam.hy)*.6:cam.hy+.12*b.h};
+}
+function mesmaCamera(n,cam){var W=S.dim.w;return !!n&&["f","cx","cy"].every(function(k){return Math.abs(n[k]-cam[k]/W)<.002;})&&Math.abs(n.phi-cam.phi)<.002;}
+/* devolve {estado,local} do manequim encaixado, ou null se não há perspectiva ligada */
+function calcularEncaixe(est,op,w,novo){
+  if(!m3dPoseDisponivel(est)||est.primeira)return null;var o=novo&&guiaLigada(CFG.guia)&&CFG.guia.persp?{g:CFG.guia,area:S.guiaArea||null}:w&&guiaNoPonto(w)||guiaNoPonto();if(!o)return null;
+  return comGuia(o.g,o.area,function(){
+    var cam=cameraDaGuia(),b=caixaGuia(),irmaos=manequinsDaFolha().filter(function(L){return L.id!==(novo?null:M3D_UI.baseId)&&mesmaCamera(L.manequim3d.estado.cena,cam);}).map(function(L){return L.manequim3d.estado.cena;}),q=w;
+    if(novo){ /* lugar livre, no chão, sem ficar em cima de outro */
+      var xs=[.5,.28,.72,.14,.86,.4,.6],livre=xs.filter(function(x){return irmaos.every(function(n){return Math.abs(n.px*S.dim.w-(b.x+x*b.w))>.1*b.w;});});q={x:b.x+(livre.length?livre[0]:.5)*b.w,y:-1e9};
+    }else if(q.x<b.x||q.x>b.x+b.w)q={x:b.x+b.w/2,y:q.y};
+    q=noChaoDaCena(cam,b,q);
+    var e=M3D.normalizar(JSON.parse(JSON.stringify(est))),az=e.camera.yaw;e.cena=cameraEm(cam,irmaos.length?irmaos[0].olho:olhoDaCena(o.g),q);
+    if(!est.cena){var olho=m3dOlhoDaCena(e.cena).e;e.camera.yaw=az-Math.atan2(olho[0],olho[2])*180/Math.PI;} /* continua virado para o mesmo lado */
+    e=M3D.normalizar(e);var l=localDaCena(e,op);return l?{estado:e,local:l}:null;
+  });
+}
+function encaixarManequim(){
+  if(!S)return;var st=M3D.normalizar(estadoManequim3D()),L=porId(M3D_UI.baseId),r=null;
+  if(L&&L.bloqueada){aviso("A camada de "+nomeManequim(L)+" está bloqueada: desbloqueie-a em Camadas.");return;}
+  if(!m3dPoseDisponivel(st)||st.primeira){aviso(st.primeira?"Na primeira pessoa não dá para encaixar. Volte para a câmera normal.":"O encaixe precisa do manequim realista, fora do estilo Esqueleto.");return;}
+  var w=m3dPisando(st,M3D_UI.local);try{r=calcularEncaixe(st,M3D_UI.local.op,w);}catch(e){r=null;}
+  if(!r){encaixarNaGrade(st,w);return;}
+  M3D_UI.estado=r.estado;M3D_UI.local=r.local;m3dAplicarLocal(true);aplicarPendenteManequim();atualizarManequim3D();pedir(false);
+  aviso("Encaixado. Arraste: o tamanho acompanha a distância. □ muda a altura dele, ↻ vira o corpo.");
+}
+/* só com a grade: visto de frente, com os pés numa linha */
+function encaixarNaGrade(st,w){
+  var o=[{area:S.guiaArea||null,g:CFG.guia}].concat(S.guiasOutras||[]).filter(function(k){return k.g.grade&&(!k.area||dentroDaArea(k.area,w.x,w.y));})[0];
+  if(!o){aviso("Ligue a perspectiva ou escolha um cenário em Guias de construção. Depois toque em Encaixar.");return;}
+  st.camera.pitch=0;M3D_UI.estado=st;var w2=m3dPisando(st,M3D_UI.local),b=comGuia(o.g,o.area,caixaGuia),ps=+o.g.passo||96,p=M3D_UI.local;
+  p.x+=(b.x+Math.round((w2.x-b.x)/ps)*ps-w2.x)/S.dim.w;p.y+=(b.y+Math.round((w2.y-b.y)/ps)*ps-w2.y)/S.dim.h;p.rot=0;
+  m3dAplicarLocal(true);aplicarPendenteManequim();atualizarManequim3D();aviso("Pés na linha da grade. Com a perspectiva ligada, o tamanho também se ajusta.");
+}
+function soltarManequim(){
+  var st=M3D_UI.estado;if(!st||!st.cena)return;var l0=M3D_UI.local,o=m3dOlhoDaCena(st.cena).e;
+  try{var c0=m3dCenaPose(st),A0=m3dPxDe(c0.VP,c0.F.raiz.o),B0=m3dPxDe(c0.VP,c0.F.pescoco.o),n=JSON.parse(JSON.stringify(st));delete n.cena;
+    n.camera.yaw+=Math.atan2(o[0],o[2])*180/Math.PI;n.camera.pitch=Math.atan2(o[1]-.9,Math.hypot(o[0],o[2]))*180/Math.PI;n=M3D.normalizar(n);
+    var c1=m3dCenaPose(n),A1=m3dPxDe(c1.VP,c1.F.raiz.o),B1=m3dPxDe(c1.VP,c1.F.pescoco.o),a=m3dFolhaDePx(l0,A0.x,A0.y),p=M3D.posicionamento(l0);
+    p.escala=l0.escala*Math.hypot(A0.x-B0.x,A0.y-B0.y)/Math.max(1,Math.hypot(A1.x-B1.x,A1.y-B1.y));var q=m3dFolhaDePx(p,A1.x,A1.y);p.x+=(a.x-q.x)/S.dim.w;p.y+=(a.y-q.y)/S.dim.h;
+    M3D_UI.estado=n;M3D_UI.local=p;}catch(e){delete st.cena;}
+  m3dAplicarLocal(true);aplicarPendenteManequim();atualizarManequim3D();aviso("Solto da perspectiva: tamanho e vista voltam a ser livres.");
+}
+function alternarEncaixe(){if(M3D_UI.estado&&M3D_UI.estado.cena)soltarManequim();else encaixarManequim();}
+function mostrarEncaixe(){var on=!!(M3D_UI.estado&&M3D_UI.estado.cena);qa('[data-ed="m3d-encaixar"]').forEach(function(b){b.setAttribute("aria-pressed",String(on));b.textContent=on?"Soltar da perspectiva":"Encaixar na perspectiva";});if(E.m3dGiro)E.m3dGiro.disabled=on;}
+/* a guia mudou: quem estava encaixado nela vai junto */
+function seguirGuia(cam0,olho0){
+  if(!cam0||!S)return;var g=CFG.guia,cam=cameraDaGuia(),b=caixaGuia();if(!g.persp||(!olho0||olho0===olhoDaCena(g))&&mesmaCamera({f:cam0.f/S.dim.w,cx:cam0.cx/S.dim.w,cy:cam0.cy/S.dim.w,phi:cam0.phi},cam))return;
+  aplicarPendenteManequim();manequinsDaFolha().forEach(function(L){
+    var n=L.manequim3d.estado.cena;if(L.bloqueada||!mesmaCamera(n,cam0))return;
+    try{var e=M3D.normalizar(JSON.parse(JSON.stringify(L.manequim3d.estado)));e.cena=cameraEm(cam,olho0?n.olho/olho0*olhoDaCena(g):n.olho,noChaoDaCena(cam,b,{x:n.px*S.dim.w,y:n.py*S.dim.w}));e=M3D.normalizar(e);var l=localDaCena(e,L.op);if(!l)return;
+      var antes={manequim3d:L.manequim3d,op:L.op,base:L.base||null},novo={estado:e,local:l};trocarBaseManequim(L,telaManequim(novo));L.manequim3d=novo;S.tocou=true;empurrar({t:"prop",id:L.id,antes:antes,depois:{manequim3d:novo,op:L.op,base:L.base}});
+      if(L.id===M3D_UI.baseId){M3D_UI.estado=M3D.normalizar(JSON.parse(JSON.stringify(e)));M3D_UI.local=M3D.posicionamento(l);M3D_UI.local.op=L.op;M3D_UI.modelo=null;}
+    }catch(x){}
+  });listaCamadas();pedir(true);
 }
 function alternarM3dPosar(on,id){
   if(!S)return;
@@ -10567,10 +10804,11 @@ function m3dPoseConcluir(a){
   var st=M3D.normalizar(JSON.parse(JSON.stringify(M3D_UI.estado))),local=JSON.parse(JSON.stringify(a.local0));
   /* compensa o reenquadramento: quadril e pescoço ficam onde estavam na tela */
   try{
+    var lc=st.cena&&!st.primeira?localDaCena(st,a.local0.op):null;if(lc)local=lc;else{
     var cf=m3dCenaPose(st,a.VP),cn=m3dCenaPose(st),oA=m3dPxDe(cf.VP,cf.F.raiz.o),oB=m3dPxDe(cf.VP,cf.F.pescoco.o),nA=m3dPxDe(cn.VP,cn.F.raiz.o),nB=m3dPxDe(cn.VP,cn.F.pescoco.o);
     var dO=Math.hypot(oA.x-oB.x,oA.y-oB.y),dN=Math.hypot(nA.x-nB.x,nA.y-nB.y);
     if(dO>1&&dN>1){var sA=m3dFolhaDePx(a.local0,oA.x,oA.y);local.escala=a.local0.escala*dO/dN;var b=m3dCaixa(local),k=b.w/800,R=b.a,co=Math.cos(R),si=Math.sin(R),ox=(nA.x-400)*k,oy=(nA.y-550)*k;
-      local.x=(sA.x-(ox*co-oy*si))/S.dim.w;local.y=(sA.y-(ox*si+oy*co))/S.dim.h;}
+      local.x=(sA.x-(ox*co-oy*si))/S.dim.w;local.y=(sA.y-(ox*si+oy*co))/S.dim.h;}}
   }catch(e){}
   var novo={estado:st,local:M3D.posicionamento(local)};novo.local.op=a.local0.op;
   M3D_UI.estado=JSON.parse(JSON.stringify(st));M3D_UI.local=JSON.parse(JSON.stringify(novo.local));M3D_UI.local.op=L.op;
@@ -11058,7 +11296,7 @@ function selecionarManequim(id,semFolha){
   aplicarPendenteManequim();
   var L=id?porId(id):null;if(L&&!L.manequim3d)L=null;M3D_UI.baseId=L?L.id:null;
   if(L){M3D_UI.estado=M3D.normalizar(JSON.parse(JSON.stringify(L.manequim3d.estado)));M3D_UI.local=M3D.posicionamento(L.manequim3d.local);M3D_UI.local.op=L.op;M3D_UI.modelo=null;}
-  atualizarListaManequins();atualizarManequim3D();
+  mostrarEncaixe();atualizarListaManequins();atualizarManequim3D();
   if(L&&!semFolha){alternarM3dFolha(true);E.m3dStatus.textContent=nomeManequim(L)+" escolhido. Mexa na pose aqui ou arraste na folha (□ tamanho, ↻ giro); a folha se atualiza sozinha. Clique em outro manequim na folha para trocar.";}
   else if(!L){if(S.m3dFolha)alternarM3dFolha(false);E.m3dStatus.textContent="Pose nova: ajuste e clique em + Novo manequim para colocá-la na folha.";}
   pedir(false);
@@ -11068,10 +11306,14 @@ function novoManequim3D(duplicar){
   var origem=duplicar?porId(M3D_UI.baseId):null;
   if(duplicar&&!(origem&&origem.manequim3d)){E.m3dStatus.textContent="Escolha na lista o manequim que quer duplicar.";return;}
   var estado=origem?origem.manequim3d.estado:estadoManequim3D(),local=lugarLivreManequim(origem?origem.manequim3d.local:M3D_UI.local),op=origem?origem.op:M3D_UI.local.op;
-  local.op=op;var L=criarBaseManequimCom(proximoNomeManequim(),estado,local,op);
+  local.op=op;var enc=null;
+  try{if(!origem)enc=calcularEncaixe(M3D.normalizar(semCena(estado)),op,null,true);
+    else if(estado.cena){estado=M3D.normalizar(JSON.parse(JSON.stringify(estado)));estado.cena.px+=(local.x-origem.manequim3d.local.x);var lD=localDaCena(estado,op);if(lD)enc={estado:estado,local:lD};}}catch(e){enc=null;}
+  if(enc){estado=enc.estado;local=enc.local;encolherPersp(true);}else if(!origem)estado=semCena(estado);
+  var L=criarBaseManequimCom(proximoNomeManequim(),estado,local,op);
   inserirBasesManequim([L]);selecionarManequim(L.id);
   E.m3dStatus.textContent=nomeManequim(L)+(origem?" (cópia de "+nomeManequim(origem)+")":"")+" colocado na folha. Mexa na pose ou arraste na folha; a folha se atualiza sozinha.";
-  aviso(nomeManequim(L)+" colocado na camada dele. Com ela escolhida, o que você desenhar fica nela.");
+  aviso(enc&&!origem?nomeManequim(L)+" colocado já encaixado na perspectiva. Arraste para mudar de lugar.":nomeManequim(L)+" colocado na camada dele. Com ela escolhida, o que você desenhar fica nela.");
 }
 function alternarVisManequim(){
   var L=porId(M3D_UI.baseId);if(!L||!L.manequim3d)return;var v=L.vis===false;
@@ -11129,7 +11371,7 @@ function agendarAplicarManequim(){
 function aplicarPendenteManequim(){
   clearTimeout(M3D_UI.tAplicar);M3D_UI.tAplicar=null;
   if(!S)return false;var L=porId(M3D_UI.baseId);if(!L||!L.manequim3d)return false;
-  var novo={estado:M3D.normalizar(JSON.parse(JSON.stringify(estadoManequim3D()))),local:M3D.posicionamento(M3D_UI.local)},op=clamp(+M3D_UI.local.op||40,5,100);
+  m3dRefazerEncaixe();var novo={estado:M3D.normalizar(JSON.parse(JSON.stringify(estadoManequim3D()))),local:M3D.posicionamento(M3D_UI.local)},op=clamp(+M3D_UI.local.op||40,5,100);
   if(JSON.stringify(novo)===JSON.stringify(dadosBaseManequim(L.manequim3d))&&op===L.op)return false;
   if(L.bloqueada){if(E.m3dStatus)E.m3dStatus.textContent="A camada de "+nomeManequim(L)+" está bloqueada: desbloqueie-a em Camadas para a folha acompanhar.";return false;}
   commitFlut();
@@ -11164,7 +11406,7 @@ function atualizarBaseManequim3D(){
 function acaoManequim3D(acao){
   if(acao==="m3d-posar-fim"){alternarM3dPosar(false);return;}
   if(acao==="m3d-posar-janela"){alternarM3dPosar(false);abrirManequim3D();return;}
-  var st=estadoManequim3D();
+  var st=estadoManequim3D();if(acao==="m3d-encaixar"){alternarEncaixe();return;}
   if(acao==="manequim"){if(S&&!S.m3dPosar&&manequinsDaFolha().length&&E.m3dJanela&&E.m3dJanela.classList.contains("oculto")){alternarM3dPosar(true);return;}if(S&&S.m3dPosar)alternarM3dPosar(false);abrirManequim3D();return;}
   if(acao==="m3d-fechar"){fecharManequim3D();return;}
   if(acao==="m3d-inserir"||acao==="m3d-novo"){novoManequim3D(false);return;}
@@ -11175,7 +11417,7 @@ function acaoManequim3D(acao){
   if(acao==="m3d-colar"){colarManequins3D();return;}
   if(acao==="m3d-carregar-base"){carregarBaseManequim3D();return;}
   if(acao==="m3d-atualizar-base"){atualizarBaseManequim3D();return;}
-  if(acao==="m3d-reset"){var manter=porId(M3D_UI.baseId)?JSON.parse(JSON.stringify(M3D_UI.local)):null;M3D_UI.estado=M3D.padrao();M3D_UI.parte="tronco";M3D_UI.local=M3D.posicionamento(manter);}
+  if(acao==="m3d-reset"){var manter=porId(M3D_UI.baseId)?JSON.parse(JSON.stringify(M3D_UI.local)):null;var cR=M3D_UI.estado&&M3D_UI.estado.cena;M3D_UI.estado=M3D.padrao();if(cR&&manter)M3D_UI.estado.cena=cR;M3D_UI.parte="tronco";M3D_UI.local=M3D.posicionamento(manter);}
   else if(acao==="m3d-centralizar"){M3D_UI.local.x=.5;M3D_UI.local.y=.5;M3D_UI.local.rot=0;}
   else if(acao==="m3d-enquadrar"){st.camera.zoom=1;st.camera.panX=st.camera.panY=st.camera.panZ=0;}
   else if(acao==="m3d-folha"){alternarM3dFolha(!S.m3dFolha);return;}
@@ -11185,7 +11427,7 @@ function acaoManequim3D(acao){
   else if(acao==="m3d-copiar-ed"){M3D.espelhar(st,"E>D");E.m3dStatus.textContent="Lado direito igual ao esquerdo.";}
   else if(acao==="m3d-copiar-de"){M3D.espelhar(st,"D>E");E.m3dStatus.textContent="Lado esquerdo igual ao direito.";}else if(acao==="m3d-salvar"){
     var nome=String(E.m3dNomePose.value||"").trim().slice(0,40);if(!nome){E.m3dStatus.textContent="Dê um nome à pose antes de salvar.";E.m3dNomePose.focus();return;}
-    var poses=minhasPoses3D(), i=poses.findIndex(function(p){return p.nome.toLowerCase()===nome.toLowerCase();}), item={nome:nome,estado:M3D.normalizar(st)};
+    var poses=minhasPoses3D(), i=poses.findIndex(function(p){return p.nome.toLowerCase()===nome.toLowerCase();}), item={nome:nome,estado:semCena(M3D.normalizar(st))};
     if(i>-1)poses[i]=item;else poses.unshift(item);
     try{localStorage.setItem("mesa.ed.poses3d.v1",JSON.stringify(poses.slice(0,30)));atualizarPoses3D();E.m3dStatus.textContent="Pose ‘"+nome+"’ salva neste navegador.";}catch(e){E.m3dStatus.textContent="Não foi possível salvar a pose. Verifique o espaço do navegador.";}
   }
@@ -11202,7 +11444,7 @@ function campoManequim3D(r,t){
   else if(r==="m3dEstilo")st.estilo=t.value;
   else if(r==="m3dZoom")st.camera.zoom=clamp(+t.value/100,.6,1.8);
   else if(r==="m3dPersp")st.camera.perspective=clamp(+t.value/100,0,1);
-  else if(/^m3d(Escala|PosX|PosY|Giro|Opacidade)$/.test(r)){var p=M3D_UI.local;if(r==="m3dEscala")p.escala=+t.value/100;else if(r==="m3dPosX")p.x=+t.value/100;else if(r==="m3dPosY")p.y=+t.value/100;else if(r==="m3dGiro")p.rot=+t.value;else p.op=+t.value;M3D_UI.local=M3D.posicionamento(p);}
+  else if(/^m3d(Escala|PosX|PosY|Giro|Opacidade)$/.test(r)){var p=M3D_UI.local,cE=/Escala|Pos/.test(r),lE=Object.assign({},p);if(r==="m3dEscala")p.escala=+t.value/100;else if(r==="m3dPosX")p.x=+t.value/100;else if(r==="m3dPosY")p.y=+t.value/100;else if(r==="m3dGiro")p.rot=+t.value;else p.op=+t.value;M3D_UI.local=M3D.posicionamento(p);if(cE&&st.cena){st.cena.olho=clamp(st.cena.olho*lE.escala/Math.max(.01,p.escala),.05,400);st.cena.px+=p.x-lE.x;st.cena.py=Math.max(st.cena.py+(p.y-lE.y)*S.dim.h/S.dim.w,st.cena.cy-st.cena.f*Math.tan(st.cena.phi)+.012);m3dRefazerEncaixe();}}
   else if(/^m3d(Altura|Ombros|Quadril|Cabeca|Bracos|Pernas|Massa)$/.test(r)){var k={m3dAltura:"altura",m3dOmbros:"ombros",m3dQuadril:"quadril",m3dCabeca:"cabeca",m3dBracos:"bracos",m3dPernas:"pernas",m3dMassa:"massa"}[r];st.proporcoes[k]=+t.value/100;
     /* o corpo é remontado ao mudar proporção: espera o controle parar um instante */
     E["m3d"+r.slice(3)+"V"].textContent=Math.round(+t.value)+"%";clearTimeout(M3D_UI.tProp);M3D_UI.estado=M3D.normalizar(M3D_UI.estado);guardarManequim3D();M3D_UI.tProp=setTimeout(atualizarManequim3D,M3D.realista()?160:0);return true;}
@@ -12940,6 +13182,8 @@ case "folha-aplicar-papel": case "folha-aplicar-lados": case "folha-ocupar": con
     case "guias-editar": CFG.guia.edit=!(CFG.guia.edit&&CFG.guia.persp); if(CFG.guia.edit&&!CFG.guia.persp){CFG.guia.persp=true;if(E.guiaPersp)E.guiaPersp.checked=true;} salvarEstudo(); atualizarBarraPersp(); pedir(false); aviso(CFG.guia.edit?"Arraste os pontos para os lados e a linha do horizonte para cima ou para baixo.":"Pontos parados no lugar."); break;
     case "persp-prender": alternarPrenderPersp(); break;
     case "persp-abrir": encolherPersp(false); break;
+    case "barra-sobe": rolarBarra(-1); break;
+    case "barra-desce": rolarBarra(1); break;
     case "guia-tocar": comecarTocarPainel(); break;
     case "guia-tirar": tirarGuia(); break;
     case "cenarios": abrirGuiasConstrucao(); if(E.cenas)E.cenas.scrollIntoView({block:"nearest"}); break;
@@ -12986,6 +13230,7 @@ case "img-desenho-lapis": transformarFotoDesenho("lapis"); break;
     case "lat": E.lat.classList.toggle("aberta"); break;
     case "c-nova": novaCamada(); break;
     case "camadas-preparar": prepararCamadasManga(); break;
+    case "m3d-encaixar": alternarEncaixe(); break;
     case "m3d-posar-fim": alternarM3dPosar(false); break;
     case "m3d-posar-janela": alternarM3dPosar(false); abrirManequim3D(); break;
     case "c-parte": inserirParteCorpo(); break;
@@ -13203,6 +13448,7 @@ function ligarEventos(){
     else if(r==="simN"){ CFG.simN=+t.value; E.simNV.textContent=t.value; pedir(false); }
     else if(r==="balTxt"){ balEdit(function(b){ b.txt=t.value; }); }
     else if(r==="balFs"){ var fv=+t.value; E.balFsV.textContent=fv?fv:"auto"; balEdit(function(b){ b.fs=fv; }); }
+    else if(r==="cenaOp"||r==="cenaOp2")mudarOpacidadeCena(t.value);
     else if(r==="guiaOp"){CFG.guia.op=+t.value;if(E.guiaOpV)E.guiaOpV.textContent=t.value+"%";salvarEstudo();pedir(false);}
     else if(r==="guiaPasso"){CFG.guia.passo=clamp(+t.value||96,24,240);if(E.guiaPassoV)E.guiaPassoV.textContent=CFG.guia.passo+" px";salvarEstudo();pedir(false);}
     else if(r==="guiaDiv"){CFG.guia.div=clamp(+t.value||12,4,24);if(E.guiaDivV)E.guiaDivV.textContent=String(CFG.guia.div);salvarEstudo();pedir(false);}
@@ -14592,7 +14838,7 @@ function receberEventoContaNuvem(evento,sessao){
   setTimeout(function(){atualizarContaNuvem().then(function(){if(contaNuvemPronta)agendarBackupNuvem();}).catch(function(){});},0);
 }
 async function iniciarContaNuvem(){
-  var cfg=window.MesaNuvem;if(!cfg||!window.supabase||!window.supabase.createClient)return;
+  var cfg=window.MesaNuvem;if(!cfg||!window.supabase||!window.supabase.createClient||(window.__mesaAba&&window.__mesaAba.bloqueada()))return;
   if(!cfg.client)cfg.client=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:true,autoRefreshToken:true}});
   if(!CONTA_NUVEM.assinatura&&cfg.client.auth.onAuthStateChange){var r=cfg.client.auth.onAuthStateChange(receberEventoContaNuvem);CONTA_NUVEM.assinatura=r&&r.data&&r.data.subscription||null;}
   setTimeout(function(){atualizarContaNuvem().then(function(){if(contaNuvemPronta)agendarBackupNuvem();}).catch(function(){});},0);
@@ -15514,6 +15760,8 @@ async function iniciarArmazenamento(){
   if(window.__mesaFalhaIndexedDB){
     aviso("O armazenamento de imagens/desenhos falhou e está apenas temporário nesta sessão. Faça um backup e não feche a página antes de resolver.");
   }
+  /* etapa 143: a biblioteca da nuvem chega sem segurar a abertura; se ainda não chegou, a conta começa quando ela carregar */
+  var sdk=el("sdkNuvem");if(sdk&&!window.supabase)sdk.addEventListener("load",function(){iniciarContaNuvem().catch(function(){var a=el("estadoNuvem");if(a)a.textContent="Nuvem indisponível";});},{once:true});
   try{ await iniciarContaNuvem(); }catch(e){ var estadoN=el("estadoNuvem"); if(estadoN) estadoN.textContent="Nuvem indisponível"; }
 }
 
@@ -15785,7 +16033,7 @@ function validarBackupParaImportacao(pacote,validarReferenciaV4){
 function preferenciasParaImportacao(lista){
   var preferencias=[],avisosPreferencias=[],contagens=Object.create(null),desconhecidas=0;
   var movel="mesa.ed.mobile.v1",poses="mesa.ed.poses3d.v1";
-  var nomes={"mesa.ed.mobile.v1":"Preferências do celular","mesa.ed.poses3d.v1":"Poses 3D salvas","mesa.ed.respostaRapida":"Resposta da caneta","mesa.ed.preditivo":"Traço preditivo","mesa.ed.preditivoNivel":"Nível do traço preditivo","mesa.ed.formaAngulo":"Encaixe de ângulo do traço preditivo","mesa.ed.estavel":"Traço estável","mesa.ed.estavelDist":"Distância do traço estável","mesa.ed.tomDesenho":"Tom de conversão da imagem","mesa.ed.imgFerr":"Ferramenta de conversão da imagem","mesa.ed.pinceis.v2":"Ajustes de pincéis e formas","mesa.ed.perfilTraco":"Perfil do traço","mesa.ed.curvaPressao":"Curva de pressão","mesa.ed.favoritos":"Ferramentas favoritas","mesa.ed.guia":"Guias de construção","mesa.ed.manequim":"Referência de manequim","mesa.ed.interface.v1":"Interface do editor","mesa.ed.paineis":"Painéis do editor","mesa.ed.reticula.v1":"Retículas","mesa.ed.manequim3d.v1":"Estado do manequim 3D","mesa.ed.manequim3d.local.v1":"Posição do manequim na folha"};
+  var nomes={"mesa.ed.guias.v1":"Guias e cenários das páginas","mesa.ed.ferrconjunto.v1":"Ferramentas das camadas","mesa.ed.mobile.v1":"Preferências do celular","mesa.ed.poses3d.v1":"Poses 3D salvas","mesa.ed.respostaRapida":"Resposta da caneta","mesa.ed.preditivo":"Traço preditivo","mesa.ed.preditivoNivel":"Nível do traço preditivo","mesa.ed.formaAngulo":"Encaixe de ângulo do traço preditivo","mesa.ed.estavel":"Traço estável","mesa.ed.estavelDist":"Distância do traço estável","mesa.ed.tomDesenho":"Tom de conversão da imagem","mesa.ed.imgFerr":"Ferramenta de conversão da imagem","mesa.ed.pinceis.v2":"Ajustes de pincéis e formas","mesa.ed.perfilTraco":"Perfil do traço","mesa.ed.curvaPressao":"Curva de pressão","mesa.ed.favoritos":"Ferramentas favoritas","mesa.ed.guia":"Guias de construção","mesa.ed.manequim":"Referência de manequim","mesa.ed.interface.v1":"Interface do editor","mesa.ed.paineis":"Painéis do editor","mesa.ed.reticula.v1":"Retículas","mesa.ed.manequim3d.v1":"Estado do manequim 3D","mesa.ed.manequim3d.local.v1":"Posição do manequim na folha"};
   /* IDs positivos da biblioteca atual; os testes conferem a lista contra PINCEIS/FORMAS. */
   var idsPinceis=["aeroBrilho","aeroDuro","aeroParticulas","aerografo","aquarela","borracha","borrachaMacia","caneta","caneta001","caneta003","caneta005","caneta007","caneta009","caneta01","caneta02","caneta03","caneta04","caneta05","caneta06","caneta07","caneta08","caneta09","caneta1","caneta2","caneta3","canetaBR","carvao","decoBrilho","decoCoracao","decoEstrela","decoFlor","decoFolha","decoHachura","esfero","esfumar","giz","guache","lapis","lapis10b","lapis1b","lapis2b","lapis2h","lapis3b","lapis4b","lapis4h","lapis5b","lapis6b","lapis6h","lapis7b","lapis8b","lapis9b","lapisb","lapiseira02","lapiseira03","lapiseira05","lapiseira07","lapiseira09","lapiseira20","lapisf","lapish","marcador","nanquim","oleo","pastelOleo","pastelSuave","penBrush","penCaligrafica","penKabura","penMaru","pincel","pincelChato","seco"],idsFormas=["cilindro","cone","cubo","elipse","esfera","hexagono","linha","piramide","prisma","retangulo","triangulo"];
   var idsPaineis=["ferr","prop","tam","cor","sim","estudio","guias","mat","nav","cprop","cam","reticulas","recortes"];
@@ -15814,7 +16062,7 @@ function preferenciasParaImportacao(lista){
       if(typeof v==="number"&&!Number.isFinite(v))return null;
       if(v!==null&&typeof v==="object"){
         var chaves=Object.keys(v);quantidade+=chaves.length;
-        if(quantidade>10000)return null;
+        if(quantidade>(limite===262144?20000:10000))return null;
         for(var i=0;i<chaves.length;i++){
           var chave=chaves[i];
           if(chave==="__proto__"||chave==="constructor"||chave==="prototype")return null;
@@ -15866,7 +16114,7 @@ function preferenciasParaImportacao(lista){
     if(chave==="mesa.ed.imgFerr")return idsPinceis.indexOf(raw)>=0;
     if(chave==="mesa.ed.perfilTraco")return ["livre","rapido","suave","muito-suave"].indexOf(raw)>=0;
     if(chave==="mesa.ed.curvaPressao")return ["normal","suave","firme"].indexOf(raw)>=0;
-    var lido=jsonSeguro(raw,chave===movel?4096:chave==="mesa.ed.pinceis.v2"?262144:65536);
+    var lido=jsonSeguro(raw,chave===movel?4096:chave==="mesa.ed.pinceis.v2"||chave==="mesa.ed.guias.v1"?262144:65536);
     if(!lido)return false;
     var v=lido.valor;
     if(chave===movel)return booleanosOpcionais(v,["canhoto","rotulos"]);
@@ -15877,9 +16125,10 @@ function preferenciasParaImportacao(lista){
       return (idsPinceis.indexOf(id)>=0||idsFormas.indexOf(id)>=0)&&numerosOpcionais(v[id],["tam","op","estab","fluxo","dureza","textura","dispersao","espacamento","angulo","fixa","veloc","afIni","afFim"]);
     });
     if(chave==="mesa.ed.favoritos")return Array.isArray(v)&&v.length<=6&&v.every(function(id){return typeof id==="string"&&(idsPinceis.indexOf(id)>=0||idsFormas.indexOf(id)>=0);});
-    if(chave==="mesa.ed.guia")return booleanosOpcionais(v,["grade","persp","edit","prende","exemplo"])&&(!propria(v,"cena")||(typeof v.cena==="string"&&/^[a-z]{0,12}$/.test(v.cena)))&&enumOpcional(v,"tipo",["1","2","3"])&&
-      faixaOpcional(v,"op",10,80)&&faixaOpcional(v,"passo",24,240)&&faixaOpcional(v,"div",4,24)&&faixaOpcional(v,"h",-1,2)&&faixaOpcional(v,"nv",1,99)&&
-      ["c","v1","v2","v3","v3y"].every(function(k){return faixaOpcional(v,k,-3,4);});
+    /* etapa 143: uma guia por página ou painel, e as ferramentas escolhidas para cada camada */
+    if(chave==="mesa.ed.guias.v1")return objeto(v)&&Object.keys(v).length<=500&&Object.keys(v).every(function(id){return id.length<=200&&objeto(v[id])&&numerosOpcionais(v[id],["em"])&&guiaValida(v[id]);});
+    if(chave==="mesa.ed.ferrconjunto.v1")return objeto(v)&&Object.keys(v).every(function(t){return ["cenario","rascunho","arte-final","reticula / sombra","efeitos"].indexOf(t)>=0&&Array.isArray(v[t])&&v[t].length<=500&&v[t].every(function(x){return typeof x==="string"&&/^(a:)?[\w-]{1,60}(@#[0-9a-f]{6})?$/i.test(x);});});
+    if(chave==="mesa.ed.guia")return guiaValida(v);
     if(chave==="mesa.ed.manequim")return numerosOpcionais(v,["angulo","escala","opacidade"])&&(!propria(v,"pose")||(typeof v.pose==="string"&&v.pose.trim().length>0&&v.pose.length<=160));
     if(chave==="mesa.ed.interface.v1")return booleanosOpcionais(v,["esq","dir","estudio","bolsa","favAba"])&&corOpcional(v,"entorno")&&(!propria(v,"ocultas")||(Array.isArray(v.ocultas)&&v.ocultas.length<=300&&v.ocultas.every(function(x){return typeof x==="string"&&/^[gfa]:[\w-]{1,60}$/.test(x);})))&&(!propria(v,"bolsaItens")||(Array.isArray(v.bolsaItens)&&v.bolsaItens.length<=300&&v.bolsaItens.every(function(x){return typeof x==="string"&&/^[fa]:[\w-]{1,60}$/.test(x);})));
     if(chave==="mesa.ed.paineis")return objeto(v)&&Object.keys(v).every(function(id){
@@ -15890,6 +16139,11 @@ function preferenciasParaImportacao(lista){
     if(chave==="mesa.ed.manequim3d.v1")return estadoPoseValido(v);
     if(chave==="mesa.ed.manequim3d.local.v1")return numerosOpcionais(v,["escala","x","y","rot","op"]);
     return false;
+  }
+  function guiaValida(v){
+    return booleanosOpcionais(v,["grade","persp","edit","prende","exemplo"])&&(!propria(v,"cena")||(typeof v.cena==="string"&&/^[a-z]{0,12}$/.test(v.cena)))&&enumOpcional(v,"tipo",["1","2","3"])&&
+      faixaOpcional(v,"op",10,80)&&faixaOpcional(v,"cenaOp",10,100)&&faixaOpcional(v,"passo",24,240)&&faixaOpcional(v,"div",4,24)&&faixaOpcional(v,"h",-1,2)&&faixaOpcional(v,"nv",1,99)&&
+      ["c","v1","v2","v3","v3y"].every(function(k){return faixaOpcional(v,k,-3,4);});
   }
   lista=Array.isArray(lista)?lista:[];
   lista.forEach(function(p){
@@ -15970,9 +16224,17 @@ function prepararPlanoImportacao(pacote,plano){
   /* Somente valores previamente validados entram na mesma recuperação dos documentos. */
   (plano.preferencias||[]).forEach(function(p){
     if(chavesTexto[p.chave])throw new Error("O backup repete uma preferência recuperável.");
-    chavesTexto[p.chave]=true;textos.push({chave:p.chave,valor:p.valor});
+    chavesTexto[p.chave]=true;textos.push({chave:p.chave,valor:p.chave==="mesa.ed.guias.v1"?juntarGuias(p.valor):p.valor});
   });
   return{textos:textos,imagens:imagens,livresPreservados:Object.keys(livresPreservados).length,preferenciasRestauradas:(plano.preferencias||[]).length};
+}
+/* as guias do arquivo entram junto das que já existem aqui: as de outras obras não somem */
+function juntarGuias(texto){
+  var daqui=null,r;try{daqui=JSON.parse(localStorage.getItem("mesa.ed.guias.v1")||"null");}catch(e){}
+  if(!daqui||typeof daqui!=="object"||Array.isArray(daqui))return texto;
+  r=Object.assign({},daqui,JSON.parse(texto));var arq=JSON.parse(texto),ids=Object.keys(r);
+  if(ids.length>500)ids.filter(function(k){return !Object.prototype.hasOwnProperty.call(arq,k);}).sort(function(a,b){return((r[a]||{}).em||0)-((r[b]||{}).em||0);}).slice(0,ids.length-500).forEach(function(k){delete r[k];});
+  return JSON.stringify(r);
 }
 function comTravaImportacao(acao){
   if(navigator.locks&&navigator.locks.request)return navigator.locks.request("mesa-importacao-local-v1",{mode:"exclusive",ifAvailable:true},function(trava){if(!trava){var e=new Error("Outra aba está importando ou recuperando dados. Aguarde e tente novamente.");e.code="trava_recuperacao_ocupada";throw e;}return acao();});
@@ -16211,6 +16473,7 @@ async function executarAcaoTexto(acao,propagarErro){
   document.addEventListener(tipo,function(ev){var recuperacao=window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao;if(RECUPERACAO_INICIAL||acaoTextoAtiva||(recuperacao&&recuperacao.estado.bloqueada&&!(ev.target.closest&&ev.target.closest("#avisoRecuperacao")))){ev.preventDefault();ev.stopImmediatePropagation();}},true);
 });
 function marcarSujo(){
+  if(typeof DESFAZER_ESTRUTURA!=="undefined"&&DESFAZER_ESTRUTURA)esconderDesfazer();
   sujo=true; revisaoCapitulo++; estado.textContent="não salvo"; atualizarTentativaTexto();
   clearTimeout(pendente);
   pendente=setTimeout(salvar,700);
@@ -17288,6 +17551,36 @@ async function confirmarPlanoEstrutural(textos,imagens){
   var resultado=await rec.executar(textos,imagens);if(!resultado||resultado.importado!==true)throw erroEstrutura("A gravação da estrutura não foi confirmada.");
   COPIA_NUVEM.pendente=null;
 }
+/* ---------- etapa 143: desfazer "apagar painel" e "apagar página" ----------
+   Guarda o capítulo de antes e os desenhos apagados por alguns segundos. Se o capítulo mudar depois, o botão some,
+   porque voltar atrás apagaria a mudança nova. */
+var DESFAZER_ESTRUTURA=null,tDesfazer=null;
+async function prepararVolta(alvo,chave,tipo,limpar){
+  try{
+    var antes=dadosProfundos(alvo),imagens=[];delete antes.id;
+    for(var k of new Set(limpar||[])){var rec=await bdLer(k);if(rec)imagens.push({id:k,rec:rec});}
+    return{chave:chave,antes:JSON.stringify(antes),imagens:imagens,pagina:pgAtual,texto:tipo==="apagar"?"Página apagada.":"Painel apagado."};
+  }catch(e){return null;}
+}
+function esconderDesfazer(){clearTimeout(tDesfazer);DESFAZER_ESTRUTURA=null;var d=el("avisoDesfazer");if(d)d.classList.add("oculto");}
+function oferecerDesfazer(v){
+  esconderDesfazer();v.revisao=revisaoCapitulo;DESFAZER_ESTRUTURA=v;var d=el("avisoDesfazer");
+  if(!d){d=document.createElement("div");d.id="avisoDesfazer";d.className="aviso-desfazer";d.setAttribute("role","status");document.body.appendChild(d);d.addEventListener("click",function(e){if(e.target.closest("button"))desfazerEstrutura();});}
+  d.innerHTML='<span>'+esc(v.texto)+'</span><button type="button">Desfazer</button>';d.classList.remove("oculto");tDesfazer=setTimeout(esconderDesfazer,15000);
+}
+async function desfazerEstrutura(){
+  var v=DESFAZER_ESTRUTURA;esconderDesfazer();if(!v)return false;
+  return executarAcaoTexto(async function(){var confirmada=false;try{
+    await prepararAmbienteEstrutural(false);
+    if(!doc||capAtual!==v.chave||revisaoCapitulo!==v.revisao)throw erroEstrutura("O capítulo mudou depois. Não dá mais para desfazer sem perder a mudança nova.");
+    return await comTravaImportacao(async function(){
+      var c=JSON.parse(v.antes);c.atualizadoEm=Date.now();
+      await confirmarPlanoEstrutural([{chave:"mesa:roteiros/local/capitulos/"+v.chave,valor:JSON.stringify(c)}],v.imagens);confirmada=true;
+      doc=c;doc.id=v.chave;sujo=false;pgAtual=Math.min(v.pagina,c.paginas.length-1);selPainel=null;
+      await carregarListas();desenharLateral();desenhar();atualizarPersonagens();mostrarEstadoTextoSalvo();agendarBackupNuvem();aviso("Pronto, voltou como estava.");return true;
+    });
+  }catch(e){return informarFalhaEstrutural(e,confirmada);}});
+}
 async function executarEstruturaCapitulo(tipo,valor,doEditor){
   return executarAcaoTexto(async function(){var confirmada=false;try{
     await prepararAmbienteEstrutural(!!doEditor);if(!doc||!capAtual)throw erroEstrutura("Abra o capítulo antes de alterar a estrutura.");
@@ -17298,6 +17591,7 @@ async function executarEstruturaCapitulo(tipo,valor,doEditor){
     preparado.capitulo.paginas.forEach(function(pg){if(!paginasAntes.has(String(pg.id)))destinos.push(idArtePagina(pg));pg.paineis.forEach(function(p){if(!paineisAntes.has(String(p.id)))destinos.push(p.id);});});
     var refs=destinos.length?await referenciasArtePersistidas(false):new Set(),destinosVistos=new Set();for(var k of destinos){if(destinosVistos.has(k)||refs.has(k)||await bdLer(k)!==null)throw erroEstrutura("Um identificador novo já está em uso. A operação foi cancelada; tente novamente.");destinosVistos.add(k);}
     if(doc!==alvo||capAtual!==chave)throw erroEstrutura("O capítulo ativo mudou antes da confirmação.");
+    var volta=(tipo==="painel-apagar"||tipo==="apagar")&&!doEditor?await prepararVolta(alvo,chave,tipo,preparado.limpar):null;
     var c=preparado.capitulo;c.atualizadoEm=Date.now();c.nPaineis=contarPaineis(c.paginas);delete c.nPaginas;delete c.paginasSeparadas;
     var corpo=dadosProfundos(c);delete corpo.id;
     return await comTravaImportacao(async function(){
@@ -17306,6 +17600,7 @@ async function executarEstruturaCapitulo(tipo,valor,doEditor){
       doc=c;doc.id=chave;sujo=false;pgAtual=preparado.res.indice;selPainel=null;
       await carregarListas();var limpeza=await limparArteSemReferencias(preparado.limpar);
       if(!doEditor){desenharLateral();desenhar();atualizarPersonagens();}mostrarEstadoTextoSalvo();agendarBackupNuvem();
+      if(volta){oferecerDesfazer(volta);if(!limpeza.pendentes)return preparado.res;}
       aviso(limpeza.pendentes?"A estrutura foi salva. Alguns pixels sem referência foram preservados porque a limpeza não pôde ser confirmada.":"Alteração salva neste aparelho.");
       return preparado.res;
     });
@@ -19377,6 +19672,7 @@ function secaoAtual(){ if(typeof modoLeitura!=="undefined"&&modoLeitura)return "
 function marcarNavSecoes(){ var q=secaoAtual(); document.body.classList.toggle("na-entrada",q==="entrada"); document.body.classList.toggle("na-notas",q==="notas"); document.body.classList.toggle("na-sketchbook",q==="sketchbook"); document.body.classList.toggle("na-livres",q==="livres"); document.body.classList.toggle("nav-sem-baixo",q==="obras"||q==="leitura");
   Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(b){ if(b.getAttribute("data-nav")===q)b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); }); }
 async function irSecao(qual,ev){
+  fecharEscolhaLivre(false);fecharEscolhaCaderno(false);
   if(qual==="entrada"){ if(secaoAtual()!=="entrada") await voltarEntrada(); else tela.scrollTo({top:0,behavior:"smooth"}); }
   else if(qual==="obras"){ if(secaoAtual()!=="entrada") await voltarEntrada(); var t=el("entradaObrasTitulo"); if(t) t.scrollIntoView({block:"start",behavior:"smooth"}); }
   else if(qual==="sketchbook"){ var cl=cadernosLista(); if(cl.length) mostrarCaderno(modoCaderno&&cadernoPorId(modoCaderno)?modoCaderno:cl[0].id); else abrirEscolhaCaderno(ev); }
@@ -19580,7 +19876,10 @@ el("btBaixar").onclick=async function(){
   catch(e){ aviso("Download não concluído."); }
 };
 
+function textoPendente(){return !!(sujo||notaSuja||salvando||salvandoNota||acaoTextoAtiva||FICHAS.pendente);}
+window.__mesaTexto={salvar:function(){return acaoTextoAtiva?Promise.resolve(false):salvarPendenciasTexto();},pendente:textoPendente};
 window.addEventListener("beforeunload",function(e){
+  if(window.__mesaAba&&window.__mesaAba.bloqueada())return; /* esta aba não grava mais: não há o que segurar */
   if(window.EditorDesenho&&window.EditorDesenho.temPreferenciasPendentes&&window.EditorDesenho.temPreferenciasPendentes()){e.preventDefault();e.returnValue="";return;}
   var rec=window.__mesaArmazenamento&&window.__mesaArmazenamento.recuperacao;if(rec&&(rec.estado.ativa||rec.estado.bloqueada)){e.preventDefault();e.returnValue="";}
   if(sujo||notaSuja||salvando||salvandoNota||acaoTextoAtiva||textosVolateis||FICHAS.pendente||(window.__mesaArmazenamento&&window.__mesaArmazenamento.temLocalStorage===false&&(obras.length||caps.length||notas.length))||(window.EditorDesenho&&window.EditorDesenho.temAlteracoes&&window.EditorDesenho.temAlteracoes())){ e.preventDefault(); e.returnValue=""; }
@@ -19676,7 +19975,7 @@ async function recarregarVersaoNova(bt){
   /* salva o que estiver aberto; se ainda sobrar algo, o próprio navegador pergunta antes de sair */
   try{if(window.EditorDesenho&&window.EditorDesenho.estaAberto&&window.EditorDesenho.estaAberto()&&window.EditorDesenho.salvar)await window.EditorDesenho.salvar();}catch(e){}
   try{if(window.EditorDesenho&&window.EditorDesenho.aguardarOperacoes)await window.EditorDesenho.aguardarOperacoes();}catch(e){}
-  try{if(typeof salvarPendenciasTexto==="function"&&typeof acaoTextoAtiva!=="undefined"&&!acaoTextoAtiva)await salvarPendenciasTexto();}catch(e){}
+  try{if(window.__mesaTexto)await window.__mesaTexto.salvar();}catch(e){}
   location.reload();
 }
 if ("serviceWorker" in navigator) {
