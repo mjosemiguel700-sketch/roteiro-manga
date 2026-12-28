@@ -17339,6 +17339,13 @@ async function renomearObra(obraId,nomePronto){
   aviso("Obra renomeada.");
 }
 
+/* etapa 144: pergunta com o nome da obra. O "CONFIRMAR" no próprio botão sumia, porque o menu ⋯ fecha no clique. */
+function pedirApagarObra(obraId){
+  var o=obras.filter(function(x){return x.id===obraId;})[0]; if(!o) return;
+  var n=caps.filter(function(c){return c.obraId===obraId;}).length;
+  if(!window.confirm("Apagar a obra “"+(o.titulo||"Sem título")+"”"+(n===0?"":n===1?", com o seu capítulo e os desenhos dele":", com os seus "+n+" capítulos e os desenhos deles")+"? Esta ação não pode ser desfeita.")) return;
+  return apagarObra(obraId);
+}
 async function apagarObra(obraId){
   if(!db||!obraId) return;
   return executarAcaoTexto(function(){return apagarObraSalva(obraId);});
@@ -19138,7 +19145,7 @@ document.querySelector(".rolagem").addEventListener("click",function(ev){
   if(delObra){
     ev.preventDefault();
     ev.stopPropagation();
-    confirmarClique(delObra,"CONFIRMAR",function(){ apagarObra(delObra.getAttribute("data-obra-id")); });
+    pedirApagarObra(delObra.getAttribute("data-obra-id"));
     return;
   }
   var abrirArc=ev.target.closest('[data-acao="abrir-arcos"]');
@@ -19760,7 +19767,7 @@ function desenharCabObra(){
   document.body.classList.toggle("na-obra",naObra);
   if(!caixa||!abas)return;
   caixa.classList.toggle("oculto",!naObra);abas.classList.toggle("oculto",!naObra);
-  if(!naObra){caixa.innerHTML="";abas.innerHTML="";return;}
+  if(!naObra){caixa.innerHTML="";caixa.removeAttribute("data-chave");abas.innerHTML="";return;} /* etapa 144: sem a marca, o cabeçalho é refeito na volta */
   var n=caps.filter(function(c){return c.obraId===o.id;}).length;
   var chave=o.id+"|"+o.titulo+"|"+n+"|"+(o.capaImagem?o.capaImagem.length:0);
   if(caixa.getAttribute("data-chave")!==chave){
